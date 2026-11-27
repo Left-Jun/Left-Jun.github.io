@@ -30,6 +30,78 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v036",
+    date: "2026-11-28T10:00:00+08:00",
+    title: text("横版镜头：对白近景、视觉屏障与地平线", "Side-scrolling camera: dialogue, view barriers and ground references"),
+    summary: text(
+      "同一台镜头现在要处理跑跳、地形遮挡、设计师指定的构图和进入对白。最难的是这些规则交接时，画面能不能一次走到位。这里记录各自负责什么、哪些试验走了弯路，以及最后保留了怎样的操控手感。",
+      "The same camera has to cover platforming, terrain visibility, authored compositions and dialogue. The difficult part is moving between those rules in one continuous shot. This entry records what each rule owns, which experiments failed, and what feel survived the iteration."
+    ),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("所有打开横版底部纸框的对白共用一套近景，包括 NPC 对话、独白和社区关卡试玩。镜头先取角色脚底和纸框上缘的净空，再求目标位置与倍率，一次完成移动和缩放。镜头进场时纸框随后淡入，退出时先收框，再按同一节奏归位。换发言人和选分支时沿用开场构图。减弱动态效果可直接落到目标。", "Every side-scrolling line that opens the bottom paper box uses the same close-up, including NPC dialogue, monologue and community playtests. The camera solves for clearance between the player's feet and the paper, then moves and zooms in one transition. The paper fades in as the camera enters and closes before the return. Speaker changes and branches keep that composition. Reduced motion goes directly to the destination."),
+      text("正常对白近景从现有镜头放大，靠边时只在开始采样一次横向修正。原来已被 Camera Zone 或两侧屏障收窄的取景优先沿用可用空间。早期试过固定向下平移、固定下沿后强行放大，两种在特殊构图下都可能露出太多地底或把人压到框后。现在以脚底净空和共享过渡为准。", "The standard conversation close-up zooms from the current shot and samples any sideways adjustment once, at the start. A shot already constrained by a Camera Zone or facing barriers keeps its available space as the basis. A fixed downward pan and a zoom around a fixed bottom edge both caused bad compositions in some setups. Clearance under the feet and a unified transition now govern the shot."),
+      text("视觉屏障是一条有固定厚度的手绘竖条或横条。竖条只决定镜头可看到的左右范围，横条只决定上下范围。角色穿过厚度后才确认换侧，屏障也可以在空中绕过。爬到竖条顶端时先往墙后放出约 35% 的横向视野，角色碰撞体完全跨过去才放开剩下部分。回到原侧也由当前机位接着过渡。", "A view barrier is an authored strip with fixed thickness. Vertical strips constrain horizontal visibility, and horizontal strips constrain vertical visibility. Crossing the whole thickness confirms a side change, and players can also bypass the strip in the air. At a vertical strip's top, around 35% of the horizontal view opens first. The remaining view opens once the player's full collider clears the far side. Turning back continues from the current shot."),
+      text("双墙间距比当前视野窄才收紧镜头。左右夹窄时，脚底保留常态画面里的相对高度，避免只为解决横向遮挡就突然掀起画面。上下夹窄以实际边界为准。Fixed Camera Zone 拥有作者指定的构图，Offset Follow 继续与屏障配合。交接时从当前可见画面出发，将横移、纵移和倍率合在同一段过渡。", "A pair of barriers only tightens the lens when its gap is narrower than the current view. Horizontal narrowing preserves the normal relative height of the player's feet, avoiding an abrupt vertical lift. Vertical narrowing follows the actual bounds. Fixed Camera Zones own their authored composition, while Offset Follow zones work with the barriers. The handoff starts at the visible shot and blends both axes and the lens together."),
+      text("参考地面可以在 Unity 里单独框选，紫色水平线标记基准 G。横向范围决定可以采用哪些参考，重叠高低层用脚下承托和画面可见范围来裁决。普通地平线下沿留 3.5 格，高台和空中常态脚下留 7 格，相差 3.5 格。高处下落时镜头继续追脚底，参考层切换沿续已有运动。两项留白可在共享 Camera Tuning 中调整，关卡里的框和线各自布置。", "Ground references are authored separately in Unity, with a purple line marking height G. Horizontal coverage selects candidates, while support under the player and the visible frame govern transitions between overlapping elevations. The ground reference leaves 3.5 units below the line, and the normal high-platform and airborne shot leaves 7 units below the feet. During a fall, the camera continues to track the feet as reference layers change. Shared Camera Tuning controls the clearances, while each level owns its reference areas."),
+      text("曾用自定义跳跃和落点目标去掉 Cinemachine 的原生纵向死区。同一点的最后机位虽然更容易一致，换到新平台时却会把大部分镜头位移挤在落地后的头几帧。随后试过额外的收敛曲线，手感仍偏离原版，最终退回原生死区版本。现在沿用原来的短跳缓冲、阻尼和进退节奏，只更新两态留白。", "An experimental jump and landing target removed Cinemachine's native vertical dead zone. It made resting positions easier to reproduce, but concentrated most of the camera motion in the first frames of landing on a new platform. A further settling curve still changed the feel, so the native dead-zone version was restored. Its short-jump buffer, damping and timing are retained, with the two clearance values updated.")
+    ],
+    checks: [
+      { title: text("逐帧与站稳构图", "Frame timing and resting composition"), detail: text("在 002 右侧署名砖台对照直接攀上和原地再跳。试验分支证明终点一致无法说明过程顺滑。回退后重新检查了高台短跳、长跳下降、相邻参考层、边界夹窄和 Fixed Zone 交接。", "The signed brick shelf on level 002 compared a direct climb with a jump in place. The experimental branch showed that matching final poses does not establish smooth motion. The restored baseline was checked for short hops, long-jump descent, reference-layer transfers, narrow bounds and Fixed Zone handoffs.") },
+      { title: text("近景与屏障样板", "Dialogue and barrier fixtures"), detail: text("此前开发版用官方关卡和独立塔楼样板检查过贴边对白、正常结束与取消、越过墙顶、折返、窄段和快速下落。公开画面是这些迭代的实际采样。", "Earlier development builds exercised edge-adjacent dialogue, completion and cancel, roof crossings, reversals, narrow runs and fast drops in the official levels and a separate tower fixture. The published frames are captures from those iterations.") }
+    ],
+    limitations: [
+      text("截图为实机开发样板，其中部分保留较早的留白数值和测试场景美术。调整后的 3.5 与 7 是本轮配置，最终手感仍需人工跑图确认。", "The images are development captures. Some show earlier clearances and fixture art. The revised 3.5 and 7 values are the current configuration, with final feel still subject to a manual playthrough.")
+    ],
+    nextStep: text("用 001 和 002 跑完整路线，优先复查快速下落、连续矮台和对白收框后的回位。", "Play complete routes through 001 and 002, paying particular attention to fast descents, repeated small platforms and the return from dialogue."),
+    comparison: [
+      image("v036-ground.webp", "地平线构图", "Ground-reference framing", "早期塔楼样板，从地面的基准线构图。", "An earlier tower fixture framed from its ground reference.", 1280, 720),
+      image("v036-high.webp", "高台构图", "High-platform framing", "同一塔楼样板在高台站稳后的实际画面。", "The same tower fixture after settling on an upper platform.", 1280, 720)
+    ],
+    gallery: [
+      image("v036-narrow.webp", "两墙夹窄", "Horizontal narrowing", "样板中两侧屏障限定可见宽度。", "Facing barriers limit the visible width in the fixture.", 1280, 720),
+      image("v036-dialogue.webp", "002 横版对白近景", "Side-scrolling dialogue close-up in 002", "纸框仍在画面底部，角色脚底完整露在框上沿。", "The paper stays at the bottom while the player's feet remain fully above it.", 1280, 720)
+    ]
+  },
+  {
+    id: "v035",
+    date: "2026-11-28T09:00:00+08:00",
+    title: text("从头顶提示到条件对白：创意关卡的文字演出", "From overhead prompts to conditional dialogue in creator levels"),
+    summary: text(
+      "上一轮的纸片对白已经能在 Unity 里独立编排。这次把靠近时的提示、按键后的条件判断和实际演出接起来，再放进玩家使用的关卡编辑器。重点是少填配置也能做出第一段，复杂条件需要时再展开。",
+      "The paper dialogue from the previous round could already be authored in Unity. This round connects proximity prompts, conditional interactions and presentation, then brings the workflow into the player-facing level editor. A first scene should take little setup, with more complex conditions available when needed."
+    ),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("把交互拆成靠近、执行和结果三步。玩家进入范围时可见当前输入设备的按键提示。确认交互后，头顶跟随的文字退场，再交给对白、短提示或场景跳转。默认的小提示只做文字渐显与渐隐，可以贴着对象，无需占用一个对白框。", "An interaction separates proximity, confirmation and outcome. Entering range displays the control for the active device. After confirmation, the overhead text recedes and hands off to dialogue, a short message or a scene transition. Lightweight prompts can follow an object and fade without needing a dialogue box."),
+      text("状态判断和呈现可以组合。一个入口可以在可用时直接进入，在未开放时只给一条提示，也可以在拾取后播角色独白。官方关卡的配置可依据道具、进度或状态连接结果。创作模式开放了可随地图保存的条件内容，首批用法以收集数量为例。", "Conditions and presentation can be combined. An entrance can open when available and show a brief explanation otherwise. A pickup can lead into a monologue. Official scenes can connect outcomes to inventory, progression or state. Creator levels support conditional content saved with the map, with collectible counts as the first example."),
+      text("整理文字的显示位置。底部纸框承接完整对白。对象跟随提示贴在 NPC 或其他交互物上。区域文字能固定在场景中，随进入范围显现并在离开时淡出。短字幕可以固定在屏幕中下方。触发框、提示锚点和世界正文框可以分开摆放。", "Each kind of text has its own placement. The bottom paper box carries full conversations. Attached prompts track an NPC or another object. Area text stays in the world and fades as the player enters or leaves range. Short subtitles can appear in the lower part of the screen. A trigger, prompt anchor and world-text rectangle are placed independently."),
+      text("游戏内关卡编辑器新增区域文字、NPC 对话和角色独白。创作者在画布拖出触发范围，再在侧边栏写台词、添加下一句、切换发言者和挂选项。文字、位置、条件和分支存入地图，编辑操作支持撤销与重做。试玩使用实际的触发和播放链路，修改内容后需要重新试玩才能发布新版本。", "The in-game level editor adds area text, NPC dialogue and player monologue. Creators draw a trigger on the canvas, then write lines, choose speakers and connect choices in the sidebar. Text, positions, conditions and branches are saved with the map and support undo and redo. Playtests use the runtime interaction and presentation, and new edits require a fresh playtest before publishing."),
+      text("条件对白在每次触发时重查，按顺序使用第一条满足条件的内容，默认版本兜底。一次进行中的对白保留开场时选中的内容。可以先放一个普通向导，再做拾取碎片前后的两套说法。碎片能够只用于剧情条件，同时保持抵达终点的胜利规则。", "Conditional dialogue is re-evaluated on every interaction. The first matching version wins, with default lines as a fallback. An open conversation keeps the version chosen at its start. A simple guide can therefore grow into separate conversations for before and after a shard pickup, while the level still uses a reach-the-goal win condition."),
+      text("大场景用角色走到入口发起交互，移除常驻的移动说明和屏幕角落的返回按钮，Esc 统一打开暂停。未开放的小屋在入口当地短显说明。结局按同样的分工编排：先判定通关条件，再让选中的演出串起 Timeline、对白、音乐和结算。", "In the overworld, players walk up to entrances to interact. Persistent movement instructions and the corner back button were removed, with Esc opening the common pause menu. A room that is not yet available shows a short message at its entrance. Endings use the same division of responsibilities: evaluate completion conditions, then play the chosen Timeline, conversation, music and results."),
+      text("创作关卡的文字演出随新版地图包传递，旧包继续保留自己的哈希和存档坐标语义。草稿可以暂时不完整，正式试玩和发布会检查正文与分支。移动向导会刷新静态地图预览，改台词或条件会使上一轮试玩记录失效。", "Narrative data travels in the newer creator-level package format. Existing packages retain their hashes and save-coordinate semantics. Drafts may be incomplete, while playtest and publish validate their lines and branches. Moving a guide updates the static preview; editing dialogue or conditions invalidates the previous playtest result."),
+      text("文字继续沿用共享 Tuning、对白资源默认值、分段覆盖与正文内联标记。先确认补全当前行，再确认才推进。发言者变更同步姓名和可选立绘。横版 NPC 固定在左、玩家在右，独白发言者在左，选项始终靠右。没有立绘的内容可以直接使用纸框、姓名签和场景角色。", "Text retains shared Tuning, conversation defaults, per-line overrides and inline markup. The first confirmation reveals the line and the next one advances it. Speaker changes update the name and optional portrait together. Side-scrolling NPCs are on the left, the player on the right, solo speakers on the left, and choices on the right. Conversations can use the paper box, nameplate and in-world actors without portraits."),
+      text("纸片选项沿用主界面的按压反馈。选项依次浮现，箭头在聚焦时出现并轻微往复移动。确认后未选项先退场，已选项留一拍再淡出。鼠标按住后移开可放弃这次点击，为玩家保留反悔的机会。", "Choices borrow the main menu's pressed-card feedback. Cards appear in sequence, and the focus arrow enters and gently oscillates. Unchosen cards leave first after confirmation, while the chosen one lingers briefly before fading. Dragging the pointer away before release cancels the click.")
+    ],
+    checks: [
+      { title: text("编辑到试玩", "From editor to playtest"), detail: text("公开截图来自社区地图开发样板，依次显示编辑布局、头顶提示和进入对白后的实际状态。测试覆盖放置、编辑、撤销重做、地图内容重载和条件对白。", "The public frames come from a community-map development fixture and show the editor, the overhead prompt and the active conversation. Tests cover placement, editing, undo and redo, map reload and conditional dialogue.") },
+      { title: text("多语言与输入", "Languages and input"), detail: text("样板曾以中、英、日、韩运行。交互提示跟随输入设备。翻译缺失时显示原文，开发者试播跳过业务事件。", "The fixture was exercised in Chinese, English, Japanese and Korean. Prompts follow the input device. Missing translations use the original text, and developer previews skip gameplay events.") }
+    ],
+    limitations: [
+      text("试玩样板用于检查工具和运行效果。创作者面对的是有限的条件与动作界面。多人保留 NPC 外观，单人对白按单人流程播放。拾取碎片后重新判定对白的一个全量回归用例仍待复核。", "The fixture checks the authoring tools and runtime presentation. Creator-facing conditions and actions are a constrained set. Multiplayer retains the NPC visuals while single-player dialogue uses the single-player flow. One full-suite regression covering re-evaluation after a shard pickup remains under review.")
+    ],
+    nextStep: text("用完整的创作关卡走通初次对话、拾取、返回对话和发布重开，检查这些操作是否足够容易发现。", "Use a complete creator level to walk through its first conversation, pickup, return conversation and reopening after publication, then check how easy each action is to discover."),
+    comparison: [
+      image("v035-prompt.webp", "靠近 NPC", "Approaching the NPC", "按键标签在角色上方出现。", "The interaction label appears above the character.", 1280, 720),
+      image("v035-dialogue.webp", "确认交互", "Confirming the interaction", "提示退场，底部纸框和右侧选项接力。", "The prompt steps aside for the bottom paper box and right-hand choices.", 1280, 720)
+    ],
+    gallery: [
+      image("v035-editor.webp", "游戏内文字演出编辑", "In-game narrative authoring", "画布框选演出点，侧边栏编辑内容和条件。", "The canvas places the narrative area and the sidebar edits content and conditions.", 1280, 720)
+    ]
+  },
+  {
     id: "v034",
     date: "2026-11-20T13:40:00+08:00",
     title: text("对白系统：从场景编排到纸片演出", "Dialogue: from scene authoring to paper cards"),
