@@ -50,6 +50,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     checks: [
       { title: text("逐帧与站稳构图", "Frame timing and resting composition"), detail: text("在 002 右侧署名砖台对照直接攀上和原地再跳。试验分支证明终点一致无法说明过程顺滑。回退后重新检查了高台短跳、长跳下降、相邻参考层、边界夹窄和 Fixed Zone 交接。", "The signed brick shelf on level 002 compared a direct climb with a jump in place. The experimental branch showed that matching final poses does not establish smooth motion. The restored baseline was checked for short hops, long-jump descent, reference-layer transfers, narrow bounds and Fixed Zone handoffs.") },
       { title: text("近景与屏障样板", "Dialogue and barrier fixtures"), detail: text("此前开发版用官方关卡和独立塔楼样板检查过贴边对白、正常结束与取消、越过墙顶、折返、窄段和快速下落。公开画面是这些迭代的实际采样。", "Earlier development builds exercised edge-adjacent dialogue, completion and cancel, roof crossings, reversals, narrow runs and fast drops in the official levels and a separate tower fixture. The published frames are captures from those iterations.") }
+      ,{ title: text("发布时的自动回归", "Automated checks for this release"), detail: text("新留白同步后，52 项镜头与社区玩法 PlayMode、808 项 EditMode 和 Windows 开发构建通过。合成高台样板中，两条路线稳定后的镜头下沿均为 9.016。", "After applying the clearances, 52 camera and community PlayMode tests, 808 EditMode tests and the Windows development build passed. Both routes in the controlled high-platform fixture settled with the bottom of the camera at 9.016.") }
     ],
     limitations: [
       text("截图为实机开发样板，其中部分保留较早的留白数值和测试场景美术。调整后的 3.5 与 7 是本轮配置，最终手感仍需人工跑图确认。", "The images are development captures. Some show earlier clearances and fixture art. The revised 3.5 and 7 values are the current configuration, with final feel still subject to a manual playthrough.")
@@ -90,7 +91,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       { title: text("多语言与输入", "Languages and input"), detail: text("样板曾以中、英、日、韩运行。交互提示跟随输入设备。翻译缺失时显示原文，开发者试播跳过业务事件。", "The fixture was exercised in Chinese, English, Japanese and Korean. Prompts follow the input device. Missing translations use the original text, and developer previews skip gameplay events.") }
     ],
     limitations: [
-      text("试玩样板用于检查工具和运行效果。创作者面对的是有限的条件与动作界面。多人保留 NPC 外观，单人对白按单人流程播放。拾取碎片后重新判定对白的一个全量回归用例仍待复核。", "The fixture checks the authoring tools and runtime presentation. Creator-facing conditions and actions are a constrained set. Multiplayer retains the NPC visuals while single-player dialogue uses the single-player flow. One full-suite regression covering re-evaluation after a shard pickup remains under review.")
+      text("试玩样板用于检查工具和运行效果。创作者面对的是有限的条件与动作界面。多人保留 NPC 外观，单人对白按单人流程播放。本轮专项回归已验证拾取后重新判定，测试会等待对白镜头到位再核对构图。", "The fixture checks the authoring tools and runtime presentation. Creator-facing conditions and actions are a constrained set. Multiplayer retains the NPC visuals while single-player dialogue uses the single-player flow. Targeted regression checks passed for post-pickup re-evaluation, with the camera assertion waiting for the conversation shot to settle.")
     ],
     nextStep: text("用完整的创作关卡走通初次对话、拾取、返回对话和发布重开，检查这些操作是否足够容易发现。", "Use a complete creator level to walk through its first conversation, pickup, return conversation and reopening after publication, then check how easy each action is to discover."),
     comparison: [
