@@ -30,6 +30,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v039",
+    date: "2026-11-29T03:00:00+08:00",
+    title: text("关卡编辑器：统一画布与薄玻璃工作台", "Level editor: one canvas and a thin-glass workbench"),
+    summary: text("把场景与结构视图统一到同一套关卡坐标，分离关卡建构和演出工具。界面从厚重、重复的玻璃控件收敛为深青绿工作台、无色柔焦主面板和轻薄的前景控件。", "Unify scene and structure views in one level coordinate system and separate construction from direction tools. Replace heavy, repetitive glass controls with a deep teal workbench, colourless diffused panels and thin foreground controls."),
+    technicalStatus: "pending",
+    artStatus: "accepted",
+    changes: [
+      text("场景视图与结构视图共享文档坐标、中心与缩放；平移、全图、视图切换沿用同一画布状态，草稿按身份记忆视图。", "Scene and structure views share document coordinates, centre and zoom. Panning, fit-to-level and view switching preserve one canvas state, remembered per draft."),
+      text("左侧分为关卡建构与演出：地形、物体及快捷栏留在建构；镜头区域和叙事入口进入演出，支持选择并定位已有镜头区域。", "The sidebar separates construction from direction: terrain, objects and the hotbar belong to construction; camera regions and narrative tools belong to direction, with selection and location of existing camera regions."),
+      text("玻璃从两个视图的真实内容取样。场景只显式渲染一次，结构使用已有纹理，共享全屏合成和低分辨率柔焦；中央编辑区域保持清晰。", "Glass samples actual content in both views. Render the scene explicitly once or use the existing structure texture, with a shared full-screen composite and lower-resolution diffusion. The central editing area remains sharp."),
+      text("审美迭代：完全清透中心让底图抢视觉，强折射让小控件鼓起，过强压暗又呈灰板感。最终削弱主面板折射及压暗，小控件取消折射位移，改为依据透射背景亮度变化的薄片。深青绿色属于工作台而不是玻璃染色。", "Art iteration: a perfectly clear centre competed with foreground text, strong refraction made each control bulge, and excessive attenuation produced a grey plate. The final direction weakens panel refraction and dimming, removes control displacement, and varies the transmitted luminance instead. Deep teal belongs to the workbench, not the glass."),
+      text("左栏工具共用分组底板，素材列表不再默认描边；标题、选中反馈、主要动作与快捷卡片采用不同视觉权重。青绿色只作为信息强调。开发者认可此次明显改善。", "Tools share group trays, navigation rows lose persistent borders, and headings, selection, primary actions and hotbar cards have distinct visual weights. Teal is an information accent. The developer approved this improvement for the current iteration.")
+    ],
+    checks: [
+      { title: text("共享画布与透射", "Shared canvas and transmission"), detail: text("最终两轮专项 PlayMode 各 2/2，通过双视图坐标、平移、编辑后取景、玻璃像素与状态切换检查。", "Both final targeted PlayMode runs passed 2/2, covering shared coordinates, panning, framing after edits, glass pixels and state changes.") },
+      { title: text("实际渲染与美术评审", "Native rendering and art review"), detail: text("保留上一轮凸起玻璃与本轮薄玻璃的同场景截图，并复核结构、平静和愤怒视图；本轮获开发者认可，不代表最终发行美术。", "Retain same-scene captures of the previous raised controls and current thin glass, and review structure, calm and anger views. Accepted for this iteration, not final release art.") }
+    ],
+    limitations: [
+      text("明亮地图上的文字对比度仍需改善；GPU 帧耗、低配环境及全部语言/分辨率未完成专项验证。", "Text contrast on bright scenery needs further work; GPU cost, low-spec devices and all language/resolution combinations have not been fully checked."),
+      text("本轮只修改游戏内创作编辑器，不代表主菜单、设置、创作大厅或世界地图美术同步更新。", "This iteration is scoped to the in-game editor, not the main menu, settings, creator browser or world-map art.")
+    ],
+    nextStep: text("在保留清透材质和信息层级的基础上，继续检查明亮背景可读性、焦点及输入、性能和全量回归。", "Preserve the clear material and information hierarchy while checking bright-background readability, focus and input, performance and full regression."),
+    comparison: [
+      image("v039-before.webp", "上一轮：凸起的重复玻璃", "Previous: repetitive raised glass", "真实 Unity 测试场景截图；独立小控件的折射与亮边过重。", "Actual Unity test-scene capture; individual controls have excessive refraction and rims."),
+      image("v039-scene.webp", "本轮：薄片与分组", "Current: thin controls and grouping", "相同测试场景的最终实机截图；弱化边界，保留透射轮廓。", "Final native capture of the same test scene, with restrained borders and transmitted silhouettes.")
+    ],
+    gallery: [
+      image("v039-scene.webp", "场景视图", "Scene view", "真实运行时截图，地图延伸至右侧玻璃下。", "Native runtime capture showing scenery extending beneath the right glass panel."),
+      image("v039-structure.webp", "结构视图", "Structure view", "结构纹理与场景视图共享画布坐标。", "The structure texture shares the scene view's canvas coordinates."),
+      image("v039-anger.webp", "情绪切换后的透射", "Transmission after emotion switching", "愤怒背景的真实运行截图，玻璃不额外染色。", "Actual anger-state capture; glass does not add a separate colour tint."),
+      image("v039-direction.webp", "演出模块", "Direction module", "镜头区域工具与属性面板的实际测试截图。", "Actual test capture of camera-region tools and the properties panel.")
+    ]
+  },
+  {
     id: "v038",
     date: "2026-11-28T22:32:00+08:00",
     title: text("横版镜头：从复杂过渡回到统一构图", "Side-scrolling camera: converging on one continuous composition"),

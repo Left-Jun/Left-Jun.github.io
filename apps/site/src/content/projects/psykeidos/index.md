@@ -1,7 +1,7 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-28T16:30:00+08:00
+updatedAt: 2026-11-29T03:00:00+08:00
 draft: false
 slug: "psykeidos"
 description: "承继 Emotion Mask 的情绪切换方向，以 2.5D 人物与三维山川世界地图继续探索情绪、空间和关卡选择；当前记录世界地图、横版镜头、对白及创作工具的迭代。"
@@ -21,7 +21,7 @@ projectFacts:
   tools: "Blender / Unity / C#"
   techNote: "2.5D 人物 / 三维地貌 / 固定镜头与选关视角"
   platform: "Windows（开发目标）"
-  result: "v037 完成横版镜头地平线与过渡连续性专项迭代；全量回归及世界地图美术仍待验收。"
+  result: "v039 完成关卡编辑器共享画布、建构与演出模块及薄玻璃工作台专项迭代；全量回归及世界地图美术仍待验收。"
 projectLinks:
   - label: "开发日志"
     url: "/projects/psykeidos/devlog/"
@@ -31,12 +31,12 @@ projectLinks:
     url: "/en/projects/psykeidos/devlog/"
     icon: "link"
     kind: "report"
-  - label: "v037 最新记录"
-    url: "/projects/psykeidos/devlog/v037/"
+  - label: "v039 最新记录"
+    url: "/projects/psykeidos/devlog/v039/"
     icon: "link"
     kind: "report"
-  - label: "v037 record · English"
-    url: "/en/projects/psykeidos/devlog/v037/"
+  - label: "v039 record · English"
+    url: "/en/projects/psykeidos/devlog/v039/"
     icon: "link"
     kind: "report"
   - label: "Emotion Mask · 先前项目"
@@ -91,6 +91,14 @@ v019 在原有网格上局部打开灯塔左前的高位湖面，修整连续低
 新的 Blender 地貌目前是独立场景美术工程；本轮没有替换 Unity 正式地图，也不将后续选区、节点预览或玩法接入计划写成已经交付的完成项。
 
 ## 横版玩法系统最新进展
+
+### 创作工具与审美更新
+
+[v039：统一画布与薄玻璃工作台](/projects/psykeidos/devlog/v039/)将场景、结构视图收敛到同一画布，分离建构与演出工具。视觉方向由重复的厚玻璃边框转向深青绿工作台、无色柔焦面板、薄控件与分层文字；保留地图透射但不以灰雾遮挡画面。
+
+![v039 关卡编辑器实际运行截图](/content-assets/projects/psykeidos/v039-scene.webp)
+
+当前版本已获阶段性视觉认可，明亮背景的可读性及完整性能回归仍待验证。
 
 [v037：地平线几何与连续运动](/projects/psykeidos/devlog/v037/)记录地平线、墙体、Zone、主动观察的真实运行时速度对照及待解决问题。此前的[v035 创作叙事](/projects/psykeidos/devlog/v035/)与[v036 横版镜头](/projects/psykeidos/devlog/v036/)继续保留。
 

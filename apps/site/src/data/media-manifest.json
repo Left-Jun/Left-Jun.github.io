@@ -1772,5 +1772,38 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/v019-main-color-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v039-scene.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v039-scene-960.webp"
   }
 }

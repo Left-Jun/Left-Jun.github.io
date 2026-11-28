@@ -1,7 +1,7 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-28T16:30:00+08:00
+updatedAt: 2026-11-29T03:00:00+08:00
 draft: false
 slug: "psykeidos"
 description: "Continuing Emotion Mask's emotion-switching direction through 2.5D characters and a three-dimensional world map. Current work documents world-map, side-scrolling camera, dialogue and creator-tool iterations."
@@ -21,7 +21,7 @@ projectFacts:
   tools: "Blender / Unity / C#"
   techNote: "2.5D characters / solid landforms / overview and region-selection views"
   platform: "Windows (development target)"
-  result: "v037 refines side-scrolling horizon geometry and transition continuity; full regression and world-map art review remain pending."
+  result: "v039 refines the shared editor canvas, construction and direction modules, and thin-glass workbench; full regression and world-map art review remain pending."
 projectLinks:
   - label: "开发日志 · Chinese"
     url: "/projects/psykeidos/devlog/"
@@ -31,12 +31,12 @@ projectLinks:
     url: "/en/projects/psykeidos/devlog/"
     icon: "link"
     kind: "report"
-  - label: "v037 latest record · Chinese"
-    url: "/projects/psykeidos/devlog/v037/"
+  - label: "v039 latest record · Chinese"
+    url: "/projects/psykeidos/devlog/v039/"
     icon: "link"
     kind: "report"
-  - label: "v037 latest record"
-    url: "/en/projects/psykeidos/devlog/v037/"
+  - label: "v039 latest record"
+    url: "/en/projects/psykeidos/devlog/v039/"
     icon: "link"
     kind: "report"
   - label: "Emotion Mask · previous project"
@@ -91,6 +91,14 @@ The lake still has limited visibility in the fixed overview. Long straight cliff
 The new Blender landforms remain a separate environment-art project. This iteration does not replace the production Unity map, and plans for region selection, node previews or gameplay integration are not described as completed deliverables.
 
 ## Latest side-scrolling gameplay work
+
+### Creator tools and visual direction
+
+[v039: One canvas and a thin-glass workbench](/en/projects/psykeidos/devlog/v039/) unifies scene and structure views and separates construction from direction. The visual language moves from repetitive, raised glass rims to a deep teal workbench, colourless diffusion, thin controls and typographic hierarchy. Scenery remains visible through glass without a fixed grey veil.
+
+![Actual runtime capture of the v039 level editor](/content-assets/projects/psykeidos/v039-scene.webp)
+
+This iteration has received visual approval; bright-background readability and full performance regression remain pending.
 
 [v037: Horizon geometry and continuous motion](/en/projects/psykeidos/devlog/v037/) records runtime velocity comparisons and unresolved issues across horizons, barriers, Zones and manual look. [v035 creator narrative](/en/projects/psykeidos/devlog/v035/) and [v036 camera work](/en/projects/psykeidos/devlog/v036/) remain available.
 
