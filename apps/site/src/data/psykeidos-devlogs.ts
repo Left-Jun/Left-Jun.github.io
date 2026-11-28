@@ -30,6 +30,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v038",
+    date: "2026-11-28T22:32:00+08:00",
+    title: text("横版镜头：从复杂过渡回到统一构图", "Side-scrolling camera: converging on one continuous composition"),
+    summary: text("完整记录旧状态收敛、空间边界修正、跨墙特写与独立阻尼废案、高台轻跟随和屏幕空间增益的尝试与否决，以及最终认可的直接跟随和阻尼方案。", "Chronological record of legacy convergence, geometry fixes, rejected close-ups and separate filters, high-platform gain experiments, and the accepted direct-follow damping."),
+    technicalStatus: "pending",
+    artStatus: "accepted",
+    changes: [
+      text("统一旧平台状态：移除独立 H、旧高度门槛及落地计时。常态脚下留白统一为 7 格，地平线只约束画面下沿；旧字段仅保留序列化兼容。", "Consolidate legacy platform states: remove H, height thresholds and landing timers. Use a shared seven-unit foot margin; horizons constrain only the lower edge. Old fields remain for serialization only."),
+      text("复杂交接由上一实际输出机位和速度接续，20 条路线扩至 28 条。初期分轴制动消除反向水平过冲，但 4:3 仍有轻微纵向回摆。", "Inherit actual rendered pose and velocity through compound handoffs. Expand 20 routes to 28. Initial per-axis braking removes lateral overshoot, but a minor vertical recoil remains at 4:3."),
+      text("修复水平单墙与外边界：单纯平移无法容纳视野时才动态夹窄；地平线不是第二道硬墙，只有真实外边界要求缩放时才优先保留其下沿。首个有效渲染帧检查地平线。", "Fix a single horizontal barrier against outer bounds: shrink only when translation cannot fit. The horizon is not a second hard barrier; preserve it when the real outer bound already requires fitting. Check the first effective rendered frame."),
+      text("废案：跨墙收镜从基础半高 30% 调整到 65%，但开阔到开阔也会无意义缩放。强制完成 0.36 秒、独立释放 0.18 秒让运动拖沓分段。取消特写，墙厚内直接混合两侧真实合法构图。", "Rejected: crossing close-up at 30%, then 65% of base half-height still causes unnecessary zoom between open spaces. A 0.36 s completion hold and 0.18 s release create segmented motion. Remove these and blend actual adjacent legal shots across wall thickness."),
+      text("废案：分别求解平移和缩放。尝试两端短缓动、中间线性及 0.105～0.19 秒自适应响应；仍能看出分别起步、追赶、停稳。线性半高变化也不等于均匀视觉倍率。最终改为由对数尺度计算统一构图步长，平移、缩放和制动预算共同限制运动。", "Rejected: separate pan/lens filtering. Try short easing at both ends, a longer linear segment and adaptive 0.105–0.19 s response, but start, chase and settle phases remain distinct. Linear half-height is not uniform visual magnification. Finally compute a shared composition step from log lens size, jointly limited by pan, lens and braking budgets."),
+      text("废案：高台短跳 10% 轻跟随、高跳固定高度混合，绝对机位混合导致追赶速度异常。先改为积分跟随增益，再按屏幕头部余量设计软边缘。虽通过定向物理测试，实机仍出现上方视野压缩、新平台落地时突然牵引，因此否决。", "Rejected: 10% short-hop follow and height-based blending of absolute shots caused excessive catch-up. Integrate follow gain, then try a headroom-based screen shoulder. Despite passing targeted physics tests, manual play revealed compressed upper framing and sudden pulls at new-platform landings; reject this approach."),
+      text("最终高台直接跟随实时脚点，取消起跳快照、最高点历史、动态死区及专用增益；空中与落地共用同一构图。水平阻尼 1.00→0.75、竖直 0.20→0.40，保留几何与安全保护。开发者实机认可。", "Final: direct live-foot follow without takeoff snapshots, apex history, dynamic dead zones or special jump gains. One composition through air and landing. X damping 1.00 to 0.75, Y 0.20 to 0.40; retain geometry and safety. Accepted in manual play.")
+    ],
+    checks: [
+      { title: text("阶段性全量回归", "Intermediate full regression"), detail: text("旧状态收敛后 EditMode 810/810，PlayMode 325/326（一项配置跳过）；不代表最终版本。", "After legacy convergence: EditMode 810/810, PlayMode 325/326 (one configured skip); not the final build.") },
+      { title: text("边界和首帧", "Bounds and first frame"), detail: text("水平墙测试稳定半高 5.75、下沿 -9、上沿 2.5；移除后半高 9.5。该阶段专项 EditMode 45/45。", "Horizontal barrier fixture settles at half-height 5.75, bottom -9, top 2.5; removal restores 9.5. Focused EditMode 45/45 at that stage.") },
+      { title: text("统一构图与直接跟随", "Unified composition and direct follow"), detail: text("28 条路线统一构图版最大稳定相邻帧速度差 5.35 格/秒，直接跟随后 5.28（阈值 8）。均在最终阻尼调整之前。", "Across 28 routes: peak stable frame-to-frame velocity difference 5.35 for unified composition, 5.28 after direct follow (threshold 8). Both predate the final damping retune.") },
+      { title: text("最终阻尼专项", "Final damping retune"), detail: text("PlayMode 10/10；3、5、8、12 格预设跳跃保持角色可见并归位；8 格起跳峰值速度差 8.08→4.37。六组进出窄区停止后归一化平移/缩放进度差最大约 2%。", "Targeted PlayMode 10/10; nominal 3/5/8/12-unit jumps retained visibility and recovered the shot; 8-unit peak velocity difference 8.08 to 4.37. Six narrow-space traversals had about 2% maximum remaining pan/lens phase discrepancy after stopping.") }
+    ],
+    limitations: [
+      text("最终阻尼调整后仅复测专项 10/10，未重跑全量及全部 28 条轨迹。最高点后惯性略增；快速冲刺仍可能触发安全保护。", "Only 10 targeted tests were rerun after the final retune, not the entire project or all 28 routes. Apex inertia is slightly greater; fast traversal may still trigger safety protection."),
+      text("Offset Follow 待独立精修，关卡编辑器镜头工具为下一阶段。", "Offset Follow remains a separate refinement; level-editor geometry tools are next.")
+    ],
+    nextStep: text("同步地平线、横竖墙和 Zone 到关卡编辑器第一版，后续独立优化 Offset Follow。", "Bring horizon, horizontal and vertical barriers and Zones to the first editor iteration, then refine Offset Follow separately."),
+    comparison: [image("v038-motion.webp", "跨墙运动对照", "Crossing motion comparison", "实测展开到位时间与最大单帧半高变化。", "Measured expansion settling times and maximum per-frame lens change.", 1280, 720)],
+    gallery: [image("v038-motion.webp", "统一构图运动", "Unified composition", "基于真实测试数据的图表，非游戏截图。", "Chart from measured tests, not a game screenshot.", 1280, 720), image("v038-jumps.webp", "最终直接跟随", "Final direct follow", "最终阻尼下四种物理跳跃的镜头抬升。", "Measured camera lift for four physics jumps at final damping.", 1280, 720)]
+  },
+  {
     id: "v037",
     date: "2026-11-28T16:30:00+08:00",
     title: text("横版镜头：地平线几何与连续运动", "Side-scrolling camera: horizon geometry and continuous motion"),
