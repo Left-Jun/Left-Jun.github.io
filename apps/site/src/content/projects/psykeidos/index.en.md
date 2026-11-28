@@ -1,10 +1,10 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-05T13:17:00+08:00
+updatedAt: 2026-11-28T16:30:00+08:00
 draft: false
 slug: "psykeidos"
-description: "Continuing Emotion Mask's emotion-switching direction through 2.5D characters and a three-dimensional world map. Current work documents Blender landform and composition iterations."
+description: "Continuing Emotion Mask's emotion-switching direction through 2.5D characters and a three-dimensional world map. Current work documents world-map, side-scrolling camera, dialogue and creator-tool iterations."
 image: "cover.jpg"
 weight: 25
 portfolioType: "game"
@@ -21,7 +21,7 @@ projectFacts:
   tools: "Blender / Unity / C#"
   techNote: "2.5D characters / solid landforms / overview and region-selection views"
   platform: "Windows (development target)"
-  result: "v019 corrects the local front-left lake structure in the Blue region. The saved model and multiple views are available; composition and art review remain pending."
+  result: "v037 refines side-scrolling horizon geometry and transition continuity; full regression and world-map art review remain pending."
 projectLinks:
   - label: "开发日志 · Chinese"
     url: "/projects/psykeidos/devlog/"
@@ -31,12 +31,12 @@ projectLinks:
     url: "/en/projects/psykeidos/devlog/"
     icon: "link"
     kind: "report"
-  - label: "v019 iteration record · Chinese"
-    url: "/projects/psykeidos/devlog/v019/"
+  - label: "v037 latest record · Chinese"
+    url: "/projects/psykeidos/devlog/v037/"
     icon: "link"
     kind: "report"
-  - label: "v019 iteration record"
-    url: "/en/projects/psykeidos/devlog/v019/"
+  - label: "v037 latest record"
+    url: "/en/projects/psykeidos/devlog/v037/"
     icon: "link"
     kind: "report"
   - label: "Emotion Mask · previous project"
@@ -61,7 +61,7 @@ relatedPages:
 
 Psykeidos continues Emotion Mask's idea of emotion changing how a player observes and acts, while exploring a 2.5D presentation that combines 2D billboard characters with three-dimensional environments. It is documented as a separate project here. Emotion Mask's prototype, release preparation and roadshow material remain on the original project page.
 
-The current focus is a three-dimensional world map. The intended flow starts at a foreground camp overlooking three independent regions, then moves closer to a selected region to read level nodes. This map supports spatial reading and level selection; the three regions are not presented as a completed, freely explorable open world.
+Current work covers both side-scrolling gameplay systems and the three-dimensional world map. The intended flow starts at a foreground camp overlooking three independent regions, then moves closer to a selected region to read level nodes. This map supports spatial reading and level selection; the three regions are not presented as a completed, freely explorable open world.
 
 ## The spatial framework
 
@@ -72,7 +72,7 @@ The current focus is a three-dimensional world map. The intended flow starts at 
 
 Each region has its own elevation and actual spatial separation. Overlap, depth offsets and responding silhouettes should bring them together in the overview. The visual direction draws on the open space and simplified forms of Chinese landscape painting. Cloud-free geometry is checked first, before atmospheric effects.
 
-## Current iteration: the v019 front-left lake
+## World-map archive: the v019 front-left lake
 
 ![Actual Blender model, v019 muted-colour overview](/content-assets/projects/psykeidos/v019-main-color.jpg)
 
@@ -89,6 +89,10 @@ The overview camera, lighthouse footing, bridge supports, character and camp are
 The lake still has limited visibility in the fixed overview. Long straight cliff walls, regular facets and placeholder waterfalls also remain. A close-up or top view can demonstrate a better water–land relationship, but cannot substitute for the overall composition. The next priority is lake presence, connected coastal forms and the rhythm of the spillway, before detailed buildings, painted materials or clouds.
 
 The new Blender landforms remain a separate environment-art project. This iteration does not replace the production Unity map, and plans for region selection, node previews or gameplay integration are not described as completed deliverables.
+
+## Latest side-scrolling gameplay work
+
+[v037: Horizon geometry and continuous motion](/en/projects/psykeidos/devlog/v037/) records runtime velocity comparisons and unresolved issues across horizons, barriers, Zones and manual look. [v035 creator narrative](/en/projects/psykeidos/devlog/v035/) and [v036 camera work](/en/projects/psykeidos/devlog/v036/) remain available.
 
 ## Development log
 

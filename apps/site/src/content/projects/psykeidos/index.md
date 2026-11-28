@@ -1,10 +1,10 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-05T13:17:00+08:00
+updatedAt: 2026-11-28T16:30:00+08:00
 draft: false
 slug: "psykeidos"
-description: "承继 Emotion Mask 的情绪切换方向，以 2.5D 人物与三维山川世界地图继续探索情绪、空间和关卡选择；当前记录 Blender 地貌与构图迭代。"
+description: "承继 Emotion Mask 的情绪切换方向，以 2.5D 人物与三维山川世界地图继续探索情绪、空间和关卡选择；当前记录世界地图、横版镜头、对白及创作工具的迭代。"
 image: "cover.jpg"
 weight: 25
 portfolioType: "game"
@@ -21,7 +21,7 @@ projectFacts:
   tools: "Blender / Unity / C#"
   techNote: "2.5D 人物 / 三维地貌 / 固定镜头与选关视角"
   platform: "Windows（开发目标）"
-  result: "v019 完成蓝域左前湖盆的局部结构修正；真实模型与多视图已保存，构图与美术仍待验收。"
+  result: "v037 完成横版镜头地平线与过渡连续性专项迭代；全量回归及世界地图美术仍待验收。"
 projectLinks:
   - label: "开发日志"
     url: "/projects/psykeidos/devlog/"
@@ -31,12 +31,12 @@ projectLinks:
     url: "/en/projects/psykeidos/devlog/"
     icon: "link"
     kind: "report"
-  - label: "v019 本轮记录"
-    url: "/projects/psykeidos/devlog/v019/"
+  - label: "v037 最新记录"
+    url: "/projects/psykeidos/devlog/v037/"
     icon: "link"
     kind: "report"
-  - label: "v019 record · English"
-    url: "/en/projects/psykeidos/devlog/v019/"
+  - label: "v037 record · English"
+    url: "/en/projects/psykeidos/devlog/v037/"
     icon: "link"
     kind: "report"
   - label: "Emotion Mask · 先前项目"
@@ -61,7 +61,7 @@ relatedPages:
 
 《Psykeidos》承继《Emotion Mask》以情绪改变观察与行动方式的设计方向，继续探索 2D 纸片人物与三维场景结合的 2.5D 表现。它在本站作为独立项目记录，原《Emotion Mask》的原型、发行准备和路演材料继续保留在原项目页。
 
-当前工作的重点是三维世界地图：玩家从近景营地眺望蓝、黄、红三片独立地貌，并在后续选关视角中拉近区域、查看节点。这里的地图以空间阅读与关卡选择为目标，不将三域表述为已经完成的自由探索开放世界。
+当前工作同时推进横版玩法系统与三维世界地图。世界地图的设计是：玩家从近景营地眺望蓝、黄、红三片独立地貌，并在后续选关视角中拉近区域、查看节点。这里的地图以空间阅读与关卡选择为目标，不将三域表述为已经完成的自由探索开放世界。
 
 ## 世界的空间骨架
 
@@ -72,7 +72,7 @@ relatedPages:
 
 三域在空间上分离，各有高度基准；在主镜头里通过前后错位、遮挡和轮廓呼应组成一幅山川画卷。目标气质来自国画山水的虚实、留白和概括性形体，当前仍先检查无云灰模，不用氛围效果掩盖地貌问题。
 
-## 当前进展：v019 左前湖盆
+## 世界地图历史记录：v019 左前湖盆
 
 ![v019 同机位淡彩主视：实际 Blender 灰模](/content-assets/projects/psykeidos/v019-main-color.jpg)
 
@@ -89,6 +89,10 @@ v019 在原有网格上局部打开灯塔左前的高位湖面，修整连续低
 固定总览中的左湖可见面积仍有限，长直岸墙、规则折面与瀑布占位感也没有完全消除。局部近景和俯视能证明水陆关系改善，却不能代替主镜头的整体美感。后续先继续调整湖盆占幅、连续海岸与瀑口节奏，再讨论关键建筑、材质笔触和云雾。
 
 新的 Blender 地貌目前是独立场景美术工程；本轮没有替换 Unity 正式地图，也不将后续选区、节点预览或玩法接入计划写成已经交付的完成项。
+
+## 横版玩法系统最新进展
+
+[v037：地平线几何与连续运动](/projects/psykeidos/devlog/v037/)记录地平线、墙体、Zone、主动观察的真实运行时速度对照及待解决问题。此前的[v035 创作叙事](/projects/psykeidos/devlog/v035/)与[v036 横版镜头](/projects/psykeidos/devlog/v036/)继续保留。
 
 ## 开发日志与版本记录
 

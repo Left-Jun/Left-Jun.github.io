@@ -30,6 +30,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v037",
+    date: "2026-11-28T16:30:00+08:00",
+    title: text("横版镜头：地平线几何与连续运动", "Side-scrolling camera: horizon geometry and continuous motion"),
+    summary: text("把地平线直接定义成镜头下沿的几何约束，让没有地平线的关卡也共享七格常态构图。进一步逐帧检查墙体、Zone 和主动观察的交接速度，修复重复帧、速度突变与限位后的加速。", "The horizon rectangle now directly constrains the lower edge of the camera. Levels without a horizon share the seven-unit ordinary framing. Frame-by-frame audits of barriers, Zones and manual look expose and reduce duplicate frames, velocity impulses and accumulated motion behind limits."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("地平线的上下沿与厚度直接决定缓冲范围，不再叠加额外参考偏移。没有地平线时同样使用常态七格构图和高台跳跃跟随规则。", "The actual upper and lower edges and thickness of the authored horizon determine its shoulder, without an additional reference offset. Levels without a horizon use the same seven-unit ordinary framing and high-platform jump rules."),
+      text("墙体端点沿几何距离与重叠关系衔接。双墙仅在空间不足时收窄视野；Fixed Zone 保留作者构图，Offset Follow 继续与墙和地平线配合。", "Barrier endpoints use geometric distance and overlap. Facing barriers narrow the lens only when necessary; Fixed Zones retain their authored shot, while Offset Follow works with barriers and horizons."),
+      text("Zone 过渡继承上一渲染帧的位置和速度，避免切换帧停顿；角色可见性保护提前软介入，横向限位反馈实际位置与速度，避免隐藏缓动积累后突然释放。", "Zone transitions inherit the previous rendered position and velocity instead of pausing at a switch. Visibility protection has a soft shoulder, and lateral clamping feeds the actual position and velocity back into the filter to prevent windup."),
+      text("主动观察反向增加独立的速度控制；在地平线与 Zone 重叠、原过渡剩余时间不足时，将末段重定向的最短时间提高到 0.30 秒。", "Manual look reversal receives independent speed control. A late horizon retarget uses up to a 0.30-second minimum remaining transition, preserving the authored deadline when enough time remains.")
+    ],
+    checks: [
+      { title: text("逐帧轨迹", "Frame-by-frame trajectories"), detail: text("末段重定向调整前，20 条 16:9 / 4:3 路线共 4,487 帧；4,424 个稳定计时的速度变化样本无一超过本轮诊断阈值 8 格/秒，23 个计时波动样本单列。官方 001、002 六条路线也未超过阈值。", "Before the final late-retarget change, 20 scripted routes at 16:9 and 4:3 recorded 4,487 frames. None of the 4,424 stable-timing velocity-change samples exceeded the diagnostic threshold of 8 world units/s; 23 timing-disturbed samples were separated. Six scripted routes in official levels 001 and 002 also stayed below the threshold.") },
+      { title: text("速度改善", "Velocity improvement"), detail: text("60 FPS 下 Zone 中断峰值从 17.50 降到 3.74，主动观察反向从 21.32 降到 2.84；官方 002 短跳的横向速度突变由 24.34 降至 1.30。数值为相邻帧速度变化，不是镜头移动速度。", "At 60 FPS, the Zone interruption peak fell from 17.50 to 3.74 and manual-look reversal from 21.32 to 2.84. The official 002 short-hop lateral impulse fell from 24.34 to 1.30. These are frame-to-frame velocity changes, not camera speed.") },
+      { title: text("实际物理与回归", "Physics and regression"), detail: text("末段重定向复测在 30/60/120 FPS 的峰值分别为 9.10/4.97/2.58，原值为 15.18/9.24/5.02。末段调整前专项 EditMode 85/85；调整后四项定向 PlayMode 全部通过。", "The final physical-overlap retest peaks at 9.10/4.97/2.58 at 30/60/120 FPS, down from 15.18/9.24/5.02. Focused EditMode was 85/85 before the last retarget adjustment; the four targeted PlayMode tests passed afterward.") }
+    ],
+    limitations: [
+      text("30 FPS 复杂重叠仍有一次超过诊断阈值；早期完整镜头回归保留 18 项旧基线失败，最后修改后未重跑全量测试。主动观察回中测试保留位置容差，观察窗口延长 0.2 秒。", "One complex overlap sample at 30 FPS still exceeds the diagnostic threshold. The earlier broader camera regression retains 18 legacy assertion failures, and the full suite was not rerun after the final change. The look recenter test retains its position tolerance with a 0.2-second longer observation window."),
+      text("测试是 Unity 运行时脚本路线与真实物理探针，不等同于人工完整通关或正式发行验收。图表由实际采样数据制作，不是游戏截图。", "These are scripted Unity runtime routes and physical probes, not a complete manual playthrough or release acceptance. The charts are derived from actual samples, not gameplay screenshots.")
+    ],
+    nextStep: text("继续核对低帧率复杂交接，迁移旧基线断言，并用真实关卡进行手动通关与全量回归。", "Continue reviewing complex low-frame-rate handoffs, migrate legacy assertions, and complete manual level playthroughs and full regression."),
+    comparison: [
+      image("v037-velocity.webp", "典型过渡速度变化前后对照", "Before/after transition velocity changes", "真实轨迹的峰值统计，单位为世界单位/秒。", "Peak frame-to-frame velocity changes from recorded trajectories, in world units/s.", 1280, 720)
+    ],
+    gallery: [
+      image("v037-velocity.webp", "镜头连续性实测", "Measured camera continuity", "Zone、主动观察、002 短跳的相邻帧速度变化。", "Frame-to-frame velocity changes for Zone interruption, manual look and the 002 short hop.", 1280, 720),
+      image("v037-physics.webp", "不同刷新率的重叠区域实测", "Physical overlap at different frame rates", "30 FPS 仍有一个样本超过本轮诊断阈值。", "One sample at 30 FPS still exceeds the diagnostic threshold.", 1280, 720)
+    ]
+  },
+  {
     id: "v036",
     date: "2026-11-28T10:00:00+08:00",
     title: text("横版镜头：对白近景、视觉屏障与地平线", "Side-scrolling camera: dialogue, view barriers and ground references"),
