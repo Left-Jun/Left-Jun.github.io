@@ -30,6 +30,92 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v042",
+    date: "2026-11-30T01:10:00+08:00",
+    title: text("标题页与四存档：阶段回退与设计收束", "Title and four save slots: rollback and design consolidation"),
+    summary: text("将四个独立世界存档接入开始游戏流程。经历景观标题页构图实验后，暂时恢复 Emotion Mask 原版首页，只保留存档展开动效，正式标题页留待后续设计。", "Integrate four independent world saves into the start flow. After experimenting with a landscape title composition, temporarily restore the original Emotion Mask artwork, retaining the save-card transition while deferring the final title design."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("存档上限由三增至四，保留原有存档键及前三个槽位的身份。浏览和退出不创建存档；确认槽位才进入对应世界。", "Expand from three slots to four while retaining the original save key and identities of the first three slots. Preview and back do not create a save; confirmation enters the chosen world."),
+      text("四张竖向纸卡依次从左侧拉出，返回时逆向收回。卡片共用主菜单纸层和选择反馈；放大至画面高度约 73%、总宽约 90%，背景保持原图，取消额外标题、注释和右上贴纸式关闭按钮，底部仅保留文字返回。", "Four vertical paper cards slide in from the left in sequence and retract in reverse. They reuse the menu's paper stack and selection feedback, now occupying about 73% of screen height and 90% of width together. The original background remains visible, with no extra heading or annotation; a bottom text-only Back replaces the corner sticker."),
+      text("景观型首页实验暴露了主体与功能区松散的问题，因此回退该原型。正式方案改为面罩自身右前方的极近特写，左侧和上下裁出画幅，右侧留给标题与菜单；点击开始后沿面罩右侧旋转，逐步揭示反射中的三域世界。", "The landscape experiment exposed a weak focal hierarchy and was rolled back. The planned title instead uses a cropped extreme close-up from the visor's own front-right, with the menu on the screen's right. Starting rotates around the visor's right side, progressively revealing the reflected three-region world."),
+      text("以“以我观物，故物皆著我之色彩”为意象，探索从观察面罩到通过面罩观察世界的魔幻现实主义转场。面罩无实体眼孔，精确三维形制与右侧环境未定；目前没有实现这一正式方案。", "Drawing on the idea that the observer colours what is observed, explore a magical-realist transition from looking at the visor to seeing through it. The visor has no physical eye holes; its exact 3D form and right-side environment are unresolved. The final concept is not implemented.")
+    ],
+    checks: [
+      { title: text("专项运行回归", "Targeted runtime regression"), detail: text("最终存档布局三项 PlayMode 测试通过：四卡展开与返回、预览不写入存档、键盘及手柄导航。未执行全量回归。", "Three PlayMode tests passed for the final save layout: four-card opening and return, preview without save writes, and keyboard/gamepad navigation. Full regression was not run.") },
+      { title: text("工程阶段快照", "Development checkpoint"), detail: text("游戏工程提交 75d3d02，包含 99 个文件的跨系统调整。正式标题页与按钮统一尚未验收。", "Game commit 75d3d02 records cross-system changes across 99 files. The final title and button consolidation remain unaccepted.") }
+    ],
+    limitations: [
+      text("卡片内的预览仍是色块占位，旧首页仅为过渡版本。不能将面罩反射概念或当前按钮形制视为成品。", "Card previews are colour placeholders and the restored title is temporary. Neither the visor concept nor the current button shapes are final."),
+      text("纸片、玻璃及不同页面的按钮规则尚未充分统一；暂停扩展新界面，优先收束已有组件。", "Paper and glass button rules remain inconsistent across pages. Pause new interface expansion and consolidate existing components first.")
+    ],
+    nextStep: text("统一同类按钮的形制、字号、尺寸、状态、动效及导航，再逐页进行实机验收；正式标题页暂缓。", "Unify shape, typography, dimensions, states, motion and navigation for equivalent controls, then review each existing page in-game. Defer the final title."),
+    comparison: [
+      image("v042-rejected.webp", "已撤回的景观首页白模", "Rejected landscape title blockout", "历史运行截图，仅记录失败的构图实验。", "Historical runtime capture of the rejected composition experiment.", 893, 502),
+      image("v042-title.webp", "恢复原版首页", "Restored original title", "当前过渡版本的实际 Unity 截图。", "Actual Unity capture of the current temporary title.", 882, 496)
+    ],
+    gallery: [
+      image("v042-slots.webp", "四张大幅存档纸卡", "Four large save cards", "最终本轮实机截图；原始背景保持不变，卡片内容仍为占位。", "Final capture for this iteration; original background retained, card content remains placeholder.", 882, 496)
+    ]
+  },
+  {
+    id: "v041",
+    date: "2026-11-29T22:00:00+08:00",
+    title: text("界面语言：纸片与玻璃的跨页面实验", "Interface language: paper and glass across screens"),
+    summary: text("将纸片交互与玻璃透射扩展到世界选关、排行榜、创作与多人浏览器和结算，检查组件复用及情绪色；仍处于探索阶段，未形成最终统一规范。", "Extend paper interactions and glass transmission to world level selection, rankings, creator and multiplayer browsers, and results. Explore reuse and emotion colours without claiming a final unified system."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("世界选关采用情绪色节点、实际关卡预览、纸片展开及详情侧栏；排行榜压缩为五条摘要并保留完整排行入口，本地与全球切换复用语言选择卡片的交互。", "World selection uses emotion-coloured nodes, real level previews, paper expansion and a detail sidebar. Ranking summaries show five entries and link to the full board; local/global selectors reuse language-choice card interactions."),
+      text("共享玻璃着色器支持本地背景采样、原有色调及透明度，并将多人三态背景的混合结果提供给玻璃。关卡完成界面尝试使用章节情绪色，而非随意根据当前形态染色。", "The shared glass shader supports local backdrop sampling, authored tint and opacity, and the composite of the multiplayer browser's three background states. Results experiment with chapter emotion colours rather than arbitrary tint based on the current form."),
+      text("曾尝试用公共岛实时画面快照作为创作与多人浏览器背景，后取消覆盖：创作恢复原 CreatorMaster 美术，多人恢复原 Dark/Mid/Bright 三态及渐变，浏览器仍为独立场景。", "An experiment used a public-island capture behind creator and multiplayer browsers. The override was removed: creator restores its authored artwork, multiplayer its Dark/Mid/Bright states and crossfade. Both remain separate scenes."),
+      text("暂停、设置、成就、输入弹窗和世界地图交互继续进行局部纸片、焦点、布局及返回修订；目前仍有不同规则并存，不能视为统一完成。", "Pause, settings, achievements, input dialogs and world interactions receive local paper, focus, layout and return revisions. Multiple rules still coexist; consolidation is incomplete.")
+    ],
+    checks: [
+      { title: text("历史实机对照", "Historical runtime comparisons"), detail: text("保留排行榜、章节色结算以及两类浏览器的实际测试截图。浏览器截图属于后来撤回背景覆盖之前的实验阶段，不代表现状。", "Retain genuine test captures of ranking, chapter-tinted results and both browsers. The browser captures precede the rollback of the backdrop override and do not represent the current backgrounds.") }
+    ],
+    limitations: [
+      text("排行榜截图中的成绩为测试数据，不是线上排行结果；真实 Steam 联机及全量视觉回归未完成。", "Scores in ranking captures are fixture data, not live online results. Actual Steam multiplayer and full visual regression remain unverified."),
+      text("纸片、玻璃与各类小控件尚未形成统一验收标准；背景恢复不代表其他视觉细节获认可。", "Paper, glass and small controls do not yet share an accepted standard. Restoring backgrounds does not imply approval of other details.")
+    ],
+    nextStep: text("暂停新增样式，建立同类组件的复用与状态规范，检查每个页面的实际表现。", "Stop adding new styles; establish reuse and state rules for equivalent components, then review every page in-game."),
+    comparison: [],
+    gallery: [
+      image("v041-ranking.webp", "选关详情与排行摘要", "Level detail and ranking summary", "真实测试界面，排行为测试数据。", "Actual test interface with fixture ranking data.", 885, 498),
+      image("v041-victory.webp", "章节情绪色结算实验", "Chapter-tinted results experiment", "真实测试截图，结算内容与材质仍待收尾。", "Actual test capture; results content and material remain unfinished.", 890, 500),
+      image("v041-creator.webp", "创作浏览器背景实验（已撤回）", "Creator backdrop experiment (reverted)", "历史截图；公共岛背景覆盖已取消。", "Historical capture; public-island backdrop override has been removed.", 890, 500),
+      image("v041-multiplayer.webp", "多人浏览器背景实验（已撤回）", "Multiplayer backdrop experiment (reverted)", "历史截图；目前恢复原有三态背景。", "Historical capture; the original three-state background is restored.", 890, 500)
+    ]
+  },
+  {
+    id: "v040",
+    date: "2026-11-29T18:00:00+08:00",
+    title: text("世界地图：公共岛与创作、多人入口", "World map: public island and creator/multiplayer entrances"),
+    summary: text("保留三片情绪域的主线选关，将创作与多人入口移至独立公共岛，形成营地眺望、选区、子类选择与场景切换的流程。", "Preserve the three emotional regions for story levels and move creator and multiplayer entrances to an independent public island, linking camp overview, region selection, category selection and scene transitions."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("公共岛是独立于三情绪域的第四个区域，不含主线关卡及星级。营地保留眺望、家与商店三个交互位置，旧建筑场景暂留兼容。", "The public island is a fourth area outside the emotional regions, without story levels or stars. The camp retains lookout, home and shop interactions; legacy building scenes remain for compatibility."),
+      text("相机飞抵公共岛后显示创作及多人纸卡，选中卡成长并展开子类，再通过已有场景过渡进入独立大厅。返回逐层恢复子类、双卡、眺望和营地；公共岛会话不扩展存档格式。", "After the camera reaches the island, creator and multiplayer paper cards appear. Selecting one grows it and reveals categories before the existing scene transition enters a separate hub. Back restores category, cards, overview and camp in layers; the island session does not extend the save format."),
+      text("保留既有三域节点位置、星级解锁和真实预览；章节定义移入 Resources 以供运行时解析关卡所属区域。营地 NPC 指引调整为公共岛路线。", "Retain existing region node positions, star unlocks and actual previews. Move chapter definitions into Resources for runtime region lookup; update camp NPC directions to the public-island route.")
+    ],
+    checks: [
+      { title: text("运行时白模记录", "Runtime blockout record"), detail: text("保留真实 Unity 总览、双卡及选关详情截图；公共岛是可替换白模，不代表 Blender 正式地貌或最终交互验收。", "Retain genuine Unity captures of the overview, two cards and level details. The island is a replaceable blockout, not final Blender terrain or accepted interaction art.") }
+    ],
+    limitations: [
+      text("公共岛最终地貌、镜头构图及建筑仍待制作；商店经济、私人小屋及剧情进展未定。", "Final island terrain, framing and buildings remain pending; shop economy, private cottage content and narrative progression are undecided."),
+      text("真实联机离岛流程及全量回归未完成；不把阶段实现视为发行就绪。", "Actual online departure and full regression remain unverified; the checkpoint is not release-ready.")
+    ],
+    nextStep: text("保留公共岛独立流程，优先完成已有按钮规范与三域美术，再验收第四区域。", "Preserve the independent island flow, consolidate existing button rules and finish three-region art before accepting the fourth area."),
+    comparison: [],
+    gallery: [
+      image("v040-overview.webp", "三域与公共岛总览", "Three regions and public-island overview", "真实 Unity 灰模截图，不是正式地貌。", "Actual Unity blockout capture, not final terrain.", 890, 500),
+      image("v040-public.webp", "公共岛双卡入口", "Public-island two-card entrance", "真实测试截图，展示创作与多人入口。", "Actual test capture showing creator and multiplayer entry cards.", 890, 500),
+      image("v040-region.webp", "情绪域选关详情", "Emotional-region level detail", "早期纸片详情实验，非最终按钮样式。", "Earlier paper-detail experiment, not final button styling.", 890, 500)
+    ]
+  },
+  {
     id: "v039",
     date: "2026-11-29T03:00:00+08:00",
     title: text("关卡编辑器：统一画布与薄玻璃工作台", "Level editor: one canvas and a thin-glass workbench"),

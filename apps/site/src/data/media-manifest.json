@@ -750,6 +750,388 @@
     ],
     "poster": "/content-assets/projects/mood-diary/cover-960.webp"
   },
+  "/content-assets/projects/psykeidos/cover.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/cover-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/cover-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/cover-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/cover-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/cover-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/cover-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/cover-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v019-local-comparison.jpg": {
+    "width": 2048,
+    "height": 810,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v019-local-comparison-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-local-comparison-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-local-comparison-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v019-local-comparison-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-local-comparison-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-local-comparison-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v019-local-comparison-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v019-main-color.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v019-main-color-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-main-color-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-main-color-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v019-main-color-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-main-color-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v019-main-color-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v019-main-color-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v039-scene.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v039-scene-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v039-scene-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v040-overview.webp": {
+    "width": 890,
+    "height": 500,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v040-overview-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v040-overview-890.avif",
+        "width": 890
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v040-overview-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v040-overview-890.webp",
+        "width": 890
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v040-overview-890.webp"
+  },
+  "/content-assets/projects/psykeidos/v040-public.webp": {
+    "width": 890,
+    "height": 500,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v040-public-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v040-public-890.avif",
+        "width": 890
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v040-public-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v040-public-890.webp",
+        "width": 890
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v040-public-890.webp"
+  },
+  "/content-assets/projects/psykeidos/v040-region.webp": {
+    "width": 890,
+    "height": 500,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v040-region-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v040-region-890.avif",
+        "width": 890
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v040-region-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v040-region-890.webp",
+        "width": 890
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v040-region-890.webp"
+  },
+  "/content-assets/projects/psykeidos/v041-creator.webp": {
+    "width": 890,
+    "height": 500,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-creator-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-creator-890.avif",
+        "width": 890
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-creator-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-creator-890.webp",
+        "width": 890
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v041-creator-890.webp"
+  },
+  "/content-assets/projects/psykeidos/v041-multiplayer.webp": {
+    "width": 890,
+    "height": 500,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-multiplayer-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-multiplayer-890.avif",
+        "width": 890
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-multiplayer-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-multiplayer-890.webp",
+        "width": 890
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v041-multiplayer-890.webp"
+  },
+  "/content-assets/projects/psykeidos/v041-ranking.webp": {
+    "width": 885,
+    "height": 498,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-ranking-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-ranking-885.avif",
+        "width": 885
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-ranking-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-ranking-885.webp",
+        "width": 885
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v041-ranking-885.webp"
+  },
+  "/content-assets/projects/psykeidos/v041-victory.webp": {
+    "width": 890,
+    "height": 500,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-victory-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-victory-890.avif",
+        "width": 890
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v041-victory-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v041-victory-890.webp",
+        "width": 890
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v041-victory-890.webp"
+  },
+  "/content-assets/projects/psykeidos/v042-rejected.webp": {
+    "width": 893,
+    "height": 502,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v042-rejected-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v042-rejected-893.avif",
+        "width": 893
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v042-rejected-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v042-rejected-893.webp",
+        "width": 893
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v042-rejected-893.webp"
+  },
+  "/content-assets/projects/psykeidos/v042-slots.webp": {
+    "width": 882,
+    "height": 496,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v042-slots-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v042-slots-882.avif",
+        "width": 882
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v042-slots-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v042-slots-882.webp",
+        "width": 882
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v042-slots-882.webp"
+  },
+  "/content-assets/projects/psykeidos/v042-title.webp": {
+    "width": 882,
+    "height": 496,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v042-title-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v042-title-882.avif",
+        "width": 882
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v042-title-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v042-title-882.webp",
+        "width": 882
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v042-title-882.webp"
+  },
   "/content-assets/projects/relativity-of-a-dot/cover.png": {
     "width": 2200,
     "height": 1238,
@@ -1673,137 +2055,5 @@
       }
     ],
     "poster": "/theme-assets/emotion-mask/page-background-960.webp"
-  },
-  "/content-assets/projects/psykeidos/cover.jpg": {
-    "width": 1920,
-    "height": 1080,
-    "avif": [
-      {
-        "src": "/content-assets/projects/psykeidos/cover-480.avif",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/cover-960.avif",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/cover-1440.avif",
-        "width": 1440
-      }
-    ],
-    "webp": [
-      {
-        "src": "/content-assets/projects/psykeidos/cover-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/cover-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/cover-1440.webp",
-        "width": 1440
-      }
-    ],
-    "poster": "/content-assets/projects/psykeidos/cover-960.webp"
-  },
-  "/content-assets/projects/psykeidos/v019-local-comparison.jpg": {
-    "width": 2048,
-    "height": 810,
-    "avif": [
-      {
-        "src": "/content-assets/projects/psykeidos/v019-local-comparison-480.avif",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-local-comparison-960.avif",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-local-comparison-1440.avif",
-        "width": 1440
-      }
-    ],
-    "webp": [
-      {
-        "src": "/content-assets/projects/psykeidos/v019-local-comparison-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-local-comparison-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-local-comparison-1440.webp",
-        "width": 1440
-      }
-    ],
-    "poster": "/content-assets/projects/psykeidos/v019-local-comparison-960.webp"
-  },
-  "/content-assets/projects/psykeidos/v019-main-color.jpg": {
-    "width": 1920,
-    "height": 1080,
-    "avif": [
-      {
-        "src": "/content-assets/projects/psykeidos/v019-main-color-480.avif",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-main-color-960.avif",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-main-color-1440.avif",
-        "width": 1440
-      }
-    ],
-    "webp": [
-      {
-        "src": "/content-assets/projects/psykeidos/v019-main-color-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-main-color-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v019-main-color-1440.webp",
-        "width": 1440
-      }
-    ],
-    "poster": "/content-assets/projects/psykeidos/v019-main-color-960.webp"
-  },
-  "/content-assets/projects/psykeidos/v039-scene.webp": {
-    "width": 1920,
-    "height": 1080,
-    "avif": [
-      {
-        "src": "/content-assets/projects/psykeidos/v039-scene-480.avif",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v039-scene-960.avif",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v039-scene-1440.avif",
-        "width": 1440
-      }
-    ],
-    "webp": [
-      {
-        "src": "/content-assets/projects/psykeidos/v039-scene-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v039-scene-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/content-assets/projects/psykeidos/v039-scene-1440.webp",
-        "width": 1440
-      }
-    ],
-    "poster": "/content-assets/projects/psykeidos/v039-scene-960.webp"
   }
 }

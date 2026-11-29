@@ -1,7 +1,7 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-29T03:00:00+08:00
+updatedAt: 2026-11-30T01:10:00+08:00
 draft: false
 slug: "psykeidos"
 description: "Continuing Emotion Mask's emotion-switching direction through 2.5D characters and a three-dimensional world map. Current work documents world-map, side-scrolling camera, dialogue and creator-tool iterations."
@@ -21,7 +21,7 @@ projectFacts:
   tools: "Blender / Unity / C#"
   techNote: "2.5D characters / solid landforms / overview and region-selection views"
   platform: "Windows (development target)"
-  result: "v039 refines the shared editor canvas, construction and direction modules, and thin-glass workbench; full regression and world-map art review remain pending."
+  result: "v042 records the public-island flow, paper and glass experiments, and temporary four-slot interface; button consolidation, final title and full regression remain pending."
 projectLinks:
   - label: "开发日志 · Chinese"
     url: "/projects/psykeidos/devlog/"
@@ -31,12 +31,12 @@ projectLinks:
     url: "/en/projects/psykeidos/devlog/"
     icon: "link"
     kind: "report"
-  - label: "v039 latest record · Chinese"
-    url: "/projects/psykeidos/devlog/v039/"
+  - label: "v042 latest record · Chinese"
+    url: "/projects/psykeidos/devlog/v042/"
     icon: "link"
     kind: "report"
-  - label: "v039 latest record"
-    url: "/en/projects/psykeidos/devlog/v039/"
+  - label: "v042 latest record"
+    url: "/en/projects/psykeidos/devlog/v042/"
     icon: "link"
     kind: "report"
   - label: "Emotion Mask · previous project"
@@ -90,7 +90,15 @@ The lake still has limited visibility in the fixed overview. Long straight cliff
 
 The new Blender landforms remain a separate environment-art project. This iteration does not replace the production Unity map, and plans for region selection, node previews or gameplay integration are not described as completed deliverables.
 
-## Latest side-scrolling gameplay work
+## Latest development work
+
+[v040: Public island and creator/multiplayer entrances](/en/projects/psykeidos/devlog/v040/) records the new world-map entry flow. The island remains an independent blockout outside the three emotional regions.
+
+[v041: Paper and glass across screens](/en/projects/psykeidos/devlog/v041/) records level selection, ranking, results and browser interface experiments, including the reverted backdrop override.
+
+[v042: Title and four save slots](/en/projects/psykeidos/devlog/v042/) records the temporary restoration of the original title, the four-card transition and the deferred reflection-based visor concept. The next priority is visual and interaction consistency across existing buttons, not treating experiments as finished art.
+
+![Actual runtime capture of the temporary four-slot interface](/content-assets/projects/psykeidos/v042-slots.webp)
 
 ### Creator tools and visual direction
 
