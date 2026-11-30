@@ -1,4 +1,5 @@
 import type { SiteLanguage } from "../lib/seo";
+import type { SiteEntry } from "../lib/content.js";
 
 export type DevlogText = Record<SiteLanguage, string>;
 export interface DevlogImage {
@@ -1051,6 +1052,33 @@ export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): str
   accepted: text("美术验收通过", "Art review accepted"),
   "revision-needed": text("需要继续修改", "Revision requested")
 }[entry.artStatus][lang]);
+
+// A projection, not a second publication: preserve the original timestamp,
+// summary, language and canonical devlog URL in the site's update stream.
+export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"): SiteEntry[] {
+  return orderedPsykeidosDevlogs().map((entry) => {
+    const slug = `psykeidos-${entry.id}`;
+    const image = (entry.gallery[0] || entry.comparison[0])?.file || "";
+    const date = new Date(entry.date);
+    return {
+      id: slug, collection: "updates", section: "updates", lang,
+      slug, ref: `updates/${slug}`, url: psykeidosDevlogUrl(lang, entry.id),
+      isSectionIndex: false, body: "", html: "", toc: [], readingMinutes: 0,
+      asset: devlogAsset,
+      formattedDate: new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "zh-CN", {
+        timeZone: "Asia/Shanghai", year: "numeric", month: "short", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).format(date),
+      data: {
+        title: `Psykeidos ${entry.id} · ${entry.title[lang]}`,
+        date, description: entry.summary[lang], image, kind: "project",
+        status: "in-progress", developmentLog: true,
+        categories: [], tags: ["Psykeidos"], roleTags: [], statusTags: [], columnIds: [],
+        relatedPages: ["projects/psykeidos"]
+      }
+    };
+  });
+}
 
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {

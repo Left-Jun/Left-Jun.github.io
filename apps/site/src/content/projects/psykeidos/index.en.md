@@ -7,6 +7,7 @@ slug: "psykeidos"
 description: "Building on Emotion Mask's switching mechanic, exploring continuous regional puzzle platforming, camp networks and multiplayer racing while documenting actual world-map, gameplay and creator-tool development."
 image: "cover.jpg"
 weight: 25
+homeHeroWeight: 15
 portfolioType: "game"
 status: "in-progress"
 statusTags:
@@ -68,7 +69,7 @@ relatedPages:
 
 ## From emotion switching to a three-dimensional landscape
 
-Psykeidos continues Emotion Mask's idea of emotion changing how a player observes and acts, while exploring a 2.5D presentation that combines 2D billboard characters with three-dimensional environments. It is documented as a separate project here. Emotion Mask's prototype, release preparation and roadshow material remain on the original project page.
+Psykeidos is the next development direction and name for Emotion Mask, continuing the idea of emotion changing how a player observes and acts while exploring a 2.5D presentation. The two project pages document different stages of the same game, not two independently released titles. The Steam store still uses the name Emotion Mask; the prototype, TapTap, roadshow and release preparation remain on the [original project page](/en/projects/emotion-mask/).
 
 The current implementation retains the foreground camp overlooking three independent regions and closer views for reading level nodes. This is a development checkpoint, not a completed freely explorable world.
 

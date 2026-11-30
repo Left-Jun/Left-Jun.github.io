@@ -70,7 +70,7 @@ relatedPages:
 
 ## 设计方向的延续：Psykeidos
 
-[《Psykeidos》](/projects/psykeidos/)作为独立项目承继情绪切换的设计方向，并探索 2D 纸片人物与三维场景结合的 2.5D 表现，当前主要记录世界地图的 Blender 地貌与构图迭代。它的[开发日志](/projects/psykeidos/devlog/)提供真实模型多视图和阶段检查；这不代表新的三维地图已替换本页项目的正式关卡或完成玩法接入。
+[《Psykeidos》](/projects/psykeidos/)是同一游戏的下一阶段开发方向与名称。当前 Steam 商店仍使用 Emotion Mask，本页继续保留原型、路演、玩家反馈及发行准备成果。新的世界构筑、横版玩法、创作工具与多人竞速方向集中在 Psykeidos 的[开发日志](/projects/psykeidos/devlog/)和[最新开发路线](/plans/psykeidos-roadmap/)；规划中的功能不代表已完成或另行发行。
 
 ## 项目时间线
 

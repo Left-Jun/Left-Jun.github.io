@@ -4,13 +4,14 @@ import path from "node:path";
 import test from "node:test";
 import ts from "typescript";
 import sharp from "sharp";
+import { buildTimelineEntries, groupTimelineByMonth, splitTimelineEntries, timelineEntryCopy } from "../src/lib/timeline.js";
 
 const siteRoot = path.resolve(import.meta.dirname, "..");
 const source = await fs.readFile(path.join(siteRoot, "src/data/psykeidos-devlogs.ts"), "utf8");
 const compiled = ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext }
 }).outputText;
-const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, psykeidosDevlogUrl, devlogAsset } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
+const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, getPsykeidosDevlogTimelineEntries, psykeidosDevlogUrl, devlogAsset } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
 
 test("published rounds have stable distinct URLs and complete localized review data", () => {
   const ids = new Set();
@@ -40,7 +41,8 @@ test("public review data does not expose private workflow, mailbox or disk refer
 
 test("gallery assets are real local images and preserve the declared frame ratio", async () => {
   for (const entry of psykeidosDevlogs) {
-    assert.ok(entry.comparison.length > 0);
+    // A development round need not have a before/after comparison;
+    // every supplied comparison is still checked below.
     assert.ok(entry.gallery.length > 0);
     for (const image of [...entry.comparison, ...entry.gallery]) {
       assert.match(image.file, /^[a-z0-9-]+\.(jpg|webp|png)$/);
@@ -64,6 +66,28 @@ test("search exposes each round in both languages under its own project URL", ()
       assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/v\d+/ : /^\/projects\/psykeidos\/devlog\/v\d+/);
       assert.ok(entries[i].search.includes(entries[i].description.toLowerCase()));
       assert.ok(entries[i].tags.includes("Psykeidos"));
+    }
+  }
+});
+
+test("each published devlog appears once in the monthly update stream in both languages", () => {
+  for (const lang of ["zh-cn", "en"]) {
+    const records = getPsykeidosDevlogTimelineEntries(lang);
+    const timeline = buildTimelineEntries(records);
+    const { updates } = splitTimelineEntries(timeline);
+    const monthEntries = groupTimelineByMonth(updates, lang).flatMap((group) => group.entries);
+    assert.equal(monthEntries.length, psykeidosDevlogs.length);
+    assert.equal(new Set(monthEntries.map((entry) => entry.url)).size, psykeidosDevlogs.length);
+    const expected = [...psykeidosDevlogs].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    assert.deepEqual(monthEntries.map((entry) => entry.data.date.getTime()), expected.map((entry) => Date.parse(entry.date)));
+    for (const entry of monthEntries) {
+      const original = psykeidosDevlogs.find((item) => entry.url === psykeidosDevlogUrl(lang, item.id));
+      assert.ok(original);
+      assert.equal(entry.data.description, original.summary[lang]);
+      assert.equal(entry.data.date.getTime(), Date.parse(original.date));
+      assert.equal(entry.filterGroup, "project-progress");
+      assert.equal(entry.asset(entry.data.image), devlogAsset((original.gallery[0] || original.comparison[0]).file));
+      assert.equal(timelineEntryCopy(entry, lang).cta, lang === "en" ? "Read development log" : "查看开发记录");
     }
   }
 });

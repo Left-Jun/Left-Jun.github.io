@@ -70,7 +70,7 @@ The project was published on TapTap with a 9.4 rating and received nearly one hu
 
 ## Continuing the direction: Psykeidos
 
-[Psykeidos](/en/projects/psykeidos/) is documented as a separate project continuing the emotion-switching direction and exploring a 2.5D presentation that combines 2D billboard characters with three-dimensional scenes. Current work focuses on Blender landforms and composition for a world map. Its [development log](/en/projects/psykeidos/devlog/) shows real multiple-view renders and iteration checks; it does not claim that the new map has replaced Emotion Mask's production levels or completed gameplay integration.
+[Psykeidos](/en/projects/psykeidos/) is the next development direction and name for the same game. The Steam store still uses Emotion Mask; this page retains the prototype, roadshows, player feedback and release preparation. New world design, side-scrolling gameplay, creator tools and racing directions are documented in the [development log](/en/projects/psykeidos/devlog/) and [latest roadmap](/en/plans/psykeidos-roadmap/). Planned features are not presented as completed or separately released.
 
 ## Timeline
 

@@ -19,6 +19,7 @@ import {
   slugify
 } from "@left-jun/content-model";
 import { buildTimelineEntries } from "./timeline.js";
+import { getPsykeidosDevlogTimelineEntries } from "../data/psykeidos-devlogs";
 
 export const config = siteConfig;
 export const sectionMeta = sections;
@@ -97,7 +98,7 @@ export async function getAllEntries(options = {}) {
 
 export async function getTimelineEntries(lang = "zh-cn") {
   const groups = await Promise.all(sectionsWithLists.map((section) => getEntries(section, { lang })));
-  return buildTimelineEntries(groups.flat());
+  return buildTimelineEntries([...groups.flat(), ...getPsykeidosDevlogTimelineEntries(languageKey(lang))]);
 }
 
 export function taxonomySlug(value) {

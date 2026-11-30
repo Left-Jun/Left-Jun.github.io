@@ -172,7 +172,7 @@ export function buildTimelineEntries(entries = []) {
 }
 
 export function selectTimelineSpotlight(entries = []) {
-  const explicitUpdates = entries.filter((entry) => entry.source === "updates").sort(compareDateDesc);
+  const explicitUpdates = entries.filter((entry) => entry.source === "updates" && !entry.data.developmentLog).sort(compareDateDesc);
   const featured = explicitUpdates.filter((entry) => entry.data.featured === true);
   if (featured.length === 0) return explicitUpdates[0] || null;
   return [...featured].sort((a, b) => {
@@ -244,9 +244,9 @@ export function timelineEntryCopy(entry, lang = "zh-cn") {
   const key = languageKey(lang);
   const labels = copy[key];
   return {
-    source: labels.sources[entry.source] || entry.source,
+    source: entry.data.developmentLog ? (key === "en" ? "Development log" : "开发记录") : (labels.sources[entry.source] || entry.source),
     kind: labels.kinds[entry.timelineKind] || entry.timelineKind,
     status: entry.data.status ? (labels.statuses[entry.data.status] || entry.data.status) : "",
-    cta: labels.ctas[entry.source] || (key === "en" ? "View entry" : "查看内容")
+    cta: entry.data.developmentLog ? (key === "en" ? "Read development log" : "查看开发记录") : (labels.ctas[entry.source] || (key === "en" ? "View entry" : "查看内容"))
   };
 }

@@ -7,6 +7,7 @@ slug: "psykeidos"
 description: "承继 Emotion Mask 的情绪切换核心，探索三域连续平台解谜、营地网络与多人竞速的融合方向；记录三维世界地图、横版玩法和创作工具的实际迭代。"
 image: "cover.jpg"
 weight: 25
+homeHeroWeight: 15
 portfolioType: "game"
 status: "in-progress"
 statusTags:
@@ -68,7 +69,7 @@ relatedPages:
 
 ## 从情绪切换走向三维山川
 
-《Psykeidos》承继《Emotion Mask》以情绪改变观察与行动方式的设计方向，继续探索 2D 纸片人物与三维场景结合的 2.5D 表现。它在本站作为独立项目记录，原《Emotion Mask》的原型、发行准备和路演材料继续保留在原项目页。
+《Psykeidos》是《Emotion Mask》下一阶段的开发方向与名称，承继以情绪改变观察与行动方式的核心设计，并探索 2D 纸片人物与三维场景结合的 2.5D 表现。两者分别记录同一游戏的不同开发阶段，并非两款独立发行的游戏。当前 Steam 商店仍使用 Emotion Mask 名称；原型、TapTap、路演和发行准备材料继续保留在[原项目页](/projects/emotion-mask/)。
 
 当前工程保留从近景营地眺望蓝、黄、红三片独立地貌，再拉近区域查看关卡节点的流程。这是已做的阶段性实现，不代表三域已成为可自由探索的世界。
 
