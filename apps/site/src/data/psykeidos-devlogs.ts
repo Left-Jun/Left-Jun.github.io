@@ -31,6 +31,32 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v065",
+    date: "2026-11-30T22:36:00+08:00",
+    title: text("纸面局部明暗构成试验", "Localized tonal composition study"),
+    summary: text("去掉宽幅渐变，以局部硬边明暗与大片稳定底色组织整页。", "Replace broad gradients with localized hard-edged contrast and large stable midtone regions."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("保持全屏共享坐标与材质，移除径向柔和衰减；左上亮区、右下暗区与大面积中间调分别构成，边界只保留像素级抗锯齿。", "Retain shared screen coordinates and material, remove radial falloff, and compose localized upper-left light and lower-right shadow against a broad midtone, with pixel-scale edge antialiasing."),
+      text("不改几何、排版、交互、展开收回及玻璃体系。", "Preserve geometry, layout, interaction, morphs and glass UI.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("4/4 PlayMode 通过，已核对实机截图。", "4/4 PlayMode tests passed; runtime capture reviewed.") }
+    ],
+    limitations: [
+      text("当前仍为简单几何明暗试验，厚涂气质、色块轮廓与功能区整体关系待确认，小控件保持原材质；未执行全量及多分辨率回归。", "Still a simple geometric tonal study; painterly composition and functional grouping remain pending. Small controls retain original materials. Full-suite and multi-resolution QA not run.")
+    ],
+    nextStep: text("以局部明暗为基础，继续校准色块构图。", "Refine the localized tonal composition after review."),
+    comparison: [
+      image("v064-paper-after.webp", "上一版柔和渐变", "Previous soft gradient", "大范围连续衰减。", "Broad continuous falloff."),
+      image("v065-paper-after.webp", "局部明暗试验", "Localized tonal study", "大面积稳定色值与硬边明暗。", "Stable large tonal regions and crisp boundaries.")
+    ],
+    gallery: [
+      image("v065-paper-after.webp", "设置页运行截图", "Settings runtime capture", "局部受光与背光。", "Localized light and shade.")
+    ]
+  },
+  {
     id: "worldmap-v066-look02",
     date: "2026-11-30T22:24:39+08:00",
     title: text("世界地图：独立情绪领域与结构着色", "World map: independent emotional domains and structural pigments"),

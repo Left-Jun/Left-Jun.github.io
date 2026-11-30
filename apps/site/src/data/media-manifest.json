@@ -5545,5 +5545,38 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/v064-paper-after-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v065-paper-after.webp": {
+    "width": 1107,
+    "height": 623,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v065-paper-after-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v065-paper-after-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v065-paper-after-1107.avif",
+        "width": 1107
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v065-paper-after-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v065-paper-after-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v065-paper-after-1107.webp",
+        "width": 1107
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v065-paper-after-960.webp"
   }
 }
