@@ -31,6 +31,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-focus06",
+    date: "2026-12-01T00:36:17+08:00",
+    title: text("世界地图：独立聚焦机位与领域退场", "World map: independent regional cameras and domain retreat"),
+    summary: text("放弃高空俯拍与原地长焦两个极端，在 Unity 实际试拍九个候选机位，分别确定三域的空间聚焦镜头。", "Replace both steep overhead and stationary telephoto views with independent regional camera poses, after nine candidate previews in Unity."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("蓝域从右侧升高向左下观察灯塔与湖盆，黄域向前升高越过前崖看台地，红域推进观察断桥与城堡前方。正式机位俯角约34.8°、32.5°、30.3°，FOV分别为46°、39°、45.5°。", "Raise the camera to the right of Blue and look leftward into the lighthouse and lake, rise over Yellow's frontal cliff, and approach Red's bridge and castle. Final pitches are approximately 34.8°, 32.5° and 30.3°, with FOVs of 46°, 39° and 45.5°."),
+      text("保留崖尖至眺望的一次直接过渡。进入区域后非目标领域的渲染网格沉入云海，返回时恢复；碰撞面、漂移根节点与关卡节点不随退场移动。", "Retain the direct transition from the lookout to the overview. Non-focused regional render meshes descend into the cloud sea and return on exit; collision surfaces, drift roots and level nodes are unchanged."),
+      text("机位位置、注视点、视野及领域隔离开关独立存储于场景布局，便于后续模型替换。", "Store camera positions, targets, fields of view and isolation settings separately in the scene layout for future mesh replacement.")
+    ],
+    checks: [
+      { title: text("专项运行回归", "Focused runtime regression"), detail: text("6/6 PlayMode测试通过，覆盖崖尖直达、分域镜头推进、12节点承托与可见性、领域退场与恢复、微动、减少动态效果、营地可达性、旧节点兼容及中途返回。", "All six selected PlayMode tests passed, covering direct lookout entry, regional approach, 12 node supports and visibility, domain retreat and restoration, drift, reduced motion, camp access, legacy node compatibility and interrupted return.") }
+    ],
+    limitations: [
+      text("当前模型仍是v066阶段性地貌。蓝域前方瀑布局部被画面底缘裁切，红域峰顶也被取景裁切，需进一步按美术目标验收。", "The terrain remains interim v066. Blue's frontal cascade is partly cropped at the lower frame edge and Red's summit is cropped; further art review is needed."),
+      text("本轮未修改主线关卡、地形网格或节点位置，未执行全量回归和发布构建。", "Mainline levels, terrain meshes and node placement are unchanged. Full regression and release build remain pending.")
+    ],
+    nextStep: text("在当前独立机位与领域退场机制上进一步校正构图，后续模型更新时独立调整镜头与节点布局。", "Refine composition using the independent camera and retreat system, then adjust camera and node layout independently when the models are updated."),
+    comparison: [
+      image("worldmap-v066-focus04-yellow.png", "原高位黄域镜头", "Previous elevated Yellow view", "Focus04实机截图。", "Focus04 runtime capture.",1096,616),
+      image("worldmap-v066-focus06-yellow.png", "新版黄域空间聚焦", "New Yellow spatial focus", "Focus06正式场景实机截图。", "Focus06 production scene capture.",1096,616)
+    ],
+    gallery: [
+      image("worldmap-v066-focus06-overview.png", "世界总览", "World overview", "三域完整显示。", "All three domains visible.",1096,616),
+      image("worldmap-v066-focus06-blue.png", "蓝域右侧斜向聚焦", "Blue oblique focus", "实际选关画面。", "Actual level selection.",1096,616),
+      image("worldmap-v066-focus06-yellow.png", "黄域台地聚焦", "Yellow plateau focus", "实际选关画面。", "Actual level selection.",1096,616),
+      image("worldmap-v066-focus06-red.png", "红域断桥聚焦", "Red bridge focus", "实际选关画面。", "Actual level selection.",1096,616),
+      image("worldmap-v066-focus06-public.png", "公共岛", "Public island", "既有入口保留。", "Existing entry points retained.",1096,616)
+    ]
+  },
+  {
     id: "worldmap-v066-focus04",
     date: "2026-12-01T00:02:20+08:00",
     title: text("世界地图：分域俯视聚焦、四节点与环绕远山", "World map: focused regional views, four nodes and distant mountains"),
