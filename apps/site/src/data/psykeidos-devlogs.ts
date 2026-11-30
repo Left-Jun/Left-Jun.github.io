@@ -31,6 +31,33 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v064",
+    date: "2026-11-30T22:00:00+08:00",
+    title: text("纸片 UI 统一屏幕光照", "Shared screen-space paper lighting"),
+    summary: text("取消每张卡片重复的斜切明暗，改为整屏共享的连续虚拟光照。", "Replace repeated per-card diagonal shading with a continuous shared screen-space light field."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("纸面以实际屏幕坐标采样同一宽幅光源，保持宽高比校正及原透明度；设置主纸面、六张分类标签、画面页三个分区底板共享材质。", "Sample one broad light in screen coordinates with aspect correction and unchanged alpha; share a material across the Settings sheet, six tabs and three display-page section backgrounds."),
+      text("保留纸片几何、布局、展开收回、焦点及交互；未展开暂停与玻璃 UI 不变。", "Preserve paper geometry, layout, morphs, focus and interactions; collapsed pause and glass UI unchanged.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("4/4 PlayMode 通过，检查六标签共享材质、暂停展开收回、分类导航及主菜单设置。", "4/4 PlayMode tests passed, including shared tab material, pause morph, category navigation and main-menu Settings.") }
+    ],
+    limitations: [
+      text("小控件仍保留原材质，暗部相对偏亮；当前光源位置和衰减是试验参数，待美术确认。全量、多分辨率回归未执行。", "Small controls retain original materials and appear relatively bright in shadow. Light position and falloff are trial parameters pending art review. Full-suite and multi-resolution QA remain outstanding.")
+    ],
+    nextStep: text("确认整屏光场及明暗强度，再按视觉职责扩大纸面材质覆盖。", "Review the global light field and contrast before extending paper material coverage by visual role."),
+    comparison: [
+      image("v063-paper-after.webp", "上一版重复明暗", "Previous repeated shading", "每张卡片独立分区。", "Independent planes on each card."),
+      image("v064-paper-after.webp", "共享光照", "Shared lighting", "实际屏幕坐标统一取光。", "One light field in screen coordinates.")
+    ],
+    gallery: [
+      image("v064-paper-before.webp", "无着色对照", "Unshaded comparison", "同一运行场景，恢复默认材质。", "Same runtime scene with default materials."),
+      image("v064-paper-after.webp", "整屏光照", "Screen-space lighting", "主纸面、分类标签与功能区共享连续明暗。", "Continuous lighting across the sheet, tabs and section backgrounds.")
+    ]
+  },
+  {
     id: "v063",
     date: "2026-11-30T21:45:00+08:00",
     title: text("纸面明暗 Shader 初次试验", "First paper-surface shading study"),
