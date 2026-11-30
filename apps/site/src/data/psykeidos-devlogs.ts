@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-look01",
+    date: "2026-11-30T22:05:47+08:00",
+    title: text("世界地图：v066 光影、实体云与动态水效果实验", "World map: v066 lighting, solid clouds and moving water"),
+    summary: text("冻结 v066 地形，在正式 Unity 场景中进行两轮视觉实验，独立制作方向性材质、纯净天空、实体白云与动态水。", "Freeze v066 terrain and run two visual studies in the production Unity scene, using separate directional materials, clear sky, solid white clouds and moving water."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("保留三域网格与节点位置，使用新的方向性地形材质，强化大块明暗并移除天空中的旧三色渐变和装饰。", "Retain regional meshes and nodes, strengthen broad directional shading and remove the previous decorated three-colour sky."),
+      text("生成四组不透明实体云网格；第二轮调整云层位置和体积。扩展海面覆盖范围，加入动态水纹、瀑布与上层湖岸白沫实验。", "Generate four opaque mesh cloud banks and revise their positions and volume. Extend sea coverage and test animated strokes, waterfalls and upper-lake shore foam.")
+    ],
+    checks: [
+      { title: text("专项运行回归", "Focused runtime regression"), detail: text("18 个节点与分域导航、营地可达性及旧节点兼容三项 PlayMode 测试全部通过。", "All three selected PlayMode tests passed: 18 nodes and regional navigation, camp accessibility and legacy node compatibility.") },
+      { title: text("效果对照", "Look comparison"), detail: text("实际 Unity 固定主镜头有云、无云及不同时刻水面截图，另有五张正式场景运行截图。", "Actual fixed-camera Unity captures with and without clouds, two water animation times, and five production runtime captures.") }
+    ],
+    limitations: [
+      text("仍为实验效果：白云偏团块化且局部与地形相交，絮边不够自然，山体仍有低多边形沙盘感。天空与海平线衔接、营地美术尚需调整。", "Experimental look only: cloud banks remain lumpy with local terrain intersections, fringes need refinement, and terrain still reads as low-poly. Horizon and camp art need work."),
+      text("水为方向性动态材质及岸边白沫网格，未实现真实流体模拟或完整自然河道流向场；未执行全量回归与发布构建。", "Water uses directional animated shaders and shoreline foam geometry, not physical fluid simulation or a complete natural river flow field. Full regression and release build remain pending.")
+    ],
+    nextStep: text("对照原始母图判断光影与云层尺度，继续减少云块贴附感、调整天空海平线与营地；不改变 v066 地貌。", "Review lighting and cloud scale against the original concept, reduce attached-cloud appearance and refine sky, horizon and camp without altering v066 terrain."),
+    comparison: [
+      image("worldmap-v066-unity-editor.png", "原 v066 Unity 效果", "Original v066 Unity look", "实际旧固定镜头。", "Actual previous fixed-camera render.", 1280, 720),
+      image("worldmap-v066-look01-main.png", "新版效果实验", "New look study", "实际 Unity 渲染。", "Actual Unity render.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-look01-no-cloud.png", "无云效果", "Cloud-free look", "相同固定镜头。", "Same fixed camera.", 1280, 720),
+      image("worldmap-v066-look01-water-later.png", "动态水另一时刻", "Water at another time", "同镜头的动画材质采样。", "Animated material at the same camera.", 1280, 720),
+      image("worldmap-v066-look01-overview.png", "游戏内眺望", "Runtime outlook", "正式场景截图。", "Production scene capture.", 1107, 623),
+      image("worldmap-v066-look01-blue.png", "蓝域", "Blue region", "实际选关界面。", "Actual level selection.", 1107, 623),
+      image("worldmap-v066-look01-yellow.png", "黄域", "Yellow region", "实际选关界面。", "Actual level selection.", 1107, 623),
+      image("worldmap-v066-look01-red.png", "红域", "Red region", "实际选关界面。", "Actual level selection.", 1107, 623),
+      image("worldmap-v066-look01-public.png", "公共岛", "Public island", "实际入口界面。", "Actual entry interface.", 1107, 623)
+    ]
+  },
+  {
     id: "worldmap-v066-unity",
     date: "2026-11-30T21:47:12+08:00",
     title: text("世界地图：v066 三色地貌接入正式 Unity 场景", "World map: v066 regional terrain integrated into Unity"),
