@@ -31,6 +31,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v049",
+    date: "2026-11-30T18:00:00+08:00",
+    title: text("交互规范恢复与嵌套边框精简", "Restore interaction feedback and simplify nested frames"),
+    summary: text("恢复悬停线条及点击变色，降低小按钮底色，去除编辑器工具组多余中框。", "Restore hover lines and selected colour feedback, reduce small-button fill and remove redundant tool-group frames."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("工程 AGENTS.md 增加全局约束：未经用户明确同意不得修改已建立的交互逻辑。", "AGENTS.md now explicitly prohibits changes to established interaction logic without user approval."),
+      text("恢复分类按钮悬停与焦点下划线；选中后变色并保留。小按钮恢复低不透明度深色底，去除过亮暖色填充。", "Restore hover/focus underlines with a persistent selected colour, and replace bright warm button fills with restrained dark fills."),
+      text("停止生成编辑器左侧三个布局组的 ThinToolTray 装饰，保留按钮、布局与现有玻璃光学。", "Stop generating decorative ThinToolTray frames around three editor tool groups; preserve buttons, layout and glass optics.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("5/5 PlayMode 通过，涵盖悬停、焦点、选中变色、左侧布局组及创作与多人玻璃。", "5/5 PlayMode tests passed covering hover, focus, selection colour, editor tool groups and shared glass.") }
+    ],
+    limitations: [
+      text("本轮为定向测试与实机截图检查，未执行全量回归。", "Targeted runtime and screenshot review only; full regression not run.")
+    ],
+    nextStep: text("保持已确立的交互规则，后续视觉修改仅限用户授权范围。", "Preserve established interaction rules and limit further visual edits to user-approved scope."),
+    comparison: [
+      image("v048-editor.webp", "原工具组外框", "Previous tool-group frames", "修改前实机。", "Before."),
+      image("v049-editor.webp", "移除多余中框", "Redundant frames removed", "修改后实机。", "After.")
+    ],
+    gallery: [
+      image("v049-creator.webp", "创作模式", "Creator browser", "低调底色与选中变色。", "Restrained fills and selected colour."),
+      image("v049-filter.webp", "筛选弹窗", "Filter popup", "现有玻璃与按钮状态。", "Existing glass and button states.")
+    ]
+  },
+  {
     id: "v048",
     date: "2026-11-30T17:45:00+08:00",
     title: text("玻璃 UI 层级与选中反馈", "Glass hierarchy and selection feedback"),
