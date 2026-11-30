@@ -31,6 +31,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v054",
+    date: "2026-11-30T19:09:00+08:00",
+    title: text("紧凑横条轮廓对齐", "Align compact toolbar contours"),
+    summary: text("将显示工具横条视为一体化按钮组，而非嵌套大面板。", "Treat the display toolbar as one compact control strip rather than a nested panel."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("外框采用与按钮一致的 12 连续圆角，视觉边界对齐原有按钮行；不新增内边距、不调整按钮尺寸和交互。", "Match the frame to the controls' 12-unit continuous corners and existing row envelope without adding padding or altering control sizes or interaction.")
+    ],
+    checks: [
+      { title: text("几何回归", "Geometry regression"), detail: text("专项 PlayMode 通过，验证首个按钮与外框左侧上下角点重合以及圆角规格一致。", "Targeted PlayMode test passed, checking coincident leading corners and matching corner radii.") }
+    ],
+    limitations: [
+      text("本轮只核验编辑器显示工具栏，未执行全量回归。", "Only the editor display strip was checked; full regression not run.")
+    ],
+    nextStep: text("以实机局部对照确认紧凑横条轮廓。", "Review the compact strip using the runtime comparison."),
+    comparison: [
+      image("v053-editor.webp", "原版横条", "Previous strip", "修改前。", "Before."),
+      image("v054-editor.webp", "对齐后的横条", "Aligned strip", "修改后。", "After.")
+    ],
+    gallery: [
+      image("v054-strip.webp", "横条局部对照", "Strip comparison", "上旧下新，实机裁切。", "Before above, after below; cropped runtime captures.", 1300, 128)
+    ]
+  },
+  {
     id: "v053",
     date: "2026-11-30T19:02:00+08:00",
     title: text("编辑器选中态对比度恢复", "Restore editor selection contrast"),
