@@ -31,6 +31,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v062",
+    date: "2026-11-30T21:05:00+08:00",
+    title: text("浏览页底部比例平衡", "Balance browser footer proportions"),
+    summary: text("恢复独立分页器，适度收紧外部留白，保留统一玻璃材质。", "Restore external pagination with balanced margins and retain shared glass optics."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("三套浏览页统一底部留白为 68 参考像素，分页高度 36，与面板间隔 14；恢复面板悬浮感，取消内部额外分页预留。", "Set a shared bottom margin of 68 reference pixels, footer height 36 and panel-to-footer gap 14. Remove the internal footer reservation."),
+      text("保留 v061 的中性玻璃、薄控件、快速切换坐标修复、在线独立横栏及原有交互。", "Preserve v061 neutral glass, thin controls, rapid-switch coordinate fix, separate online query strip and interactions.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("6/6 PlayMode 通过，检查外置分页间距及九宫格切换。", "6/6 PlayMode tests passed, including footer spacing and grid switching.") }
+    ],
+    limitations: [
+      text("满载为测试数据，未执行全量及全分辨率回归。", "Full-capacity captures use fixtures; full regression and all resolutions remain unverified.")
+    ],
+    nextStep: text("确认三套浏览页面底部比例。", "Review the footer proportions across the three browsers."),
+    comparison: [
+      image("v061-creator-grid.webp", "原内置分页", "Previous internal footer", "修改前。", "Before."),
+      image("v062-creator.webp", "独立分页", "External footer", "修改后。", "After.")
+    ],
+    gallery: [
+      image("v062-workshop.webp", "创意工坊", "Workshop", "满载测试数据。", "Full fixture grid."),
+      image("v062-local.webp", "本地同屏", "Local browser", "统一底部比例。", "Shared bottom proportions."),
+      image("v062-online.webp", "在线多人", "Online browser", "保留独立横栏。", "Separate query strip retained.")
+    ]
+  },
+  {
     id: "v061",
     date: "2026-11-30T20:55:00+08:00",
     title: text("浏览页玻璃与工作台视觉统一", "Align browser glass with the workbench"),
