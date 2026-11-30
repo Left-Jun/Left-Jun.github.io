@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-unity",
+    date: "2026-11-30T21:47:12+08:00",
+    title: text("世界地图：v066 三色地貌接入正式 Unity 场景", "World map: v066 regional terrain integrated into Unity"),
+    summary: text("暂停后续地貌重建实验，按用户指定的 v066 原始三色版本替换正式世界地图，重新布置选关节点，保留营地及公共岛的现有功能。", "Pause later terrain rebuilds and replace the production world map with the requested original v066 regional palette, relocating level nodes while retaining camp and public-island functions."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("导入 102 个可见模型网格与六组实际承托面，保持源模型比例、法线和原始分区材质；不导入云雾、导引代理或比例参考人物。", "Import 102 visible model meshes and six support surfaces, preserving source scale, normals and regional materials; exclude cloud previews, guides and scale-reference avatar."),
+      text("替换 WorldMap 场景的旧远景主体；保留营地、NPC、私人小屋及现有交互，适配固定眺望镜头、分域取景、公共岛位置和 18 个节点。", "Replace the legacy vista in WorldMap, retaining the camp, NPCs, cottage and existing interactions; adapt the fixed outlook, regional framing, public-island placement and 18 nodes.")
+    ],
+    checks: [
+      { title: text("实际碰撞面", "Actual collision surfaces"), detail: text("18 个节点全部命中对应承托面，预定 1.5 m 抬高量误差小于 0.15 m。", "All 18 nodes hit their designated support surfaces; their intended 1.5 m lift is accurate within 0.15 m.") },
+      { title: text("PlayMode 专项", "Focused PlayMode"), detail: text("三项测试全部通过：新地图节点及选域导航、营地入口与居民可达性、旧自定义节点坐标兼容。实际运行截取五个视图。", "All three selected tests passed: authored nodes and regional navigation, camp accessibility, and legacy custom node positions. Five runtime views were captured.") }
+    ],
+    limitations: [
+      text("当前为阶段性游戏内替换，未通过最终美术验收；仍使用旧营地和天空，红域低处节点离底栏较近，路线标记的远景可读性待精修。", "This is an interim in-game replacement, not final art approval. The legacy camp and sky remain; the lower Red node is close to the footer and distant route marks need readability review."),
+      text("未完成正式动态水和实体白云，也未执行全部世界地图回归或发布构建。", "Production moving water and opaque white clouds remain unimplemented; the full world-map regression suite and release build have not run.")
+    ],
+    nextStep: text("检查各域节点卡片避让、红域镜头、公共岛及营地与三色地形的衔接；保留当前玩法流程。", "Review card clearance, Red-region framing and the public island and camp transition; preserve current gameplay flows."),
+    comparison: [
+      image("worldmap-v066-unity-editor.png", "Unity 固定主镜头", "Unity fixed overview", "实际编辑器相机渲染，不含运行 UI。", "Actual editor camera render without runtime UI.", 1280, 720),
+      image("worldmap-v066-unity-overview.png", "游戏内眺望", "Runtime outlook", "正式 WorldMap 场景运行截图。", "Runtime capture of the production WorldMap scene.", 1107, 623)
+    ],
+    gallery: [
+      image("worldmap-v066-unity-blue.png", "蓝域节点", "Blue nodes", "实际选关界面。", "Actual expedition interface.", 1107, 623),
+      image("worldmap-v066-unity-yellow.png", "黄域节点", "Yellow nodes", "地面与浮空节点重新定位。", "Relocated ground and airborne nodes.", 1107, 623),
+      image("worldmap-v066-unity-red.png", "红域节点", "Red nodes", "保留未开放状态。", "Existing unavailable-level state retained.", 1107, 623),
+      image("worldmap-v066-unity-public.png", "公共岛入口", "Public island", "保留创作及多人入口。", "Creator and multiplayer entry points retained.", 1107, 623)
+    ]
+  },
+  {
     id: "worldmap-v072",
     date: "2026-11-30T21:18:38+08:00",
     title: text("世界地图：连续岩床与分级水系重建", "World map: continuous bedrock and stepped drainage"),
