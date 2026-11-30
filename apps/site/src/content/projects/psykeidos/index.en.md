@@ -1,10 +1,10 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-30T01:10:00+08:00
+updatedAt: 2026-11-30T11:00:00+08:00
 draft: false
 slug: "psykeidos"
-description: "Continuing Emotion Mask's emotion-switching direction through 2.5D characters and a three-dimensional world map. Current work documents world-map, side-scrolling camera, dialogue and creator-tool iterations."
+description: "Building on Emotion Mask's switching mechanic, exploring continuous regional puzzle platforming, camp networks and multiplayer racing while documenting actual world-map, gameplay and creator-tool development."
 image: "cover.jpg"
 weight: 25
 portfolioType: "game"
@@ -14,15 +14,23 @@ statusTags:
   - "World-map blockout"
   - "Art review pending"
 projectFacts:
-  projectType: "Independent game / three-dimensional world-map development"
+  projectType: "Independent game / emotion-switching puzzle platformer"
   developmentTime: "From October 2026, ongoing iteration"
   duration: "Ongoing development"
   role: "Game design / programming / scene composition and iteration"
   tools: "Blender / Unity / C#"
   techNote: "2.5D characters / solid landforms / overview and region-selection views"
   platform: "Windows (development target)"
-  result: "v042 records the public-island flow, paper and glass experiments, and temporary four-slot interface; button consolidation, final title and full regression remain pending."
+  result: "v042 is the implementation checkpoint; the latest roadmap explores continuous regional exploration, camp travel and shared-emotion racing, pending prototype validation."
 projectLinks:
+  - label: "最新开发路线 · Chinese"
+    url: "/plans/psykeidos-roadmap/"
+    icon: "link"
+    kind: "report"
+  - label: "Latest development roadmap"
+    url: "/en/plans/psykeidos-roadmap/"
+    icon: "link"
+    kind: "report"
   - label: "开发日志 · Chinese"
     url: "/projects/psykeidos/devlog/"
     icon: "link"
@@ -55,13 +63,20 @@ roleTags:
   - "Scene iteration"
 relatedPages:
   - "projects/emotion-mask"
+  - "plans/psykeidos-roadmap"
 ---
 
 ## From emotion switching to a three-dimensional landscape
 
 Psykeidos continues Emotion Mask's idea of emotion changing how a player observes and acts, while exploring a 2.5D presentation that combines 2D billboard characters with three-dimensional environments. It is documented as a separate project here. Emotion Mask's prototype, release preparation and roadshow material remain on the original project page.
 
-Current work covers both side-scrolling gameplay systems and the three-dimensional world map. The intended flow starts at a foreground camp overlooking three independent regions, then moves closer to a selected region to read level nodes. This map supports spatial reading and level selection; the three regions are not presented as a completed, freely explorable open world.
+The current implementation retains the foreground camp overlooking three independent regions and closer views for reading level nodes. This is a development checkpoint, not a completed freely explorable world.
+
+## Latest gameplay and world direction · November 30, 2026
+
+The new roadmap favours a continuous side-scrolling exploration space within each emotional region, unlockable regional camps for travel and race matchmaking, and frequent bench checkpoints for respawning. There are no planned timed quests or compulsory returns to the central camp. Multiplayer races could run from one camp to another, using friendly fire, collisions and shared emotions to explore the competitive potential of the same core mechanic.
+
+The next step is a small playable regional greybox to validate exploration, abilities, respawns and racing on the same map before expanding content. See the [latest roadmap](/en/plans/psykeidos-roadmap/) for save restoration, trade-offs and open questions. These are design directions, not implemented features.
 
 ## The spatial framework
 

@@ -20,6 +20,8 @@ relatedPages:
 
 Emotion Mask was shown alongside Elegy of Asherah at the May 16 Chengdu Shuguang Youji offline roadshow. Across the event, nearly one hundred players tried the two games. Emotion Mask drew more interest than I expected, and several players asked whether there would be more masks, more levels, and a player update group.
 
+> November 30, 2026 update: this page preserves the May plan. See the [Psykeidos roadmap](/en/plans/psykeidos-roadmap/) for the latest gameplay and world-design direction of its successor.
+
 That response confirmed that the core idea is understandable: players can quickly remember that emotional states change abilities and level solutions. But it also made the next priority clearer. Before expanding content, the game needs a more stable feel, camera, tutorial rhythm, and mask-switching flow.
 
 ## Current Judgment

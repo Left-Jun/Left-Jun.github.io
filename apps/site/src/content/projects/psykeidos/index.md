@@ -1,10 +1,10 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-30T01:10:00+08:00
+updatedAt: 2026-11-30T11:00:00+08:00
 draft: false
 slug: "psykeidos"
-description: "承继 Emotion Mask 的情绪切换方向，以 2.5D 人物与三维山川世界地图继续探索情绪、空间和关卡选择；当前记录世界地图、横版镜头、对白及创作工具的迭代。"
+description: "承继 Emotion Mask 的情绪切换核心，探索三域连续平台解谜、营地网络与多人竞速的融合方向；记录三维世界地图、横版玩法和创作工具的实际迭代。"
 image: "cover.jpg"
 weight: 25
 portfolioType: "game"
@@ -14,15 +14,23 @@ statusTags:
   - "世界地图灰模"
   - "美术待验收"
 projectFacts:
-  projectType: "独立游戏 / 三维世界地图开发"
+  projectType: "独立游戏 / 情绪切换平台解谜"
   developmentTime: "2026.10 起，持续迭代中"
   duration: "持续开发中"
   role: "游戏设计 / 程序 / 场景构图与迭代"
   tools: "Blender / Unity / C#"
   techNote: "2.5D 人物 / 三维地貌 / 固定镜头与选关视角"
   platform: "Windows（开发目标）"
-  result: "v042 记录公共岛流程、纸片与玻璃界面实验及四存档过渡版本；按钮统一、正式标题页和全量回归仍待完成。"
+  result: "v042 为工程阶段存档；最新规划转向分域连续探索、营地交通与情绪共享竞速，尚待玩法原型验证。"
 projectLinks:
+  - label: "最新开发路线"
+    url: "/plans/psykeidos-roadmap/"
+    icon: "link"
+    kind: "report"
+  - label: "Roadmap · English"
+    url: "/en/plans/psykeidos-roadmap/"
+    icon: "link"
+    kind: "report"
   - label: "开发日志"
     url: "/projects/psykeidos/devlog/"
     icon: "link"
@@ -55,13 +63,20 @@ roleTags:
   - "场景迭代"
 relatedPages:
   - "projects/emotion-mask"
+  - "plans/psykeidos-roadmap"
 ---
 
 ## 从情绪切换走向三维山川
 
 《Psykeidos》承继《Emotion Mask》以情绪改变观察与行动方式的设计方向，继续探索 2D 纸片人物与三维场景结合的 2.5D 表现。它在本站作为独立项目记录，原《Emotion Mask》的原型、发行准备和路演材料继续保留在原项目页。
 
-当前工作同时推进横版玩法系统与三维世界地图。世界地图的设计是：玩家从近景营地眺望蓝、黄、红三片独立地貌，并在后续选关视角中拉近区域、查看节点。这里的地图以空间阅读与关卡选择为目标，不将三域表述为已经完成的自由探索开放世界。
+当前工程保留从近景营地眺望蓝、黄、红三片独立地貌，再拉近区域查看关卡节点的流程。这是已做的阶段性实现，不代表三域已成为可自由探索的世界。
+
+## 最新玩法与世界构筑方向 · 2026.11.30
+
+新规划倾向让三个情绪域各自形成连续的横版探索空间，逐步解锁区域营地，椅子检查点提供高频重生，营地承担传送与竞速匹配。玩家无需限时完成任务或强制返回中央营地。多人暂定从一个营地竞速至另一个营地，利用友伤、冲撞与共享情绪探索同一核心规则的竞争价值。
+
+下一阶段先制作一段完整可玩的区域灰盒，验证探索、情绪技能、重生与同地图竞速的融合，再扩展正式内容。详细取舍、存读档规则及待验证问题见[最新开发路线](/plans/psykeidos-roadmap/)。以上是设计方向，不是已实现的玩法清单。
 
 ## 世界的空间骨架
 
