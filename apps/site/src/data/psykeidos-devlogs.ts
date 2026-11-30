@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v067",
+    date: "2026-11-30T20:40:00+08:00",
+    title: text("世界地图：蓝域低地与动态水系实验", "World map: lower blue terrain and moving-water study"),
+    summary: text("降低蓝域地势，重组上游河道、前湖与支流，测试具有独立流向和流速的动态水材质。", "Lower the blue terrain, restructure the upstream river, forelake and branch, and test animated water materials with independent flow directions and speeds."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("前湖由 −225 m 降至 −270 m，海面保持 −320 m。上游河道保留渐降高程，前湖保持等高，支流另行流向低海；灯塔和石桥随地形调整。", "Lower the forelake from −225 m to −270 m, retaining sea level at −320 m. Grade the upstream channel downhill, keep the lake level, and drain the branch separately. Adjust the lighthouse and bridge with the terrain."),
+      text("河道、湖、支流、海面与瀑布采用独立水材质，添加 FlowUV、流向和流速属性；通过 Blender 时间轴验证纹理运动。", "Separate river, lake, branch, sea and waterfall materials with FlowUV, flow direction and speed attributes; verify texture motion on the Blender timeline.")
+    ],
+    checks: [
+      { title: text("保存模型复查", "Saved-model checks"), detail: text("5 m 网格的 10194 个湿采样点全部连通，水面三角面中心未发现缺床或岩体穿出。旧前湖采样点已变为岸边，最近湿点距离 5 m。", "All 10,194 wet samples on a 5 m grid are connected. Triangle-centre checks found no missing riverbed or rock protruding through the water. The former forelake sample is now on the bank, 5 m from the nearest wet sample.") },
+      { title: text("动态材质验证", "Animated material verification"), detail: text("重新打开保存工程，五类水材质的 UV 偏移在第 1、60、120 帧均按时间变化。", "After reopening the saved model, UV offsets for all five water materials change across frames 1, 60 and 120.") }
+    ],
+    limitations: [
+      text("河岸仍有人工切割感，瀑布顶部与水面局部相距最多约 4.98 m，水纹密度偏高。动态纹理不等于流体物理模拟；Unity 正式水体尚未集成。", "Banks still look artificially cut, waterfall lips retain local gaps up to about 4.98 m, and water texture is too dense. Animated textures are not a fluid simulation; production Unity water is not integrated."),
+      text("固定主镜头与其他域仍保留，整体美术、云絮边与地貌自然度未通过验收。", "The fixed overview and other regions are preserved; overall art, fluffy cloud edges and natural terrain remain unapproved.")
+    ],
+    nextStep: text("继续重塑自然河谷与岩体断面，收紧瀑布接缝，降低水纹密度，并为 Unity 流向材质、岸边白沫与海浪做好接口。", "Resculpt natural valleys and cliff faces, close waterfall seams, simplify water patterns and prepare Unity flow materials, shoreline foam and waves."),
+    comparison: [
+      image("worldmap-v066-main.png", "v066 原地势", "v066 previous elevation", "实际 Blender 固定机位。", "Actual fixed-camera Blender render.", 1248, 702),
+      image("worldmap-v067-main.png", "v067 降低蓝域", "v067 lower blue terrain", "同一机位，海面保持不变。", "Same camera, fixed sea level.", 1248, 702)
+    ],
+    gallery: [
+      image("worldmap-v067-flow001.png", "动态水第 1 帧", "Animated water frame 1", "实际材质预览。", "Actual material preview.", 1248, 702),
+      image("worldmap-v067-flow060.png", "动态水第 60 帧", "Animated water frame 60", "同机位，纹理随时间变化。", "Same camera; textures change over time.", 1248, 702),
+      image("worldmap-v067-top.png", "蓝域俯视", "Blue region top view", "真实无云灰模。", "Actual cloud-free clay render.", 1248, 702),
+      image("worldmap-v067-cloud.png", "整体眺望", "Overview with clouds", "实体白云与动态水材质实验，非定稿。", "Opaque cloud and moving-water study, not final art.", 1248, 702)
+    ]
+  },
+  {
     id: "worldmap-v066",
     date: "2026-11-30T20:32:05+08:00",
     title: text("世界地图：回退基准、断崖切片与实体云", "World map: baseline return, fault faces and solid clouds"),
