@@ -31,6 +31,41 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v055",
+    date: "2026-11-30T19:25:00+08:00",
+    title: text("玻璃层级精简与内容表面分离", "Simplify glass layers and content surfaces"),
+    summary: text("主体玻璃保留完整光学，内部工具、输入框和列表改为轻量内容填充。", "Keep full optics on primary glass surfaces and use lightweight fills for nested controls, fields and rows."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("编辑器外围面板及紧凑显示横条保留玻璃；按钮与输入框不再独立折射，选中青绿色、悬停线条、焦点、动效和几何边界均保留。", "Retain glass on editor panels and the compact strip; controls and fields no longer refract independently. Preserve selection hue, hover lines, focus, animation and geometry."),
+      text("创作搜索框、多人搜索与房间列表采用内容填充；本地入座共用一块玻璃，保留两名玩家色标与分区。", "Use content fills for creator search, multiplayer search and room rows. Local seating shares one glass surface with both player colour markers and sections."),
+      text("创建关卡去除重复内框与描边，虚拟键盘去除按键独立光学。结算和云存档等通用功能弹窗的纸片/玻璃归属暂不改动。", "Remove the redundant inner plate and outline in the create dialog and independent key optics in the virtual keyboard. Defer paper/glass classification for results and general functional dialogs.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("6/6 PlayMode 通过；编辑器未选中填充再次降低后 2/2 复测通过。创建关卡与键盘实机均确认只有一个独立玻璃表面，背景采样有效。", "6/6 PlayMode tests passed; 2/2 retests passed after reducing idle editor fills. Runtime checks confirm one optical surface and valid backdrop capture in each utility dialog.") }
+    ],
+    limitations: [
+      text("键盘叠在创建弹窗上仍有底层文字透影；本地入座截图的标题与返回文字有重叠，未在本轮改动。未执行全量回归。", "The stacked keyboard still shows underlying text; the local seating title overlaps the back label in the capture and is outside this pass. Full regression not run.")
+    ],
+    nextStep: text("根据玩法语境确认结算与通用弹窗的纸片/玻璃归属，单独验收叠层可读性。", "Determine the paper/glass roles of results and general dialogs by gameplay context, and review stacked-dialog legibility separately."),
+    comparison: [
+      image("v054-editor.webp", "原版编辑器", "Previous editor", "内部独立光学。", "Independent control optics."),
+      image("v055-editor.webp", "单层玻璃工作台", "Simplified glass workbench", "内部状态填充。", "Content state fills.")
+    ],
+    gallery: [
+      image("v055-creator.webp", "创作模式", "Creator browser", "主体双面板。", "Two main panels."),
+      image("v055-filter.webp", "创作筛选", "Creator filters", "独立筛选弹出层。", "Independent filter popup."),
+      image("v055-camera.webp", "编辑器演出", "Camera tools", "属性控件使用内容填充。", "Content fills for properties."),
+      image("v055-online.webp", "在线大厅", "Online lobby", "房间和详情保留主体玻璃。", "Main glass on room and detail areas."),
+      image("v055-online-filter.webp", "在线筛选", "Online filters", "紧凑工具栏。", "Compact toolbar."),
+      image("v055-local.webp", "本地入座", "Local seating", "共享一块主体玻璃。", "One primary glass surface."),
+      image("v055-local-browser.webp", "本地选关", "Local browser", "共享浏览规则。", "Shared browser treatment."),
+      image("v055-create-modal.webp", "创建关卡", "Create level", "移除重复内框。", "Redundant inner plate removed.", 1107, 623),
+      image("v055-keyboard.webp", "虚拟键盘", "Virtual keyboard", "键帽无独立光学。", "Keys without independent optics.", 1107, 623)
+    ]
+  },
+  {
     id: "v054",
     date: "2026-11-30T19:09:00+08:00",
     title: text("紧凑横条轮廓对齐", "Align compact toolbar contours"),
