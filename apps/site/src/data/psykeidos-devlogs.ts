@@ -31,6 +31,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v048",
+    date: "2026-11-30T17:45:00+08:00",
+    title: text("玻璃 UI 层级与选中反馈", "Glass hierarchy and selection feedback"),
+    summary: text("保持大面板双向反光，弱化嵌套表面和薄控件，并区分真实选中与临时焦点。", "Retain the main panel reflections, soften nested surfaces and separate persistent selection from transient focus."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("嵌套筛选和多人子面板的边缘反光降为 52%；薄控件主光与补光分别降至 .075 和 .032。折射、模糊、圆角和布局不变。", "Nested filter and multiplayer panels use 52% edge reflection; thin controls use .075 and .032 key/fill weights. Refraction, blur, radius and layout are unchanged."),
+      text("现有 SoftUiInteraction 统一处理状态：普通静止按钮无额外底色，焦点保留临时轮廓，真实选中使用暖色文字、轻填充与更明显的下划线。", "The existing SoftUiInteraction separates idle, focused and selected states using transparent idle surfaces, transient focus outlines and warm selected text, fill and underline.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("Shader 无编译错误，5/5 PlayMode 通过；新增创作分类焦点与选中分离测试。", "No shader compilation errors; 5/5 PlayMode tests passed, including the new creator focus-versus-selection test.") }
+    ],
+    limitations: [
+      text("选中填充在明亮背景上可能仍偏暖；筛选弹窗仍可见底层文字透影。本轮未执行全量测试或验证所有语言和分辨率。", "Selected fill may still look warm over bright backgrounds; filter popups retain some underlying text ghosting. Full regression and all locales/resolutions remain unverified.")
+    ],
+    nextStep: text("以实机画面确认选择反馈和反光层级。", "Review the selection and reflection hierarchy in runtime captures."),
+    comparison: [
+      image("v047-creator-after.webp", "原选中反馈", "Previous selection feedback", "v047 实机。", "v047 runtime capture."),
+      image("v048-creator.webp", "新版选中反馈", "Revised selection feedback", "实际选中与焦点分离。", "Persistent choice separated from focus.")
+    ],
+    gallery: [
+      image("v048-filter.webp", "创作筛选", "Creator filters", "嵌套面板与选项。", "Nested panel and options."),
+      image("v048-online-filter.webp", "在线筛选", "Online filters", "共享选择反馈。", "Shared selection feedback."),
+      image("v048-editor.webp", "关卡编辑器", "Level editor", "大型玻璃反光保持，薄控件减弱。", "Main reflections retained, thin controls subdued.")
+    ]
+  },
+  {
     id: "v047",
     date: "2026-11-30T17:30:00+08:00",
     title: text("液态玻璃：双向边缘反光试验与旧 UI 清理", "Liquid glass: opposing edge reflections and legacy UI cleanup"),
