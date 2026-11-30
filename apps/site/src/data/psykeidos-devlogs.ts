@@ -101,21 +101,25 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
     id: "v062",
     date: "2026-11-30T21:05:00+08:00",
-    title: text("浏览页底部比例平衡", "Balance browser footer proportions"),
-    summary: text("恢复独立分页器，适度收紧外部留白，保留统一玻璃材质。", "Restore external pagination with balanced margins and retain shared glass optics."),
+    title: text("玻璃 UI 阶段冻结与浏览比例定稿", "Glass UI design freeze and browser proportions"),
+    summary: text("恢复独立分页器，适度收紧外部留白；统一玻璃设计职责、光学、圆角与布局，建立阶段冻结基线。", "Restore external pagination with balanced margins; establish the shared glass roles, optics, corners and layout as a frozen development baseline."),
     technicalStatus: "passed",
     artStatus: "pending",
     changes: [
       text("三套浏览页统一底部留白为 68 参考像素，分页高度 36，与面板间隔 14；恢复面板悬浮感，取消内部额外分页预留。", "Set a shared bottom margin of 68 reference pixels, footer height 36 and panel-to-footer gap 14. Remove the internal footer reservation."),
-      text("保留 v061 的中性玻璃、薄控件、快速切换坐标修复、在线独立横栏及原有交互。", "Preserve v061 neutral glass, thin controls, rapid-switch coordinate fix, separate online query strip and interactions.")
+      text("保留 v061 的中性玻璃、薄控件、快速切换坐标修复、在线独立横栏及原有交互。", "Preserve v061 neutral glass, thin controls, rapid-switch coordinate fix, separate online query strip and interactions."),
+      text("玻璃按视觉职责统一，不限制固定层数；完整玻璃与薄控件共用光学，连续圆角按尺寸分级，密集键帽和内容卡片保留必要填充。工作台保留 v059 横栏留白。", "Share optics across full and thin glass by visual role, with size-based continuous corners and appropriate content/keycap fills, rather than a fixed layer count. Retain v059 workbench strip spacing."),
+      text("游戏源码与设计契约已归档至 d3ad1a3；后续进入维护阶段，优先复用现有 UI 体系，不再进行无目的的全局玻璃重构。", "Game source and design contracts are archived in d3ad1a3. Enter maintenance, reuse the existing UI system, and avoid further unneeded global glass redesigns.")
     ],
     checks: [
-      { title: text("专项回归", "Targeted regression"), detail: text("6/6 PlayMode 通过，检查外置分页间距及九宫格切换。", "6/6 PlayMode tests passed, including footer spacing and grid switching.") }
+      { title: text("专项回归", "Targeted regression"), detail: text("6/6 PlayMode 通过，检查外置分页间距及九宫格切换。", "6/6 PlayMode tests passed, including footer spacing and grid switching.") },
+      { title: text("阶段归档", "Source freeze"), detail: text("游戏源码冻结提交 d3ad1a3 已推送并核对远端哈希；现行 UI 契约与工作台、浏览布局及相关测试一并归档。", "Source freeze commit d3ad1a3 was pushed and its remote hash verified; current UI contracts, workbench/browser layout and related tests are archived.") }
     ],
     limitations: [
-      text("满载为测试数据，未执行全量及全分辨率回归。", "Full-capacity captures use fixtures; full regression and all resolutions remain unverified.")
+      text("满载为测试数据，未执行全量及全分辨率回归。", "Full-capacity captures use fixtures; full regression and all resolutions remain unverified."),
+      text("阶段设计冻结不等同于发行或最终美术验收；叠层弹窗透影、结算视觉归属及真实设备验证仍待处理。", "A design freeze is not a release or final art approval. Stacked-dialog ghosting, results styling and physical-device validation remain open.")
     ],
-    nextStep: text("确认三套浏览页面底部比例。", "Review the footer proportions across the three browsers."),
+    nextStep: text("保持玻璃基线，后续按卡片与实际玩法需求局部精修。", "Maintain the glass baseline and refine individual cards as gameplay requires."),
     comparison: [
       image("v061-creator-grid.webp", "原内置分页", "Previous internal footer", "修改前。", "Before."),
       image("v062-creator.webp", "独立分页", "External footer", "修改后。", "After.")

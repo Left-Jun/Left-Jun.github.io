@@ -16,7 +16,8 @@ const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, getPsykeidosDevlogTim
 test("published rounds have stable distinct URLs and complete localized review data", () => {
   const ids = new Set();
   for (const entry of psykeidosDevlogs) {
-    assert.match(entry.id, /^v\d{3}(?:-[a-z0-9]+)*$/);
+    // Preserve the two existing public namespaces, including map-study URLs.
+    assert.match(entry.id, /^(?:worldmap-)?v\d{3}(?:-[a-z0-9]+)*$/);
     assert.ok(!ids.has(entry.id), `Duplicate round: ${entry.id}`);
     ids.add(entry.id);
     assert.ok(Number.isFinite(Date.parse(entry.date)));
@@ -60,10 +61,12 @@ test("search exposes each round in both languages under its own project URL", ()
   for (const lang of ["zh-cn", "en"]) {
     const entries = getPsykeidosDevlogSearchEntries(lang);
     assert.equal(entries.length, psykeidosDevlogs.length);
+    assert.deepEqual(new Set(entries.map((entry) => entry.url)),
+      new Set(psykeidosDevlogs.map((entry) => psykeidosDevlogUrl(lang, entry.id))));
     for (let i = 0; i < entries.length; i++) {
       assert.equal(entries[i].section, "projects");
       assert.ok(entries[i].title.includes("Psykeidos"));
-      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/v\d+/ : /^\/projects\/psykeidos\/devlog\/v\d+/);
+      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:worldmap-)?v\d{3}(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:worldmap-)?v\d{3}(?:-[a-z0-9]+)*\/$/);
       assert.ok(entries[i].search.includes(entries[i].description.toLowerCase()));
       assert.ok(entries[i].tags.includes("Psykeidos"));
     }
