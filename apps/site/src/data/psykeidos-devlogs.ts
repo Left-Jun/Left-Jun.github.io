@@ -31,6 +31,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v047",
+    date: "2026-11-30T17:30:00+08:00",
+    title: text("液态玻璃：双向边缘反光试验与旧 UI 清理", "Liquid glass: opposing edge reflections and legacy UI cleanup"),
+    summary: text("清理已被世界地图替代的主菜单界面，在现有玻璃 Shader 中仅调整边缘反光，保留折射、模糊、配色及布局。", "Retire title interfaces superseded by the world map and refine only edge reflections in the existing glass shader."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("移除十组旧主菜单对象、五个废弃 UI 脚本及两套旧多人备用界面，同步调整生成器、验证器与 QA。保留当前世界地图、排行榜、云存档与多人共享组件。", "Remove ten retired title object groups, five obsolete scripts and two fallback multiplayer interfaces; update generators, validators and QA without removing shared systems."),
+      text("复用 SDF 边缘法线，引入偏左上主光与偏右下补光、窄高光带及较柔和的内侧衰减；薄控件使用同一方向规律但更低强度。仅改变高光合成。", "Reuse SDF edge normals for opposing key and fill lights with a narrow rim and soft inner falloff; apply weaker directional reflections to thin controls. Only highlight composition changes.")
+    ],
+    checks: [
+      { title: text("旧 UI 清理", "Legacy UI cleanup"), detail: text("11/11 PlayMode、2/2 EditMode 专项通过；StartMenu 缺失脚本数为 0。", "11/11 PlayMode and 2/2 EditMode targeted tests passed; zero missing scripts in StartMenu.") },
+      { title: text("玻璃试验", "Glass experiment"), detail: text("DX11 Shader 无编译错误，5/5 专项 PlayMode 通过。使用相同测试关卡和创作浏览场景截取修改前后画面。", "No DX11 shader compile errors; 5/5 targeted PlayMode tests passed. Before/after captures use the same editor fixture and creator browser.") }
+    ],
+    limitations: [
+      text("此版为待确认的静态双光源试验，并非苹果原始 Shader；高光尚未随环境或设备移动。小控件边缘可能略显过亮。未完成全部图形 API 和分辨率验收。", "This is a pending static two-light experiment, not Apple's original shader. Lights do not yet move with the environment or device; small controls may be slightly bright. Other graphics APIs and resolutions remain unverified."),
+      text("001 关卡既有缺失脚本警告仍待排查；游戏工作区未提交，未完成全量回归。", "The existing missing-script warning in level 001 remains; the game worktree is uncommitted and full regression has not run.")
+    ],
+    nextStep: text("根据实际截图确认大面板和薄控件高光强度，必要时降低小控件补光。", "Review the large-panel and thin-control highlights, reducing fill on small controls if necessary."),
+    comparison: [
+      image("v047-editor-before.webp", "编辑器：原高光", "Editor: previous highlights", "同一测试关卡。", "Same test level."),
+      image("v047-editor-after.webp", "编辑器：双向高光", "Editor: opposing highlights", "仅调整边缘光照。", "Only edge lighting changes.")
+    ],
+    gallery: [
+      image("v047-edge-closeup.webp", "边缘局部放大", "Edge close-up", "左侧原版、右侧新版；上方为顶部控件，下方为面板底边，均为实机裁切放大。", "Previous on left, revised on right; upper controls and lower panel edge cropped from runtime captures.", 1280, 740),
+      image("v047-creator-before.webp", "创作模式：原版", "Creator: previous", "高饱和背景下的基准。", "Baseline against a saturated background."),
+      image("v047-creator-after.webp", "创作模式：新版", "Creator: revised", "上下边缘产生方向性反光。", "Directional reflections on upper and lower edges."),
+      image("v047-modal.webp", "创建关卡弹窗", "Create level modal", "真实背景采样与新版边缘反光。", "Actual backdrop sampling and revised reflections.", 1107, 623),
+      image("v047-filter.webp", "筛选弹窗", "Filter popup", "高饱和背景中的面板效果。", "Panel over a saturated background.")
+    ]
+  },
+  {
     id: "v046",
     date: "2026-11-30T16:30:00+08:00",
     title: text("全局玻璃 UI：功能弹窗与旧控件统一", "Global glass UI: functional dialogs and legacy controls"),
