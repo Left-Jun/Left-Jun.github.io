@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-look03",
+    date: "2026-11-30T22:40:00+08:00",
+    title: text("世界地图：云海絮团、天空与岩体纵深精修", "World map: cloud forms, sky and rock depth refinement"),
+    summary: text("保持 v066 地形及独立领域布局，进行两轮云海、天空、结构材质和营地色调实验。", "Retain v066 terrain and independent domains through two iterations of cloud forms, sky, structural pigments and camp palette."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("重建不透明云团，以次级絮团和自遮光表现体积；第二轮减少重复排列，云实例由331减至161，分为23组漂移云体，远景使用低面数网格。", "Rebuild opaque clouds with secondary puffs and approximate self-shadowing; reduce repeated arrangements from 331 to 161 instances in 23 drifting banks, with lower-density distant meshes."),
+      text("天空增加高空云纹及冷暖层次；岩体材质加入高度与距离相关的色彩淡化，不使用覆盖全景的半透明灰雾。营地部分材质降低黄绿色亮度。", "Add high-altitude sky patterns and warm/cool layering; introduce height- and distance-dependent opaque rock pigments rather than a translucent fog overlay. Mute selected camp greens."),
+      text("保留蓝域独立海面与两处瀑布，三域主体网格、节点位置及漂移逻辑不变。", "Retain Blue's separate sea and two waterfalls; preserve domain geometry, node positions and drift logic.")
+    ],
+    checks: [
+      { title: text("固定镜头审查", "Fixed-camera review"), detail: text("已核对两轮实际 Unity 渲染及无云对照。", "Both iterations of actual Unity renders and a cloud-free comparison were reviewed.") },
+      { title: text("运行回归待补", "Runtime regression pending"), detail: text("两次专项测试启动均因编辑器处于或即将进入 PlayMode 被拒绝，未执行测试。", "Both attempts to start focused tests were blocked by the editor being in or entering Play Mode; no tests ran.") }
+    ],
+    limitations: [
+      text("云海仍偏厚重，部分边缘呈规则团块；蓝域海面外缘仍有几何直切感，红域偏粉，母图的自然纵深与厚涂结构尚未达到。", "Cloud banks remain heavy and locally regular; Blue's sea still shows a geometric edge, Red remains pinkish, and the reference's natural depth and painterly structures are not achieved."),
+      text("未完成本轮运行回归与发布构建，性能改善仅为实例数和网格复杂度调整，未测帧率。", "Runtime regression and release build remain pending; optimization concerns instance counts and mesh density, not measured frame-rate gains.")
+    ],
+    nextStep: text("继续精修云体轮廓与海云交界，补充运行回归，不重新推翻地形。", "Refine cloud silhouettes and the sea-cloud boundary, then complete runtime regression without rebuilding terrain."),
+    comparison: [
+      image("worldmap-v066-look02-main.png", "Look02 上轮效果", "Previous look", "实际固定镜头。", "Actual fixed-camera render.", 1280, 720),
+      image("worldmap-v066-look03-main.png", "Look03 第二轮效果", "Look03 second iteration", "实际固定镜头。", "Actual fixed-camera render.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-look03-first.png", "第一轮絮团实验", "First cotton-cloud iteration", "云实例较多，排列重复。", "Dense and repetitive cloud instances.", 1280, 720),
+      image("worldmap-v066-look03-no-cloud.png", "无云结构对照", "Cloud-free structure", "实际 Unity 渲染。", "Actual Unity render.", 1280, 720)
+    ]
+  },
+  {
     id: "v065",
     date: "2026-11-30T22:36:00+08:00",
     title: text("纸面局部明暗构成试验", "Localized tonal composition study"),
