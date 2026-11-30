@@ -31,6 +31,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v059",
+    date: "2026-11-30T20:10:00+08:00",
+    title: text("紧凑工具栏留白精修", "Refine compact toolbar spacing"),
+    summary: text("保留内容自适应宽度，为按钮及缩放读数增加外框留白。", "Keep the content-fit width while adding space around controls and the zoom readout."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("装饰玻璃外框上下增加 3、左侧增加 4、末尾增加 12 个参考像素；采用 16 圆角，内部按钮仍为 12。按钮排列、输入区域、玻璃反光和交互不变。", "Expand only the decorative glass by 3 units vertically, 4 on the left and 12 at the end. Outer radius 16, control radius 12. Preserve layout, input rectangles, reflections and interaction.")
+    ],
+    checks: [
+      { title: text("定向回归", "Targeted regression"), detail: text("2/2 PlayMode 通过，验证内外间距、圆角、内容边界和画布输入。", "2/2 PlayMode tests passed, covering spacing, radii, content bounds and canvas input.") }
+    ],
+    limitations: [
+      text("未执行全量回归及全分辨率验收。", "Full regression and all-resolution validation not performed.")
+    ],
+    nextStep: text("确认横栏留白比例。", "Review the strip spacing."),
+    comparison: [
+      image("v058-editor.webp", "原紧凑横栏", "Previous compact strip", "修改前。", "Before."),
+      image("v059-editor.webp", "留白精修", "Refined spacing", "修改后。", "After.")
+    ],
+    gallery: [
+      image("v059-strip.webp", "横栏局部对照", "Strip comparison", "上旧下新，等比例实机裁切。", "Before above, after below; proportional runtime crops.", 1200, 170)
+    ]
+  },
+  {
     id: "v058",
     date: "2026-11-30T20:05:00+08:00",
     title: text("紧凑工具栏随内容收束", "Compact toolbar fits its content"),
