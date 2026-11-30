@@ -31,6 +31,41 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v061",
+    date: "2026-11-30T20:55:00+08:00",
+    title: text("浏览页玻璃与工作台视觉统一", "Align browser glass with the workbench"),
+    summary: text("统一主面板透射、恢复薄玻璃工具控件，并将分页纳入主体面板。", "Align main-panel transmission, restore thin optical controls and integrate pagination."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("主浏览面板统一使用 68% 中性深色混合，关闭历史蓝紫渐变，复用编辑器玻璃 Shader、反光及模糊参数；搜索和主要工具恢复薄玻璃，保留金色主要操作、分类反馈和封面内容。", "Use 68% neutral dark tint on browser plates, remove legacy colour gradients, and reuse editor shader optics. Restore thin optical search and tools while preserving gold actions, category feedback and covers."),
+      text("屏幕底部外部留白从 100 收至 32 参考像素，分页及状态融入左侧面板；九宫格与五条列表容量、在线独立横栏和交互保留。", "Reduce external bottom space from 100 to 32 reference pixels and integrate footer controls. Preserve grid/list capacity, independent online query strip and interactions."),
+      text("修复快速切换视图时旧淡入动画恢复旧坐标的缺陷，三套浏览页共享布局前保护，不改动画参数。", "Restore outgoing animation geometry before relayout, preventing stale card positions after rapid view changes without changing animation parameters.")
+    ],
+    checks: [
+      { title: text("定向回归", "Targeted regression"), detail: text("7/7 初测、4/4 控件复测、6/6 最终浏览页复测通过；工坊九宫格坐标断言通过。", "7/7 initial tests, 4/4 control retests and 6/6 final browser retests passed, including workshop grid coordinates.") }
+    ],
+    limitations: [
+      text("浏览页依然采样静态美术背景，和编辑器实时场景存在自然光学差异。满载使用测试数据，工坊测试关卡无实际封面。未执行全量或全分辨率验收。", "Static browser art differs optically from the live editor scene. Full-capacity screenshots use fixtures, with no real workshop covers. Full-suite and all-resolution validation remain outstanding.")
+    ],
+    nextStep: text("按实机确认通透程度、工具视觉和底部空间。", "Review runtime glass transmission, tool appearance and footer space."),
+    comparison: [
+      image("v060-creator-grid.webp", "原浏览比例", "Previous browser proportions", "外置分页与历史玻璃底色。", "External pager and legacy tint."),
+      image("v061-creator-grid.webp", "统一后的玻璃", "Unified browser glass", "分页融入玻璃面板。", "Pager inside the glass panel.")
+    ],
+    gallery: [
+      image("v061-workshop.webp", "创意工坊满载", "Workshop grid", "测试数据，无真实封面。", "Fixtures without actual covers."),
+      image("v061-creator.webp", "创作模式", "Creator browser", "稀疏内容。", "Sparse content."),
+      image("v061-creator-list.webp", "创作列表", "Creator list", "满载测试。", "Full fixture list."),
+      image("v061-local-grid.webp", "本地同屏九宫格", "Local grid", "满载测试。", "Full fixtures."),
+      image("v061-local-list.webp", "本地同屏列表", "Local list", "满载测试。", "Full fixtures."),
+      image("v061-local.webp", "本地同屏", "Local browser", "稀疏内容。", "Sparse content."),
+      image("v061-online-grid.webp", "在线九宫格", "Online grid", "模拟房间。", "Fixture rooms."),
+      image("v061-online-list.webp", "在线列表", "Online list", "模拟房间。", "Fixture rooms."),
+      image("v061-online.webp", "在线大厅", "Online browser", "保留独立筛选。", "Separate query strip.")
+    ]
+  },
+  {
     id: "worldmap-v067",
     date: "2026-11-30T20:40:00+08:00",
     title: text("世界地图：蓝域低地与动态水系实验", "World map: lower blue terrain and moving-water study"),
