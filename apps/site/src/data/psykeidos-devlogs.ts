@@ -31,6 +31,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-manual-views01",
+    date: "2026-12-01T01:27:20+08:00",
+    title: text("世界地图：采用手动取景的三域镜头", "World map: manually authored regional views"),
+    summary: text("直接读取创作者在 Unity Scene 视图中选定的三个透视机位，原样应用至正式场景。", "Capture the creator's three manually selected perspective views from Unity Scene view and apply them to the production scene."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("蓝、黄、红域分别采用手动选定的位置及朝向，俯角约25.647°、29.543°、26.563°，垂直FOV均为60°。", "Use the manually selected positions and orientations for Blue, Yellow and Red, with pitches of approximately 25.647°, 29.543° and 26.563°, and vertical FOV of 60° each."),
+      text("保留原有领域退场、镜头过渡、地形及节点数据。原始记录和场景备份保存在本地。", "Preserve domain retreat, camera transitions, terrain and node data. The original captures and scene backup are retained locally.")
+    ],
+    checks: [
+      { title: text("机位核对", "Camera pose verification"), detail: text("正式场景保存成功；三个镜头与手动记录的四元数角度误差为0°（Unity计算精度），完成16:9实际相机渲染。", "Production scene saved; all three reconstructed rotations match the recorded quaternions to Unity's reported zero-degree error. Actual 16:9 camera renders captured.") }
+    ],
+    limitations: [
+      text("16:9取景保留垂直FOV，因编辑器视窗宽高比不同，左右边缘可能略有变化。红域第一个现有节点位于画面下方，暂不擅自改变机位或节点。未执行本轮完整运行回归。", "Preserve vertical FOV at 16:9; horizontal edges may differ from the editor viewport. Red's first existing node projects below the frame; neither its position nor the camera is changed without approval. Full runtime regression is pending.")
+    ],
+    nextStep: text("以创作者选定的构图为准验收实际游戏画面，再按需调整节点。", "Review the in-game composition against the creator's selected views, then adjust nodes if needed."),
+    comparison: [],
+    gallery: [
+      image("worldmap-manual01-blue.png", "蓝域手动机位", "Blue manual view", "正式配置的16:9 Unity相机渲染。", "16:9 Unity render of the saved camera.",1280,720),
+      image("worldmap-manual01-yellow.png", "黄域手动机位", "Yellow manual view", "正式配置的16:9 Unity相机渲染。", "16:9 Unity render of the saved camera.",1280,720),
+      image("worldmap-manual01-red.png", "红域手动机位", "Red manual view", "正式配置的16:9 Unity相机渲染。", "16:9 Unity render of the saved camera.",1280,720)
+    ]
+  },
+  {
     id: "v066",
     date: "2026-12-01T01:05:00+08:00",
     title: text("纸片设置页：主题色与功能块面重构", "Paper settings: themed functional composition"),
