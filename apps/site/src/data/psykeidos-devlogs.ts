@@ -31,6 +31,35 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v050",
+    date: "2026-11-30T18:06:00+08:00",
+    title: text("玻璃 UI 连续圆角统一", "Continuous corners for glass UI"),
+    summary: text("统一现有玻璃 Shader、圆角蒙版及按钮轮廓的连续曲线，保持既有交互与光学参数。", "Unify the continuous corner profile across the existing glass shader, masks and outlines while preserving interaction and optical parameters."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("采用三次超椭圆连续角近似，统一轮廓与折射法线；保留原有双向反光和模糊。", "Use a cubic superellipse corner approximation for matching outlines and refraction normals, retaining opposing reflections and diffusion."),
+      text("主面板 24、子面板 16、标准控件 12、小工具控件 10、标签预留 8，统一为参考画布单位。现有纸片体系及点击、焦点、悬停和返回逻辑不改。", "Reference-canvas radii: 24 for panels, 16 for nested panels, 12 for controls, 10 for small tools, and 8 reserved for tags. Preserve the paper UI and existing click, focus, hover and back behaviour.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("7/7 PlayMode 通过，Shader 无编译错误；覆盖创作浏览、选中反馈、编辑器、创建弹窗、多人、键盘及结算。", "7/7 PlayMode tests passed without shader compilation errors, covering browser, selection feedback, editor, create dialog, multiplayer, keyboard and results.") }
+    ],
+    limitations: [
+      text("连续角为数学近似而非 Apple 官方私有实现。未执行全量回归及所有分辨率验收；001 仍有既有缺失脚本警告。", "The continuous corner is an approximation, not Apple's proprietary implementation. Full regression and all resolutions remain unverified; the existing level 001 missing-script warning remains.")
+    ],
+    nextStep: text("以实机截图确认弧度及内容卡片的视觉比例。", "Review curvature and content card proportions against runtime captures."),
+    comparison: [
+      image("v049-editor.webp", "普通圆角", "Previous rounded corners", "修改前。", "Before."),
+      image("v050-editor.webp", "连续圆角", "Continuous corners", "修改后。", "After.")
+    ],
+    gallery: [
+      image("v050-closeup.webp", "局部对照", "Corner close-ups", "左旧右新，实机裁切放大。", "Before left, after right; cropped runtime captures.", 960, 900),
+      image("v050-creator.webp", "创作模式", "Creator browser", "统一主面板、卡片与按钮。", "Unified panels, cards and buttons."),
+      image("v050-filter.webp", "筛选弹窗", "Filter popup", "连续圆角与较弱边缘反光。", "Continuous corners and subdued edge reflections."),
+      image("v050-online.webp", "在线多人", "Online multiplayer", "同源玻璃轮廓。", "Shared glass profile.")
+    ]
+  },
+  {
     id: "v049",
     date: "2026-11-30T18:00:00+08:00",
     title: text("交互规范恢复与嵌套边框精简", "Restore interaction feedback and simplify nested frames"),
