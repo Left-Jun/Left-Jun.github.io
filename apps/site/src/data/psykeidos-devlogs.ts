@@ -31,6 +31,35 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v045",
+    date: "2026-11-30T15:50:00+08:00",
+    title: text("关卡编辑器：玻璃视觉基准与工具分组", "Level editor: glass baseline and tool grouping"),
+    summary: text("保留实时折射、边缘形变及内部模糊，在两种获认可的深色混合方案之间确定 68% 的材质混合权重，并细化工具分区。", "Retain live refraction, edge deformation and internal diffusion, settle on a 68% authored tint blend between two approved options, and refine tool grouping."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("撤回固定采样纹理与输入框实底，恢复原有玻璃光学。仅使用已有材质颜色混合参数，Shader 源码及共享交互组件保持不变。大面板圆角统一为 18，小控件为 9 参考像素。", "Remove fixed sampling textures and flat field fills, restoring the original glass optics. Use existing tint parameters only; shader and shared interaction source remain unchanged. Main panel radii are 18 and small controls 9 reference pixels."),
+      text("对照 60% 与 76% 两个方案后，将深色混合权重设为 68%，并非整体面板透明度。", "After comparing 60% and 76% variants, set the authored dark tint blend to 68%; this is not overall panel alpha."),
+      text("重新分配顶部按钮宽度，以纯布局间距区分历史操作、保存与测试发布、教程和返回；左侧基础工具分组标题增加 6 参考像素的空间，组内保持紧凑。保留右侧属性栏宽度及底部素材布局。", "Rebalance toolbar widths and separate history, save/test/publish, tutorial and return through layout gaps. Add six reference pixels to basic tool section headings while retaining compact rows, the wider inspector and existing asset dock.")
+    ],
+    checks: [
+      { title: text("实机检查", "Runtime review"), detail: text("实际移动平台属性与固定构图编辑画面，均使用 68% 混合权重。", "Actual platform inspector and fixed-framing authoring captures use the 68% blend.") },
+      { title: text("专项回归", "Targeted regression"), detail: text("5/5 PlayMode 通过，覆盖玻璃、共享坐标、保存返回、镜头模式及画布交互。", "5/5 PlayMode tests passed, covering glass, shared coordinates, save/return, camera modes and canvas interaction.") }
+    ],
+    limitations: [
+      text("高亮背景下属性对比度、更多属性页及多语言、多分辨率验收仍待完成。游戏工程未提交。", "Inspector contrast over bright scenery, additional property pages and multilingual/multi-resolution review remain pending. Game changes are not yet committed.")
+    ],
+    nextStep: text("固定玻璃光学基准，继续精修属性信息密度及素材栏空间利用率。", "Keep the glass optics fixed and refine inspector density and asset dock space."),
+    comparison: [
+      image("v045-glass-restored.webp", "60% 混合试验", "60% blend trial", "已认可的较通透方案。", "Approved more transmissive variant.", 1107, 623),
+      image("v045-glass-76.webp", "76% 混合试验", "76% blend trial", "已认可的较深色方案。", "Approved darker variant.", 1107, 623)
+    ],
+    gallery: [
+      image("v045-glass-68.webp", "68% 基准与工具分组", "68% baseline and tool groups", "当前工程实际运行画面。", "Actual current runtime capture.", 1107, 623),
+      image("v045-camera.webp", "固定构图编辑", "Fixed-framing authoring", "当前玻璃基准下的镜头属性。", "Camera properties with the current glass baseline.", 1107, 623)
+    ]
+  },
+  {
     id: "v044",
     date: "2026-11-30T15:35:00+08:00",
     title: text("关卡编辑器：恢复清晰分区与工作台比例", "Level editor: restoring clear divisions and workbench proportions"),
