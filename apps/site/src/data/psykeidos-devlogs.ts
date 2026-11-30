@@ -31,6 +31,41 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-look02",
+    date: "2026-11-30T22:24:39+08:00",
+    title: text("世界地图：独立情绪领域与结构着色", "World map: independent emotional domains and structural pigments"),
+    summary: text("沿用 v066 原地形，恢复蓝域瀑布，取消全局海面，改为独立领域与实体云海，并加入极缓慢的领域微动。", "Retain v066 terrain, restore Blue cascades, replace the global ocean with independent domains and opaque cloud banks, and introduce subtle domain drift."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("蓝域保留限定范围的海面及上层湖水，两处原始瀑布使用独立白色下落水材质；全局海面停用。19 组实体云体填充域间及底部，不使用半透明灰雾。", "Confine sea and lake water to Blue and restore both original cascades with dedicated white descending-water materials. Disable the global ocean and fill the spaces between and below domains with 19 opaque cloud banks, without translucent haze."),
+      text("对照母图重做天空及98个结构渲染器的着色，区分金黄台面与蓝灰岩壁、蓝域水岸与断崖、红色峰脊与深色建筑，并在山脚加入冷色过渡。", "Refer to the concept for a new sky and structural pigmentation on 98 renderers: gold plateau versus slate cliffs, Blue shore versus cliffs, and Red peaks versus dark architecture, with cooler lower rock."),
+      text("三个领域及云层独立缓慢漂移，节点坐标、路线及对应碰撞面同步移动，尊重减少动态效果设置。", "Domains and cloud banks drift slowly and independently; nodes, routes and collision surfaces stay aligned, respecting reduced-motion settings.")
+    ],
+    checks: [
+      { title: text("专项运行回归", "Focused runtime regression"), detail: text("四项 PlayMode 测试全部通过：领域微动与减少动态效果、18个节点与分域导航、营地可达性及旧节点兼容。", "Four selected PlayMode tests passed: independent drift and reduced motion, all 18 nodes and regional navigation, camp accessibility, and legacy node compatibility.") },
+      { title: text("实际效果", "Actual captures"), detail: text("同一固定镜头的有云、无云及另一水流时刻截图；另有整体和各区域实际运行截图。", "Fixed-camera captures with and without clouds and at another water animation time, plus production runtime overview and regional captures.") }
+    ],
+    limitations: [
+      text("云体仍偏大、光滑，絮边及红域右侧云海连续性待修；天空仍偏简洁，山体切片与厚涂细节距离母图较远。营地保持原样。", "Clouds remain oversized and smooth, with fringes and continuity on the Red side needing work; sky remains simple, and faceted terrain still lacks the concept's painterly detail. Camp is unchanged."),
+      text("动态水为材质动画，不是流体物理模拟；未进行全量回归或发布构建。", "Moving water is shader animation, not fluid simulation. Full regression and a release build have not been completed.")
+    ],
+    nextStep: text("继续以母图核对云层大小、纵深与天空，精修结构色彩和水流，不重做 v066 地形。", "Refine cloud scale and depth, sky, structural pigments and water flow against the concept without rebuilding v066 terrain."),
+    comparison: [
+      image("worldmap-v066-look01-main.png", "Look01 全局海面", "Look01 global ocean", "上轮固定镜头。", "Previous fixed-camera capture.", 1280, 720),
+      image("worldmap-v066-look02-main.png", "Look02 独立领域", "Look02 independent domains", "本轮真实 Unity 渲染。", "Actual Unity render.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-look02-no-cloud.png", "无云结构对照", "Cloud-free structural comparison", "海面仅位于蓝域。", "Sea confined to Blue.", 1280, 720),
+      image("worldmap-v066-look02-water-later.png", "动态水另一时刻", "Water at another time", "实际材质动画采样。", "Actual shader-animation sample.", 1280, 720),
+      image("worldmap-v066-look02-overview.png", "游戏内眺望", "Runtime outlook", "正式场景截图。", "Production scene capture.", 1107, 623),
+      image("worldmap-v066-look02-blue.png", "蓝域与瀑布", "Blue and cascades", "实际选关界面。", "Actual level selection.", 1107, 623),
+      image("worldmap-v066-look02-yellow.png", "黄域结构着色", "Yellow structural pigments", "金黄台面和蓝灰断崖。", "Gold plateau and slate cliffs.", 1107, 623),
+      image("worldmap-v066-look02-red.png", "红域与云海", "Red and cloud sea", "实际选关界面。", "Actual level selection.", 1107, 623),
+      image("worldmap-v066-look02-public.png", "公共岛", "Public island", "实际入口界面。", "Actual entry interface.", 1107, 623)
+    ]
+  },
+  {
     id: "v064",
     date: "2026-11-30T22:00:00+08:00",
     title: text("纸片 UI 统一屏幕光照", "Shared screen-space paper lighting"),
@@ -78,6 +113,9 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     comparison: [
       image("v063-paper-before.webp", "原纸面", "Original paper", "相同场景，默认材质。", "Same scene, default material."),
       image("v063-paper-after.webp", "三阶明暗试验", "Three-tone study", "相同场景，新纸面着色。", "Same scene, new surface shading.")
+    ],
+    gallery: [
+      image("v063-paper-after.webp", "三阶明暗试验", "Three-tone study", "新纸面着色运行截图。", "Runtime capture of the new paper shading.")
     ]
   },
   {
