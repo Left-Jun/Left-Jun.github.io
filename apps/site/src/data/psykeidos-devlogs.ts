@@ -31,6 +31,35 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-focus07",
+    date: "2026-12-01T00:51:00+08:00",
+    title: text("世界地图：三域主视觉重新取景", "World map: regional landmark reframing"),
+    summary: text("完成16个Unity试拍机位对照，调整蓝域前进与左转、黄域浮空结构及红域主峰的完整取景。", "Compare 16 actual Unity camera previews and reframe Blue's waterways, Yellow's airborne structures and Red's main summit."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("蓝域机位由(-260,260,430)移至(-70,300,830)，进一步向左看；黄域机位升至(0,1450,950)，完整纳入三处现有浮空岩体；红域改为(810,1020,370)，同时展现山顶城堡、主峰及前方断桥。", "Move Blue's camera forward and turn further left; raise Yellow's camera to include all three existing floating rock structures; frame Red's summit castle, mountain and frontal bridge together."),
+      text("三域最终俯角约38.2°、41.9°、29.7°，FOV为60°、54°、55°。仅保存正式场景机位参数，节点、地形和领域退场逻辑不变。", "Final camera pitches are approximately 38.2°, 41.9° and 29.7°, with FOVs of 60°, 54° and 55°. Only production scene camera parameters change; terrain, nodes and domain retreat logic remain unchanged.")
+    ],
+    checks: [
+      { title: text("实际试拍", "Actual editor previews"), detail: text("16张Unity相机渲染已核对；最终三域各四个节点的静态投影位于画面内部。正式场景保存成功。", "Reviewed 16 Unity camera renders; all four nodes per region project inside the selected static view. Production scene saved.") },
+      { title: text("运行回归待确认", "Runtime regression pending"), detail: text("已启动三项专项PlayMode测试，但其他脚本导入触发Unity重载，连接中断，未取得最终测试结果。", "Started three targeted PlayMode tests, but concurrent script imports triggered an editor reload and disconnected the test bridge; final results are not confirmed.") }
+    ],
+    limitations: [
+      text("现有黄域浮空部分仍主要是岩体占位模型，城体简陋；蓝域海面边界和远景山脉接缝仍可见。截图为实际编辑器相机渲染，不含运行UI。", "Yellow's floating structures remain rough rock placeholders; Blue's sea boundary and distant mountain seams remain visible. These are actual editor camera renders without runtime UI.")
+    ],
+    nextStep: text("验收新版机位和游戏内UI，再随后续模型更新调整构图。", "Review the new poses with runtime UI and adapt them as models evolve."),
+    comparison: [
+      image("worldmap-v066-focus06-red.png", "上一轮红域聚焦", "Previous Red focus", "Focus06运行截图。", "Focus06 runtime capture.",1096,616),
+      image("worldmap-v066-focus07-red-preview.png", "新版完整主峰", "New summit framing", "实际Unity编辑器相机渲染。", "Actual Unity editor camera render.",960,540)
+    ],
+    gallery: [
+      image("worldmap-v066-focus07-blue-preview.png", "蓝域水系聚焦", "Blue waterway focus", "向前推进并向左转。", "Forward approach and leftward view.",960,540),
+      image("worldmap-v066-focus07-yellow-preview.png", "黄域浮空结构", "Yellow floating structures", "抬高机位后的实际试拍。", "Actual raised-camera preview.",960,540),
+      image("worldmap-v066-focus07-red-preview.png", "红域主峰及山城", "Red summit and castle", "实际Unity试拍。", "Actual Unity preview.",960,540)
+    ]
+  },
+  {
     id: "worldmap-v066-focus06",
     date: "2026-12-01T00:36:17+08:00",
     title: text("世界地图：独立聚焦机位与领域退场", "World map: independent regional cameras and domain retreat"),
