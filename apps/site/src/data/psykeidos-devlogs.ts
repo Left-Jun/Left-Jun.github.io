@@ -31,6 +31,74 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v072",
+    date: "2026-11-30T21:18:38+08:00",
+    title: text("世界地图：连续岩床与分级水系重建", "World map: continuous bedrock and stepped drainage"),
+    summary: text("放弃旧岩块拼接路线，从 v068 独立重建 v070、v071、v072，保留母图构图与建筑位置，重新组织蓝域地貌和水系。", "Branch from v068 for three independent terrain rebuilds, v070–v072, replacing the assembled mainland while preserving the reference composition and landmarks."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v070 将旧主体地形与水面归档，建立单一闭合大陆岩床，按地形和水位交线生成河流、湖泊与东侧溪流。首轮仍过平。", "v070 archives the old mainland and water meshes, builds continuous closed bedrock and derives river, lake and eastern creek surfaces from terrain intersections. The first study remains too flat."),
+      text("v071 引入两级台地，上层湖泊 −250 m、下层水域 −282 m、海面 −320 m，形成分级落水；保留灯塔、石桥及固定主镜头。", "v071 introduces two rock terraces with an upper lake at −250 m, lower pool at −282 m and sea at −320 m, retaining the lighthouse, bridge and fixed overview."),
+      text("v072 增加后方连续山脊，调整岩面方向与桥头承托，按接收水面重建三个瀑布的落点。", "v072 adds connected hinterland ridges, revises cliff orientation and bridge supports, and rebuilds the three cascade endpoints against receiving water surfaces.")
+    ],
+    checks: [
+      { title: text("保存模型复查", "Saved-model verification"), detail: text("v072 主体岩床顶面 11735 顶点、23276 三角面，闭合岩床非流形边为零。三类水面合计 2209 个三角面中心采样均未发现缺床或岩体高于水面。", "v072 has 11,735 top vertices and 23,276 top triangles, with zero non-manifold bedrock edges. All 2,209 water-triangle centre samples have a bed and no rock above the surface.") },
+      { title: text("瀑布与建筑", "Cascade and landmark contacts"), detail: text("三个瀑布顶部采样与上游水面重合，底部采样距离接收水面约 0.035 m；灯塔与两个桥头的承托点检查完成。54 台原摄像机保留。", "Cascade top samples coincide with upstream surfaces; foot samples are about 0.035 m from receiving water. Lighthouse and both bridge support points are checked. All 54 original cameras are retained.") }
+    ],
+    limitations: [
+      text("v070、v071 为过程实验，v072 仍是候选而非验收版本。地势仍偏平，山脊具有人工台阶感，宏大切片岩体与侵蚀形态尚不符合母图。", "v070 and v071 are intermediate studies; v072 remains an unapproved candidate. Terrain is still too flat, ridges look stepped, and monumental sliced rock and erosion do not yet match the reference."),
+      text("已准备 FlowUV，但未加入正式动态水、蓝金厚涂材质或实体白云；未替换 Unity 地图。", "FlowUV is prepared, but production moving water, painterly blue-gold materials and opaque white clouds are not implemented. The Unity map is unchanged.")
+    ],
+    nextStep: text("继续重塑连续岩床的大切面、海岸断层和山脊起伏，以无云灰模和母图对照判断自然度，再进入动态水与材质阶段。", "Continue shaping the bedrock's large fault faces, coast and ridges. Compare cloud-free geometry with the concept before moving to animated water and materials."),
+    comparison: [
+      image("worldmap-v068-main.png", "v068 回退基准", "v068 rollback baseline", "原机位，旧地貌整体降高。", "Original camera; lowered legacy terrain.", 1248, 702),
+      image("worldmap-v072-main.png", "v072 重建候选", "v072 rebuilt candidate", "同一固定机位，未通过美术验收。", "Same fixed camera, not art-approved.", 1248, 702)
+    ],
+    gallery: [
+      image("worldmap-v070-main.png", "v070 主视", "v070 overview", "连续岩床首轮。", "First continuous bedrock study.", 1248, 702),
+      image("worldmap-v070-close.png", "v070 局部", "v070 close view", "单层湖盆仍偏人工。", "Single basin still looks artificial.", 1248, 702),
+      image("worldmap-v070-top.png", "v070 俯视", "v070 top view", "首轮地貌与水路。", "First terrain and drainage layout.", 1248, 702),
+      image("worldmap-v071-main.png", "v071 主视", "v071 overview", "高低台地实验。", "Stepped terrace study.", 1248, 702),
+      image("worldmap-v071-close.png", "v071 局部", "v071 close view", "两级湖泊与落水。", "Two pools and cascades.", 1248, 702),
+      image("worldmap-v071-top.png", "v071 俯视", "v071 top view", "三级水面与地貌关系。", "Three water elevations and terrain.", 1248, 702),
+      image("worldmap-v072-close.png", "v072 蓝域局部", "v072 blue close view", "山脊、桥头及瀑布修整。", "Revised ridges, bridgeheads and cascades.", 1248, 702),
+      image("worldmap-v072-top.png", "v072 蓝域俯视", "v072 blue top view", "后方山脊与水路检查。", "Hinterland and drainage inspection.", 1248, 702),
+      image("worldmap-v072-color.png", "v072 分区色预览", "v072 regional colour preview", "基础分区色，非正式美术。", "Basic regional colours, not production art.", 1248, 702)
+    ]
+  },
+  {
+    id: "worldmap-v069",
+    date: "2026-11-30T21:04:00+08:00",
+    title: text("世界地图：撤回地貌修改与降高对照", "World map: terrain rollback and elevation comparison"),
+    summary: text("v067 地貌被否决，回到 v057 建立 v068；v069 继续尝试岸线和岩崖调整，但仍未达到自然度要求。", "Reject the v067 terrain, return to v057 for v068, then test further shoreline and cliff edits in v069 without achieving the desired natural form."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v068 将蓝域 17 个可见主体网格整体降低 25 m，保留原始拓扑、灯塔、石桥与固定镜头，海面保持 −320 m，湖面降至 −250 m，调整瀑布高度。", "v068 lowers 17 visible Blue meshes by 25 m without changing their topology, retaining the landmarks and fixed overview. Sea remains at −320 m, lake becomes −250 m and falls are shortened."),
+      text("v069 对原有地形和水岸施加共同平面变形，并调整朝海岩崖，未新增拼接岩块。", "v069 deforms existing rock and water boundaries together and reshapes the seaward escarpment without introducing assembled rock blocks.")
+    ],
+    checks: [
+      { title: text("拓扑与水岸", "Topology and shoreline"), detail: text("v068 保留移动网格拓扑。v069 对应水面采样 2528 个，2523 个仍命中水面，其中未发现新增岩体穿出，另有 5 个采样点丢失。", "v068 retains moved mesh topology. Of 2,528 corresponding wet samples in v069, 2,523 still hit water without new rock protrusions; five samples were lost.") }
+    ],
+    limitations: [
+      text("v068 仅为回退与降高基准；v069 仍有蓄水池、围墙与独立岩块感，并出现局部水岸接缝，自审未通过。两版均不作美术定稿。", "v068 is only a rollback and elevation baseline. v069 retains artificial basin walls and isolated rock shapes, with local shoreline seams; neither is art-approved."),
+      text("动态水实验不继承至本轮，Unity 地图不变。", "The moving-water experiment is not carried into this round; the Unity map remains unchanged.")
+    ],
+    nextStep: text("不再修补旧网格，改为在 v068 标高与构图约束下重建蓝域主体岩床。", "Stop patching legacy meshes and rebuild the Blue mainland under v068's elevation and composition constraints."),
+    comparison: [
+      image("worldmap-v067-main.png", "v067 否决版本", "Rejected v067", "地貌与水岸关系被破坏。", "Disrupted terrain and shoreline relationships.", 1248, 702),
+      image("worldmap-v068-main.png", "v068 降高基准", "v068 elevation baseline", "恢复 v057 地貌。", "Restore the v057 terrain.", 1248, 702)
+    ],
+    gallery: [
+      image("worldmap-v068-close.png", "v068 局部", "v068 close view", "恢复旧岩体与水系。", "Restored legacy rocks and water.", 1248, 702),
+      image("worldmap-v068-top.png", "v068 俯视", "v068 top view", "降高后的原有平面关系。", "Original plan after lowering.", 1248, 702),
+      image("worldmap-v069-main.png", "v069 主视", "v069 overview", "岸线试验，自审未通过。", "Shoreline study, not art-approved.", 1248, 702),
+      image("worldmap-v069-close.png", "v069 局部", "v069 close view", "仍有人工围墙感。", "Artificial enclosure remains.", 1248, 702),
+      image("worldmap-v069-top.png", "v069 俯视", "v069 top view", "岩岸与水面共同变形。", "Shared rock and water deformation.", 1248, 702)
+    ]
+  },
+  {
     id: "v062",
     date: "2026-11-30T21:05:00+08:00",
     title: text("浏览页底部比例平衡", "Balance browser footer proportions"),
