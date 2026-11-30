@@ -31,6 +31,33 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v056",
+    date: "2026-11-30T19:40:00+08:00",
+    title: text("编辑器双层玻璃恢复与键帽精修", "Restore editor glass layers and refine keycaps"),
+    summary: text("恢复编辑器原有主体与薄控件光学，键盘保留玻璃底板并使用中性半透明键帽。", "Restore the editor's original main and thin-control optics; keep a glass keyboard plate with neutral translucent keys."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("撤回 v055 编辑器内部普通填充，恢复 v054 的共享薄玻璃材质、实时柔焦与选中颜色。不恢复多余中框，不改圆角对齐、布局、Shader 或交互。", "Undo v055's flat editor control fills and restore v054's shared thin glass, live diffusion and selection tint. No redundant frames, layout, corner alignment, shader or interaction changes."),
+      text("虚拟键盘普通键帽采用中性灰色半透明填充，保留原有焦点、按压、确认键及底板玻璃。其他界面维持 v055。", "Use neutral translucent keycap fills while retaining keyboard focus, press feedback, confirm action and glass plate. Other interfaces remain as in v055.")
+    ],
+    checks: [
+      { title: text("定向回归", "Targeted regression"), detail: text("4/4 PlayMode 通过；实际键盘仅有一个独立光学表面，普通键帽使用 UI/Default。", "4/4 PlayMode tests passed; runtime keyboard has one optical surface and ordinary keys use UI/Default.") }
+    ],
+    limitations: [
+      text("键盘叠层仍有底层文字透影；未执行全量回归。", "Underlying text remains visible through stacked dialogs; full regression not run.")
+    ],
+    nextStep: text("保留编辑器两层玻璃规则，按实机确认键帽表现。", "Preserve the editor's two-layer rule and review the runtime keycaps."),
+    comparison: [
+      image("v055-editor.webp", "上一版编辑器", "Previous editor", "内部光学被移除。", "Thin optics removed."),
+      image("v056-editor.webp", "双层玻璃恢复", "Restored glass layers", "恢复薄控件光学。", "Thin control optics restored.")
+    ],
+    gallery: [
+      image("v056-camera.webp", "演出工具", "Camera tools", "恢复属性控件薄玻璃。", "Restored thin glass on property controls."),
+      image("v056-keyboard.webp", "虚拟键盘", "Virtual keyboard", "独立玻璃底板与中性键帽。", "One glass plate and neutral keycaps.", 1107, 623)
+    ]
+  },
+  {
     id: "v055",
     date: "2026-11-30T19:25:00+08:00",
     title: text("玻璃层级精简与内容表面分离", "Simplify glass layers and content surfaces"),
