@@ -31,6 +31,29 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v063",
+    date: "2026-11-30T21:45:00+08:00",
+    title: text("纸面明暗 Shader 初次试验", "First paper-surface shading study"),
+    summary: text("保留现有纸片几何与交互，试验同一纸面内的三阶明暗。", "Study three tonal planes on the existing paper geometry without changing interaction."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("新增可选用的 PaperSurface Shader，使用独立局部 UV、三阶明度与可调分区方向，保持原有透明度、Sprite 坐标和裁切。", "Add an opt-in PaperSurface shader with independent local UVs, three tones and adjustable plane direction, preserving alpha, sprite coordinates and clipping."),
+      text("仅设置主纸面及六张分类标签应用；暂停卡片展开时逐渐引入着色，收回恢复原材质，玻璃 UI 不变。", "Apply only to the Settings sheet and six tabs; fade shading in with the existing pause-card morph and restore the original material on collapse. Glass UI unchanged.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("4/4 PlayMode 通过，包含暂停展开收回、材质恢复、分类导航及主菜单设置。", "4/4 PlayMode tests passed, covering pause expansion/collapse, material restoration, category navigation and main-menu Settings.") }
+    ],
+    limitations: [
+      text("第一版斜向明暗有扫光感，内部功能分区仍为原有平涂；这是待美术确认的试验，不是全局纸片定稿。未执行全量或全分辨率验收，场景既有缺失脚本等警告仍存在。", "The first diagonal planes can read like a light sweep; interior groups retain their original flat fill. This is a study pending art review, not a global redesign. Full-suite and all-resolution validation remain outstanding; existing scene warnings remain.")
+    ],
+    nextStep: text("确认大明暗是否符合秩序与体块方向，再决定内部色块重构。", "Review tonal composition before redesigning interior color masses."),
+    comparison: [
+      image("v063-paper-before.webp", "原纸面", "Original paper", "相同场景，默认材质。", "Same scene, default material."),
+      image("v063-paper-after.webp", "三阶明暗试验", "Three-tone study", "相同场景，新纸面着色。", "Same scene, new surface shading.")
+    ]
+  },
+  {
     id: "worldmap-v066-look01",
     date: "2026-11-30T22:05:47+08:00",
     title: text("世界地图：v066 光影、实体云与动态水效果实验", "World map: v066 lighting, solid clouds and moving water"),
