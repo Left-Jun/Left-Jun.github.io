@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v066",
+    date: "2026-12-01T01:05:00+08:00",
+    title: text("纸片设置页：主题色与功能块面重构", "Paper settings: themed functional composition"),
+    summary: text("将美术表达从屏幕明暗试验转向实际功能构图，保留六页各自的主题色。", "Shift from screen-light experiments to authored functional composition, preserving the six existing page palettes."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("将 v065 的屏幕光照降至极弱辅助，按功能组织大面积深浅色块。音频为金黄，画面为蓝，语言为绿，键盘为蓝灰，控制器为橙，关于为红。", "Reduce v065 lighting to a subtle accent and compose large tonal regions by function: gold audio, blue display, green language, slate keyboard, orange controller and red contact."),
+      text("画面页深蓝主题区与浅色预览标题形成对比，辅助画面区域留白；音频滑轨与填充加厚并增强区分；键位表移除装饰性行列分割线；控制器图和原标注保留。", "Contrast the deep-blue theme area with pale preview labels, leave accessibility open, strengthen audio tracks, remove decorative binding-table dividers, and preserve controller diagrams and callouts."),
+      text("保留已有选中、悬停、焦点下划线、导航、展开收回以及玻璃 UI；不修改未展开的暂停菜单。", "Preserve selection, hover, focus underlines, navigation, morphs and glass UI; leave the collapsed pause menu unchanged.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("7/7 PlayMode 通过：四语言标题布局、暂停进入收回、分类快捷键、音频滑块与焦点、主页设置动画。", "7/7 PlayMode tests passed: four-locale headings, pause entry/collapse, category shortcuts, audio slider and focus behavior, title-menu Settings motion.") },
+      { title: text("实机截图", "Runtime captures"), detail: text("001 场景截取六个设置页及控制器绑定页，1096×616。", "Capture all six Settings pages and controller bindings in scene 001 at 1096×616.") }
+    ],
+    limitations: [
+      text("仍属块面构图试版，现有控件几何、字体细节及大片纸面留白需要后续视觉验收；未执行全量与多分辨率回归，游戏源码未冻结。", "Composition study pending art review; control geometry, typography details and paper whitespace still need review. Full-suite and multi-resolution testing not performed; game source not frozen.")
+    ],
+    nextStep: text("依据六页实机效果校准块面比例、主次及控件与纸面的一致性。", "Refine visual proportions, hierarchy and control-to-paper consistency using the six runtime views."),
+    comparison: [
+      image("v065-paper-after.webp", "上一版局部打光", "Previous lighting study", "明暗与功能区相互独立。", "Lighting and functional areas were independent.", 1107, 623),
+      image("v066-paper-display.webp", "功能块面重构", "Functional composition", "按实际功能组织蓝色深浅区域。", "Organize blue tonal areas by actual function.", 1096, 616)
+    ],
+    gallery: [
+      image("v066-paper-audio.webp", "音频", "Audio", "金黄色功能区与高对比滑轨。", "Gold functional areas and contrasting sliders.", 1096, 616),
+      image("v066-paper-display.webp", "画面与主题", "Display & theme", "浅蓝设置区、留白辅助区与深蓝主题区。", "Pale blue settings, open accessibility and deep blue theme area.", 1096, 616),
+      image("v066-paper-language.webp", "语言", "Language", "绿色选择区域。", "Green selection area.", 1096, 616),
+      image("v066-paper-keyboard.webp", "键盘与鼠标", "Keyboard & mouse", "蓝灰功能组，减少装饰细线。", "Slate functional groups with fewer decorative lines.", 1096, 616),
+      image("v066-paper-controller.webp", "控制器布局", "Controller layout", "橙色场域包含原控制器图及标注。", "Orange field containing the original diagram and callouts.", 1096, 616),
+      image("v066-paper-controller-bindings.webp", "控制器绑定", "Controller bindings", "暖橙分组与保留的键帽控件。", "Warm orange groups and retained binding controls.", 1096, 616),
+      image("v066-paper-about.webp", "关于与联系", "About & contact", "红色品牌块及浅色联系区。", "Red brand field and pale contact area.", 1096, 616)
+    ]
+  },
+  {
     id: "worldmap-v066-focus07",
     date: "2026-12-01T00:51:00+08:00",
     title: text("世界地图：三域主视觉重新取景", "World map: regional landmark reframing"),
