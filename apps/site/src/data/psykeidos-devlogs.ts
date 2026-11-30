@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-focus04",
+    date: "2026-12-01T00:02:20+08:00",
+    title: text("世界地图：分域俯视聚焦、四节点与环绕远山", "World map: focused regional views, four nodes and distant mountains"),
+    summary: text("按新的区域探索设计收紧三域镜头及节点布局，在现有地形基础上局部修形并补充远山。", "Tighten regional views and node layouts for the exploration direction, refine the western Blue terrain and add distant mountains."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("蓝、黄、红域分别采用49°、48°、46°俯角，取景围绕右前湖泊及灯塔、前中部台地、断桥与城堡前方。", "Use 49°, 48° and 46° camera pitches for Blue's front-right lake and lighthouse, Yellow's forward plateau and Red's bridge and castle approach."),
+      text("每域暂配置四个节点，场景布局支持可配置节点数和独立聚焦范围；保留旧关卡ID和存档逻辑。", "Configure four nodes per region with independent scene-authored framing and node counts; retain existing level IDs and save logic."),
+      text("在Unity中复制并局部调整蓝域西侧两个原网格，共727个焊接位置，使用相同位移更新承托碰撞面；新增两层后景环绕山脉。原Blender源文件不变。", "Refine 727 welded positions across copies of two western Blue meshes and update matching collider vertices; add two distant mountain arcs. The Blender source remains unchanged.")
+    ],
+    checks: [
+      { title: text("专项运行回归", "Focused runtime regression"), detail: text("两轮各4项PlayMode测试均通过，覆盖12个节点、分域导航及俯角、区域漂移、减少动态效果、营地可达性和旧节点兼容。", "Both rounds passed all four selected PlayMode tests covering 12 nodes, regional navigation and camera pitch, drift, reduced motion, camp access and legacy node compatibility.") }
+    ],
+    limitations: [
+      text("蓝域西侧仅局部修形，未完成母图要求的自然海蚀岩体；远山仍为阶段性轮廓，红域聚焦仍可见部分黄域。", "Western Blue refinement is local and does not yet achieve the reference's natural coastal rock; distant mountains are provisional, and part of Yellow remains visible in the Red view."),
+      text("未重构主线关卡、区域营地或存档流程；后续模型替换仍需重新投射节点并验收，未执行全量回归。", "Mainline levels, regional camps and save flow are unchanged; future mesh replacements still require node reprojection and validation. Full regression is pending.")
+    ],
+    nextStep: text("以四节点及分域聚焦布局为当前基准，后续独立更新模型与构图，推进实际区域关卡制作。", "Use the four-node and focused-view layout as a working baseline; update models and composition independently while developing actual regional levels."),
+    comparison: [
+      image("worldmap-v066-look03-overview.png", "此前总览", "Previous overview", "Look03实机截图。", "Look03 runtime capture.", 1107,623),
+      image("worldmap-v066-focus04-overview.png", "环绕远山总览", "Overview with distant mountains", "Focus04正式场景实机截图。", "Focus04 production scene capture.",1096,616)
+    ],
+    gallery: [
+      image("worldmap-v066-focus04-blue.png", "蓝域右前方聚焦", "Blue front-right focus", "实际游戏内俯视与四节点。", "Actual in-game elevated view and four nodes.",1096,616),
+      image("worldmap-v066-focus04-yellow.png", "黄域台地聚焦", "Yellow plateau focus", "实际游戏内俯视与四节点。", "Actual in-game elevated view and four nodes.",1096,616),
+      image("worldmap-v066-focus04-red.png", "红域断桥聚焦", "Red bridge focus", "实际游戏内俯视与四节点。", "Actual in-game elevated view and four nodes.",1096,616),
+      image("worldmap-v066-focus04-public.png", "公共岛", "Public island", "既有入口保留。", "Existing entrances retained.",1096,616)
+    ]
+  },
+  {
     id: "worldmap-v066-look03",
     date: "2026-11-30T22:40:00+08:00",
     title: text("世界地图：云海絮团、天空与岩体纵深精修", "World map: cloud forms, sky and rock depth refinement"),
