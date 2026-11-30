@@ -31,6 +31,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v051",
+    date: "2026-11-30T18:47:00+08:00",
+    title: text("创作模式圆角比例微调", "Creator browser corner proportions"),
+    summary: text("仅提高创作模式主面板、筛选弹窗和主要操作按钮的圆角。", "Increase only the creator browser's panel, filter and primary-button radii."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("列表与详情主面板 24→30，筛选弹窗 16→18，主要按钮 12→16；其余控件、编辑器及交互保持不变。", "Main browser panels 24→30, filter 16→18, primary action 12→16; other controls, editor and interaction remain unchanged.")
+    ],
+    checks: [
+      { title: text("定向回归", "Targeted regression"), detail: text("3/3 PlayMode 通过，包括圆角规格、悬停和选择反馈、创建关卡弹窗。", "3/3 PlayMode tests passed, covering corner sizes, hover/selection and create dialog.") }
+    ],
+    limitations: [
+      text("仅测试创作模式；圆润程度仍待视觉确认。", "Only creator mode tested; curvature remains subject to visual approval.")
+    ],
+    nextStep: text("确认主面板圆润程度。", "Confirm the main panel curvature."),
+    comparison: [
+      image("v050-creator.webp", "原圆角", "Previous corners", "主面板 24。", "Main radius 24."),
+      image("v051-creator.webp", "新版圆角", "Revised corners", "主面板 30。", "Main radius 30.")
+    ],
+    gallery: [
+      image("v051-filter.webp", "筛选弹窗", "Filter popup", "圆角 18。", "Radius 18.")
+    ]
+  },
+  {
     id: "v050",
     date: "2026-11-30T18:06:00+08:00",
     title: text("玻璃 UI 连续圆角统一", "Continuous corners for glass UI"),
