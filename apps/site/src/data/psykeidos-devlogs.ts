@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v044",
+    date: "2026-11-30T15:35:00+08:00",
+    title: text("关卡编辑器：恢复清晰分区与工作台比例", "Level editor: restoring clear divisions and workbench proportions"),
+    summary: text("试验一种介于原先不透明方框与通透玻璃之间的工作台：让控件的可读性独立于关卡背景，同时保留既有玻璃边缘与交互反馈。", "Test a workbench between the original opaque panels and clear glass, keeping controls legible independently of level scenery while retaining existing glass edges and interaction feedback."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("现有玻璃底面混合权重提高至 0.94，主要面板圆角由 18 降至 8。工具按钮以固定深青绿为采样底色；数值输入和下拉框采用稳定深色实底。", "Raise the existing authored glass blend weight to 0.94 and reduce main panel radii from 18 to 8. Tools sample a stable deep-teal tone; numeric inputs and dropdowns use stable dark fills."),
+      text("右侧属性栏由 300 增至 344 参考像素，左栏仍为 284；画布与上下工具栏同步调整右边界。底部素材左对齐，素材卡宽由 104 增至 116。部分属性行重新分配标签与输入空间。", "Increase the inspector from 300 to 344 reference pixels while retaining the 284-pixel tool sidebar. Adjust the canvas and its toolbars together. Align the asset dock left and widen cards from 104 to 116; rebalance several property labels and fields."),
+      text("不重建 UI 系统，不修改创作数据、操作规则或原有教程。", "No new UI system, authoring data changes, operation rules or tutorial redesign.")
+    ],
+    checks: [
+      { title: text("实机对照", "Runtime comparison"), detail: text("独立临时草稿中比较改前、改后移动平台属性，并检查固定构图与结构视图。", "Compare the old and revised platform inspector in an isolated draft, and inspect fixed framing and structure view.") },
+      { title: text("专项回归", "Targeted regression"), detail: text("最终 5/5 PlayMode 通过，覆盖共享画布、玻璃、保存退出、镜头五模式及教程/画布命中。", "Final targeted PlayMode: 5/5 passed, covering shared canvas, glass, save and exit, five camera modes, and guide/canvas hit testing.") }
+    ],
+    limitations: [
+      text("亮背景仍有少量透射，顶部操作组尚未重分组；尚未完成窄屏、多语言及全量回归。此版为视觉试验，不代表最终验收。", "Some bright scenery remains visible through panels, and top actions have not been regrouped. Narrow-screen, multilingual and full regression remain pending. This is a visual trial, not final acceptance.")
+    ],
+    nextStep: text("先确认新旧工作台分区与比例的取舍，再精修顶部操作组、属性信息密度与素材栏。", "Review the trade-off between the two workbench layouts before refining top action groups, property density and the asset dock."),
+    comparison: [
+      image("v044-before.webp", "修改前：通透玻璃", "Before: clear glass", "移动平台属性，背景颜色穿过工作台。", "Platform inspector with scenery transmitting through the workbench.", 1107, 623),
+      image("v044-after.webp", "修改后：稳定底面", "After: stable surfaces", "同类平台示例；右侧加宽、输入实底与素材栏左对齐。", "Equivalent platform example with wider inspector, stable inputs and left-aligned assets.", 1107, 623)
+    ],
+    gallery: [
+      image("v044-after.webp", "新版工作台", "Revised workbench", "实际 Unity 运行截图，待视觉验收。", "Actual Unity runtime capture, awaiting visual review.", 1107, 623),
+      image("v044-camera.webp", "镜头区域属性", "Camera region properties", "实际固定构图编辑画面。", "Actual fixed-framing authoring view.", 1107, 623),
+      image("v044-structure.webp", "结构视图", "Structure view", "保留共享坐标与深色工作台。", "Shared coordinates and dark workbench retained.", 1107, 623)
+    ]
+  },
+  {
     id: "v043",
     date: "2026-11-30T15:00:00+08:00",
     title: text("关卡编辑器：三类创作指南与实机操作示例", "Level editor: three guide sections and hands-on examples"),
