@@ -3631,5 +3631,137 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/v051-filter-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v052-creator.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-creator-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-creator-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-creator-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-creator-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-creator-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-creator-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v052-creator-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v052-editor.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-editor-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-editor-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-editor-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-editor-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-editor-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-editor-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v052-editor-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v052-online.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-online-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-online-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-online-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-online-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-online-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-online-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v052-online-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v052-filter.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-filter-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-filter-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-filter-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v052-filter-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-filter-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v052-filter-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v052-filter-960.webp"
   }
 }

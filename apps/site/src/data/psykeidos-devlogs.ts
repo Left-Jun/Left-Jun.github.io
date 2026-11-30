@@ -31,6 +31,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v052",
+    date: "2026-11-30T18:55:00+08:00",
+    title: text("全局玻璃圆角规范", "Shared glass corner scale"),
+    summary: text("取消创作模式圆角特判，按视觉职责共享圆角常量。", "Replace creator-specific corner overrides with a shared role-based scale."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("主面板 30、紧凑工作台 24、内嵌面板与卡片 18、主要按钮 16、标准控件 12、小工具 10、小标签预留 8。各界面复用现有 SoftUiSurface 和 AuthoredGlassSurface，按职责传入规格。", "Shared radii: main panel 30, compact workbench 24, nested panel/card 18, primary action 16, standard control 12, small tool 10, reserved tag 8. Reuse existing SoftUiSurface and AuthoredGlassSurface by role."),
+      text("保留创作模式已经认可的弧度；多人、创建弹窗、结算等同步使用通用规格。不改 Shader、颜色、透明度、反光或交互。", "Retain approved creator corner proportions and extend the common scale to multiplayer, creation dialogs and results. No shader, colour, transparency, reflection or interaction changes.")
+    ],
+    checks: [
+      { title: text("跨界面回归", "Cross-interface regression"), detail: text("7/7 专项 PlayMode 通过。", "7/7 targeted PlayMode tests passed.") }
+    ],
+    limitations: [
+      text("未进行全量回归或全分辨率验收，001 既有缺失脚本警告仍未处理。", "Full regression and all resolutions remain unverified; the existing level 001 missing-script warning remains.")
+    ],
+    nextStep: text("新增玻璃界面沿用通用规格，避免页面专属半径。", "Reuse the shared scale for future glass interfaces."),
+    gallery: [
+      image("v052-creator.webp", "创作模式", "Creator browser", "保留已认可圆角。", "Approved corner proportions retained."),
+      image("v052-editor.webp", "关卡编辑器", "Level editor", "紧凑工作台规格。", "Compact workbench scale."),
+      image("v052-online.webp", "在线多人", "Online multiplayer", "通用主面板规格。", "Shared main-panel scale."),
+      image("v052-filter.webp", "多人筛选", "Multiplayer filters", "通用内嵌面板规格。", "Shared nested-panel scale.")
+    ]
+  },
+  {
     id: "v051",
     date: "2026-11-30T18:47:00+08:00",
     title: text("创作模式圆角比例微调", "Creator browser corner proportions"),
