@@ -31,6 +31,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v046",
+    date: "2026-11-30T16:30:00+08:00",
+    title: text("全局玻璃 UI：功能弹窗与旧控件统一", "Global glass UI: functional dialogs and legacy controls"),
+    summary: text("在关卡编辑器玻璃光学基准之上，统一创作与多人界面的玻璃表面，并将旧排行榜、启动确认、云存档弹窗和虚拟键盘接入现有玻璃与控件系统。", "Extend the established editor glass optics to creator and multiplayer surfaces, legacy rankings, launch and cloud dialogs, and the virtual keyboard."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("大型玻璃面板共享原有折射、内部模糊与圆角规范；功能弹窗打开时采集下层画面，避免把自身采入背景。修正 DX11 截图纹理方向以及虚拟键盘缺失 CanvasGroup 的问题。", "Large panels share the existing refraction, diffusion and corner rules. Functional dialogs capture the underlying frame on opening, excluding themselves; fix DX11 texture orientation and the keyboard's missing CanvasGroup."),
+      text("旧启动确认、排行榜及云存档弹窗复用现有圆角、按钮与选择状态；保留事件、导航和业务逻辑。标题页高饱和背景下采用 80% 深色混合及已有色彩吸收参数；键盘恢复 68% 混合。", "Legacy launch, ranking and cloud dialogs reuse existing rounded surfaces, buttons and selection states without replacing events or navigation. Use an 80% dark blend and existing hue absorption against saturated title art; restore a 68% keyboard blend."),
+      text("保持原 Shader 源码及纸片菜单、暂停、设置的视觉体系不变。", "Keep the shader source and the existing paper menu, pause and settings visual system unchanged.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("最终 8/8 PlayMode 通过，包含弹窗开启与返回、排行榜选中状态、键盘实际背景采样、创作与多人玻璃、关卡结算和编辑器。", "Final 8/8 PlayMode passed, including dialog opening/return, ranking selection, actual keyboard backdrop, creator/multiplayer glass, victory and editor.") },
+      { title: text("实机验收", "Runtime review"), detail: text("检查创作、多人、结算、旧弹窗和键盘实际运行截图。云存档展示使用 QA 时间文字，未选择或覆盖存档。", "Inspect runtime screenshots of creator, multiplayer, victory, legacy dialogs and keyboard. Cloud dialog timestamps are QA text; no save was selected or overwritten.") }
+    ],
+    limitations: [
+      text("功能弹窗使用打开时采集的背景，并非持续实时更新；叠层键盘和高亮背景仍有少量文字透影。旧标题页只用于验收，不代表新标题美术定稿；未完成所有语言、分辨率和图形 API 的测试。", "Functional dialogs sample on opening rather than continuously. Stacked keyboard and bright backgrounds retain some text ghosting. The old title is a QA context, not final title artwork; all locales, resolutions and graphics APIs remain unverified."),
+      text("本轮关卡结算测试通过，但运行日志仍提示缺失脚本引用；游戏工程未混合提交。", "Victory tests pass, but runtime logs still report a missing script reference. Game changes have not been bundled into a commit.")
+    ],
+    nextStep: text("核对新标题背景下的玻璃对比度、键盘叠层和剩余弹窗，保持现有光学实现。", "Review glass contrast over the new title, stacked keyboard and remaining dialogs while retaining the current optics."),
+    comparison: [
+      image("v046-launch-before.webp", "旧启动确认", "Legacy launch dialog", "旧纸片按钮与玻璃外框混用。", "Legacy plaque buttons inside the glass window.", 1107, 623),
+      image("v046-launch.webp", "统一后的启动确认", "Unified launch dialog", "现有共享圆角按钮与明确的继续操作。", "Shared rounded buttons and a clear continue action.", 1107, 623)
+    ],
+    gallery: [
+      image("v046-cloud.webp", "云存档冲突", "Cloud conflict", "QA 时间示例，统一玻璃与按钮。", "QA timestamps with unified glass and buttons.", 1107, 623),
+      image("v046-leaderboard.webp", "官方排行榜", "Official rankings", "范围与关卡选项沿用共享选择反馈。", "Scope and level selections use shared feedback.", 1107, 623),
+      image("v046-keyboard.webp", "手柄虚拟键盘", "Gamepad keyboard", "下层创建弹窗参与背景采样。", "The underlying create dialog participates in backdrop capture.", 1107, 623),
+      image("v046-creator.webp", "创作模式", "Creator browser", "实际关卡浏览测试画面。", "Actual browser test capture.", 1920, 1080),
+      image("v046-create.webp", "创建关卡", "Create level", "真实下层界面采样。", "Actual underlying interface capture.", 1107, 623),
+      image("v046-local.webp", "本地多人入座", "Local multiplayer seats", "两名测试手柄入座。", "Two test gamepads seated.", 1920, 1080),
+      image("v046-online.webp", "在线大厅", "Online lobby", "空房间列表状态。", "Empty room-list state.", 1920, 1080),
+      image("v046-victory.webp", "关卡结算", "Victory results", "保持章节主题配色。", "Chapter palette retained.", 1107, 623)
+    ]
+  },
+  {
     id: "v045",
     date: "2026-11-30T15:50:00+08:00",
     title: text("关卡编辑器：玻璃视觉基准与工具分组", "Level editor: glass baseline and tool grouping"),
