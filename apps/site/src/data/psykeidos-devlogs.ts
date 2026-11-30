@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v060",
+    date: "2026-11-30T20:30:00+08:00",
+    title: text("三类浏览页面空间规范统一", "Shared browser layout proportions"),
+    summary: text("统一创作、同屏选关和在线房间浏览的空间基线，保留在线独立筛选横栏。", "Align creator, local and online browser spacing while retaining the separate online query strip."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("共用 BrowserCardLayout 的内容内边距、卡片间距、工具行高度、底部基线、分页与详情预览规格；在线结果区按单行工具预留空间，创作与本地浏览保留两行。", "Share content insets, card gaps, toolbar row heights, footer alignment, pagination and detail preview dimensions. Reserve one result toolbar row online and two in creator/local browsing."),
+      text("创作详情按实际简介长度收束信息和谱系入口，长内容保留滚动；本地详情重新分配模式、安装及确认区域。现有功能、交互、材质、九宫格与五条列表容量不变。", "Fit creator information and lineage to content while retaining scrolling for long descriptions; regroup local mode, install and confirmation areas. Preserve interaction, materials and nine-grid/five-list capacity.")
+    ],
+    checks: [
+      { title: text("跨界面回归", "Cross-interface regression"), detail: text("6/6 专项 PlayMode 通过；后续满载截图复测 2/2，状态栏对齐后 1/1。", "6/6 targeted PlayMode tests passed, followed by 2/2 full-capacity capture retests and 1/1 footer-alignment retest.") }
+    ],
+    limitations: [
+      text("满载截图为测试数据，不代表实际已发布关卡或在线房间。少量内容的空白仍保留，未执行全量及全分辨率回归。", "Full-capacity captures use test fixtures, not published levels or live rooms. Sparse content retains empty space. Full regression and all resolutions remain unverified.")
+    ],
+    nextStep: text("按实机满载和稀疏状态共同确认三套页面比例。", "Review the shared proportions in sparse and full-capacity runtime views."),
+    gallery: [
+      image("v060-creator.webp", "创作模式", "Creator browser", "实际稀疏内容。", "Sparse content."),
+      image("v060-local.webp", "本地同屏", "Local browser", "实际稀疏内容。", "Sparse content."),
+      image("v060-online.webp", "在线多人", "Online browser", "保留独立查询横栏。", "Separate query strip retained."),
+      image("v060-creator-grid.webp", "创作九宫格", "Creator grid", "测试数据满载。", "Full test fixtures."),
+      image("v060-local-grid.webp", "本地九宫格", "Local grid", "测试数据满载。", "Full test fixtures."),
+      image("v060-online-grid.webp", "在线九宫格", "Online grid", "模拟房间。", "Fixture rooms."),
+      image("v060-creator-list.webp", "创作列表", "Creator list", "五条测试内容。", "Five fixture items."),
+      image("v060-local-list.webp", "本地列表", "Local list", "五条测试内容。", "Five fixture items."),
+      image("v060-online-list.webp", "在线列表", "Online list", "五条模拟房间。", "Five fixture rooms.")
+    ]
+  },
+  {
     id: "v059",
     date: "2026-11-30T20:10:00+08:00",
     title: text("紧凑工具栏留白精修", "Refine compact toolbar spacing"),
