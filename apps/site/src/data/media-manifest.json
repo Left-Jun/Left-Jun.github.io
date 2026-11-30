@@ -4522,5 +4522,71 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/v057-keyboard-symbols-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v058-editor.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v058-editor-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-editor-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-editor-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v058-editor-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-editor-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-editor-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v058-editor-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v058-strip.webp": {
+    "width": 1300,
+    "height": 214,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v058-strip-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-strip-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-strip-1300.avif",
+        "width": 1300
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v058-strip-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-strip-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v058-strip-1300.webp",
+        "width": 1300
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v058-strip-960.webp"
   }
 }

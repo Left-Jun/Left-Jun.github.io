@@ -31,6 +31,32 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v058",
+    date: "2026-11-30T20:05:00+08:00",
+    title: text("紧凑工具栏随内容收束", "Compact toolbar fits its content"),
+    summary: text("缩短显示工具栏的装饰玻璃，消除右侧空白和重复边缘反光。", "Fit the display strip's decorative glass to its content and remove redundant rim reflections."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("外框右边界跟随最后一个布局元素；保留原有按钮宽度、间距、画布范围及交互。紧凑横条共享外缘反光，内部薄玻璃保留透射和选中颜色。", "Fit the glass to the last laid-out item without changing button widths, spacing, viewport or interaction. Share the rim reflection while retaining thin-control transmission and selection tint."),
+      text("沿用现有 Shader 的反光强度参数；其他玻璃控件维持原值。修复按钮初始化后移入横栏时未更新材质角色的问题。", "Reuse the existing shader reflection-strength parameter; leave other glass controls unchanged. Update the visual role when initialized controls are reparented into the strip.")
+    ],
+    checks: [
+      { title: text("定向回归", "Targeted regression"), detail: text("最终 3/3 PlayMode 通过，涵盖横栏边界、圆角、共享反光、画布输入及原有选中反馈。", "Final 3/3 PlayMode tests passed, covering strip boundaries, corners, shared reflections, canvas input and existing selection feedback.") }
+    ],
+    limitations: [
+      text("未执行全量回归及全分辨率验证。", "Full regression and all-resolution validation not performed.")
+    ],
+    nextStep: text("确认紧凑工具栏的实机比例。", "Review the compact strip proportions in runtime."),
+    comparison: [
+      image("v057-editor.webp", "原通长横栏", "Previous full-width strip", "修改前。", "Before."),
+      image("v058-editor.webp", "紧凑横栏", "Compact strip", "修改后。", "After.")
+    ],
+    gallery: [
+      image("v058-strip.webp", "顶部横栏对照", "Display strip comparison", "上旧下新，实机裁切。", "Before above, after below; runtime crops.", 1300, 214)
+    ]
+  },
+  {
     id: "v057",
     date: "2026-11-30T19:50:00+08:00",
     title: text("通用玻璃职责与完整键盘字符", "Shared glass roles and keyboard character coverage"),
