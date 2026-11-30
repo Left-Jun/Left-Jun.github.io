@@ -31,6 +31,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066",
+    date: "2026-11-30T20:32:05+08:00",
+    title: text("世界地图：回退基准、断崖切片与实体云", "World map: baseline return, fault faces and solid clouds"),
+    summary: text("重新从 Blender v057 分支制作 v065、v066 两次造型实验，明确自然断层的大体块语言，并检验不透明白云。当前仅为候选，未通过美术自审。", "Branch directly from Blender v057 for the v065 and v066 studies of large geological fault faces and opaque clouds. These are candidates, not art-approved terrain."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("保留 v057 原工程及固定主视，另存两个版本。v065 的环形台阶过于规则；v066 改为较长的连续断面和不对称山脚，调整西侧海岬与前湖的水陆交界。黄域、红域和营地不在本轮地貌修改范围。", "Preserve v057 and its fixed overview, and save two independent variants. The regular terraces in v065 are replaced in v066 with longer fault faces and an asymmetric foot. Revise the western headland and forelake interface, leaving the gold and red regions and camp outside the terrain edit scope."),
+      text("新增独立的实体白云网格集合，供渲染时切换，不使用半透明灰雾。测试岩面朝向驱动的蓝金色材质，仅为临时预览，尚非正式绘画材质。", "Add a separate switchable collection of opaque white cloud meshes rather than translucent haze. Test directional blue-gold shading as a temporary render experiment, not production painterly material.")
+    ],
+    checks: [
+      { title: text("结构与水系", "Structure and water"), detail: text("两个新增岩体为闭合网格；四处关键水面采样点保持连通，水面无非流形边，但有两处微小独立水片。", "Both added rock masses are closed meshes. Four key water samples remain connected and the surface has no non-manifold edges, although two tiny separate fragments remain.") },
+      { title: text("实际 Blender 渲染", "Actual Blender renders"), detail: text("从保存的 v066 工程生成 5 张 1248×702 预览；主镜头沿用 v057。云层与材质测试单独标识。", "Render five 1248×702 previews from the saved v066 model using the original v057 overview. Clouds and material experiments are labelled separately.") }
+    ],
+    limitations: [
+      text("灯塔山体块与前湖仍有人为拼接和围墙感；主视的宏大纵深尚未达到母图。白云虽为实体，但轮廓仍偏平滑；蓝金色测试过于平涂。", "The lighthouse mass and forelake still read as constructed pieces and enclosing walls. The overview has not achieved the reference's monumental depth. Cloud edges remain too smooth and directional colour too flat."),
+      text("未完成全面水岸、建筑承托、Unity 导入或正式材质验收；不替换 Unity 正式地图。", "Full shoreline, building-support, Unity integration and production material validation are pending. The live Unity map remains unchanged.")
+    ],
+    nextStep: text("以原始母图为构图依据，优先重塑完整大崖体及自然岸线；并行检验无云灰模、实体白云和绘画材质，避免以云遮挡代替几何验收。", "Use the original concept as the composition authority. Prioritize coherent large cliffs and natural shores; review cloud-free geometry, opaque clouds and painterly material in parallel, without letting clouds substitute for geometry approval."),
+    comparison: [
+      image("v032-01-v057-main-grey.png", "v057 回退基准", "v057 rollback baseline", "真实 Blender 原机位渲染。", "Actual Blender render at the original camera."),
+      image("worldmap-v066-main.png", "v066 第二轮灰模", "v066 second-pass clay", "同一固定机位，未通过美术自审。", "Same fixed camera; not art-approved.", 1248, 702)
+    ],
+    gallery: [
+      image("worldmap-v066-cloud.png", "实体白云测试", "Opaque white cloud study", "真实 Blender 预览；云为不透明网格，絮边待改。", "Actual Blender preview with opaque mesh clouds; fringe requires revision.", 1248, 702),
+      image("worldmap-v066-material.png", "蓝金方向色实验", "Directional blue-gold experiment", "仅为临时材质渲染，不代表最终效果。", "Temporary material render, not the final result.", 1248, 702),
+      image("worldmap-v065-close.png", "v065 首轮局部", "v065 first-pass close view", "保留规则环形台阶的失败对照。", "Retained comparison showing overly regular terraces.", 1248, 702),
+      image("worldmap-v066-close.png", "v066 蓝域局部", "v066 blue region close view", "第二轮连续断面与水岸。", "Second-pass fault faces and shoreline.", 1248, 702),
+      image("worldmap-v066-top.png", "蓝域俯视", "Blue region top view", "同一保存工程的无云检查。", "Cloud-free inspection of the same saved model.", 1248, 702)
+    ]
+  },
+  {
     id: "v060",
     date: "2026-11-30T20:30:00+08:00",
     title: text("三类浏览页面空间规范统一", "Shared browser layout proportions"),
@@ -48,6 +80,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       text("满载截图为测试数据，不代表实际已发布关卡或在线房间。少量内容的空白仍保留，未执行全量及全分辨率回归。", "Full-capacity captures use test fixtures, not published levels or live rooms. Sparse content retains empty space. Full regression and all resolutions remain unverified.")
     ],
     nextStep: text("按实机满载和稀疏状态共同确认三套页面比例。", "Review the shared proportions in sparse and full-capacity runtime views."),
+    comparison: [],
     gallery: [
       image("v060-creator.webp", "创作模式", "Creator browser", "实际稀疏内容。", "Sparse content."),
       image("v060-local.webp", "本地同屏", "Local browser", "实际稀疏内容。", "Sparse content."),
@@ -129,6 +162,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       text("键盘叠层文字仍有透影；同帧打开两层弹窗可能导致背景采样异常。未实现中文输入法，未执行全量回归。结算与云存档的纸片/玻璃归属仍待确认。", "Stacked modals retain text ghosting; simultaneous opening can affect backdrop capture. No Chinese IME or full regression. Results and cloud-dialog visual classification remains undecided.")
     ],
     nextStep: text("按视觉职责继续核对通用规范，并单独评估叠层采样与可读性。", "Continue role-based consistency review and evaluate stacked-modal capture and legibility separately."),
+    comparison: [],
     gallery: [
       image("v057-keyboard-upper.webp", "大写与数字", "Uppercase and digits", "实机键盘。", "Runtime keyboard.", 1107, 623),
       image("v057-keyboard-lower.webp", "小写输入", "Lowercase entry", "实机键盘。", "Runtime keyboard.", 1107, 623),
@@ -268,6 +302,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       text("未进行全量回归或全分辨率验收，001 既有缺失脚本警告仍未处理。", "Full regression and all resolutions remain unverified; the existing level 001 missing-script warning remains.")
     ],
     nextStep: text("新增玻璃界面沿用通用规格，避免页面专属半径。", "Reuse the shared scale for future glass interfaces."),
+    comparison: [],
     gallery: [
       image("v052-creator.webp", "创作模式", "Creator browser", "保留已认可圆角。", "Approved corner proportions retained."),
       image("v052-editor.webp", "关卡编辑器", "Level editor", "紧凑工作台规格。", "Compact workbench scale."),
