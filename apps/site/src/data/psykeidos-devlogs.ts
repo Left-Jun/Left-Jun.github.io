@@ -31,6 +31,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v043",
+    date: "2026-11-30T15:00:00+08:00",
+    title: text("关卡编辑器：三类创作指南与实机操作示例", "Level editor: three guide sections and hands-on examples"),
+    summary: text("将原有顺序教程重组为基础放置、演出进阶、地图设置三套独立目录，共 25 页。每页聚焦一个操作主题，以真实 Unity 编辑器截图解释操作，沿用深色玻璃工作台。", "Reorganize the linear tutorial into three independent sections with 25 pages: build basics, advanced direction and map settings. Each page focuses on one task, illustrated with actual Unity editor captures and presented in the existing dark-glass workbench."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("顶部切换三类指南，左侧仅显示当前类别的 9、9 或 7 个条目。翻页不跨类别；切换目录及重新打开时保留阅读位置。", "Three top tabs switch between independent directories of nine, nine and seven topics. Paging stays within the selected section, and switching or reopening preserves the reading position."),
+      text("基础放置覆盖视图、画笔、矩形、填充、自动拼接、关卡对象、框选移动、撤销与恢复、移动平台。撤销和恢复采用原有按钮系统与镜像回转箭头。", "Build basics covers views, brushes, rectangles, fill, auto-tiling, objects, marquee movement, undo/redo and moving platforms. Undo and redo reuse the existing controls with mirrored curved arrows."),
+      text("演出进阶分开解释固定构图、偏移跟随、镜头档位 Zoom、区域尺寸 Dimension、地平线、竖墙、横墙、文字触发及 NPC 与独白；地图设置则解释尺寸、胜利规则、三态背景、音乐、验证及工坊发布等。", "Advanced direction separates fixed framing, offset follow, Zoom, region Dimension, horizon, vertical and horizontal barriers, text triggers, and NPC/monologue. Map settings covers dimensions, victory rules, emotional backgrounds, music, validation and Workshop publishing."),
+      text("将只展示按钮的部分旧图替换为真实操作场景：封闭空腔填充、浮动框选移动、三点循环平台、不同镜头构图、镜头几何组合及带正文的 NPC。每页只保留一张针对性截图，不新增玻璃或按钮体系。", "Replace several button-only illustrations with actual authoring examples: enclosed fill, floating marquee, a three-point platform loop, distinct camera compositions, combined camera geometry and an NPC with dialogue. Each page retains one focused capture; no new glass or button system is introduced.")
+    ],
+    checks: [
+      { title: text("专项 PlayMode 复测", "Targeted PlayMode regression"), detail: text("本轮重新导入资源并编译；4/4 项专项通过，覆盖共享画布、玻璃、三目录隔离、分类记忆、单图及编辑器保存返回。", "Assets were reimported and scripts compiled. All four targeted PlayMode tests passed, covering shared canvas, glass, isolated directories, remembered reading positions, single illustrations and editor save/return.") },
+      { title: text("逐页实际画面", "Page-by-page runtime captures"), detail: text("25 页均生成中文 1107×623 运行截图并检查，未发现正文溢出、缺图或目录混排。填充操作、平台路径配置、镜头区域创建、NPC 布置均在独立临时草稿执行。", "All 25 pages were captured and reviewed in Chinese at 1107×623, with no text overflow, missing illustrations or mixed directories found. Fill, platform path configuration, camera region creation and NPC placement were exercised in an isolated temporary draft.") }
+    ],
+    limitations: [
+      text("部分工具栏截图仍偏细长；移动平台、NPC 属性和三态背景截图在低分辨率下仍需改善可读性。示例截图为中文，尚未完成全语言及多分辨率视觉验收。", "Some toolbar captures remain narrow, and platform/NPC properties and background illustrations need better low-resolution readability. The example captures are Chinese; all-language and multi-resolution review remains pending."),
+      text("镜头组合示例证明布置能力，不代表该组合的实际游玩表现已验收。游戏工程本轮尚未提交，未执行全量回归。", "The combined camera example demonstrates authoring, not acceptance of its in-game behavior. This game iteration is not yet committed and full regression has not been run.")
+    ],
+    nextStep: text("继续提高截图的信息密度与清晰度，特别是属性面板、三态背景与镜头组合；随后核对实际游玩表现和多语言布局。", "Improve illustration clarity and focus, especially property panels, emotional backgrounds and camera combinations; then review gameplay behavior and multilingual layouts."),
+    comparison: [
+      image("v043-fixed.webp", "固定构图", "Fixed framing", "青色激活区与黄色构图区分别定义。实际教程运行截图。", "Cyan activation and yellow framing are independently authored. Actual guide capture.", 1107, 623),
+      image("v043-offset.webp", "偏移跟随", "Offset follow", "黄色构图向右偏移，与固定构图的使用目的不同。", "The yellow composition shifts right, illustrating a different purpose from fixed framing.", 1107, 623)
+    ],
+    gallery: [
+      image("v043-basics.webp", "基础放置目录", "Build basics directory", "九个基础操作主题，保留独立目录。", "Nine basic tasks in their own directory.", 1107, 623),
+      image("v043-fill.webp", "填充工具", "Fill tool", "以封闭地形内部的连通空格解释填充。", "A terrain enclosure illustrates connected empty cells.", 1107, 623),
+      image("v043-marquee.webp", "框选移动", "Marquee move", "左侧暗淡地形为源区域，右上蓝框为浮动预览。", "Dim source terrain on the left and a blue floating preview above right.", 1107, 623),
+      image("v043-platform.webp", "移动平台与三点路径", "Moving platform and three-point path", "真实路径配置及属性；青线展示循环路线。", "Actual path configuration and properties; cyan lines show the loop.", 1107, 623),
+      image("v043-barrier.webp", "演出进阶：镜头几何组合", "Advanced direction: combined camera geometry", "粉色竖墙与蓝色地平线、镜头区域共同布置的测试草稿。", "A test draft combining a pink vertical barrier, blue horizon and camera regions.", 1107, 623),
+      image("v043-npc.webp", "NPC 与独白", "NPC and monologue", "实际 NPC 触发框、提示位置和对话正文示例。", "An authored NPC trigger, prompt position and dialogue text.", 1107, 623),
+      image("v043-settings.webp", "地图设置独立目录", "Independent map settings directory", "七项地图属性及发布相关主题，截图展示关卡尺寸。", "Seven map and publishing topics; this capture shows level dimensions.", 1107, 623)
+    ]
+  },
+  {
     id: "v042",
     date: "2026-11-30T01:10:00+08:00",
     title: text("标题页与四存档：阶段回退与设计收束", "Title and four save slots: rollback and design consolidation"),

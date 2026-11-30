@@ -10,7 +10,8 @@ const { entry, lang = "zh-cn" } = Astro.props;
 const isEn = lang === "en";
 const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
 const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-const gameplayRecord = ["v034", "v035", "v036", "v037"].includes(entry.id);
+const guideRecord = entry.id === "v043";
+const gameplayRecord = ["v034", "v035", "v036", "v037", "v043"].includes(entry.id);
 const measuredRecord = entry.id === "v037";
 const reviewSummary = entry.artStatus === "accepted"
   ? (isEn ? "Art review accepted. These views remain as the record of this version." : "本轮美术验收已通过，保留这些视图作为版本记录。")
@@ -19,7 +20,7 @@ const reviewSummary = entry.artStatus === "accepted"
     : (isEn ? "Real structure first; the visual result still awaits review." : "先检查真实结构，视觉效果继续等待验收。");
 const sections = [
   { id: "changes", title: isEn ? "What changed" : "本轮修改" },
-  { id: "comparison", title: isEn ? "Before and after" : (gameplayRecord ? "前后对照" : "同机位前后对照") },
+  { id: "comparison", title: guideRecord ? (isEn ? "Camera guide comparison" : "镜头教程对照") : (isEn ? "Before and after" : (gameplayRecord ? "前后对照" : "同机位前后对照")) },
   { id: "renders", title: gameplayRecord ? (isEn ? "Runtime evidence" : "运行时证据") : (isEn ? "Actual model views" : "真实模型多视图") },
   { id: "checks", title: isEn ? "Checks and review" : "检查与验收" },
   { id: "next", title: isEn ? "Next revision" : "下一轮重点" }
@@ -48,7 +49,7 @@ const sections = [
     </section>
 
     <section class="media-section" id="comparison" aria-labelledby="comparison-title">
-      <div class="section-title"><p class="section-kicker">02 / {isEn ? "Comparison" : (gameplayRecord ? "前后比较" : "固定机位比较")}</p><h2 id="comparison-title">{measuredRecord ? (isEn ? "Measured before and after." : "实测修改前后。") : (isEn ? "The same camera, before and after." : "同一机位，看修改前后。")}</h2><p>{isEn ? "References, renders and measured data are identified separately." : "参考图、实际渲染和实测数据分别标注。"}</p></div>
+      <div class="section-title"><p class="section-kicker">02 / {isEn ? "Comparison" : (guideRecord ? "镜头教程对照" : gameplayRecord ? "前后比较" : "固定机位比较")}</p><h2 id="comparison-title">{guideRecord ? (isEn ? "Fixed framing and offset follow." : "固定构图与偏移跟随。") : measuredRecord ? (isEn ? "Measured before and after." : "实测修改前后。") : (isEn ? "The same camera, before and after." : "同一机位，看修改前后。")}</h2><p>{guideRecord ? (isEn ? "Two different camera authoring examples from the actual guide." : "两种镜头布置方式的实际教程截图。") : (isEn ? "References, renders and measured data are identified separately." : "参考图、实际渲染和实测数据分别标注。")}</p></div>
       {entry.comparison.map((item) => <figure><a href={devlogAsset(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`${item.title[lang]} · ${isEn ? "Open full image" : "打开完整图"}`}><img src={devlogAsset(item.file)} alt={item.title[lang]} width={item.width} height={item.height} loading="lazy" decoding="async" /></a><figcaption><strong>{item.title[lang]}</strong><span>{item.caption[lang]}</span></figcaption></figure>)}
     </section>
 
