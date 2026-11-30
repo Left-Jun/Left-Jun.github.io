@@ -4324,5 +4324,203 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/v056-keyboard-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v057-editor.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-editor-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-editor-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-editor-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-editor-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-editor-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-editor-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v057-editor-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v057-creator.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-creator-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-creator-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-creator-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-creator-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-creator-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-creator-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v057-creator-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v057-online.webp": {
+    "width": 1920,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-online-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-online-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-online-1920.avif",
+        "width": 1920
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-online-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-online-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-online-1920.webp",
+        "width": 1920
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v057-online-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v057-keyboard-upper.webp": {
+    "width": 1107,
+    "height": 623,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-upper-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-upper-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-upper-1107.avif",
+        "width": 1107
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-upper-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-upper-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-upper-1107.webp",
+        "width": 1107
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v057-keyboard-upper-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v057-keyboard-lower.webp": {
+    "width": 1107,
+    "height": 623,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-lower-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-lower-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-lower-1107.avif",
+        "width": 1107
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-lower-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-lower-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-lower-1107.webp",
+        "width": 1107
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v057-keyboard-lower-960.webp"
+  },
+  "/content-assets/projects/psykeidos/v057-keyboard-symbols.webp": {
+    "width": 1107,
+    "height": 623,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-symbols-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-symbols-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-symbols-1107.avif",
+        "width": 1107
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-symbols-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-symbols-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v057-keyboard-symbols-1107.webp",
+        "width": 1107
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v057-keyboard-symbols-960.webp"
   }
 }

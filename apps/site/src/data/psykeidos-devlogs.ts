@@ -31,6 +31,33 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v057",
+    date: "2026-11-30T19:50:00+08:00",
+    title: text("通用玻璃职责与完整键盘字符", "Shared glass roles and keyboard character coverage"),
+    summary: text("按视觉职责共享玻璃配置，补齐手柄键盘大小写、数字及标点。", "Share glass configuration by visual role and complete controller keyboard letters, digits and punctuation."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("统一 AuthoredGlassSurface 光学配置与内容填充入口；编辑器继续使用已有主玻璃和薄控件光学，不按固定层数删除玻璃。修正模态采样时覆盖已设定圆角的问题。", "Centralize optical and content styling in AuthoredGlassSurface, preserve approved editor optics and avoid fixed layer counts. Preserve configured corner radius during modal capture."),
+      text("补齐 26 个大小写字母、10 个数字、32 个 ASCII 标点及四个中文标点；字符页使用同一组居中键位，保留原有提交、取消与退格行为。", "Support both cases of 26 letters, ten digits, all 32 ASCII punctuation characters and four CJK marks. Reuse centered key positions and existing commit, cancel and backspace behavior.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("7/7 跨界面 PlayMode 通过，键盘最后一次文字精修后 1/1 复测通过。实际验证 q! 输入及符号显示。", "7/7 cross-interface PlayMode tests passed, then 1/1 keyboard retest after final label refinement. Verified q! entry and symbol rendering.") }
+    ],
+    limitations: [
+      text("键盘叠层文字仍有透影；同帧打开两层弹窗可能导致背景采样异常。未实现中文输入法，未执行全量回归。结算与云存档的纸片/玻璃归属仍待确认。", "Stacked modals retain text ghosting; simultaneous opening can affect backdrop capture. No Chinese IME or full regression. Results and cloud-dialog visual classification remains undecided.")
+    ],
+    nextStep: text("按视觉职责继续核对通用规范，并单独评估叠层采样与可读性。", "Continue role-based consistency review and evaluate stacked-modal capture and legibility separately."),
+    gallery: [
+      image("v057-keyboard-upper.webp", "大写与数字", "Uppercase and digits", "实机键盘。", "Runtime keyboard.", 1107, 623),
+      image("v057-keyboard-lower.webp", "小写输入", "Lowercase entry", "实机键盘。", "Runtime keyboard.", 1107, 623),
+      image("v057-keyboard-symbols.webp", "标点与符号", "Punctuation and symbols", "实机输入 q!。", "Runtime q! entry.", 1107, 623),
+      image("v057-editor.webp", "关卡编辑器", "Level editor", "保留原有薄玻璃。", "Existing thin glass retained."),
+      image("v057-creator.webp", "创作模式", "Creator browser", "共享光学配置。", "Shared optical configuration."),
+      image("v057-online.webp", "在线多人", "Online multiplayer", "共享光学配置。", "Shared optical configuration.")
+    ]
+  },
+  {
     id: "v056",
     date: "2026-11-30T19:40:00+08:00",
     title: text("编辑器双层玻璃恢复与键帽精修", "Restore editor glass layers and refine keycaps"),
