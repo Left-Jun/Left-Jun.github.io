@@ -38,26 +38,32 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     technicalStatus: "pending",
     artStatus: "revision-needed",
     changes: [
-      text("重建不透明云团，以次级絮团和自遮光表现体积；第二轮减少重复排列，云实例由331减至161，分为23组漂移云体，远景使用低面数网格。", "Rebuild opaque clouds with secondary puffs and approximate self-shadowing; reduce repeated arrangements from 331 to 161 instances in 23 drifting banks, with lower-density distant meshes."),
+      text("重建不透明云团，以次级絮团和自遮光表现体积；减少重复排列并补充蓝域海缘絮团后，云实例由331减至166，分为24组漂移云体，远景使用低面数网格。", "Rebuild opaque clouds with secondary puffs and approximate self-shadowing; after reducing repetition and adding Blue sea-rim tufts, reduce 331 instances to 166 in 24 drifting banks, using lower-density distant meshes."),
       text("天空增加高空云纹及冷暖层次；岩体材质加入高度与距离相关的色彩淡化，不使用覆盖全景的半透明灰雾。营地部分材质降低黄绿色亮度。", "Add high-altitude sky patterns and warm/cool layering; introduce height- and distance-dependent opaque rock pigments rather than a translucent fog overlay. Mute selected camp greens."),
       text("保留蓝域独立海面与两处瀑布，三域主体网格、节点位置及漂移逻辑不变。", "Retain Blue's separate sea and two waterfalls; preserve domain geometry, node positions and drift logic.")
     ],
     checks: [
       { title: text("固定镜头审查", "Fixed-camera review"), detail: text("已核对两轮实际 Unity 渲染及无云对照。", "Both iterations of actual Unity renders and a cloud-free comparison were reviewed.") },
-      { title: text("运行回归待补", "Runtime regression pending"), detail: text("两次专项测试启动均因编辑器处于或即将进入 PlayMode 被拒绝，未执行测试。", "Both attempts to start focused tests were blocked by the editor being in or entering Play Mode; no tests ran.") }
+      { title: text("专项运行回归", "Focused runtime regression"), detail: text("最终版本4/4 PlayMode 通过，覆盖18个节点、分域导航、领域漂移与减少动态效果、营地可达性及旧节点兼容性。", "The final version passed 4/4 PlayMode tests covering all 18 nodes, regional navigation, drift and reduced motion, camp accessibility, and legacy node compatibility.") }
     ],
     limitations: [
       text("云海仍偏厚重，部分边缘呈规则团块；蓝域海面外缘仍有几何直切感，红域偏粉，母图的自然纵深与厚涂结构尚未达到。", "Cloud banks remain heavy and locally regular; Blue's sea still shows a geometric edge, Red remains pinkish, and the reference's natural depth and painterly structures are not achieved."),
-      text("未完成本轮运行回归与发布构建，性能改善仅为实例数和网格复杂度调整，未测帧率。", "Runtime regression and release build remain pending; optimization concerns instance counts and mesh density, not measured frame-rate gains.")
+      text("专项运行回归已通过，尚未执行全量回归及发布构建；优化仅为实例数和网格复杂度调整，未测帧率。", "Focused runtime regression passed; full regression and release build remain pending. Optimization concerns instance counts and mesh density, not measured frame-rate gains.")
     ],
-    nextStep: text("继续精修云体轮廓与海云交界，补充运行回归，不重新推翻地形。", "Refine cloud silhouettes and the sea-cloud boundary, then complete runtime regression without rebuilding terrain."),
+    nextStep: text("继续精修云体轮廓、海云交界和远景质感，不重新推翻地形。", "Refine cloud silhouettes, the sea-cloud boundary and distant textures without rebuilding terrain."),
     comparison: [
       image("worldmap-v066-look02-main.png", "Look02 上轮效果", "Previous look", "实际固定镜头。", "Actual fixed-camera render.", 1280, 720),
-      image("worldmap-v066-look03-main.png", "Look03 第二轮效果", "Look03 second iteration", "实际固定镜头。", "Actual fixed-camera render.", 1280, 720)
+      image("worldmap-v066-look03-final.png", "Look03 本轮最终候选", "Look03 final candidate", "实际固定镜头，补充海缘云团。", "Actual fixed-camera render with revised sea-rim clouds.", 1280, 720)
     ],
     gallery: [
       image("worldmap-v066-look03-first.png", "第一轮絮团实验", "First cotton-cloud iteration", "云实例较多，排列重复。", "Dense and repetitive cloud instances.", 1280, 720),
-      image("worldmap-v066-look03-no-cloud.png", "无云结构对照", "Cloud-free structure", "实际 Unity 渲染。", "Actual Unity render.", 1280, 720)
+      image("worldmap-v066-look03-main.png", "第二轮云海实验", "Second cloud iteration", "补充海缘云团前的固定镜头。", "Fixed camera before adding sea-rim tufts.", 1280, 720),
+      image("worldmap-v066-look03-final-no-cloud.png", "无云结构对照", "Cloud-free structure", "最终候选的实际 Unity 渲染。", "Actual Unity render of the final candidate.", 1280, 720),
+      image("worldmap-v066-look03-overview.png", "游戏内眺望", "Runtime outlook", "正式场景运行截图。", "Production scene capture.", 1107, 623),
+      image("worldmap-v066-look03-blue.png", "蓝域", "Blue region", "实际选关界面。", "Actual level selection.", 1107, 623),
+      image("worldmap-v066-look03-yellow.png", "黄域", "Yellow region", "实际选关界面。", "Actual level selection.", 730, 411),
+      image("worldmap-v066-look03-red.png", "红域", "Red region", "实际选关界面。", "Actual level selection.", 730, 411),
+      image("worldmap-v066-look03-public.png", "公共岛", "Public island", "实际入口界面。", "Actual entry interface.", 730, 411)
     ]
   },
   {
