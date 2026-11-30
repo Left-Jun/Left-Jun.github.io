@@ -31,6 +31,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v053",
+    date: "2026-11-30T19:02:00+08:00",
+    title: text("编辑器选中态对比度恢复", "Restore editor selection contrast"),
+    summary: text("恢复工具、放置类型及演出列表选中态的明显色彩区分。", "Restore distinct colour feedback for selected tools, placement types and camera entries."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("现有薄玻璃 Shader 接收编辑器选中态的顶点色，保留背景透射；选中使用低饱和青绿色及亮文字，未选中保持中性色。原有选择状态、悬停线条、点击变色及动画时序不改。", "The existing thin glass shader carries the editor's selected vertex tint while retaining transmission. Selected controls use muted teal and brighter text; idle controls remain neutral. Selection logic, hover lines, click feedback and animation timing are unchanged.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("3/3 PlayMode 通过；新增单格与矩形工具实际切换后的色彩区分断言，Shader 无编译错误。", "3/3 PlayMode tests passed, including colour contrast after switching brush shapes; no shader compilation errors.") }
+    ],
+    limitations: [
+      text("本轮针对编辑器 UI 控件，未修改画布对象选中标记。未执行全量回归或全分辨率测试。", "This pass targets editor UI controls, not canvas object selection markers. Full regression and all resolutions remain unverified.")
+    ],
+    nextStep: text("核对选中底色与玻璃通透程度。", "Review selection contrast and glass transmission."),
+    comparison: [
+      image("v052-editor.webp", "原选中表现", "Previous selection", "原本主要依靠透明度和文字变化。", "Previously relied mainly on alpha and text."),
+      image("v053-editor.webp", "新版选中表现", "Revised selection", "明显的青绿色选中底色。", "Distinct muted teal selection fill.")
+    ],
+    gallery: [
+      image("v053-camera.webp", "演出工具与区域列表", "Camera tools and region list", "现有选中状态共享同一颜色表现。", "Existing selection states share the same colour treatment.")
+    ]
+  },
+  {
     id: "v052",
     date: "2026-11-30T18:55:00+08:00",
     title: text("全局玻璃圆角规范", "Shared glass corner scale"),
