@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v109-mother-reference-review",
+    date: "2026-12-01T18:36:41+08:00",
+    title: text("世界地图：母图对照与地貌重建试验", "World map: mother-reference comparison and terrain study"),
+    summary: text("重新核对原始母图，完成v107至v109三轮实际建模。三轮均未通过一级形体验收。", "Recheck the original mother reference and complete three modeling studies, v107–v109. None passes primary-massing art review."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v107尝试将母图裸露崖线和地标映射到原眺望相机；v108恢复红域早期雕塑形体并重构黄域崖面；v109改用世界空间山脊、坡面和谷地控制线建立连续地貌。", "v107 tests projection controls from exposed scarps and landmarks; v108 restores earlier Red relief and reconstructs Yellow cliff faces; v109 uses world-space ridge, slope and valley controls."),
+      text("保留蓝域水系及两处瀑布；57个原相机参数未改动。各版本独立保存，未替换Unity正式地图。", "Retain the Blue water system and two cascades. All 57 existing camera parameters remain unchanged. Each version is preserved separately; the production Unity map is not replaced.")
+    ],
+    checks: [
+      { title: text("原始母图", "Original mother reference"), detail: text("原始1536×1024参考图逐字节复制，SHA256与本地母图一致。", "The original 1536×1024 reference is copied byte-for-byte, with matching SHA256.") },
+      { title: text("实际渲染及网格", "Actual renders and mesh checks"), detail: text("v109完成七张无云渲染；黄域、红域及中央山肩各为单一连通网格且无非流形边。两处瀑布分别32/35、35/35采样点通过地形遮挡检查。", "Seven cloud-free v109 renders completed. Yellow, Red and the central ridge are each connected meshes with no non-manifold edges. Waterfall visibility samples pass 32/35 and 35/35 respectively.") }
+    ],
+    limitations: [
+      text("母图为宽幅构图，不能直接拉伸映射至16:9；v107的投影方法造成巨墙感，v108的崖面仍过于规则，v109黄域仍像巨型台地、红域峰脊过尖。三轮均未建立母图所要求的自然山川尺度与层次。网格检查不等于美术通过；尚未导入Unity。", "The wide reference cannot be stretched directly to 16:9. v107 creates wall-like masses, v108 remains overly regular, and v109 still has a mesa-like Yellow and overly sharp Red ridges. None establishes the landscape scale and hierarchy in the mother reference. Mesh checks do not imply art approval; no Unity integration.")
+    ],
+    nextStep: text("以原始母图而非历次失败模型作为最高视觉基准，重新建立真实自然山川的一级形体；保留已确定的蓝域水系。", "Use the original mother image, not previous failed studies, as the highest visual benchmark for primary natural landforms, while protecting the established Blue water system."),
+    comparison: [
+      image("worldmap-mother-original-reference.png", "原始母图", "Original mother reference", "原图完整保留，不拉伸、不重绘。", "Original image preserved without stretching or redrawing.",1536,1024),
+      image("worldmap-v107-overview-color.png", "v107 投影试验", "v107 projection study", "实际无云渲染；未通过。", "Actual cloud-free render; rejected.",1280,720),
+      image("worldmap-v108-overview-color.png", "v108 崖面试验", "v108 cliff study", "实际无云渲染；未通过。", "Actual cloud-free render; rejected.",1280,720)
+    ],
+    gallery: [
+      image("worldmap-v109-overview-color.png", "v109 整体眺望", "v109 overview", "实际无云渲染，一级形体未通过。", "Actual cloud-free render; primary massing not approved.",1280,720),
+      image("worldmap-v109-overview.png", "整体灰模", "Overview clay", "固定总览机位。", "Fixed overview camera.",1280,720),
+      image("worldmap-v109-all-top.png", "三域俯视", "Regional top view", "真实空间布局。", "Actual spatial layout.",1280,720),
+      image("worldmap-v109-world-top.png", "世界俯视", "World top view", "包含远山。", "Including distant ranges.",1280,720),
+      image("worldmap-v109-blue.png", "蓝域", "Blue region", "原手动机位。", "Original authored camera.",1280,720),
+      image("worldmap-v109-yellow.png", "黄域", "Yellow region", "原手动机位。", "Original authored camera.",1280,720),
+      image("worldmap-v109-red.png", "红域", "Red region", "原手动机位。", "Original authored camera.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v106-continuous-landscape",
     date: "2026-12-01T18:15:57+08:00",
     title: text("世界地图：大尺度山川与瀑布恢复", "World map: landscape-scale terrain and waterfall restoration"),
