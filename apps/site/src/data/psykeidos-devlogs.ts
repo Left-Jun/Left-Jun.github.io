@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy08-compact-framing",
+    date: "2026-12-01T20:35:00+08:00",
+    title: text("黄域：体量收束与聚焦构图", "Yellow: compact massing and focus composition"),
+    summary: text("以Study06为基线，在原固定眺望和手动聚焦机位下缩减过大体量，调整右侧下降坡肩。", "Reduce the oversized Study06 terrain and reshape descending eastern shoulders using the original overview and authored focus cameras."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("Study07收缩平面范围，并在右侧长边增加实际网格切分以重塑不等高坡肩；Study08进一步收回前端低岩体，调整右侧后高、中收、前降的走势。", "Study07 reduces the footprint and subdivides long eastern edges to reshape unequal shoulders. Study08 retracts the low foreground spur and adjusts the rear-high, middle-narrow, front-low eastern profile."),
+      text("四座风车按实际地表重新落位，浮空城与两块次级浮空岩体保持独立，并按新地表高度调整。", "Reseat four windmills on the terrain and maintain the floating city and two smaller sky rocks at adjusted elevations.")
+    ],
+    checks: [
+      {title: text("主体尺度", "Terrain dimensions"), detail: text("相较Study06，地形包围盒宽度约2770降至2058、纵深约2425降至1634单位，分别收缩约26%和33%。", "Relative to Study06, bounding-box width decreases from about 2770 to 2058 units and depth from 2425 to 1634 units, about 26% and 33% respectively.")},
+      {title: text("固定机位与几何检查", "Fixed cameras and geometry checks"), detail: text("318个非黄域网格及54个原相机配置不变；主体与独立前段补坡均为连通闭合网格、无非流形边。两版各完成四张1280×720无云渲染，Study08聚焦画面内地形完整。", "318 non-Yellow meshes and 54 original camera configurations remain unchanged. Both main terrain and the separate front saddle are connected closed meshes without non-manifold edges. Four 1280×720 cloud-free renders completed for each version; Study08 fits within the focus frame.")}
+    ],
+    limitations: [
+      text("右侧中部长切面仍偏生硬；未达到最终母图美术验收。尚未导入Unity，未验证节点、碰撞及实际云层构图。", "The long central eastern facet remains stiff. Final art approval, Unity import, node and collision checks, and runtime cloud composition remain pending.")
+    ],
+    nextStep: text("依据固定总览与聚焦画面继续审查实际坡肩及留白。", "Review the actual shoulders and negative space using both fixed views."),
+    comparison: [
+      image("yellowstudy06-after-yellow.png","Study06聚焦","Study06 focus","修改前，体量过大。","Oversized previous terrain.",1280,720),
+      image("yellowstudy07-after-yellow.png","Study07聚焦","Study07 focus","首次收缩，前端仍裁切。","First reduction, foreground still clipped.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy08-after-yellow.png","Study08聚焦","Study08 focus","固定手动机位的实际无云渲染。","Actual cloud-free render from the authored camera.",1280,720),
+      image("yellowstudy08-after-overview-color.png","整体眺望","Overview","非黄域保持不变。","Other regions unchanged.",1280,720),
+      image("yellowstudy08-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy08-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy06-broad-rear-highland",
     date: "2026-12-01T20:11:38+08:00",
     title: text("黄域：宽阔后部高地与斜向山肩", "Yellow: broad rear highland and inclined shoulders"),
