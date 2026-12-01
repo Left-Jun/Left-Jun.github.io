@@ -31,6 +31,39 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v070",
+    date: "2026-12-01T13:52:38+08:00",
+    title: text("纸片设置：三层硬边色面", "Paper settings: three hard-edged tones"),
+    summary: text("将五页柔光过渡改为三个明确的纯色面，保留画面页蓝色功能分区。", "Replace soft transitions on five pages with three discrete pigment planes, retaining the functional blue fields on Display."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("亮、中、暗三色以统一屏幕光向分布，取消大范围颜色插值，仅保留像素级边缘抗锯齿。", "Distribute three discrete tones along a shared screen-space light direction, with no broad color interpolation and only pixel-scale edge antialiasing."),
+      text("保留已有色值、纸片轮廓、标题笔刷、控件布局、交互和展开动画；画面页蓝色分区不变。", "Retain existing pigments, paper contours, brushwork, layout, interactions and opening animation; keep the Display composition unchanged.")
+    ],
+    checks: [
+      {title: text("专项回归", "Targeted regression"), detail: text("Shader支持正常，2/2项PlayMode测试通过。", "Shader supported; 2/2 PlayMode tests passed.")},
+      {title: text("实机验收记录", "Runtime review"), detail: text("逐页查看六页和控制器绑定共七张595×335实机截图。", "Reviewed seven actual 595×335 captures of all pages and controller bindings.")}
+    ],
+    limitations: [
+      text("仍为规则斜切构图，待创作者确认色面比例与形状；未执行全量、多分辨率回归。", "The planes still use regular diagonal cuts; their proportions and shapes await creator review. Full-suite and multi-resolution regression not performed.")
+    ],
+    nextStep: text("保持硬边纯色原则，按美术反馈校准色面形状与比例。", "Preserve hard-edged pigments and refine plane geometry and proportions based on art review."),
+    comparison: [
+      image("v069-paper-audio.webp","柔光过渡","Soft transitions","此前存在较宽的颜色过渡。","Previous broad color transitions.",595,335),
+      image("v070-paper-audio.webp","三层硬边色面","Three hard-edged tones","取消柔光虚化。","Soft shading removed.",595,335)
+    ],
+    gallery: [
+      image("v070-paper-display.webp","画面","Display","保留蓝色功能区。","Retained blue functional fields.",595,335),
+      image("v070-paper-audio.webp","音频","Audio","三个明确的黄色色面。","Three discrete yellow planes.",595,335),
+      image("v070-paper-language.webp","语言","Language","绿色硬边色面。","Hard-edged green planes.",595,335),
+      image("v070-paper-keyboard.webp","键盘","Keyboard","蓝灰硬边色面。","Hard-edged blue-gray planes.",595,335),
+      image("v070-paper-controller.webp","控制器","Controller","暖橙硬边色面。","Hard-edged orange planes.",595,335),
+      image("v070-paper-controller-bindings.webp","控制器绑定","Controller bindings","暖橙纸面与原有分组。","Orange paper with existing groups.",595,335),
+      image("v070-paper-about.webp","关于","Contact","红色硬边色面。","Hard-edged red planes.",595,335)
+    ]
+  },
+  {
     id: "worldmap-v078-mother-landforms",
     date: "2026-12-01T10:35:37+08:00",
     title: text("世界地图：回归母图的山原与断裂山脉", "World map: mother-image plateaus and fractured mountains"),

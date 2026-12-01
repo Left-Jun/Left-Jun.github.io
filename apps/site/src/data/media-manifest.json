@@ -6334,5 +6334,180 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/v069-paper-about-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-audio.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-audio-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-audio-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-audio-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-audio-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-audio-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-display.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-display-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-display-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-display-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-display-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-display-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-language.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-language-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-language-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-language-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-language-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-language-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-keyboard.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-keyboard-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-keyboard-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-keyboard-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-keyboard-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-keyboard-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-controller.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-controller-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-controller-bindings.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-bindings-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-bindings-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-bindings-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-controller-bindings-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-controller-bindings-595.webp"
+  },
+  "/content-assets/projects/psykeidos/v070-paper-about.webp": {
+    "width": 595,
+    "height": 335,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-about-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-about-595.avif",
+        "width": 595
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-about-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/v070-paper-about-595.webp",
+        "width": 595
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/v070-paper-about-595.webp"
   }
 }
