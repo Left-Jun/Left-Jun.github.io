@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v068",
+    date: "2026-12-01T10:25:48+08:00",
+    title: text("纸片设置：纯净色彩与主题分面", "Paper settings: clean pigments and themed planes"),
+    summary: text("取消纸面的二次乘色，恢复明亮黄色，重整六页配色与功能分区。", "Replace multiplicative paper tinting with clean pigments, restore bright yellow and refine all six page compositions."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("画面页蓝色主题区细分为音乐与背景预览的两种蓝色；音频采用亮黄标签区和浅黄滑块区，去除滑条棕色混合。", "Split the blue theme area into music and preview planes; use bright yellow label and pale yellow slider fields, removing brown slider mixing."),
+      text("绿色语言页调整选择卡片与当前语言的位置；蓝灰键盘、橙色控制器及红色联系区采用独立的干净色值，关于页内容重新居中组织。", "Reposition language cards and current language text; use clean independent pigments for slate keyboard, orange controller and red contact pages, with a more centered contact composition."),
+      text("保留上一轮恢复的灰色双笔刷、主题笔刷、小色块及所有现有交互逻辑。", "Preserve restored charcoal and themed brushes, small color marks and existing interaction logic.")
+    ],
+    checks: [
+      {title: text("Unity专项回归", "Unity targeted regression"), detail: text("Shader正常受支持，4/4项PlayMode测试通过，覆盖音频滑块间距、分类快捷键和标题笔刷层级、多语言标题布局及暂停设置真实鼠标/提交操作。", "Shader supported and 4/4 PlayMode tests passed, covering audio slider spacing, category shortcuts and marker layering, multilingual titles and real pointer/submit pause settings interaction.")},
+      {title: text("实机截图", "Runtime captures"), detail: text("实际运行截取六页及控制器绑定共七张595×335截图，并逐页查看。", "Seven actual 595×335 runtime captures of six pages and controller bindings were reviewed.")}
+    ],
+    limitations: [
+      text("尚待创作者美术验收。亮黄色底上的原黄色标题笔刷对比偏弱，部分功能区仍偏规整；未执行全量与多分辨率回归。", "Pending creator art review. Original yellow brushes have relatively weak contrast against the bright yellow field, and some planes remain regular. Full-suite and multi-resolution regression not performed.")
+    ],
+    nextStep: text("根据实机验收继续收敛各页块面比例、局部明暗与笔刷对比。", "Refine page proportions, local tonal planes and brush contrast based on runtime art review."),
+    comparison: [
+      image("v067-paper-audio.webp","此前音频配色","Previous audio palette","黄色受棕灰色混合影响。","Yellow affected by brown and gray mixing.",595,335),
+      image("v068-paper-audio.webp","纯净黄色","Clean yellow","亮黄标签面与浅黄音量面。","Bright yellow label face and pale yellow slider face.",595,335)
+    ],
+    gallery: [
+      image("v068-paper-display.webp","画面","Display","两块蓝色主题面。","Two blue theme planes.",595,335),
+      image("v068-paper-audio.webp","音频","Audio","恢复亮黄色。","Restored bright yellow.",595,335),
+      image("v068-paper-language.webp","语言","Language","绿色选择区域与当前语言。","Green selection and current language fields.",595,335),
+      image("v068-paper-keyboard.webp","键盘","Keyboard","干净的蓝灰分区。","Clean slate groups.",595,335),
+      image("v068-paper-controller.webp","控制器","Controller","浅橙图示区及橙色操作区。","Pale orange diagram and orange action field.",595,335),
+      image("v068-paper-controller-bindings.webp","控制器绑定","Controller bindings","橙色功能分组。","Orange binding groups.",595,335),
+      image("v068-paper-about.webp","关于","Contact","红色品牌与浅红联系区。","Red brand and pale red contact fields.",595,335)
+    ]
+  },
+  {
     id: "worldmap-v076-cut-forms",
     date: "2026-12-01T10:23:27+08:00",
     title: text("世界地图：三种情绪的地貌骨架", "World map: emotion-led landform structure"),
