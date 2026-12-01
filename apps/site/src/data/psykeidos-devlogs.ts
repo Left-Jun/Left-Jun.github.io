@@ -31,6 +31,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v106-continuous-landscape",
+    date: "2026-12-01T18:15:57+08:00",
+    title: text("世界地图：大尺度山川与瀑布恢复", "World map: landscape-scale terrain and waterfall restoration"),
+    summary: text("v102至v106从区域模型外壳转向连续山川地表，恢复两处蓝域可见瀑布；仍未通过母图美术验收。", "v102–v106 move from regional model shells to a continuous landscape surface and restore two visible Blue waterfalls. Art approval remains pending."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("核对v066与v101的原始瀑布，保留上层湖面及落水高度，重建被岩体遮挡的两处可见水面。", "Compare the original waterfalls in v066 and v101, retaining upper lake and water elevations and reconstructing the two visible cascade surfaces."),
+      text("建立跨度18000、纵深11250世界单位的实际山谷及环绕远山；扩展黄域连续丘陵和红域断裂山系。", "Build an actual enclosing landscape spanning 18,000 units in width and 11,250 in depth, with extensive Yellow hills and Red fault ranges."),
+      text("v105埋入区域坡脚的试验仍产生过大的前景岩面，未采用。v106恢复原蓝域海面轮廓，改用共享边界顶点的连续地表，省去独立区域的外露封口侧壁。", "The v105 buried-foot experiment still creates oversized foreground slopes and is rejected. v106 restores the prior Blue sea contour and uses a continuous topographic surface with shared seam vertices instead of exposed regional closure walls.")
+    ],
+    checks: [
+      { title: text("瀑布可见性", "Waterfall visibility"), detail: text("v106固定总览机位对两处落水面采样，分别33/35和35/35个点通过地形遮挡射线检查；实际渲染中两处均可见。", "At the fixed overview camera, 33/35 and 35/35 sample points respectively pass terrain occlusion ray tests. Both cascades appear in the actual render.") },
+      { title: text("连续地表试验", "Continuous surface experiment"), detail: text("v106中性、黄域、红域地表合计16956个三角面，来自同一地表三角网，检查边的最大面关联数为2。57个原相机参数不变。", "v106 has 16,956 triangles across neutral, Yellow and Red terrain patches generated from the same surface triangulation. Maximum edge incidence is two. All 57 existing camera parameters are unchanged.") }
+    ],
+    limitations: [
+      text("仍不满足母图的山川形态：黄域大崖单调、红域峰群过于几何化，材质区域出现锯齿交界，蓝域落水表现仍为简化水面。v106只是开放的渲染地表试验，不是经过验证的实体碰撞或区域隔离资产；原始实体保留，未替换Unity场景。", "The mother reference is still not met: Yellow scarps remain monotonous, Red peaks are too geometric, material boundaries are jagged, and cascades remain simplified. v106 is an open render-surface experiment, not validated collision or regional isolation geometry. Original solids are retained and the Unity scene is unchanged.")
+    ],
+    nextStep: text("依据母图实际山川轮廓与空间层级重新组织大块山脊和崖面，保留蓝域水系，不以云雾掩盖形体。", "Reorganize large ridges and cliff masses using the actual landform silhouettes and spatial hierarchy in the mother reference, preserving Blue water without concealing shapes with clouds."),
+    comparison: [
+      image("worldmap-v102-overview-color.png", "v102 大尺度山系", "v102 extensive ranges", "实际无云渲染。", "Actual cloud-free render.",1280,720),
+      image("worldmap-v103-overview-color.png", "v103 环绕山谷", "v103 enclosing basin", "实际无云渲染。", "Actual cloud-free render.",1280,720),
+      image("worldmap-v104-overview-color.png", "v104 深谷", "v104 deep valley", "实际无云渲染。", "Actual cloud-free render.",1280,720),
+      image("worldmap-v105-overview-color.png", "v105 埋入坡脚试验", "v105 buried-foot experiment", "前景遮挡过大，未采用。", "Rejected due to excessive foreground obstruction.",1280,720)
+    ],
+    gallery: [
+      image("worldmap-v106-overview-color.png", "v106 整体眺望", "v106 overview", "实际无云渲染，两处瀑布可见。", "Actual cloud-free render, both waterfalls visible.",1280,720),
+      image("worldmap-v106-overview.png", "整体灰模", "Overview clay", "固定总览机位。", "Fixed overview camera.",1280,720),
+      image("worldmap-v106-all-top.png", "分区俯视", "Regional top view", "仅分区渲染地表，不包含中性谷底。", "Regional render surfaces without neutral valley.",1280,720),
+      image("worldmap-v106-world-top.png", "完整世界俯视", "World top view", "连续山川布局。", "Continuous landscape layout.",1280,720),
+      image("worldmap-v106-blue.png", "蓝域", "Blue", "原手动机位。", "Original authored camera.",1280,720),
+      image("worldmap-v106-yellow.png", "黄域", "Yellow", "原手动机位，开放地表试验。", "Original authored camera, experimental open surface.",1280,720),
+      image("worldmap-v106-red.png", "红域", "Red", "原手动机位，开放地表试验。", "Original authored camera, experimental open surface.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v101-cloud-independent-layout",
     date: "2026-12-01T17:50:03+08:00",
     title: text("世界地图：独立于云层的地貌重构", "World map: cloud-independent landform reconstruction"),
