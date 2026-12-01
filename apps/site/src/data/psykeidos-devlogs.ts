@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-look06-cloud-depth",
+    date: "2026-12-01T19:21:03+08:00",
+    title: text("世界地图：云体明暗与远景空气透视", "World map: cloud shading and atmospheric distance"),
+    summary: text("在现有Unity地形上继续精修表现，不替换三域主体。", "Refine presentation on the existing Unity terrain without replacing the main regional meshes."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("远山改用独立的不透明空气透视Shader，降低近层山脊，保留少量错落的高峰和渐淡坡脚，消除上轮尖峰围墙感。", "Use an opaque atmospheric-distance shader for the distant ranges, lowering nearer crests while retaining asymmetric peaks and pale lower slopes."),
+      text("云体增加随局部光照方向变化的密度明暗与小幅边缘位移，在既有云群中增加18处次级云团；保留24个漂移组。", "Add light-direction-dependent density shading and subtle silhouette displacement, with 18 secondary cloud billows inside the existing 24 drifting banks."),
+      text("加强岩石深浅笔刷的区分，第二轮降低纹理密度；笔刷随区域对象移动而非在世界坐标中滑动。天空盒补充高空薄云层次。", "Increase dark/light brush separation, reduce texture density in the second iteration, and attach strokes to drifting terrain. Refine the upper-sky cirrus.")
+    ],
+    checks: [
+      {title: text("地形保护", "Protected terrain"),detail: text("101个区域材质槽、184个云体渲染器；三域网格引用、顶点数、世界变换和WorldVistaLayout序列化数据前后对照一致。", "101 regional material slots and 184 cloud renderers; regional mesh references, vertex counts, world transforms and serialized WorldVistaLayout remain unchanged.")},
+      {title: text("实际编辑器渲染", "Actual editor rendering"),detail: text("四种Shader针对性导入并检查，无ShaderUtil编译消息；总览和三个手动机位完成实际1280×720渲染，瀑布仍可见。", "Four shaders imported and checked without ShaderUtil messages. Four actual 1280×720 editor camera renders completed, with waterfalls preserved.")}
+    ],
+    limitations: [
+      text("远山仍稍平，云团仍有部分奶油状亮面；不是母图美术验收通过。全量刷新被其他测试状态阻塞，清除了设置页测试中导致CS1002的单独加号，未修改其交互逻辑。通过针对性Shader导入和等价的编辑器执行代码应用配置；新菜单脚本全量编译与PlayMode回归尚未验证。", "Ridges remain somewhat flat and some clouds retain cream-like highlights; art approval remains pending. A separate test status blocked full refresh. Removed a stray plus sign causing CS1002 in a settings test without changing its interaction logic. Applied the configuration via targeted shader import and equivalent editor execution code; full compilation of the new menu script and PlayMode regression remain unverified.")
+    ],
+    nextStep: text("继续细化远山层次与云体形态，保持现有主体模型、水系和交互。", "Continue refining distant layers and cloud forms while preserving main models, water and interaction."),
+    comparison: [
+      image("worldmap-v066-look06-before-overview.png","Look05修改前","Look05 before","实际Unity编辑器渲染。","Actual Unity Editor render.",1280,720)
+    ],
+    gallery: [
+      image("worldmap-v066-look06-final-overview.png","Look06总览","Look06 overview","原固定相机实际渲染。","Actual render from the fixed overview camera.",1280,720),
+      image("worldmap-v066-look06-final-0.png","蓝域","Blue","原手动机位。","Original authored camera.",1280,720),
+      image("worldmap-v066-look06-final-1.png","黄域","Yellow","原手动机位。","Original authored camera.",1280,720),
+      image("worldmap-v066-look06-final-2.png","红域","Red","原手动机位。","Original authored camera.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v066-look05-painted-atmosphere",
     date: "2026-12-01T19:05:42+08:00",
     title: text("世界地图：现有Unity地貌的着色与远景精修", "World map: painted atmosphere on the existing Unity terrain"),
