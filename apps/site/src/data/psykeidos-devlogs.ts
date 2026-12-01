@@ -31,6 +31,33 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v074-sculpt",
+    date: "2026-12-01T10:02:52+08:00",
+    title: text("世界地图：黄红两域地形塑形试验", "World map: Yellow and Red landform sculpting study"),
+    summary: text("从正式Unity地图采用的v066源模型另存v073、v074，重做黄域丘陵与浮空岩体、红域山峰与崖壁；不改动蓝域。", "Create v073 and v074 from the v066 source used by the production Unity map, reshaping Yellow hills and floating stones and Red peaks and cliffs without modifying Blue."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v073重塑九块主体地貌；v074收束岩壁切面、限制外轮廓、重整法线并重新塑造三块浮空地形。", "v073 reshapes nine primary landforms; v074 refines cliff sections, limits the perimeter, reorganizes normals and reshapes three floating stones."),
+      text("在Blender内复现创作者手动选择的三域机位，以同一套模型进行无云灰模检查。", "Reproduce the creator's selected regional camera poses in Blender for cloud-free clay review."),
+      text("Unity定向光与深浅笔刷方案已准备，尚未装入正式场景。", "Unity directional lighting and brush contrast changes are prepared but not installed in the production scene.")
+    ],
+    checks: [
+      { title: text("源模型完整性", "Source integrity"), detail: text("v066原文件哈希未变，蓝域网格指纹一致，v074十二块替换网格均通过非流形边检查。", "v066 file hash unchanged, Blue mesh fingerprints unchanged, and all twelve replacement meshes in v074 passed non-manifold edge checks.") },
+      { title: text("实际灰模渲染", "Actual clay renders"), detail: text("完成1280×720眺望、黄域与红域灰模截图。", "Completed 1280×720 overview, Yellow and Red clay renders.") }
+    ],
+    limitations: [
+      text("目前仍是待验收的地形试验：红域山体与建筑融合、崖壁大型切面、黄域地标及浮空城仍不够成熟。非流形检查不等于全部网格相交或节点支撑验证。Unity仍在运行，未替换地形、未执行游戏回归。", "This remains an unapproved geometry study: Red mountain/architecture integration, cliff facets, Yellow landmarks and floating ruins need more work. Manifold checks do not establish intersection or node support validity. Unity remains in Play mode; no production terrain replacement or game regression was performed.")
+    ],
+    nextStep: text("继续核对母图和无云几何，确认地貌后再分域导入并验证节点、光照及实际运行效果。", "Continue comparing cloud-free geometry with the mother reference; after landform review, import by region and validate nodes, lighting and runtime appearance."),
+    comparison: [],
+    gallery: [
+      image("worldmap-v074-overview.png", "v074 无云眺望", "v074 cloud-free overview", "Blender实际灰模，非Unity实机。", "Actual Blender clay render, not Unity gameplay.",1280,720),
+      image("worldmap-v074-yellow.png", "v074 黄域手动机位", "v074 Yellow manual view", "新丘陵与浮空岩体，保留机位。", "Revised hills and floating rocks at the retained camera pose.",1280,720),
+      image("worldmap-v074-red.png", "v074 红域手动机位", "v074 Red manual view", "新山体与峡谷，保留机位。", "Revised mountains and canyon at the retained camera pose.",1280,720)
+    ]
+  },
+  {
     id: "v067",
     date: "2026-12-01T09:45:00+08:00",
     title: text("纸片设置：恢复笔刷与六页一体化构图", "Paper settings: restored brushwork and six sheet compositions"),
