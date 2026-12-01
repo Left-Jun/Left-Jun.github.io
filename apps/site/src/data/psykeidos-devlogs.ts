@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy11-foreground-masses",
+    date: "2026-12-01T20:48:41+08:00",
+    title: text("黄域：前部大块岩崖", "Yellow: major foreground escarpments"),
+    summary: text("回看母图裸露的前部崖面，在Study09紧凑轮廓内补足大尺度岩体。", "Review the exposed foreground scarps in the mother reference and restore large rock masses within Study09's compact footprint."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study10补充三处前部岩肩，轮廓过于规则；Study11重新组织西侧宽崖、中部前伸岩肩和东侧较低岩体，增加不等高的硬质斜切面。", "Study10 adds three foreground shoulders but is too regular. Study11 reorganizes the broad western headland, central forward shoulder and lower eastern rock with unequal hard planar cuts."),
+      text("不扩大黄域平面范围，不改后部浮空城、其他区域或相机。", "Retain the Yellow footprint, rear floating city, other regions and camera configurations.")
+    ],
+    checks: [
+      {title: text("几何及相机保护", "Geometry and camera preservation"),detail: text("318个非黄域网格及54个原相机配置保持不变；Study11的西侧和东侧新增岩体融合成功，中段岩肩保留为独立闭合网格。所有可见地形网格分别通过连通性和非流形边检查。", "318 non-Yellow meshes and 54 camera configurations remain unchanged. The western and eastern additions are integrated; the central shoulder remains a separate closed mesh. Each visible terrain mesh passes connectivity and non-manifold edge checks.")},
+      {title: text("实际渲染", "Actual renders"),detail: text("两轮各完成四张无云渲染；地形平面包围盒基本不变。", "Four cloud-free views per iteration, with effectively unchanged horizontal bounds.")}
+    ],
+    limitations: [
+      text("前部仍有较规则的大块平台，岩体与旧山坡的局部交界需要继续处理；中部融合未通过单一连通分量检查。仅为Blender候选资产，未导入Unity。", "Some foreground platforms remain regular, with transitions into the original hills still requiring refinement. The central union fails the single-component check. Blender candidate only, not imported into Unity.")
+    ],
+    nextStep: text("对照母图继续审查大崖体的前后错落、坡顶起伏与实际聚焦构图。", "Review staggered cliff masses, upper relief and authored focus framing against the mother reference."),
+    comparison: [
+      image("yellowstudy09-after-yellow.png","Study09","Study09","前部大块不足。","Insufficient large foreground masses.",1280,720),
+      image("yellowstudy10-after-yellow.png","Study10","Study10","首次补充大岩肩。","Initial foreground shoulder study.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy11-after-yellow.png","黄域聚焦","Yellow focus","实际无云渲染。","Actual cloud-free render.",1280,720),
+      image("yellowstudy11-after-overview-color.png","整体眺望","Overview","其他区域保持不变。","Other regions unchanged.",1280,720),
+      image("yellowstudy11-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy11-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy09-hill-relief",
     date: "2026-12-01T20:40:13+08:00",
     title: text("黄域：丘陵起伏与山肩质感", "Yellow: hill relief and sculpted shoulders"),
