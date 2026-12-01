@@ -31,6 +31,35 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v082-mother-layout",
+    date: "2026-12-01T15:58:06+08:00",
+    title: text("世界地图：母图三域纵深布局试验", "World map: mother-reference depth layout study"),
+    summary: text("依据原始母图重排蓝前、黄后、红右中前的空间关系，重建黄域连续双向斜坡。", "Rearrange the three regions against the mother reference, with Blue in front, Yellow farther back, and Red on the right in front of Yellow, and rebuild Yellow's two-direction incline."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v081重建黄域主体，左后高、右前低，右侧无明显收腰。v082进一步调整黄红域的投影比例，并收整蓝域过大的临时海面。", "v081 rebuilds Yellow's main terrain, higher to the back-left and lower toward the front-right without a pronounced right-side notch. v082 adjusts Yellow and Red's projected proportions and replaces Blue's oversized temporary sea plane."),
+      text("蓝域原有地形、水系及地标一起调整位置；保留上层水面和瀑布。全部原有相机参数保持不变。", "Reposition Blue's terrain, water system and landmarks together; retain the upper water and waterfalls. Preserve all existing camera parameters.")
+    ],
+    checks: [
+      { title: text("三域纵深及坡势", "Regional depth and incline"), detail: text("俯视检查与坐标采样确认黄域左高右低、后高前低；红域投影右缘回到画幅内。", "Top-view review and coordinate samples confirm Yellow's left-to-right and back-to-front descent. Red's right projected edge is back inside the frame.") },
+      { title: text("实际渲染", "Actual renders"), detail: text("完成六张1280×720 Blender布局渲染，保留v080及v081原件。", "Completed six 1280×720 Blender layout renders, preserving the v080 and v081 source files.") }
+    ],
+    limitations: [
+      text("仍未达到母图视觉目标。黄域岩壁及单体轮廓偏厚重，红域桥体比例偏大，蓝域水岸轮廓仍需进一步校对；无云布局渲染并非最终美术效果。未进行Unity导入或碰撞、节点验证。", "The mother-reference visual target has not been reached. Yellow remains too massive, Red's bridges are oversized, and Blue's shoreline needs further review. These cloud-free renders are layout studies, not final art. Unity integration, collision and node checks remain pending.")
+    ],
+    nextStep: text("按母图继续收整三域大轮廓、崖壁比例与前后遮挡，确认后再细化。", "Refine regional silhouettes, cliff proportions and depth occlusion against the mother reference before detailing."),
+    comparison: [],
+    gallery: [
+      image("worldmap-v082-overview-color.png", "三域总览色块", "Regional overview", "Blender实际无云布局渲染。", "Actual cloud-free Blender layout render.",1280,720),
+      image("worldmap-v082-all-top.png", "三域俯视布局", "Regional top view", "检查前后错位。", "Inspect depth staggering.",1280,720),
+      image("worldmap-v082-overview.png", "整体灰模", "Overview clay render", "原总览机位。", "Original overview camera.",1280,720),
+      image("worldmap-v082-yellow.png", "黄域", "Yellow", "原手动机位。", "Original manual camera.",1280,720),
+      image("worldmap-v082-red.png", "红域", "Red", "原手动机位。", "Original manual camera.",1280,720),
+      image("worldmap-v082-blue.png", "蓝域", "Blue", "原手动机位。", "Original manual camera.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v080-continuous-ascent",
     date: "2026-12-01T14:07:26+08:00",
     title: text("世界地图：连续坡升与断崖折面", "World map: continuous ascent and fault slopes"),
