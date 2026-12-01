@@ -31,6 +31,33 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v076-cut-forms",
+    date: "2026-12-01T10:23:27+08:00",
+    title: text("世界地图：三种情绪的地貌骨架", "World map: emotion-led landform structure"),
+    summary: text("拒绝v074的平滑山体，从v066重新设计黄红域宏观体积，以平面切削塑造快乐的递进与愤怒的断裂。", "Reject the smoothed v074 mountains and rebuild Yellow and Red macro volumes from v066 using planar cuts for Joy's ascent and Anger's fractures."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("v075建立24个可编辑切削体块；v076追加16次定向平面切削，收整高处地标。蓝域原有23个网格及变换不变。", "v075 builds 24 editable cut volumes; v076 adds 16 directional planar cuts and adjusts elevated landmarks. All 23 original Blue meshes and transforms remain unchanged."),
+      text("黄域由前方高地逐级抬升至浮空城；红域采用不规则高差、断裂山脊和峡谷，而非相同的台阶结构。", "Yellow ascends from the foreland toward a floating city; Red uses irregular elevation changes, fractured ridges and ravines instead of the same staircase structure."),
+      text("保留三个手动机位，所有新地形关闭平滑法线，不使用圆角、曲面细分或位移。", "Retain all three authored cameras. New terrain has flat face normals with no bevel, curved subdivision or displacement.")
+    ],
+    checks: [
+      { title: text("切削几何", "Planar geometry"), detail: text("v076可见的21块新网格通过闭合性、非零体积和平面法线检查；v066与v075源文件哈希保持不变。", "All 21 visible new meshes in v076 passed closed manifold, nonzero volume and flat-normal checks. The v066 and v075 source file hashes remain unchanged.") },
+      { title: text("固定机位渲染", "Fixed camera renders"), detail: text("完成1280×720无云眺望及黄红域灰模图；浮空城与主城堡投影进入各自机位画幅。", "Completed 1280×720 cloud-free overview and regional clay renders; the floating city and main castle project inside their respective camera frames.") }
+    ],
+    limitations: [
+      text("目前是宏观体积草模，黄域仍偏整齐台阶、浮空城与地面间的分离感不足；红域大切面仍待细化，建筑只是尺度占位。未验证实际关卡路径、网格交叠与Unity节点支撑，不替换正式场景。", "This is a macro blockout: Yellow terraces are still too regular and the floating city lacks visual separation; Red's large planes need further cuts, with architecture serving as scale placeholders. Actual level routes, mesh intersections and Unity node support remain unverified. Production scene not replaced.")
+    ],
+    nextStep: text("围绕三域情绪与母图验收大形体，再细化独立的岩壁切削与建筑。", "Review the macro volumes against the emotion concepts and mother image before refining cliff cuts and architecture."),
+    comparison: [],
+    gallery: [
+      image("worldmap-v076-overview.png", "v076 整体眺望", "v076 overview", "实际Blender无云灰模。", "Actual cloud-free Blender clay render.",1280,720),
+      image("worldmap-v076-yellow.png", "黄域：逐级攀升", "Yellow: ascending terraces", "创作者选定的固定机位。", "Creator-authored fixed camera.",1280,720),
+      image("worldmap-v076-red.png", "红域：断裂与高差", "Red: fractures and elevation", "创作者选定的固定机位。", "Creator-authored fixed camera.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v074-sculpt",
     date: "2026-12-01T10:02:52+08:00",
     title: text("世界地图：黄红两域地形塑形试验", "World map: Yellow and Red landform sculpting study"),
