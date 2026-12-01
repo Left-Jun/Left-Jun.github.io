@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v069",
+    date: "2026-12-01T10:33:47+08:00",
+    title: text("纸片设置：统一光向的三层同色渐变", "Paper settings: shared light and three tonal planes"),
+    summary: text("保留画面页有功能依据的蓝色分块，其余五页移除人为分割的大矩形，采用统一光向的三层主题色。", "Retain the functional blue fields on Display; replace arbitrary rectangular divisions on the other five pages with three themed tones under a shared light direction."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("音频、语言、键盘、控制器、关于页使用左上受光、中央中间色和右下暗面，直接定义三种纯净色值，避免灰棕乘色。两处渐变过渡收窄至0.12的光照参数宽度。", "Audio, Language, Keyboard, Controller and Contact use upper-left light, a middle tone and lower-right shade, with clean explicit pigments rather than muddy multiplication. Both transitions narrowed to 0.12 of the lighting parameter."),
+      text("保留画面页蓝色音乐及预览分面。其他页的大矩形底板透明化，键位表保持分组结构、标题笔刷和实际控制项。", "Preserve the blue music and preview fields on Display. Make arbitrary plates on other pages transparent while retaining binding groups, heading brushwork and actual controls."),
+      text("保留现有纸片轮廓、笔刷、小色块、交互动效及一级暂停菜单。", "Retain the paper contour, brushwork, small color marks, interaction animation and collapsed pause menu.")
+    ],
+    checks: [
+      {title: text("专项回归", "Targeted regression"), detail: text("初版三层光照4/4项PlayMode通过，最终渐变宽度调整后2/2项通过，包含实际暂停设置操作与多语言标题布局。", "Initial three-tone version passed 4/4 PlayMode tests; final transition refinement passed 2/2 including actual pause settings interaction and multilingual heading layout.")},
+      {title: text("实机截图", "Runtime captures"), detail: text("最终六页及控制器绑定七张595×335实机截图均已查看。", "Reviewed all seven final 595×335 runtime captures.")}
+    ],
+    limitations: [
+      text("仍待美术验收，渐变幅度与亮黄笔刷对比可继续调整；尚未执行全量、多分辨率回归。", "Pending art approval; transition strength and yellow brush contrast remain open. Full-suite and multi-resolution regression not performed.")
+    ],
+    nextStep: text("根据实际视觉验收确定三层明暗的面积与过渡，不再机械复制功能矩形。", "Review the tonal proportions and transitions without mechanically duplicating functional rectangles."),
+    comparison: [
+      image("v068-paper-audio.webp","矩形分区","Rectangular division","上一版的音频硬边分区。","Previous hard-edged audio fields.",595,335),
+      image("v069-paper-audio.webp","同色光照","Tonal lighting","同一光向的三层黄色。","Three yellow tones under a single light direction.",595,335)
+    ],
+    gallery: [
+      image("v069-paper-display.webp","画面","Display","保留双蓝功能区。","Retain two blue functional faces.",595,335),
+      image("v069-paper-audio.webp","音频","Audio","三层黄色。","Three yellow tones.",595,335),
+      image("v069-paper-language.webp","语言","Language","三层绿色。","Three green tones.",595,335),
+      image("v069-paper-keyboard.webp","键盘","Keyboard","连续蓝灰纸面。","Continuous blue-gray sheet.",595,335),
+      image("v069-paper-controller.webp","控制器","Controller","三层暖橙色。","Three warm orange tones.",595,335),
+      image("v069-paper-controller-bindings.webp","控制器绑定","Controller bindings","保留原有分组。","Retained functional groups.",595,335),
+      image("v069-paper-about.webp","关于","Contact","三层红色。","Three red tones.",595,335)
+    ]
+  },
+  {
     id: "v068",
     date: "2026-12-01T10:25:48+08:00",
     title: text("纸片设置：纯净色彩与主题分面", "Paper settings: clean pigments and themed planes"),
