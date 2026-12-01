@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy06-broad-rear-highland",
+    date: "2026-12-01T20:11:38+08:00",
+    title: text("黄域：宽阔后部高地与斜向山肩", "Yellow: broad rear highland and inclined shoulders"),
+    summary: text("对照原始母图，修正Study04后部过于集中的尖峰，保留连续爬升。", "Compare with the original mother reference and replace Study04's concentrated rear summit with a broader ascending highland."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("Study05在原地形上横向展开后部山体，Study06增加两处不等高丘陵及中间鞍部，降低并倾斜右侧山肩。保留前中段几何与左侧主崖。", "Study05 widens the original rear terrain. Study06 adds unequal hills and a saddle, lowering and inclining the eastern shoulder while retaining the front and middle geometry and western escarpment."),
+      text("浮空城和两块次级岩体重新按实际地面高度定位，主城目标垂直间距120单位。", "Reseat the floating city and two smaller rocks relative to sampled terrain, with a target clearance of 120 units for the main city.")
+    ],
+    checks: [
+      {title: text("地形剖面", "Terrain profiles"), detail: text("纵深3600处，高于200单位的采样宽度由Study04的1050增至Study06的2050；后段最高采样高度持续抬升。", "At depth 3600, the sampled width above elevation 200 increases from 1050 in Study04 to 2050 in Study06; rear profile maxima continue rising.")},
+      {title: text("几何保护与渲染", "Geometry protection and renders"), detail: text("Study06主体605顶点、1074面，单一连通分量且无非流形边；360个前段顶点、318个非黄域网格和54个原相机配置保持不变。两版各完成四张无云渲染。", "Study06 retains 605 vertices and 1074 faces with one connected component and no non-manifold edges. 360 front vertices, 318 non-Yellow meshes and 54 original camera configurations remain unchanged. Four cloud-free renders per version completed.")}
+    ],
+    limitations: [
+      text("后方已展开，但左后崖仍有较大平直切面，前方旧崖面未调整；未达到最终美术验收。尚未导入Unity或完成碰撞及节点验证。", "The rear highland is wider, but its western rear scarp remains overly planar and the existing foreground cliffs are unchanged. Final art approval, Unity import, collision and node validation remain pending.")
+    ],
+    nextStep: text("优先用实际玩家视角审查宽阔丘陵与左崖的过渡。", "Review the broad hills and western scarp transition from actual player viewpoints."),
+    comparison: [
+      image("worldmap-mother-original-reference.png","母图","Mother reference","原始构图。","Original composition.",1536,1024),
+      image("yellowstudy04-after-overview-color.png","Study04","Study04","修改前的后部尖峰。","Earlier concentrated rear summit.",1280,720),
+      image("yellowstudy05-after-overview-color.png","Study05","Study05","横向展开试验。","Lateral expansion study.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy06-after-overview-color.png","整体眺望","Overview","实际无云渲染。","Actual cloud-free render.",1280,720),
+      image("yellowstudy06-after-yellow.png","黄域","Yellow","原手动机位。","Original authored camera.",1280,720),
+      image("yellowstudy06-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy06-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy04-rear-ascent",
     date: "2026-12-01T20:02:17+08:00",
     title: text("黄域：后部持续爬升", "Yellow: sustained rear ascent"),
