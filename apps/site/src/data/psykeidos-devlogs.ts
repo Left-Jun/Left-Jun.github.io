@@ -31,6 +31,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v101-cloud-independent-layout",
+    date: "2026-12-01T17:50:03+08:00",
+    title: text("世界地图：独立于云层的地貌重构", "World map: cloud-independent landform reconstruction"),
+    summary: text("v097至v101不再把母图中的云边当作地形轮廓，重构山原、断裂山谷及三域真实空间位置。", "v097–v101 reconstruct terrain independently of cloud boundaries, refining the uplands, fault valley and actual regional positions."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v097至v100试验连续地形下盘、不同走向的左侧岩崖、右前下降坡面及红域连续断裂谷底。保留蓝域已有水系。", "v097–v100 study continuous lower terrain, directional western scarps, descending eastern foothills and a continuous Red fault valley, retaining Blue's existing water system."),
+      text("移除独立的人工桥下岩柱，按实际地表射线采样调整桥墩底部；修复无云预览误隐藏新地形集合的问题。", "Remove artificial bridge support rocks, adjust pier bottoms using terrain raycasts, and correct a preview filter that accidentally hid new terrain."),
+      text("v101按实际地面投影重新校准三域位置，黄域左移200、后移700，红域右移100、后移100世界单位；57个原相机的姿态及镜头参数保持不变。", "v101 uses sampled ground footprints to calibrate actual positions: Yellow shifts left 200 and back 700 units; Red shifts right 100 and back 100. All 57 existing camera poses and lens parameters are preserved.")
+    ],
+    checks: [
+      { title: text("地面投影分离", "Ground footprint separation"), detail: text("50单位间隔采样下，黄红地面重叠格点165→1，黄蓝17→0，红蓝0→0；并非完整碰撞检测。", "At 50-unit sampling intervals, Yellow–Red overlap points decrease from 165 to 1, Yellow–Blue from 17 to 0, and Red–Blue remains 0. This is not exhaustive collision detection.") },
+      { title: text("实际模型", "Actual geometry"), detail: text("v101黄域主体及红域谷底各为单一连通分量、0条非流形边，完成七张实际无云渲染。", "The v101 Yellow main terrain and Red valley floor each have one connected component and zero non-manifold edges. Seven actual cloud-free renders were completed.") }
+    ],
+    limitations: [
+      text("一级形体仍未达到母图标准：黄域左崖仍需更自然的大体块层次，红域下盘仍过于规则，中央蓝灰岩体及远山尚不理想。被云遮挡的地形为推断而非母图直接可见事实；未导入Unity或完成全量碰撞验证。", "Primary massing remains below the mother reference: Yellow's western cliffs need more natural large-scale structure, Red's lower body remains too regular, and the central crag and distant mountains need refinement. Cloud-hidden terrain is inferred rather than directly visible in the reference. Unity integration and exhaustive collision tests remain pending.")
+    ],
+    nextStep: text("以裸露地形、实际山体结构及三域前后关系继续检验一级形体，不以云遮盖形体问题。", "Review the primary shapes against exposed terrain, actual geology and regional depth relationships, without hiding geometry problems with clouds."),
+    comparison: [
+      image("worldmap-v097-overview-color.png", "v097 连续下盘", "v097 continuous lower terrain", "实际无云渲染。", "Actual cloud-free render.",1280,720),
+      image("worldmap-v098-overview-color.png", "v098 左崖切削", "v098 western scarp", "实际无云渲染。", "Actual cloud-free render.",1280,720),
+      image("worldmap-v099-overview-color.png", "v099 斜向坡原", "v099 oblique upland", "实际无云渲染。", "Actual cloud-free render.",1280,720),
+      image("worldmap-v100-overview-color.png", "v100 连续断裂谷", "v100 continuous fault valley", "实际无云渲染。", "Actual cloud-free render.",1280,720)
+    ],
+    gallery: [
+      image("worldmap-v101-overview-color.png", "v101 整体眺望", "v101 overview", "固定总览机位，无云实际渲染。", "Fixed overview camera, actual cloud-free render.",1280,720),
+      image("worldmap-v101-overview.png", "整体灰模", "Overview clay", "实际灰模。", "Actual clay render.",1280,720),
+      image("worldmap-v101-all-top.png", "三域俯视", "Regional top view", "真实地形前后关系。", "Actual terrain depth relationships.",1280,720),
+      image("worldmap-v101-world-top.png", "世界俯视", "World top view", "包含远山。", "Including distant mountains.",1280,720),
+      image("worldmap-v101-yellow.png", "黄域", "Yellow region", "原手动机位。", "Original authored camera.",1280,720),
+      image("worldmap-v101-red.png", "红域", "Red region", "原手动机位。", "Original authored camera.",1280,720),
+      image("worldmap-v101-blue.png", "蓝域", "Blue region", "原手动机位。", "Original authored camera.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v096-structural-landforms",
     date: "2026-12-01T17:09:16+08:00",
     title: text("世界地图：地貌实体融合与定向切削", "World map: fused landforms and directional cuts"),
