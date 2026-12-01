@@ -31,6 +31,35 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy09-hill-relief",
+    date: "2026-12-01T20:40:13+08:00",
+    title: text("黄域：丘陵起伏与山肩质感", "Yellow: hill relief and sculpted shoulders"),
+    summary: text("保持Study08的紧凑平面范围，在真实地表上组织大小不一的丘陵与鞍部。", "Retain Study08's compact footprint while developing unequal hills and saddles in the terrain itself."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("局部细分上部过长的网格边，构造8处丘陵控制区和3处浅鞍部，缓和内部过深沟槽；保持硬质平面，不使用平滑曲面。", "Locally subdivide long upper-surface edges, introduce eight hill controls and three shallow saddles, and soften overly deep interior slots while preserving hard planar faces."),
+      text("四座风车重新贴合地表，浮空城和次级浮空岩体保留原平面位置并按地面高度调整。", "Reseat four windmills and adjust the floating city and smaller sky rocks vertically while retaining their horizontal locations.")
+    ],
+    checks: [
+      {title: text("几何保护", "Geometry preservation"), detail: text("地形平面包围盒不变；318个非黄域网格和54个原相机配置不变。主地形1027顶点、2050面，前段补坡61顶点、118面，均为闭合连通网格且无非流形边。", "The horizontal terrain bounds, 318 non-Yellow meshes and 54 original camera configurations remain unchanged. The main terrain has 1,027 vertices and 2,050 faces, with a separate 61-vertex, 118-face saddle; both are connected closed meshes without non-manifold edges.")},
+      {title: text("实际渲染", "Actual rendering"), detail: text("完成四张1280×720无云渲染，对照固定总览及手动聚焦机位。", "Four actual 1280×720 cloud-free renders from the fixed overview, authored focus and orthographic review cameras.")}
+    ],
+    limitations: [
+      text("中右侧仍有较长的陡切面，浮空城上方留白较少；尚未达到母图最终验收，未导入Unity。", "A long steep central-eastern facet remains, and negative space above the floating city is limited. Final mother-reference approval and Unity import remain pending.")
+    ],
+    nextStep: text("以真实机位核对大、中尺度丘陵与岩壁切削的关系。", "Review broad and medium-scale relief against cut rock faces from the authored camera."),
+    comparison: [
+      image("yellowstudy08-after-yellow.png","Study08聚焦","Study08 focus","修改前。","Before.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy09-after-yellow.png","黄域聚焦","Yellow focus","实际无云渲染。","Actual cloud-free render.",1280,720),
+      image("yellowstudy09-after-overview-color.png","整体眺望","Overview","其他区域保持不变。","Other regions unchanged.",1280,720),
+      image("yellowstudy09-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy09-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy08-compact-framing",
     date: "2026-12-01T20:35:00+08:00",
     title: text("黄域：体量收束与聚焦构图", "Yellow: compact massing and focus composition"),
