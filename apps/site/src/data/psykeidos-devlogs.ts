@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v086-primary-massing",
+    date: "2026-12-01T16:18:20+08:00",
+    title: text("世界地图：一级体积重构试验", "World map: primary massing study"),
+    summary: text("以母图为唯一视觉目标，完成v083至v086四轮宏观形体试验，尚未达到一级验收标准。", "Four primary massing studies from v083 through v086 against the mother image as the sole visual target; first-order art approval remains pending."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("以固定相机投影控制点重新建立黄域连续斜向高原，v086压缩纵深以强化横向体量。蓝域保留原水系，替换中央过大的岩体并撤掉临时海底外壳。", "Rebuild Yellow's continuous oblique upland using fixed-camera projection controls, shortening its depth in v086. Preserve Blue's water system, replace the oversized central crag, and remove the temporary seabed shell."),
+      text("红域重建前后断裂山脊、较小断桥及连续主峰；增加远处三组山脉骨架。总览远裁剪距离由4000调整至12000，57个已有相机的位置、朝向与镜头参数中的焦距保持不变。", "Rebuild Red's fractured ridges, smaller bridge spans and continuous main ridge. Add three distant mountain chains. Extend the overview far clip from 4000 to 12000 while preserving poses and focal lengths of all 57 existing cameras.")
+    ],
+    checks: [
+      { title: text("真实三维体积", "Actual 3D volumes"), detail: text("新增红黄主体地形为闭合平面网格；v086红域主山脊通过非流形边与非零体积检查。", "New Red and Yellow primary landforms use closed planar meshes; v086's main Red ridge passes manifold and nonzero-volume checks.") },
+      { title: text("多视角实际渲染", "Actual multi-view renders"), detail: text("保存独立v083、v084、v085、v086模型及固定机位截图；v086完成七张无云布局渲染。", "Saved independent v083, v084, v085 and v086 models with fixed-camera screenshots; completed seven cloud-free layout renders for v086.") }
+    ],
+    limitations: [
+      text("一级形体仍不合格：黄域前沿偏台座状，红域山峰及断桥仍像简化道具，三域轮廓交叠不足，远山概括过于机械。未用云雾隐藏问题，未进入次级切片和笔刷精修。未导入Unity，未核验关卡节点及完整碰撞。", "Primary massing has not passed art review: Yellow's front still reads as a pedestal, Red's peaks and bridges look like simplified props, regional silhouette overlap remains insufficient, and distant mountains are too mechanical. No cloud concealment or detailed slice/brush pass was used. Unity integration, node support and full collision checks remain pending.")
+    ],
+    nextStep: text("继续以母图自然山川的一级轮廓与体量为标准，先通过宏观形体验收。", "Continue refining the natural primary silhouettes and proportions against the mother image before any detailed pass."),
+    comparison: [],
+    gallery: [
+      image("worldmap-v086-overview-color.png", "v086 总览色块", "v086 overview color", "Blender无云实际渲染，一级体积试验。", "Actual cloud-free Blender render, primary massing study.",1280,720),
+      image("worldmap-v086-overview.png", "整体灰模", "Overview clay", "固定总览机位。", "Fixed overview camera.",1280,720),
+      image("worldmap-v086-all-top.png", "三域俯视", "Regional top view", "检查前后错位及区域轮廓。", "Inspect depth and regional silhouettes.",1280,720),
+      image("worldmap-v086-world-top.png", "含远山世界俯视", "World top view", "检查真实三维远山位置。", "Inspect actual distant ridge placement.",1280,720),
+      image("worldmap-v086-blue.png", "蓝域", "Blue", "手动机位。", "Authored camera.",1280,720),
+      image("worldmap-v086-yellow.png", "黄域", "Yellow", "手动机位。", "Authored camera.",1280,720),
+      image("worldmap-v086-red.png", "红域", "Red", "手动机位。", "Authored camera.",1280,720)
+    ]
+  },
+  {
     id: "v071",
     date: "2026-12-01T15:59:58+08:00",
     title: text("纸片设置：视觉职责与三阶构图", "Paper settings: visual roles and three-tone composition"),
