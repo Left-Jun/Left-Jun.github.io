@@ -31,6 +31,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-look05-painted-atmosphere",
+    date: "2026-12-01T19:05:42+08:00",
+    title: text("世界地图：现有Unity地貌的着色与远景精修", "World map: painted atmosphere on the existing Unity terrain"),
+    summary: text("停止替换三域地形，回到现有Unity场景进行独立美术表现迭代。", "Stop replacing regional terrain and refine the appearance of the existing Unity scene."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("复用已有水墨地形Shader，为102个材质槽区分深浅笔刷、受光岩面、顶部色彩及下部空气透视。保留水系、瀑布、原始区域网格和镜头数据。", "Refine dark/light brush strokes, directional rock shading, upper pigments and lower atmospheric wash across 102 material slots using the existing ink shader. Preserve water, waterfalls, regional meshes and camera data."),
+      text("166个云体继续使用不透明网格和独立漂移组，增加定向受光、云体内深浅与边缘细节；天空盒调整为偏暖地平线和低饱和高空。", "Keep 166 opaque cloud meshes and independent drift banks, adding directional shading and internal tonal variation. Refine the skybox toward a warm horizon and subdued upper sky."),
+      text("替换原两条远山弧形轮廓为三层远山；第二轮降低山脊高度和对比，避免过于尖锐的背景围墙。", "Replace two background ridge arcs with three depth layers; lower ridge heights and contrast in the second iteration.")
+    ],
+    checks: [
+      {title: text("保护现有地形", "Protected terrain"),detail: text("102个地形材质槽、166个云体槽完成配置；三域网格引用、顶点数量、世界变换和WorldVistaLayout序列化数据前后对照一致。", "Configured 102 terrain and 166 cloud material slots; domain mesh references, vertex counts, world transforms and serialized WorldVistaLayout data match before and after.")},
+      {title: text("Unity实际渲染", "Actual Unity rendering"),detail: text("三种相关Shader均受支持且无ShaderUtil编译消息；固定总览与三个手动机位各生成1280×720图像。总览二次渲染消除首帧材质显示异常，两条瀑布可见。", "All three shaders are supported with no ShaderUtil messages. Captured four 1280×720 editor renders. A second render resolves the initial material display anomaly; both waterfalls remain visible.")}
+    ],
+    limitations: [
+      text("远山仍偏几何化，云体局部仍有奶油状亮面；模型不重建。编辑器切换到001关卡运行状态，额外远山调整未执行成功，不强制中断其他测试。未运行完整PlayMode回归，未验证最终运行时效果。", "Distant ridges remain geometric and some cloud highlights retain a cream-like appearance. No regional remodeling. The editor switched to scene 001 in Play Mode; an additional mountain adjustment failed and other testing was not interrupted. Full PlayMode regression and final runtime verification remain pending.")
+    ],
+    nextStep: text("继续精修现有Unity表现层，优先云体受光、远景空气透视与笔刷深浅，不替换三域主体。", "Continue refining cloud lighting, distant atmospheric perspective and brush contrast on the existing Unity terrain without replacing the main regional meshes."),
+    comparison: [
+      image("worldmap-v066-look05-before-overview.png","修改前","Before","现有Unity场景固定总览。","Existing Unity scene, fixed overview.",1280,720)
+    ],
+    gallery: [
+      image("worldmap-v066-look05-final-overview.png","当前总览","Current overview","Unity编辑器实际渲染。","Actual Unity Editor render.",1280,720),
+      image("worldmap-v066-look05-final-0.png","蓝域","Blue","手动机位实际渲染。","Authored camera render.",1280,720),
+      image("worldmap-v066-look05-final-1.png","黄域","Yellow","手动机位实际渲染。","Authored camera render.",1280,720),
+      image("worldmap-v066-look05-final-2.png","红域","Red","手动机位实际渲染。","Authored camera render.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v109-mother-reference-review",
     date: "2026-12-01T18:36:41+08:00",
     title: text("世界地图：母图对照与地貌重建试验", "World map: mother-reference comparison and terrain study"),
