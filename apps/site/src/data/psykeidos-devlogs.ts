@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v071",
+    date: "2026-12-01T15:59:58+08:00",
+    title: text("纸片设置：视觉职责与三阶构图", "Paper settings: visual roles and three-tone composition"),
+    summary: text("按视觉职责建立层次，减少无意义外框；统一光向而不强制统一功能构图。", "Build hierarchy by visual role, removing redundant frames and sharing light direction without forcing identical functional layouts."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("五页保留三个纯净色阶，亮暗区域使用不同斜向切面，中央主面连续；画面页双蓝功能面不变。", "Five pages use three clean tones with distinct lit and shaded cuts and a continuous central field; the Display blue functional planes remain unchanged."),
+      text("停止生成无用语言、控制器图示、联系页装饰底板，以及键盘和控制器绑定额外页背景；保留布局、控件、笔刷及交互。", "Stop generating unnecessary language, controller diagram, contact and binding-page background plates while preserving layout, controls, brushwork and interaction."),
+      text("将按视觉职责建立层次、不堆无用方框的原则写入 AGENTS.md 与 UI 视觉交互约定，玻璃 v062 基线不变。", "Document visual-role hierarchy and the prohibition on redundant frames in AGENTS.md and the UI contract, without modifying the v062 glass baseline.")
+    ],
+    checks: [
+      {title: text("专项回归","Targeted regression"), detail: text("Shader 正常受支持，4/4 PlayMode 通过：真实暂停设置操作、多语言标题、分类快捷键与笔刷层级、音频滑块间距。", "Shader supported; 4/4 PlayMode tests passed, covering real pause settings interaction, multilingual headings, category shortcuts and brush layering, and audio slider spacing.")},
+      {title: text("逐页实机","Runtime review"), detail: text("逐页查看六页及控制器绑定共七张894×503真实运行截图。", "Reviewed seven real 894×503 runtime captures covering all six pages and controller bindings.")}
+    ],
+    limitations: [
+      text("三阶切面仍较几何化，五页共享光照形状；音频笔刷与黄色背景对比、语言卡片灰度和各页色块比例仍需创作者验收。未执行全量、多分辨率回归。", "The three planes remain geometric and share lighting geometry across five pages; audio brush contrast, language card grays and tonal proportions await creator review. Full-suite and multi-resolution regression not performed.")
+    ],
+    nextStep: text("按逐页反馈收敛明暗形状和内部对比，不恢复无意义底框。", "Refine individual tonal shapes and internal contrast based on review without restoring redundant frames."),
+    comparison: [
+      image("v070-paper-audio.webp","规则平行切面","Previous parallel cuts","上一版三阶硬边。","Previous hard-edged tones.",595,335),
+      image("v071-paper-audio.webp","连续主面与局部切面","Continuous central field","保持纯色，收敛局部受光和暗面。","Clean pigments and localized light and shade.",894,503)
+    ],
+    gallery: [
+      image("v071-paper-display.webp","画面","Display","双蓝功能区。","Two blue functional planes.",894,503),
+      image("v071-paper-audio.webp","音频","Audio","亮黄滑块与三阶纸面。","Bright yellow sliders and three tonal planes.",894,503),
+      image("v071-paper-language.webp","语言","Language","连续绿色纸面。","Continuous green sheet.",894,503),
+      image("v071-paper-keyboard.webp","键盘","Keyboard","无额外页面底框。","No redundant page frame.",894,503),
+      image("v071-paper-controller.webp","控制器","Controller","暖橙纸面与保留的图示。","Orange sheet and retained diagram.",894,503),
+      image("v071-paper-controller-bindings.webp","控制器绑定","Controller bindings","保留分组和键帽。","Retained groups and keycaps.",894,503),
+      image("v071-paper-about.webp","关于","Contact","连续红色纸面。","Continuous red sheet.",894,503)
+    ]
+  },
+  {
     id: "worldmap-v082-mother-layout",
     date: "2026-12-01T15:58:06+08:00",
     title: text("世界地图：母图三域纵深布局试验", "World map: mother-reference depth layout study"),
