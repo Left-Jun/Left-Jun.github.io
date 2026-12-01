@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v067",
+    date: "2026-12-01T09:45:00+08:00",
+    title: text("纸片设置：恢复笔刷与六页一体化构图", "Paper settings: restored brushwork and six sheet compositions"),
+    summary: text("恢复原有双层笔刷、标题及音频行绘制效果，六页色彩区域直接融入同一纸片轮廓。", "Restore original double brush marks, headings and audio row reveals; integrate each page's color composition into its sheet silhouette."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("恢复总标题灰色双笔刷、各页主题色笔刷及音频行双层笔刷原始参数和标题字形；保持原有动效时序。", "Restore original charcoal swooshes, themed double heading brushes, audio row brush parameters and title typography without changing reveal timing."),
+      text("六页共用已有纸片材质与轮廓，分别组织金黄音频、蓝色画面、绿色语言、蓝灰键盘、暖橙控制器、深红联系信息的色面；移除与纸面重复的功能区底板。", "Reuse the existing paper material and silhouette, with individually composed gold audio, blue display, green language, slate keyboard, warm orange controller and red contact fields; remove redundant inset plates."),
+      text("保留原有选择、悬停、焦点、导航、手柄图示标注及一级暂停菜单，不新增 UI 体系。", "Preserve selection, hover, focus, navigation, controller callouts and collapsed pause menu without introducing another UI system.")
+    ],
+    checks: [
+      {title: text("笔刷恢复专项回归", "Brush restoration regression"), detail: text("恢复阶段六项 PlayMode 测试通过。六页扩展后已截取全部七个视图；后续测试运行器在完成三项后停滞，未取得完整结果。", "Six PlayMode tests passed after brush restoration. All seven views were captured after extending the compositions; the later test runner stalled after three completed tests, so no final suite result was obtained.")},
+      {title: text("实机截图", "Runtime captures"), detail: text("七张 Unity 实机截图，595×335，未放大或生成替代画面。", "Seven actual Unity captures at 595×335, without upscaling or generated substitutes.")}
+    ],
+    limitations: [
+      text("六页仍为构图试版；语言、关于页留白较多，未获得最终美术验收；截图分辨率较低，尚未完成全量回归。", "Composition study pending art review; language and contact retain substantial whitespace. Low-resolution captures and incomplete full regression.")
+    ],
+    nextStep: text("核对六页整体视觉，进一步校准色块比例与内部控件，保留原有笔刷。", "Review all six pages and refine tonal proportions and controls while preserving the brushwork."),
+    comparison: [
+      image("v066-paper-display.webp", "此前内嵌色块", "Previous inset fields", "色块与纸边独立。", "Fields separate from paper edges.", 1096,616),
+      image("v067-paper-display.webp", "一体化纸面", "Integrated sheet", "深蓝面延伸至原纸片轮廓，笔刷恢复。", "Deep blue reaches the original paper contour; brushwork restored.",595,335)
+    ],
+    gallery: [
+      image("v067-paper-audio.webp","音频","Audio","金黄色纸面。","Gold sheet.",595,335),
+      image("v067-paper-display.webp","画面","Display","蓝色主题纸面。","Blue themed sheet.",595,335),
+      image("v067-paper-language.webp","语言","Language","绿色选择纸面。","Green choice field.",595,335),
+      image("v067-paper-keyboard.webp","键盘","Keyboard","蓝灰列表纸面。","Slate list sheet.",595,335),
+      image("v067-paper-controller.webp","控制器","Controller","暖橙图示纸面。","Warm diagram sheet.",595,335),
+      image("v067-paper-controller-bindings.webp","控制器绑定","Controller bindings","暖橙绑定列表。","Warm binding list.",595,335),
+      image("v067-paper-about.webp","关于","Contact","红色品牌与联系区域。","Red brand and contact fields.",595,335)
+    ]
+  },
+  {
     id: "worldmap-manual-views01",
     date: "2026-12-01T01:27:20+08:00",
     title: text("世界地图：采用手动取景的三域镜头", "World map: manually authored regional views"),
