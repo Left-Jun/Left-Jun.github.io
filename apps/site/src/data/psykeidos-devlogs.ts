@@ -31,6 +31,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v080-continuous-ascent",
+    date: "2026-12-01T14:07:26+08:00",
+    title: text("世界地图：连续坡升与断崖折面", "World map: continuous ascent and fault slopes"),
+    summary: text("将黄域重建为单一连续坡体，强化前低后高与宽窄收放，前移浮空城；红域保留断裂高差并重整崖壁过渡。", "Rebuild Yellow as a single continuous rising terrain with a broad-narrow-broad silhouette, move the floating city forward, and refine Red's cliff transitions while retaining its fractures."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("v079取消分段堆叠台地；v080加强上部斜坡与坡脚过渡，浮空城较v078前移约780世界单位。", "v079 replaces stacked terraces; v080 refines the inclined flanks and slope transitions. The floating city moves about 780 world units forward relative to v078."),
+      text("红域重建23块岩体的侧面折转，保留峡谷与断桥。蓝域和原有相机不变。", "Rebuild the side profiles of 23 Red rock masses while retaining ravines and broken bridges. Preserve Blue and the existing cameras.")
+    ],
+    checks: [
+      { title: text("连续坡体与净空", "Continuous terrain and clearance"), detail: text("24块新网格通过闭合与非零体积检查；黄域为单一主体网格，浮空城底部采样净空约51世界单位。", "All 24 new meshes pass closed-manifold and nonzero-volume checks. Yellow has one main terrain mesh, and sampled clearance below the floating city is about 51 world units.") },
+      { title: text("多视角核对", "Multiple-view review"), detail: text("完成眺望、黄域、红域、黄域俯视及侧视五张实际灰模。", "Completed five actual clay renders: overview, Yellow, Red, Yellow top view and side profile.") }
+    ],
+    limitations: [
+      text("仍是大形体草模；坡面尺度细节、岩壁断层、建筑与母图的融合待验收。净空是采样结果，并非完整碰撞验证，尚未导入Unity。", "This is still a macro blockout. Slope detail, cliff strata and architectural integration against the mother image remain subject to review. Clearance is sampled, not full collision validation. Unity integration is pending.")
+    ],
+    nextStep: text("以俯视、侧视及手动机位共同核对坡势与轮廓，再细化地貌。", "Review the incline and silhouette using top, side and manual views before refining the terrain."),
+    comparison: [],
+    gallery: [
+      image("worldmap-v080-overview.png", "v080 整体眺望", "v080 overview", "Blender实际无云灰模。", "Actual cloud-free Blender clay render.",1280,720),
+      image("worldmap-v080-yellow.png", "黄域连续坡体", "Yellow continuous slope", "固定手动机位。", "Fixed manual camera.",1280,720),
+      image("worldmap-v080-yellow-top.png", "黄域俯视", "Yellow top view", "检查宽窄收放。", "Inspect the broad-narrow-broad outline.",1280,720),
+      image("worldmap-v080-yellow-profile.png", "黄域侧视", "Yellow side profile", "检查连续坡势及浮空城净空。", "Inspect the continuous rise and floating city clearance.",1280,720),
+      image("worldmap-v080-red.png", "红域断崖折面", "Red cliff transitions", "固定手动机位。", "Fixed manual camera.",1280,720)
+    ]
+  },
+  {
     id: "v070",
     date: "2026-12-01T13:52:38+08:00",
     title: text("纸片设置：三层硬边色面", "Paper settings: three hard-edged tones"),
