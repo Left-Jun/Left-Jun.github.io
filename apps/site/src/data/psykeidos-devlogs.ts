@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy03-isolated-terrain",
+    date: "2026-12-01T19:51:45+08:00",
+    title: text("黄域独立地貌优化", "Independent Yellow terrain study"),
+    summary: text("以现有Unity对应的v066源模型为基线，单独试验黄域连续坡势和浮空城。", "Study Yellow's continuous ascent and floating city independently, using the existing Unity terrain's v066 source as the baseline."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study01重建连续坡面，但过度简化原始起伏，未采用。Study02改用原始三块主体，局部抬高中段低洼处并实体融合。", "Study01 over-simplifies the original relief and is rejected. Study02 retains the three original terrain bodies, raises local depressions and joins the main solids."),
+      text("Study03对前右坡脚实施高度相关的剪切变形，保留左崖与内部丘陵。利用原有浮空岩体承载残缺城镇，保留两块次级浮空岩石。", "Study03 applies height-dependent shear to the front-right foothills, retaining the western cliffs and inland relief. Reuses an existing sky rock for the ruined city and retains two smaller floating rocks.")
+    ],
+    checks: [
+      {title: text("独立修改", "Isolated edit"), detail: text("318个非黄域网格对象的几何数据、变换和显示状态保持一致；54个原相机参数不变。", "Geometry, transforms and visibility of 318 non-Yellow mesh objects are unchanged; 54 original camera configurations are preserved.")},
+      {title: text("实际地貌及渲染", "Geometry and actual renders"), detail: text("Study03主体为605顶点、1074面，单一连通分量、无非流形边；前段补坡为另一个闭合网格。完成四个视角的无云渲染。", "The Study03 main body has 605 vertices, 1,074 faces, one connected component and no non-manifold edges. The front saddle remains a separate closed mesh. Four cloud-free renders completed.")}
+    ],
+    limitations: [
+      text("前段补坡布尔融合未成功，保留独立实体；前崖仍过陡，整体一级形体尚未达到母图美术标准。候选版未导入或替换正式Unity地图。", "Boolean union of the foreland saddle was unsuccessful, so it remains separate. The front cliff remains overly steep, and primary massing has not passed mother-reference review. The candidate has not replaced the production Unity map.")
+    ],
+    nextStep: text("只审查黄域前崖、右侧延展和真实山坡层次，不牵动其他区域。", "Review Yellow's front cliffs, eastern extension and hill hierarchy without altering other regions."),
+    comparison: [
+      image("yellowstudy01-before-yellow.png","原黄域","Original Yellow","v066源模型同机位无云渲染。","Same-view cloud-free render of the v066 source.",1280,720),
+      image("yellowstudy01-after-yellow.png","Study01","Study01","单一坡体试验，未采用。","Single-slope study, rejected.",1280,720),
+      image("yellowstudy02-after-yellow.png","Study02","Study02","原始山体局部融合。","Local fusion of the original terrain.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy03-after-yellow.png","Study03黄域","Study03 Yellow","实际Blender无云渲染。","Actual cloud-free Blender render.",1280,720),
+      image("yellowstudy03-after-overview-color.png","整体眺望","Overview","保持原相机和其他区域。","Original camera and other regions preserved.",1280,720),
+      image("yellowstudy03-after-yellow-top.png","黄域俯视","Yellow top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy03-after-yellow-side.png","黄域侧视","Yellow side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v066-look06-cloud-depth",
     date: "2026-12-01T19:21:03+08:00",
     title: text("世界地图：云体明暗与远景空气透视", "World map: cloud shading and atmospheric distance"),
