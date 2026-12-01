@@ -31,6 +31,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy13-continuous-terraced-highland",
+    date: "2026-12-02T00:12:00+08:00",
+    title: text("黄域：连续高原与分级纵向崖壁", "Yellow: continuous highland and terraced vertical scarps"),
+    summary: text("重新对照母图与蓝金崖壁参考，放弃独立岩肩拼接，以单一连续地形组织大尺度丘陵和前部错落台地。", "Revisit the mother composition and blue-gold cliff reference, replacing separate rock shoulders with one continuous highland and staggered foreground terraces."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study12重建连续高原和纵向崖壁，Study13进一步加入宽窄不一的次级台地、错位岩壁与更明显的丘陵高差。", "Study12 rebuilds the continuous highland and vertical scarps; Study13 adds unequal subordinate terraces, offset cliff faces and stronger hill relief."),
+      text("保持原聚焦与眺望机位、蓝红域和浮空城位置，四座风车重新落位。旧地形保留为隐藏对象。", "Preserve authored cameras, Blue and Red regions and floating city placement; reseat four windmills. Retain prior terrain as hidden objects.")
+    ],
+    checks: [
+      {title: text("连续地形", "Continuous terrain"), detail: text("Study13地形391顶点、492面，单一连通分量，非流形边为0；318个非黄域网格与54个相机配置保持不变。", "Study13 terrain has 391 vertices, 492 faces, one connected component and zero non-manifold edges. 318 non-Yellow meshes and 54 camera configurations are unchanged.")},
+      {title: text("实际渲染", "Actual renders"), detail: text("两轮各完成四张1280×720无云渲染，平面范围相较Study11略微收缩。", "Four 1280×720 cloud-free renders per study, with slightly reduced plan bounds relative to Study11.")}
+    ],
+    limitations: [
+      text("次级台地边缘仍有规律重复感，丘陵仍需打破整齐坡势，崖壁内部纵向裂隙及大小尺度分布尚需细化；浮空岩与高地间隙需复核。未导入Unity。", "Secondary terraces still look repetitive; hill silhouettes and longitudinal cliff fractures require refinement. Recheck floating-rock clearance. Not imported into Unity.")
+    ],
+    nextStep: text("继续按母图审查前部大台地的尺度差异与不规则岩柱，避免环状台座观感。", "Refine the size hierarchy of foreground terraces and irregular cliff pillars against the mother reference, avoiding a ring-like pedestal."),
+    comparison: [
+      image("yellowstudy11-after-yellow.png","Study11","Study11","旧岩体拼接方案。","Previous assembled rock masses.",1280,720),
+      image("yellowstudy12-after-yellow.png","Study12","Study12","连续高原初版。","Initial continuous highland.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy13-after-yellow.png","黄域聚焦","Yellow focus","实际无云渲染。","Actual cloud-free render.",1280,720),
+      image("yellowstudy13-after-overview-color.png","整体眺望","Overview","原固定机位。","Original fixed camera.",1280,720),
+      image("yellowstudy13-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy13-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+
+
+  {
     id: "yellowstudy11-foreground-masses",
     date: "2026-12-01T20:48:41+08:00",
     title: text("黄域：前部大块岩崖", "Yellow: major foreground escarpments"),
