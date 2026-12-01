@@ -31,6 +31,45 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v096-structural-landforms",
+    date: "2026-12-01T17:09:16+08:00",
+    title: text("世界地图：地貌实体融合与定向切削", "World map: fused landforms and directional cuts"),
+    summary: text("记录v087至v096十轮一级形体试验。由规则剖面与岩柱转向原始地貌复用、闭合实体融合与定向平面切削；尚未通过母图美术验收。", "Record ten primary-massing studies from v087 to v096, moving from regular profiles and pillars to reused geological relief, closed-solid fusion and directional planar cuts. Mother-reference art approval remains pending."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("v087至v090尝试连续山原和断裂山脊；仍存在规则体块与平整大坡面的问题。v091恢复早期岩体的真实起伏，v092补足城堡支撑并试验实际平面切削。", "v087–v090 test continuous uplands and fractured ridges but retain overly regular masses and flat slopes. v091 recovers earlier geological relief; v092 adds actual castle support and tests planar cuts."),
+      text("v093将黄域原始三块地形变形后实体合并，但逐点高度投射导致不自然折叠。v094改用统一仿射变换后合并，保留原拓扑起伏，并重新组织红域主城与右前山城的纵深。", "v093 fuses the three original Yellow volumes after deformation but produces unnatural folds through pointwise elevation projection. v094 uses a consistent affine transformation before union to preserve relief, and separates the main and nearer Red castles in depth."),
+      text("v095将黄域中部深沟与右前低地补成连续坡体；v096使用三处斜向平面切削降低黄域右前缘，并调整红域右侧坡面和蓝域中央岩体位置。57个原有相机的位置、方向、焦距及裁剪距离保持不变。", "v095 fills Yellow's deep central depressions and front-right foreland into one continuous slope; v096 applies three oblique cuts to lower the front-right edge, adjusts the Red eastern slope and repositions the central Blue crag. Poses, lenses and clipping distances of all 57 existing cameras are preserved.")
+    ],
+    checks: [
+      { title: text("黄域实体连通性", "Yellow solid connectivity"), detail: text("v096黄域主体为632个顶点、725个面、单一连通分量、0条非流形边，体积非零；此检查不等同于完整碰撞或美术验收。", "The v096 Yellow main terrain has 632 vertices, 725 faces, one connected component, zero non-manifold edges and nonzero volume. This is not full collision or art validation.") },
+      { title: text("坡势采样", "Slope samples"), detail: text("v096在左后采样点(-900,3300)高度保持约243.5，右侧(550,3500)从64.7降至-20，前右(650,2800)从-120.2降至-192。", "v096 retains an elevation of about 243.5 at the back-left sample (-900,3300), reduces the right sample (550,3500) from 64.7 to -20, and lowers the front-right sample (650,2800) from -120.2 to -192.") },
+      { title: text("实际渲染与版本保留", "Actual renders and preserved versions"), detail: text("v087至v096均独立保存；v096完成七张1280×720无云布局及区域渲染。没有改动正式Unity地图。", "v087–v096 are saved separately. v096 has seven actual 1280×720 cloud-free overview and regional renders. The production Unity map remains unchanged.") }
+    ],
+    limitations: [
+      text("一级形体仍未通过母图验收：黄域右前坡面过大过平，局部左侧地貌仍显生硬；红域山体间的体量过渡仍不足，单域机位存在峰顶裁切；蓝域中央岩体和远山仍需重审。不能以网格闭合或版本数量代替视觉质量。未进入最终切片、笔刷与光照阶段，未导入Unity。", "Primary massing still fails mother-reference review: Yellow's front-right slope is too broad and flat, with awkward western terrain; Red's transitions remain insufficient, and its authored regional view clips the summit; Blue's central rock and distant mountains need review. Mesh closure and iteration count do not substitute for visual quality. Final slicing, brushwork, lighting and Unity integration have not begun.")
+    ],
+    nextStep: text("以母图为唯一整体视觉目标，继续校正区域体量、遮挡、连续坡面和主次山脊，不将未验收版本作为最终资产。", "Continue correcting regional masses, depth occlusion, continuous slopes and ridge hierarchy against the mother image as the sole overall visual target; do not promote unapproved candidates to final assets."),
+    comparison: [
+      image("worldmap-v087-overview-color.png", "v087 大形体", "v087 primary masses", "连续山原和山脊试验。", "Continuous upland and ridge study.",1280,720),
+      image("worldmap-v090-overview-color.png", "v090 连续山脊", "v090 continuous ridges", "规则剖面试验，未通过验收。", "Regular profile study, not approved.",1280,720),
+      image("worldmap-v091-overview-color.png", "v091 原地貌复用", "v091 geological relief", "恢复较早岩体形状。", "Restore earlier geological shapes.",1280,720),
+      image("worldmap-v093-overview-color.png", "v093 实体融合", "v093 solid fusion", "逐点变形后的折叠问题。", "Folds caused by pointwise deformation.",1280,720),
+      image("worldmap-v094-overview-color.png", "v094 仿射融合", "v094 affine fusion", "保留原始地貌拓扑。", "Preserve original geological topology.",1280,720),
+      image("worldmap-v095-overview-color.png", "v095 连续坡体", "v095 connected slope", "填补中央深沟。", "Fill the deep central depression.",1280,720)
+    ],
+    gallery: [
+      image("worldmap-v096-overview-color.png", "v096 总览色块", "v096 overview color", "实际Blender无云渲染，仍待美术验收。", "Actual cloud-free Blender render, not art-approved.",1280,720),
+      image("worldmap-v096-overview.png", "整体灰模", "Overview clay", "固定总览机位。", "Fixed overview camera.",1280,720),
+      image("worldmap-v096-all-top.png", "三域俯视", "Regional top view", "检查真实前后错位。", "Inspect actual depth staggering.",1280,720),
+      image("worldmap-v096-world-top.png", "世界俯视", "World top view", "含远山布局。", "Including distant mountain layout.",1280,720),
+      image("worldmap-v096-yellow.png", "黄域灰模", "Yellow clay", "原手动机位。", "Original authored camera.",1280,720),
+      image("worldmap-v096-red.png", "红域灰模", "Red clay", "原手动机位，峰顶裁切待解决。", "Original authored camera; summit clipping remains.",1280,720),
+      image("worldmap-v096-blue.png", "蓝域灰模", "Blue clay", "原手动机位。", "Original authored camera.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v086-primary-massing",
     date: "2026-12-01T16:18:20+08:00",
     title: text("世界地图：一级体积重构试验", "World map: primary massing study"),
