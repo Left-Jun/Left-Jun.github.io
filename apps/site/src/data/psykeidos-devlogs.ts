@@ -31,6 +31,32 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v078-mother-landforms",
+    date: "2026-12-01T10:35:37+08:00",
+    title: text("世界地图：回归母图的山原与断裂山脉", "World map: mother-image plateaus and fractured mountains"),
+    summary: text("以原始母图为最高标准重构v076过于规整的台阶与晶体山峰，保留情绪地势逻辑和固定切削平面。", "Return to the mother image to replace v076's regular terraces and crystal-like peaks, retaining emotion-led elevation and planar cuts."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("v077重建宽阔山原、主次山脊和横向断桥；v078增加16处中尺度岩壁结构，调整风车和城堡比例。", "v077 rebuilds broad uplands, major and minor ridges and transverse broken bridges; v078 adds sixteen intermediate cliff structures and adjusts landmark proportions."),
+      text("保留蓝域所有原有网格和手动镜头，黄域仍从前沿攀升至浮空城，红域保持不连续的高差与断裂峡谷。", "Preserve Blue meshes and manual views; Yellow still ascends to the floating city, while Red retains irregular elevations and fractured ravines.")
+    ],
+    checks: [
+      { title: text("模型完整性", "Geometry integrity"), detail: text("v078新增43块闭合、非零体积的平面网格，蓝域53个源对象网格与变换指纹不变（含隐藏对象）。", "v078 creates 43 closed, nonzero-volume flat-shaded meshes; fingerprints of all 53 Blue source objects including hidden ones remain unchanged.") },
+      { title: text("实际固定机位", "Actual fixed-camera review"), detail: text("已核对眺望、黄域、红域三张1280×720无云灰模。", "Reviewed three actual 1280×720 cloud-free clay renders.") }
+    ],
+    limitations: [
+      text("仍未达到母图的中小尺度地貌和建筑融合精度，局部岩壁有较大的平整色块；尚未核验相交、节点支撑、Unity光照或实际玩法。", "Intermediate and small landforms and architectural integration remain below the reference fidelity; some cliff planes remain too broad. Intersections, node support, Unity lighting and actual gameplay remain unverified.")
+    ],
+    nextStep: text("继续按母图收整山体与地标关系，再进行Unity分域导入验收。", "Refine landform-landmark relationships against the mother image before regional Unity integration."),
+    comparison: [],
+    gallery: [
+      image("worldmap-v078-overview.png", "v078 整体眺望", "v078 overview", "实际Blender无云灰模。", "Actual cloud-free Blender clay render.",1280,720),
+      image("worldmap-v078-yellow.png", "黄域山原", "Yellow uplands", "固定手动机位。", "Fixed manual camera.",1280,720),
+      image("worldmap-v078-red.png", "红域断裂山脉", "Red fractured mountains", "固定手动机位。", "Fixed manual camera.",1280,720)
+    ]
+  },
+  {
     id: "v069",
     date: "2026-12-01T10:33:47+08:00",
     title: text("纸片设置：统一光向的三层同色渐变", "Paper settings: shared light and three tonal planes"),
