@@ -31,6 +31,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy04-rear-ascent",
+    date: "2026-12-01T20:02:17+08:00",
+    title: text("黄域：后部持续爬升", "Yellow: sustained rear ascent"),
+    summary: text("以Study03为基础，保持前中段并抬高后部丘陵，优先实际玩家视角。", "Preserve Study03's front and middle terrain while raising the rear hills, prioritizing actual player viewpoints."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("后部地形随纵深持续上升，保留原有丘陵起伏；浮空城前移110单位并重新定位高度。", "Raise the rear terrain with depth while retaining hill relief; move the floating city forward 110 units and reseat its elevation.")
+    ],
+    checks: [
+      {title: text("几何保护", "Geometry preservation"), detail: text("360个前段顶点未变，318个非黄域网格及54个原相机配置未变；主山体仍为闭合连通网格。", "360 front vertices, 318 non-Yellow meshes and 54 original camera configurations are unchanged; the main terrain remains a connected closed mesh.")},
+      {title: text("剖面与渲染", "Profile and rendering"), detail: text("中心剖面纵深3200、3400、3600、3800处高度由156、136、159、51升至227、290、395、490，完成四个无云视角渲染。", "At depths 3200, 3400, 3600 and 3800, central profile elevations rise from 156, 136, 159 and 51 to 227, 290, 395 and 490. Four cloud-free views rendered.")}
+    ],
+    limitations: [
+      text("最高后脊略抢浮空城轮廓；前段独立补坡保留。尚未导入Unity或验证运行时节点。", "The highest rear ridge somewhat competes with the floating city's silhouette; the separate front saddle remains. Unity import and runtime node checks are pending.")
+    ],
+    nextStep: text("按实际眺望与黄域机位核对后脊和浮空城关系。", "Review the rear ridge and floating city relationship from the actual overview and Yellow camera."),
+    comparison: [
+      image("yellowstudy03-after-yellow.png","修改前","Before","Study03原黄域机位。","Study03 authored Yellow camera.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy04-after-yellow.png","黄域","Yellow","Study04实际无云渲染。","Actual cloud-free Study04 render.",1280,720),
+      image("yellowstudy04-after-overview-color.png","整体眺望","Overview","其他区域保持原样。","Other regions unchanged.",1280,720),
+      image("yellowstudy04-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy04-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy03-isolated-terrain",
     date: "2026-12-01T19:51:45+08:00",
     title: text("黄域独立地貌优化", "Independent Yellow terrain study"),
