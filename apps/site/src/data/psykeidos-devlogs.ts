@@ -31,6 +31,39 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy16-integrated-hill-country",
+    date: "2026-12-02T11:35:56+08:00",
+    title: text("黄域：回到Study11的山体，修整前部山肩", "Yellow: return to Study11 and refine the foreground shoulders"),
+    summary: text("保留Study11的不规则山势及原有尺度，停止整体台座式重建。通过体积融合与局部鞍部修形改善前部地貌衔接。", "Preserve Study11's irregular hill country and scale rather than rebuilding a pedestal. Fuse the volumes and locally refine the saddles."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study15从Study11原件开始，延伸中部岩肩的根部，融合三个可见地形实体，进行有限的体素重网格与切面简化。", "Study15 starts from Study11, extends the central shoulder root, fuses three visible terrain solids, and applies limited voxel remeshing and facet reduction."),
+      text("Study16局部修整前部两处鞍部和东侧坡肩，并从Study11转移材质，减少坡面不必要的灰色斑块。", "Study16 locally refines two foreground saddles and the eastern shoulder, transferring Study11 materials to reduce unwanted slate patches.")
+    ],
+    checks: [
+      {title: text("网格与保护范围", "Mesh and preservation"), detail: text("两轮均保留318个非黄域网格和54个相机；地形为1301顶点、2539面、单一连通分量，非流形边为0。Study16保持Study15包围盒。", "Both rounds preserve 318 non-Yellow meshes and 54 cameras. Terrain has 1301 vertices, 2539 faces, one connected component, and zero non-manifold edges. Study16 retains Study15's bounds.")},
+      {title: text("实际渲染", "Actual renders"), detail: text("两轮各完成并检查四张1280×720无云渲染。Study16的渲染资产检查通过，UV尚未展开，地形保留原有世界高度。", "Four 1280×720 cloud-free views were rendered and inspected for each iteration. Study16 passed render-asset QA; UVs are not yet authored and the original world elevation is retained.")}
+    ],
+    limitations: [
+      text("前部岩肩仍显块状，局部崖壁和东侧地表材质过渡尚不自然；后部丘陵层次仍需审查。未通过最终美术验收，未替换Unity资产。", "Foreground shoulders remain blocky, cliff and eastern material transitions need further work, and rear relief requires review. Final art approval and Unity integration remain pending.")
+    ],
+    nextStep: text("继续保留Study11的尺度与山势，针对前部连续崖面和右侧下降坡肩逐处修整。", "Retain Study11's scale and relief while refining the continuous foreground cliffs and descending eastern shoulder."),
+    comparison: [
+      image("yellowstudy11-after-yellow.png","Study11","Study11","原始山势参照。","Original hill-country baseline.",1280,720),
+      image("yellowstudy15-after-yellow.png","Study15","Study15","地形融合初版。","Initial terrain fusion.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy16-after-yellow.png","黄域聚焦","Yellow focus","实际无云渲染。","Actual cloud-free render.",1280,720),
+      image("yellowstudy16-after-overview-color.png","整体眺望","Overview","原固定机位。","Original fixed camera.",1280,720),
+      image("yellowstudy16-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy16-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy15-after-overview-color.png","Study15眺望","Study15 overview","融合后的全局构图。","Overall composition after fusion.",1280,720),
+      image("yellowstudy15-after-yellow-top.png","Study15俯视","Study15 top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy15-after-yellow-side.png","Study15侧视","Study15 side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy13-continuous-terraced-highland",
     date: "2026-12-02T00:12:00+08:00",
     title: text("黄域：连续高原与分级纵向崖壁", "Yellow: continuous highland and terraced vertical scarps"),
