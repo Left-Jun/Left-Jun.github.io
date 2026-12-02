@@ -31,6 +31,39 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy25-asymmetric-relief",
+    date: "2026-12-02T13:46:20+08:00",
+    title: text("黄域：左侧收腰，右侧展开下降", "Yellow: recessed west and descending eastern flank"),
+    summary: text("从Study11原始工程独立制作非对称轮廓：左侧前后双崖错位，中段内收；右侧不随左侧收缩，保留原有下降山势。", "Branch directly from Study11 to establish an asymmetric outline: staggered western cliffs and a recessed waist, with the descending eastern flank retained rather than contracted."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study24仅收缩左侧，右侧顶点坐标保持原样。Study25进一步适度展开右中部原有凹口，保留右侧高程。", "Study24 contracts only the west, retaining eastern vertex positions. Study25 moderately expands the original eastern recess while preserving its elevations."),
+      text("保留Study11三个原始闭合实体和切面结构，不做重网格化。", "Retain Study11's three original closed meshes and facets without remeshing.")
+    ],
+    checks: [
+      {title: text("非对称轮廓", "Asymmetric outline"), detail: text("Study25前、中、后代表性深度宽度为1240、1010、1940场景单位。右中部边缘由Study23的130恢复至470，左侧边缘为-540。", "Study25 sampled front, middle and rear widths are 1240, 1010 and 1940 scene units. The middle eastern edge moves from 130 in Study23 to 470, with the western edge at -540.")},
+      {title: text("遮挡与保护", "Occlusion and preservation"), detail: text("固定相机黄域地形射线采样中，Study24及25后部西侧陡崖命中点均为1016（Study11为244）。318个非黄域网格及54个相机不变；各地形实体非流形边为0。", "Fixed-camera Yellow-only ray sampling yields 1016 visible steep rear-west face hits for both variants, versus 244 in Study11. All 318 non-Yellow meshes and 54 cameras remain unchanged; each terrain mesh has zero non-manifold edges.")}
+    ],
+    limitations: [
+      text("右后缘仍有原始局部裂口，前部拼接感和右侧台地层次尚未最终验收。未替换Unity模型。", "The original local rear-east cleft remains; foreground seams and eastern terrace hierarchy still require art review. Unity models remain unchanged.")
+    ],
+    nextStep: text("继续以Study11切面和非对称地形关系为基准，审查右侧连续下降与前后崖遮挡。", "Continue reviewing the descending eastern flank and front/rear overlap against Study11's facets and asymmetric geometry."),
+    comparison: [
+      image("yellowstudy23-after-yellow-top.png","Study23俯视","Study23 top","左右同步收缩。","Bilateral contraction.",1280,720),
+      image("yellowstudy24-after-yellow-top.png","Study24俯视","Study24 top","仅左侧收腰。","Western contraction only.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy25-after-overview-color.png","整体眺望","Overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy25-after-yellow.png","黄域聚焦","Yellow focus","实际渲染。","Actual render.",1280,720),
+      image("yellowstudy25-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy25-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy24-after-overview-color.png","Study24眺望","Study24 overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy24-after-yellow.png","Study24聚焦","Study24 focus","实际渲染。","Actual render.",1280,720),
+      image("yellowstudy24-after-yellow-side.png","Study24侧视","Study24 side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy23-depth-overlap",
     date: "2026-12-02T13:29:15+08:00",
     title: text("黄域：回到Study11，校准前后山体遮挡", "Yellow: return to Study11 and calibrate depth overlap"),
