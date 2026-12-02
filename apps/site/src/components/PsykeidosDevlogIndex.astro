@@ -8,6 +8,8 @@ interface Props { lang?: SiteLanguage }
 const { lang = "zh-cn" } = Astro.props;
 const isEn = lang === "en";
 const entries = orderedPsykeidosDevlogs();
+const waveEntries = entries.filter((entry) => entry.chapter === "emotion-wave");
+const otherEntries = entries.filter((entry) => entry.chapter !== "emotion-wave");
 const title = isEn ? "Psykeidos · Development log" : "Psykeidos · 开发日志";
 const description = isEn ? "Real models, Unity runtime evidence, review notes and the next decisions behind Psykeidos, continued from Emotion Mask." : "承继自 Emotion Mask，记录 Psykeidos 的真实模型、Unity 运行证据、阶段验收与下一步调整。";
 const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
@@ -27,10 +29,17 @@ const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
       <div class="intro-footer"><span>{isEn ? "World map & gameplay · Blender / Unity" : "世界地图与玩法系统 · Blender / Unity"}</span><a href={`${isEn ? "/en" : ""}/projects/emotion-mask/`}>{isEn ? "Continued from Emotion Mask" : "承继自 Emotion Mask"}<Icon name="chevron-right" /></a></div>
     </header>
 
+    {waveEntries.length > 0 && <section class="wave-chapter" aria-labelledby="emotion-wave-title">
+      <div class="section-heading"><h2 id="emotion-wave-title">{isEn ? "Special chapter · Emotion transition VFX" : "独立设计章节 · 情绪切换动效"}</h2><span>{isEn ? "Frozen visual baseline" : "视觉基线已冻结"}</span></div>
+      {waveEntries.map((entry) => <a class="wave-feature" href={psykeidosDevlogUrl(lang, entry.id)}>
+        <img src={devlogAsset(entry.gallery[0].file)} width={entry.gallery[0].width} height={entry.gallery[0].height} alt={entry.gallery[0].title[lang]} loading="lazy" decoding="async" />
+        <div class="log-card__body"><div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span>{isEn ? "Game feel / VFX / Unity" : "游戏手感 / 动效 / Unity"}</span></div><h3>{entry.title[lang]}</h3><p>{entry.summary[lang]}</p><span class="read-link">{isEn ? "Read the complete design chapter" : "阅读完整设计章节"}<Icon name="chevron-right" /></span></div>
+      </a>)}
+    </section>}
     <section aria-labelledby="devlog-records-title">
-      <div class="section-heading"><h2 id="devlog-records-title">{isEn ? "Development records" : "开发记录"}</h2><span>{isEn ? `${entries.length} published ${entries.length === 1 ? "record" : "records"}` : `${entries.length} 篇记录`}</span></div>
+      <div class="section-heading"><h2 id="devlog-records-title">{isEn ? "Development records" : "开发记录"}</h2><span>{isEn ? `${otherEntries.length} published ${otherEntries.length === 1 ? "record" : "records"}` : `${otherEntries.length} 篇记录`}</span></div>
       <ol class="log-list">
-        {entries.map((entry) => (
+        {otherEntries.map((entry) => (
           <li>
             <a class="log-card" href={psykeidosDevlogUrl(lang, entry.id)}>
               <div class="log-card__image"><img src={devlogAsset(entry.gallery[0].file)} width={entry.gallery[0].width} height={entry.gallery[0].height} alt={entry.gallery[0].title[lang]} loading="lazy" decoding="async" /><span class="version">{entry.id}</span></div>
@@ -61,6 +70,7 @@ const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
   .intro-footer :global(svg),.read-link :global(svg){width:16px;height:16px}
   .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:36px 0 18px}
   .section-heading h2{margin:0;font-size:22px;font-weight:800}.section-heading>span{font-size:13px;color:var(--card-text-color-secondary)}
+  .wave-feature{display:block;color:inherit;text-decoration:none;background:var(--leftjun-reading-surface);border:1px solid var(--card-separator-color);border-radius:var(--leftjun-radius-lg);overflow:hidden;box-shadow:var(--leftjun-surface-shadow-soft)}.wave-feature>img{display:block;width:100%;height:auto}.wave-feature h3{font-size:clamp(27px,3vw,38px)}.wave-feature:hover,.wave-feature:focus-visible{border-color:var(--leftjun-hover-border)}
   .log-list{list-style:none;margin:0;padding:0;display:grid;gap:24px}
   .log-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);color:inherit;text-decoration:none;background:var(--leftjun-reading-surface);border:1px solid var(--card-separator-color);border-radius:var(--leftjun-radius-lg);overflow:hidden;box-shadow:var(--leftjun-surface-shadow-soft);transition:transform .18s ease,border-color .18s ease}
   .log-card:hover,.log-card:focus-visible{transform:translateY(-2px);border-color:var(--leftjun-hover-border)}

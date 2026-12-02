@@ -11,6 +11,7 @@ export interface DevlogImage {
 }
 export interface PsykeidosDevlog {
   id: string;
+  chapter?: "emotion-wave";
   date: string;
   title: DevlogText;
   summary: DevlogText;
@@ -30,6 +31,85 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "worldmap-v066-facetstudy04",
+    date: "2026-12-02T15:41:28+08:00",
+    title: text("黄域前台地：重构崖面与山脚", "Yellow forward terrace: rebuilding the cliff and its foot"),
+    summary: text("以 V066 为基底，局部重建黄域前台地中央的一段崖体。固定总览能看到新的纵向切面，但岩肩与山脚仍未形成足够自然的收势。本轮保留为 Blender 实验。", "Using V066 as the base, rebuild a section at the center of Yellow’s forward terrace. The new vertical planes show up in the fixed overview, but the shoulder and foot still lack a natural profile. The model is retained as a Blender study."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("沿原网格的 21 个接缝顶点，把崖顶、主切面、错落岩肩和山脚接成一体。保留目标台地其余 523 个面、原材质和外包范围。", "Reuse 21 boundary vertices to stitch the brow, main planes, staggered shoulder, and foot into one mesh. Preserve the other 523 terrace faces, original material, and overall bounds."),
+      text("用宽窄不同的实体平面建立断层的进退。第二次试形沿原有底边整理山脚，减少第一版正面出现的尖锐三角折面。", "Use planes of different widths to vary the cliff depth. The second pass follows the original toe more closely and reduces the first pass’s sharp triangular breaks.")
+    ],
+    checks: [
+      { title: text("网格与保护范围", "Mesh and preservation"), detail: text("单一闭合网格，300 个顶点、588 个面。非流形边和边界开口均为 0，未检出自相交。363 个非目标网格和 54 个相机通过一致性检查。", "One closed mesh with 300 vertices and 588 faces. No non-manifold edges, open boundaries, or detected self-intersections. All 363 other meshes and 54 cameras match V066.") },
+      { title: text("同机位可见性", "Visibility at matched cameras"), detail: text("原版和候选各实际渲染六个 Blender 机位。全场景无云总览以 320×180 网格采样，最先命中重构区的射线为 1,046 条。崖顶、主切面和部分岩肩可见，山脚在独立正面近景可见。", "Six actual Blender renders per version. In the full-scene cloud-free overview, 1,046 out of 320×180 sampled rays first hit the rebuilt area. The brow, main planes, and part of the shoulder are visible. The toe is readable in the isolated front view.") }
+    ],
+    limitations: [
+      text("独立复评确认总览的台地比例与相邻遮挡基本延续 V066，但正面仍读成连续竖条，肩部转折偏集中，斜视中部分暗面落到山脚时收得太尖。正式 Unity 世界地图仍沿用原资产。", "Independent review found that the overview retains V066’s terrace proportions and neighboring overlaps. The front still reads as parallel bands, the shoulder breaks cluster too closely in height, and some dark planes end too sharply at the toe in the oblique view. The Unity world map retains its existing assets.")
+    ],
+    nextStep: text("保留一块更完整的主岩面，把次级切面集中在少数断层，让岩肩在不同高程逐段接到山脚。", "Preserve one longer dominant face, group the smaller facets around a few breaks, and let the shoulder reach the toe at different heights."),
+    comparison: [
+      image("worldmap-v066-facetstudy04-before-overview.webp", "V066 · 固定总览", "V066 · fixed overview", "全场景无云，原版。", "Original full scene, clouds off.", 1280, 720),
+      image("worldmap-v066-facetstudy04-after-overview.webp", "FacetStudy04 · 固定总览", "FacetStudy04 · fixed overview", "改动位于画面中央黄域前崖，山脚仍被前景遮挡。", "The rebuilt scarp is in central Yellow. Foreground terrain still hides its toe.", 1280, 720),
+      image("worldmap-v066-facetstudy04-before-front.webp", "V066 · 前崖正面", "V066 · front scarp", "单独显示目标台地，露出崖顶至底部。", "Isolated terrace, showing the full height from brow to base.", 1280, 720),
+      image("worldmap-v066-facetstudy04-after-front.webp", "FacetStudy04 · 前崖正面", "FacetStudy04 · front scarp", "同机位，检查切面、岩肩和山脚的衔接。", "Same camera, showing the planes, shoulder, and foot together.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-facetstudy04-after-oblique.webp", "斜视", "Oblique view", "长切面有实际深度错位，局部暗折面收得偏尖。", "The major planes step in depth. Some dark returns end too sharply.", 1280, 720),
+      image("worldmap-v066-facetstudy04-after-focus.webp", "原黄域聚焦机位", "Original Yellow focus", "沿用已保存的黄域相机，前崖下端落在画面外。", "Uses the authored Yellow camera. The lower scarp falls outside the frame.", 1280, 720),
+      image("worldmap-v066-facetstudy04-after-top.webp", "台地俯视", "Terrace from above", "检查崖顶与台面的连接和前缘错位。", "Shows the connection to the plateau and the setbacks at the brow.", 1280, 720),
+      image("worldmap-v066-facetstudy04-after-side.webp", "台地侧视", "Terrace profile", "检查崖顶、岩肩和山脚的垂直关系。", "Shows the vertical relationship between brow, shoulder, and foot.", 1280, 720)
+    ]
+  },
+  {
+    id: "emotion-wave-v001",
+    date: "2026-12-02T15:32:00+08:00",
+    chapter: "emotion-wave",
+    title: text("情绪切换 · 从面具生长的果冻波", "Emotion transition · a living wave from the mask"),
+    summary: text("独立动效设计章节：将情绪切换从背景揭示推进为角色内部起笔、三态异形传播、连续曲面折射与主次波能量接力。当前视觉基线已冻结。", "A dedicated VFX design chapter: from a background reveal to a mask-born pulse with three distinct contours, continuous curved refraction and an energy handoff between two waves. The current visual baseline is frozen."),
+    technicalStatus: "passed",
+    artStatus: "accepted",
+    changes: [
+      text("设计原点｜情绪不是一层覆盖在场景上的滤镜，而是从面具内部发生、向世界扩展的事件。起笔从短小的实体核心长出连贯波身，背景随后被揭示；逻辑情绪即时生效，视觉反馈则有独立的生命周期。", "Design premise | Emotion is not a filter laid over the scene, but an event originating inside the mask and extending into the world. A compact core grows into a continuous wave; the background follows. Gameplay state changes immediately while visual feedback has its own lifetime."),
+      text("三种运动性格｜愤怒：圆形冲击，强而直接；平静：方形，能量缓慢掠过边与角；高兴：五角星，顺时针旋展60°，尖角间的光与能量不等幅、不等距。三者共享光学语言，而不是仅替换颜色。", "Three motion personalities | Anger expands as a direct circular impact; calm sweeps slowly along the edges and corners of a square; joy unfurls as a five-point star rotating 60 degrees clockwise, with unequal peaks and spacing. They share an optical language rather than merely swapping colors."),
+      text("空间层次｜两道有色波身（主波和小波）不是两条描边。实际背景显隐边界、波肩与亮面、两道相连的折射瓣和透明恢复余波共同构成纵深。曾尝试压平这些轮廓，结果失去曲面、回旋与能量流动，因此回到完整版本，不再以减少层数为目标。", "Spatial hierarchy | Two colored wave bodies are not two outlines. The reveal boundary, shoulders and illuminated faces, continuous double-lobed refraction and transparent recovery wake create depth. An experiment merging contours lost curvature, rotation and energy transport; the richer version was restored rather than optimizing for fewer visible rings."),
+      text("果冻曲面｜彩色后肩、较窄的前侧亮面和不对称截面营造体积。沿真实轮廓周长传播的非均匀正弦场连续调制亮度、透明度与厚度；角向剪切使法向产生倾斜。大波局部释放能量，小波在自身旋转坐标内延迟接收。", "Jelly-like cross-section | A colored rear shoulder, a narrower illuminated leading face and asymmetric profiles give the wave volume. A nonuniform sinusoidal field travels along the actual perimeter and continuously modulates light, opacity and thickness; tangential shear tilts the normals. The main wave releases energy locally and the smaller wave receives it later in its own rotating frame."),
+      text("光学与场景｜URP 2D 渲染在世界轮廓上投影曲面法向，以 Snell 折射求取屏幕采样偏移。前侧传递与后侧回弹方向相反，波经过文字、平台、角色与背景时造成局部空间扭曲。恢复余波使用历史世界姿态而非固定屏幕残影。", "Optics and scene | The URP 2D pass projects world-space contour normals and computes screen-sampling displacement using Snell refraction. The leading transmission and trailing return bend in opposite directions, distorting text, platforms, characters and scenery locally. Recovery follows recorded world poses instead of leaving a screen-space ghost."),
+      text("时序与交接｜基础预备时间60ms、揭示340ms，三情绪速度不同；原有280ms慢动作窗口保留。背景提交后小波沿同一传播时钟继续离开完整视口，不重启缓动、不突然消失；快速连续切换各自保有原点与形态，减少动态模式保留原始圆形揭示并关闭附加反馈。", "Timing and handoff | The base anticipation is 60 ms and reveal is 340 ms, with different emotional speed scales; the original 280 ms slow-motion window is retained. After background commit the auxiliary wave continues on the same clock until it clears the viewport, without restarting easing or disappearing abruptly. Rapid switches retain independent origins and shapes; reduced motion keeps the original circular reveal and disables extra feedback."),
+      text("最后精修｜高兴由48°旋转增至60°；仅将其主波厚度乘0.90、小波乘0.93、基础间距参数乘0.95。方形和星形初生内缘做短暂局部圆角补偿，随传播恢复原始轮廓；保留成熟阶段的曲面、色彩、折射与全部传播参数。", "Final polish | Joy rotates 60 rather than 48 degrees; only its main thickness, auxiliary thickness and base separation parameter are scaled by 0.90, 0.93 and 0.95. Square and star receive a brief local inner-corner fillet at birth that fades to the original contours. The mature curvature, pigment, refraction and propagation parameters are preserved."),
+      text("实现归属｜EmotionTransitionController 管理揭示与时序，EmotionWaveTuning 管理形态差异；EmotionRipplePropagation 由 Ring / Additive 共用，EmotionWaveOptics 管理真实世界坐标、连续承载、折射和退出恢复；局部余晖、释放聚集与镜头反馈作为独立辅助层。", "Implementation | EmotionTransitionController manages reveal and timing; EmotionWaveTuning owns shape differences. Ring and Additive share EmotionRipplePropagation. EmotionWaveOptics manages world coordinates, continuous carrier, refraction, exit and recovery; afterglow, release accents and camera feedback remain independent supporting layers.")
+    ],
+    checks: [
+      {title: text("最终回归：3/3", "Final regression: 3/3"), detail: text("最后一次内缘精修后，真实关卡逐阶段截图、同色背景波身明暗/宽度、偏心世界空间折射与像素恢复三项 PlayMode 测试均通过。", "After the final inner-corner polish, three PlayMode tests passed: staged official-level captures, crest brightness and thickness on matching colors, and off-center world-space refraction with exact pixel restoration.")},
+      {title: text("折射实测", "Refraction measurements"), detail: text("合成网格中主波峰值位移红/蓝/黄为41.6/33.7/40.6px，小波16.9/11.9/11.7px；同色背景主波40/40采样方向均可辨认。", "In a synthetic grid, main peak offsets are 41.6/33.7/40.6 px (red/blue/yellow); echo peaks are 16.9/11.9/11.7 px. The main body is visible along all 40 sampled directions on matching backgrounds.")},
+      {title: text("视觉验收与冻结", "Visual review and freeze"), detail: text("开发者确认整体果冻效果完成度很高，保留恢复后的完整版本。Unity 工程 main 提交69feb90；冻结文档明确参数、职责、回归和后续修改边界。", "The developer accepted the high degree of completion of the jelly-like effect and retained the restored rich version. Unity main commit 69feb90 records the implementation and its freeze contract.")}
+    ],
+    limitations: [
+      text("下方均为真实测试截图；阶段图按人为采样的归一化相位截图，不表示真实播放帧间隔。原始关卡美术仍在开发中。", "All images below are actual test captures. Stage views use deliberately sampled normalized phase, not real playback frame intervals. The level art is still under development."),
+      text("合成网格位移不是所有关卡与设备的保证；本次为动效专项回归和视觉基线，不等于全量回归、性能或发行验收。", "Synthetic-grid displacement is not a guarantee across scenes and devices. This is a VFX-specific regression and visual baseline, not full regression, performance or release approval.")
+    ],
+    nextStep: text("冻结动效外观与传播契约，保留可独立调整的变量。除明确授权的局部修复外，不再整体重设计；下一阶段把开发重点转回关卡内容与玩法呈现。", "Freeze the appearance and propagation contract while keeping independent tuning variables. Avoid further broad redesign unless a specific correction is authorized; shift focus back to level content and gameplay presentation."),
+    comparison: [
+      image("emotion-wave-joy-05.webp","01 · 面具起笔","01 · Mask origin","相位5%：从角色内部出现。","Phase 5%: originates inside the character.",1440,810),
+      image("emotion-wave-joy-15.webp","02 · 初生展开","02 · Birth and unfolding","相位15%：内缘圆滑过渡。","Phase 15%: softened interior corners.",1440,810),
+      image("emotion-wave-joy-20.webp","03 · 曲面成形","03 · Curved body","相位20%：体积与星形逐渐清晰。","Phase 20%: the volume and star become distinct.",1440,810),
+      image("emotion-wave-joy-35.webp","04 · 向外传播","04 · Outward propagation","相位35%：主次波与空间折射。","Phase 35%: main and secondary wave with refraction.",1440,810),
+      image("emotion-wave-joy-75.webp","05 · 大尺度传播","05 · Large-scale propagation","相位75%：波跨越场景而非只围绕角色。","Phase 75%: the wave traverses the scene rather than encircling the character.",1440,810),
+      image("emotion-wave-joy-95.webp","06 · 后段","06 · Late stage","相位95%：接近背景提交，后续继续离开视口。","Phase 95%: near background commit; the tail continues to clear the viewport.",1440,810)
+    ],
+    gallery: [
+      image("emotion-wave-joy-50.webp","高兴 · 五角星","Joy · Star","实际关卡相位50%，回旋与局部曲面折射。","Official level at phase 50%: rotation and local curved refraction.",1440,810),
+      image("emotion-wave-anger-50.webp","愤怒 · 圆形","Anger · Circle","实际关卡相位50%，连续扩展的冲击。","Official level at phase 50%: continuous circular impact.",1440,810),
+      image("emotion-wave-calm-50.webp","平静 · 方形","Calm · Square","实际关卡相位50%，边与角的光学层次。","Official level at phase 50%: optical hierarchy across edges and corners.",1440,810),
+      image("emotion-wave-joy-profile.webp","高兴 · 独立波身","Joy · Isolated crests","黑背景测试，区分主次波的几何与明暗。","Black-background test showing the main and secondary crest profiles.",768,768),
+      image("emotion-wave-anger-profile.webp","愤怒 · 独立波身","Anger · Isolated crests","黑背景测试，连续宽度变化。","Black-background test, continuous width variation.",768,768),
+      image("emotion-wave-calm-profile.webp","平静 · 独立波身","Calm · Isolated crests","黑背景测试，方形轮廓的非均匀亮面。","Black-background test, nonuniform illuminated square contour.",768,768),
+      image("emotion-wave-grid-baseline.webp","折射测试 · 原始网格","Optical test · Baseline grid","用于测量偏移与恢复的实际测试纹理。","Actual test texture used to measure displacement and recovery.",960,540),
+      image("emotion-wave-grid-joy.webp","折射测试 · 高兴","Optical test · Joy","真实渲染结果，网格变化展示曲面传递。","Actual render showing curved transmission in the grid.",960,540)
+    ]
+  },
   {
     id: "worldmap-v111-spatial-study110",
     date: "2026-12-02T14:31:26+08:00",
@@ -3156,7 +3236,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-    const tags = ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],

@@ -11,7 +11,8 @@ const isEn = lang === "en";
 const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
 const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
 const guideRecord = entry.id === "v043";
-const gameplayRecord = ["v034", "v035", "v036", "v037", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068", "v069", "v070", "v071"].includes(entry.id);
+const waveRecord = entry.chapter === "emotion-wave";
+const gameplayRecord = waveRecord || ["v034", "v035", "v036", "v037", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068", "v069", "v070", "v071"].includes(entry.id);
 const measuredRecord = entry.id === "v037";
 const reviewSummary = entry.artStatus === "accepted"
   ? (isEn ? "Art review accepted. These views remain as the record of this version." : "本轮美术验收已通过，保留这些视图作为版本记录。")
@@ -19,15 +20,15 @@ const reviewSummary = entry.artStatus === "accepted"
     ? (isEn ? "Review feedback calls for another revision. The current model stays available for comparison." : "验收反馈要求继续修改，当前模型保留用于后续对照。")
     : (isEn ? "Real structure first; the visual result still awaits review." : "先检查真实结构，视觉效果继续等待验收。");
 const sections = [
-  { id: "changes", title: isEn ? "What changed" : "本轮修改" },
-  { id: "comparison", title: guideRecord ? (isEn ? "Camera guide comparison" : "镜头教程对照") : (isEn ? "Before and after" : (gameplayRecord ? "前后对照" : "同机位前后对照")) },
+  { id: "changes", title: waveRecord ? (isEn ? "Design and implementation" : "设计与实现") : isEn ? "What changed" : "本轮修改" },
+  { id: "comparison", title: waveRecord ? (isEn ? "Wave lifecycle" : "波纹生命周期") : guideRecord ? (isEn ? "Camera guide comparison" : "镜头教程对照") : (isEn ? "Before and after" : (gameplayRecord ? "前后对照" : "同机位前后对照")) },
   { id: "renders", title: gameplayRecord ? (isEn ? "Runtime evidence" : "运行时证据") : (isEn ? "Actual model views" : "真实模型多视图") },
   { id: "checks", title: isEn ? "Checks and review" : "检查与验收" },
   { id: "next", title: isEn ? "Next revision" : "下一轮重点" }
 ];
 ---
 
-<BaseLayout lang={lang} title={title} description={entry.summary[lang]} image={devlogAsset(entry.gallery[0].file)} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={psykeidosDevlogUrl(alternateLang, entry.id)} alternateLang={alternateLang} ogType="article" creativeWork={{ type: "BlogPosting", name: title, description: entry.summary[lang], datePublished: entry.date, dateModified: entry.date, url: psykeidosDevlogUrl(lang, entry.id), image: devlogAsset(entry.gallery[0].file), keywords: ["Psykeidos", "Blender", "World map", "Development log"] }} breadcrumbs={[
+<BaseLayout lang={lang} title={title} description={entry.summary[lang]} image={devlogAsset(entry.gallery[0].file)} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={psykeidosDevlogUrl(alternateLang, entry.id)} alternateLang={alternateLang} ogType="article" creativeWork={{ type: "BlogPosting", name: title, description: entry.summary[lang], datePublished: entry.date, dateModified: entry.date, url: psykeidosDevlogUrl(lang, entry.id), image: devlogAsset(entry.gallery[0].file), keywords: waveRecord ? ["Psykeidos", "Unity", "VFX", "Emotion transition", "Development log"] : ["Psykeidos", "Blender", "World map", "Development log"] }} breadcrumbs={[
   { name: isEn ? "Home" : "首页", url: isEn ? "/en/" : "/" },
   { name: "Psykeidos", url: psykeidosProjectUrl(lang) },
   { name: isEn ? "Development log" : "开发日志", url: psykeidosDevlogUrl(lang) },
@@ -44,12 +45,12 @@ const sections = [
     <nav class="section-nav" aria-label={isEn ? "On this page" : "本页内容"}>{sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}</nav>
 
     <section class="text-section" id="changes" aria-labelledby="changes-title">
-      <p class="section-kicker">01 / {isEn ? "Revision" : "本轮修改"}</p><h2 id="changes-title">{isEn ? "What changed in this revision." : "这一轮完成了哪些修改。"}</h2>
-      <ol class="change-list">{entry.changes.map((item) => <li>{item[lang]}</li>)}</ol>
+      <p class="section-kicker">01 / {waveRecord ? (isEn ? "Design" : "完整设计") : (isEn ? "Revision" : "本轮修改")}</p><h2 id="changes-title">{waveRecord ? (isEn ? "Design language, motion and implementation." : "设计语言、动态结构与技术实现。") : (isEn ? "What changed in this revision." : "这一轮完成了哪些修改。")}</h2>
+      <ol class="change-list">{entry.changes.map((item) => { const parts = waveRecord ? item[lang].split("｜") : []; const enParts = waveRecord && isEn ? item[lang].split(" | ") : parts; return <li>{enParts.length === 2 ? <><strong class="design-label">{enParts[0]}</strong><span>{enParts[1]}</span></> : item[lang]}</li>; })}</ol>
     </section>
 
     <section class="media-section" id="comparison" aria-labelledby="comparison-title">
-      <div class="section-title"><p class="section-kicker">02 / {isEn ? "Comparison" : (guideRecord ? "镜头教程对照" : gameplayRecord ? "前后比较" : "固定机位比较")}</p><h2 id="comparison-title">{guideRecord ? (isEn ? "Fixed framing and offset follow." : "固定构图与偏移跟随。") : measuredRecord ? (isEn ? "Measured before and after." : "实测修改前后。") : (isEn ? "The same camera, before and after." : "同一机位，看修改前后。")}</h2><p>{guideRecord ? (isEn ? "Two different camera authoring examples from the actual guide." : "两种镜头布置方式的实际教程截图。") : (isEn ? "References, renders and measured data are identified separately." : "参考图、实际渲染和实测数据分别标注。")}</p></div>
+      <div class="section-title"><p class="section-kicker">02 / {waveRecord ? (isEn ? "Lifecycle" : "传播阶段") : (isEn ? "Comparison" : (guideRecord ? "镜头教程对照" : gameplayRecord ? "前后比较" : "固定机位比较"))}</p><h2 id="comparison-title">{waveRecord ? (isEn ? "From the mask to the world." : "从面具起笔，到整个世界。") : guideRecord ? (isEn ? "Fixed framing and offset follow." : "固定构图与偏移跟随。") : measuredRecord ? (isEn ? "Measured before and after." : "实测修改前后。") : (isEn ? "The same camera, before and after." : "同一机位，看修改前后。")}</h2><p>{waveRecord ? (isEn ? "Actual Unity captures at deliberately sampled normalized phases; not real-time frame intervals." : "Unity 实际运行的归一化相位逐段截图，并非真实播放的帧间隔。") : guideRecord ? (isEn ? "Two different camera authoring examples from the actual guide." : "两种镜头布置方式的实际教程截图。") : (isEn ? "References, renders and measured data are identified separately." : "参考图、实际渲染和实测数据分别标注。")}</p></div>
       {entry.comparison.map((item) => <figure><a href={devlogAsset(item.file)} target="_blank" rel="noopener noreferrer" aria-label={`${item.title[lang]} · ${isEn ? "Open full image" : "打开完整图"}`}><img src={devlogAsset(item.file)} alt={item.title[lang]} width={item.width} height={item.height} loading="lazy" decoding="async" /></a><figcaption><strong>{item.title[lang]}</strong><span>{item.caption[lang]}</span></figcaption></figure>)}
     </section>
 
@@ -82,6 +83,7 @@ const sections = [
   .section-nav{display:flex;gap:8px 22px;flex-wrap:wrap;padding:18px clamp(24px,4vw,48px);background:var(--leftjun-surface-muted);border-block:1px solid var(--card-separator-color)}.section-nav a{font-size:13px;font-weight:750;color:var(--card-text-color-main);text-decoration:none;line-height:1.8}.section-nav a:hover{text-decoration:underline;text-underline-offset:4px}
   .text-section{padding:clamp(28px,4vw,48px);scroll-margin-top:32px}.section-kicker{margin:0 0 12px;font-size:11px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:var(--card-text-color-secondary)}h2{margin:0 0 22px;font-size:clamp(24px,2.4vw,31px);line-height:1.35;font-weight:820;text-wrap:balance}
   .change-list{list-style:none;counter-reset:changes;display:grid;gap:0;padding:0;margin:0}.change-list li{counter-increment:changes;position:relative;margin:0;padding:20px 0 20px 43px;border-top:1px solid var(--card-separator-color);font-size:16px;line-height:1.85;color:var(--card-text-color-secondary)}.change-list li::before{content:counter(changes,decimal-leading-zero);position:absolute;left:0;top:23px;color:var(--leftjun-primary);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+  .design-label{display:block;margin-bottom:8px;color:var(--card-text-color-main);font-size:18px;font-weight:800}
   .media-section{padding:clamp(24px,3vw,36px) 0 0;border-top:1px solid var(--card-separator-color);scroll-margin-top:32px}.section-title{padding:0 clamp(24px,4vw,48px) 20px}.section-title h2{margin-bottom:14px}.section-title>p:last-child{font-size:15px;color:var(--card-text-color-secondary);line-height:1.8;margin:0}
   figure{margin:0;background:var(--leftjun-reading-surface);border-top:1px solid var(--card-separator-color);min-width:0}figure>a{display:block;background:#d6d8d6}figure img{display:block;width:100%;height:auto;object-fit:contain}figure a:focus-visible{outline:3px solid var(--leftjun-primary);outline-offset:-3px}figcaption{padding:18px clamp(24px,4vw,48px) 26px}figcaption strong{display:block;margin:0 0 7px;font-size:15px;font-weight:800;line-height:1.5}figcaption span{display:block;font-size:13px;line-height:1.75;color:var(--card-text-color-secondary)}
   .render-gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.render-gallery .is-overview{grid-column:1/-1}.render-gallery figure:not(.is-overview) figcaption{padding:18px 24px 26px}.render-gallery figure:nth-child(even):not(.is-overview){border-left:1px solid var(--card-separator-color)}
