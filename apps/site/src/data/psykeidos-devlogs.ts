@@ -44,12 +44,13 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ],
     checks: [
       { title: text("网格与保护范围", "Mesh and preservation"), detail: text("单一闭合网格，300 个顶点、588 个面。非流形边和边界开口均为 0，未检出自相交。363 个非目标网格和 54 个相机通过一致性检查。", "One closed mesh with 300 vertices and 588 faces. No non-manifold edges, open boundaries, or detected self-intersections. All 363 other meshes and 54 cameras match V066.") },
-      { title: text("同机位可见性", "Visibility at matched cameras"), detail: text("原版和候选各实际渲染六个 Blender 机位。全场景无云总览以 320×180 网格采样，最先命中该崖段的射线由原版 1,062 条变为候选 1,046 条。崖顶、主切面和部分岩肩可见，山脚在独立正面近景可见。", "Six actual Blender renders per version. In the full-scene cloud-free overview, of the 320×180 sampled rays, 1,062 first hit this section in V066 and 1,046 in FacetStudy04. The brow, main planes, and part of the shoulder are visible. The toe is readable in the isolated front view.") }
+      { title: text("同机位可见性", "Visibility at matched cameras"), detail: text("原版和候选各实际渲染六个 Blender 机位。全场景无云总览以 320×180 网格采样，最先命中该崖段的射线由原版 1,062 条变为候选 1,046 条。崖顶、主切面和部分岩肩可见，山脚在独立正面近景可见。", "Six actual Blender renders per version. In the full-scene cloud-free overview, of the 320×180 sampled rays, 1,062 first hit this section in V066 and 1,046 in FacetStudy04. The brow, main planes, and part of the shoulder are visible. The toe is readable in the isolated front view.") },
+      { title: text("三域地标构图", "Landmarks in the composition"), detail: text("补查固定眺望和三个原区域机位。切片前后，各地标组的画面位置和遮挡采样一致。蓝域灯塔与后侧石拱有前后层次，但海崖遗构当前关闭。黄域仅三座风车可见，第四座被主台地挡住。红域主堡撑起天际线，次级残垣大半被城市山肩遮挡，低处断桥拱孔辨识不足。", "The fixed overview and three authored regional views give matching landmark positions and occlusion samples before and after. Blue’s lighthouse and rear arch establish depth, while several cliff ruins are hidden from render. Three Yellow windmills are visible and the plateau hides the fourth. Red’s main castle anchors the skyline, while the city shoulder obscures much of the secondary ruins and the low bridge openings are hard to read.") }
     ],
     limitations: [
       text("独立复评确认总览的台地比例与相邻遮挡基本延续 V066，但正面仍读成连续竖条，肩部转折偏集中，斜视中部分暗面落到山脚时收得太尖。正式 Unity 世界地图仍沿用原资产。", "Independent review found that the overview retains V066’s terrace proportions and neighboring overlaps. The front still reads as parallel bands, the shoulder breaks cluster too closely in height, and some dark planes end too sharply at the toe in the oblique view. The Unity world map retains its existing assets.")
     ],
-    nextStep: text("保留一块更完整的主岩面，把次级切面集中在少数断层，让岩肩在不同高程逐段接到山脚。", "Preserve one longer dominant face, group the smaller facets around a few breaks, and let the shoulder reach the toe at different heights."),
+    nextStep: text("保留一块更完整的主岩面，把次级切面集中在少数断层，让岩肩在不同高程逐段接到山脚。 黄域下一轮要同看风车、台肩与高原轮廓，固定眺望也要核对蓝域灯塔与海崖石拱、红域主次遗构与断桥。", "Preserve one longer dominant face, group the smaller facets around a few breaks, and let the shoulder reach the toe at different heights. Review the mills and terrace shoulders together, and check Blue’s lighthouse and coastal arch and Red’s keeps and bridge from the same overview."),
     comparison: [
       image("worldmap-v066-facetstudy04-before-overview.webp", "V066 · 固定总览", "V066 · fixed overview", "全场景无云，原版。", "Original full scene, clouds off.", 1280, 720),
       image("worldmap-v066-facetstudy04-after-overview.webp", "FacetStudy04 · 固定总览", "FacetStudy04 · fixed overview", "改动位于画面中央黄域前崖，山脚仍被前景遮挡。", "The rebuilt scarp is in central Yellow. Foreground terrain still hides its toe.", 1280, 720),
@@ -60,7 +61,11 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       image("worldmap-v066-facetstudy04-after-oblique.webp", "斜视", "Oblique view", "长切面有实际深度错位，局部暗折面收得偏尖。", "The major planes step in depth. Some dark returns end too sharply.", 1280, 720),
       image("worldmap-v066-facetstudy04-after-focus.webp", "原黄域聚焦机位", "Original Yellow focus", "沿用已保存的黄域相机，前崖下端落在画面外。", "Uses the authored Yellow camera. The lower scarp falls outside the frame.", 1280, 720),
       image("worldmap-v066-facetstudy04-after-top.webp", "台地俯视", "Terrace from above", "检查崖顶与台面的连接和前缘错位。", "Shows the connection to the plateau and the setbacks at the brow.", 1280, 720),
-      image("worldmap-v066-facetstudy04-after-side.webp", "台地侧视", "Terrace profile", "检查崖顶、岩肩和山脚的垂直关系。", "Shows the vertical relationship between brow, shoulder, and foot.", 1280, 720)
+      image("worldmap-v066-facetstudy04-after-side.webp", "台地侧视", "Terrace profile", "检查崖顶、岩肩和山脚的垂直关系。", "Shows the vertical relationship between brow, shoulder, and foot.", 1280, 720),
+      image("worldmap-v066-facetstudy04-landmarks-overview.webp", "三域地标 · 固定眺望", "Three landmark groups · fixed overview", "原眺望相机，无云实渲染。", "Cloud-free Blender render from the authored overview.", 1280, 720),
+      image("worldmap-v066-facetstudy04-landmarks-blue.webp", "蓝域灯塔与海崖石拱", "Blue lighthouse and coastal arch", "灯塔所在岬角在前，石拱在后。", "The lighthouse headland sits in front of the arch.", 1280, 720),
+      image("worldmap-v066-facetstudy04-landmarks-yellow.webp", "黄域风车与台地", "Yellow windmills and terraces", "前三座可见，第四座被主台地遮挡。", "Three windmills are visible. The main plateau hides the fourth.", 1280, 720),
+      image("worldmap-v066-facetstudy04-landmarks-red.webp", "红域主堡、残垣与断桥", "Red keep, ruins, and broken bridge", "主堡位于高峰，断桥沿前部峡谷展开。", "The keep stands on the high peak, with the broken bridge across the nearer gorge.", 1280, 720)
     ]
   },
   {
