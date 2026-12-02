@@ -31,6 +31,43 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy19-regional-relief",
+    date: "2026-12-02T11:53:21+08:00",
+    title: text("黄域：横向高原与宏观地势对照", "Yellow: transverse highlands and regional relief studies"),
+    summary: text("从Study16（源自Study11）分出三个地形变形方案，尝试左高右低、舒展的中部地表与保留后部高地。", "Three deformation variants branch from Study16, derived from Study11, to explore higher western land, a broad middle, lower eastern shoulders and retained rear hills."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study17尝试横向分级台地，前部抬升过强，产生尖锐切面；Study18改用连续采样场，减轻过度变形。", "Study17 explores transverse terraces but lifts the front excessively and produces sharp distortions; Study18 uses a continuous sampled field to reduce distortion."),
+      text("Study19重新从Study16出发，以平滑空间位移场抬高中西部并保持后部山脊，避免逐点射线变形。", "Study19 restarts from Study16, using smooth spatial displacement to lift the western and central terrain while retaining rear ridges.")
+    ],
+    checks: [
+      {title: text("结构保护", "Preservation"), detail: text("三轮均保持平面范围、318个非黄域网格与54个相机；各地形1301顶点、2539面、零非流形边。Study19渲染资产检查通过，未制作UV。", "All three retain plan bounds, 318 non-Yellow meshes and 54 cameras; each terrain has 1301 vertices, 2539 faces and zero non-manifold edges. Study19 passes render-asset QA; UVs remain unauthored.")},
+      {title: text("真实多视图", "Actual views"), detail: text("三轮各完成四张1280×720无云渲染，均已实际检查。", "Four 1280×720 cloud-free renders per variant were produced and inspected.")}
+    ],
+    limitations: [
+      text("Study17及18的前部崖壁过高、局部切面失衡。Study19后部轮廓更完整，但中部仍有整体坡势，右侧尚未形成宽窄不一的连续台地；与母图仍有明显差距。未替换Unity资产。", "Studies 17 and 18 have excessive foreground cliff heights and distorted facets. Study19 retains the rear silhouette better, but the middle remains sloped and eastern terraces are insufficiently distinct. The reference remains unmet; Unity assets are unchanged.")
+    ],
+    nextStep: text("重新组织中、右部的台地分界与高程，而非继续仅抬升整片山体；以眺望画面验收地表可见面积与纵深。", "Reorganize the central and eastern terraces and their elevations, rather than further lifting the entire mass; verify visible terrain and depth from the overlook."),
+    comparison: [
+      image("yellowstudy16-after-yellow.png","Study16","Study16","共同基底。","Common baseline.",1280,720),
+      image("yellowstudy17-after-yellow.png","Study17","Study17","前部抬升过强。","Excessive foreground lift.",1280,720),
+      image("yellowstudy18-after-yellow.png","Study18","Study18","连续采样变形。","Continuous sampled deformation.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy19-after-yellow.png","黄域聚焦","Yellow focus","Study19实际渲染。","Actual Study19 render.",1280,720),
+      image("yellowstudy19-after-overview-color.png","整体眺望","Overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy19-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy19-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy17-after-overview-color.png","Study17眺望","Study17 overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy17-after-yellow-top.png","Study17俯视","Study17 top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy17-after-yellow-side.png","Study17侧视","Study17 side","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy18-after-overview-color.png","Study18眺望","Study18 overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy18-after-yellow-top.png","Study18俯视","Study18 top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy18-after-yellow-side.png","Study18侧视","Study18 side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy16-integrated-hill-country",
     date: "2026-12-02T11:35:56+08:00",
     title: text("黄域：回到Study11的山体，修整前部山肩", "Yellow: return to Study11 and refine the foreground shoulders"),
