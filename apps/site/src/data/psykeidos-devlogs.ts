@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v111-spatial-study110",
+    date: "2026-12-02T14:31:26+08:00",
+    title: text("三域空间关系与Unity现有版本对照", "Regional spatial study and Unity comparison"),
+    summary: text("对照YellowStudy11全局无云渲染与Unity V066 Look06实际留档；基于LandmarkStudy02现有地形进行全局体量调整。", "Compare the YellowStudy11 cloud-free overview with the recorded Unity V066 Look06 view, then adjust the existing LandmarkStudy02 regional terrain."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("SpatialStudy110将黄域适度横向展开、后移并压低整体高程；收回红域东侧过宽体量，局部调整蓝域后海岸。保留现有地标和水系。", "SpatialStudy110 widens, moves back and lowers Yellow, compresses the oversized eastern Red flank, and locally adjusts the rear Blue coast while retaining landmarks and water.")
+    ],
+    checks: [
+      {title: text("原工程保护", "Preservation"), detail: text("341个非目标网格与54个相机不变，检查的地形网格非流形边为0。六张实际无云渲染已检查。", "341 non-target meshes and 54 cameras are unchanged. Checked terrain meshes have zero non-manifold edges. Six cloud-free renders inspected.")}
+    ],
+    limitations: [
+      text("Unity图是12月1日19:20的留档，未重新运行场景；两图渲染材质、云雾和营地内容不同。新候选版仍有蓝黄衔接及云下山脚缺失问题，不能作为最终美术验收或替换Unity资产。", "Unity is the December 1 19:20 recorded view, not a fresh runtime capture. Rendering, clouds and camp content differ. The candidate still lacks satisfactory Blue-Yellow continuity and concealed foothills, and does not replace Unity assets.")
+    ],
+    nextStep: text("先由用户判断Study11与Unity的构图，再确定三域宏观地形基准。", "Review Study11 and Unity composition before selecting the regional terrain baseline."),
+    comparison: [
+      image("spatialstudy110-comparison-study11.png","Blender · YellowStudy11","Blender · YellowStudy11","原始无云全局渲染。","Original cloud-free overview.",1280,720),
+      image("spatialstudy110-comparison-unity-look06.png","Unity · V066 Look06","Unity · V066 Look06","12月1日实际运行留档。","December 1 runtime capture.",1280,720)
+    ],
+    gallery: [
+      image("spatialstudy110-comparison-side-by-side.png","两版并排","Side by side","原图并排，未调整图像内容。","Original images placed side by side.",2560,770),
+      image("spatialstudy110-after-overview-color.png","新全局候选","New overview","固定Blender相机。","Fixed Blender camera.",1280,720),
+      image("spatialstudy110-after-all-top.png","全局俯视","Top","无云。","Cloud-free.",1280,720),
+      image("spatialstudy110-after-all-profile.png","全局侧视","Profile","无云。","Cloud-free.",1280,720),
+      image("spatialstudy110-after-blue.png","蓝域","Blue","实际渲染。","Actual render.",1280,720),
+      image("spatialstudy110-after-yellow.png","黄域","Yellow","实际渲染。","Actual render.",1280,720),
+      image("spatialstudy110-after-red.png","红域","Red","实际渲染。","Actual render.",1280,720)
+    ]
+  },
+  {
     id: "worldmap-v110-landmark-study02",
     date: "2026-12-02T14:05:45+08:00",
     title: text("三域地标：灯塔、风车与残垣断桥", "Regional landmarks: lighthouse, windmills and ruined arches"),
