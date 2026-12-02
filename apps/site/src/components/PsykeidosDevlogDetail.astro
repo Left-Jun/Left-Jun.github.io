@@ -13,8 +13,9 @@ const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
 const guideRecord = entry.id === "v043";
 const waveRecord = entry.chapter === "emotion-wave";
 const designRecord = entry.chapter === "adventure-design";
-const gameplayRecord = waveRecord || ["v034", "v035", "v036", "v037", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068", "v069", "v070", "v071"].includes(entry.id);
-const measuredRecord = entry.id === "v037";
+const dashRecord = entry.chapter === "dash-motion";
+const gameplayRecord = dashRecord || waveRecord || ["v034", "v035", "v036", "v037", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068", "v069", "v070", "v071"].includes(entry.id);
+const measuredRecord = dashRecord || entry.id === "v037";
 const reviewSummary = designRecord ? (isEn ? "Design direction, not a feature release. The playable prototype remains to be validated." : "本篇为设计方向，而非功能上线记录，尚待玩法原型验证。") : entry.artStatus === "accepted"
   ? (isEn ? "Art review accepted. These views remain as the record of this version." : "本轮美术验收已通过，保留这些视图作为版本记录。")
   : entry.artStatus === "revision-needed"
@@ -29,7 +30,7 @@ const sections = [
 ].filter((section) => !designRecord || section.id !== "comparison");
 ---
 
-<BaseLayout lang={lang} title={title} description={entry.summary[lang]} image={devlogAsset(entry.gallery[0].file)} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={psykeidosDevlogUrl(alternateLang, entry.id)} alternateLang={alternateLang} ogType="article" creativeWork={{ type: "BlogPosting", name: title, description: entry.summary[lang], datePublished: entry.date, dateModified: entry.date, url: psykeidosDevlogUrl(lang, entry.id), image: devlogAsset(entry.gallery[0].file), keywords: designRecord ? ["Psykeidos", "Game design", "Platforming", "Exploration", "Daily challenges"] : waveRecord ? ["Psykeidos", "Unity", "VFX", "Emotion transition", "Development log"] : ["Psykeidos", "Blender", "World map", "Development log"] }} breadcrumbs={[
+<BaseLayout lang={lang} title={title} description={entry.summary[lang]} image={devlogAsset(entry.gallery[0].file)} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={psykeidosDevlogUrl(alternateLang, entry.id)} alternateLang={alternateLang} ogType="article" creativeWork={{ type: "BlogPosting", name: title, description: entry.summary[lang], datePublished: entry.date, dateModified: entry.date, url: psykeidosDevlogUrl(lang, entry.id), image: devlogAsset(entry.gallery[0].file), keywords: dashRecord ? ["Psykeidos", "Unity", "3C", "VFX", "Dash motion"] : designRecord ? ["Psykeidos", "Game design", "Platforming", "Exploration", "Daily challenges"] : waveRecord ? ["Psykeidos", "Unity", "VFX", "Emotion transition", "Development log"] : ["Psykeidos", "Blender", "World map", "Development log"] }} breadcrumbs={[
   { name: isEn ? "Home" : "首页", url: isEn ? "/en/" : "/" },
   { name: "Psykeidos", url: psykeidosProjectUrl(lang) },
   { name: isEn ? "Development log" : "开发日志", url: psykeidosDevlogUrl(lang) },

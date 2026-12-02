@@ -11,7 +11,7 @@ export interface DevlogImage {
 }
 export interface PsykeidosDevlog {
   id: string;
-  chapter?: "emotion-wave" | "adventure-design";
+  chapter?: "emotion-wave" | "adventure-design" | "dash-motion";
   date: string;
   title: DevlogText;
   summary: DevlogText;
@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "v073-dash-v7",
+    chapter: "dash-motion",
+    date: "2026-12-03T00:42:00+08:00",
+    title: text("3C 专项 · 冲刺动效 V7 与镜头反馈", "3C pass · Dash motion V7 and camera feedback"),
+    summary: text("将冲刺从匀速位移改为带短顿、快速释放和渐进回弹的动作。情绪玻璃波、剪影与沿途扩散环形成两种相反的衰减梯度，V7 已接入 Unity 供实机试调。", "The dash now combines a short hit-stop, fast release and gradual pose recovery. Emotion glass, silhouettes and expanding trail crests follow opposing attenuation gradients. V7 is integrated into Unity for playtesting."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("起势约 55 ms，角色视觉 Y 轴压至原比例的 71%；冲出后持续回弹，直到主冲刺结束才恢复原比例。物理碰撞体不随视觉挤压改变。", "The roughly 55 ms anticipation compresses the visual Y scale to 71%. The pose recovers throughout travel, returning to its original scale at the end; the collision body is not squashed."),
+      text("主冲刺约 190 ms，速度快速释放后平滑下降，避免长低速尾段。对速度曲线按固定物理步积分，保持原三情绪的计划冲刺距离。", "Travel lasts roughly 190 ms with a fast release and smooth deceleration rather than a long near-zero tail. Fixed-step integration preserves the intended travel distance of each emotion."),
+      text("起点保留主题色玻璃双环；完整冲刺沿实际位移采样八个剪影，每两个剪影产生一个独立扩散环。剪影按自身年龄衰减，后方更新的剪影更清晰；环的初始尺寸、透明度与折射强度随离起点的距离减小，各自继续扩张和渐隐。", "Two tinted glass crests remain at the origin. An uninterrupted dash samples eight silhouettes along its actual path, with one independent expanding crest per two silhouettes. Ghosts fade by age; later crests start smaller and weaker in opacity and refraction, then expand and fade individually."),
+      text("增加单人起势屏幕短顿、释放后约 2.6% 的轻微放大及短时震动，不改原有镜头跟随与墙体规则。", "Add a solo-screen hit-stop, approximately 2.6% release zoom and brief shake without replacing the existing camera follow or wall rules.")
+    ],
+    checks: [
+      { title: text("Unity 定向回归", "Targeted Unity regression"), detail: text("编译及 Shader 检查通过；11 项定向测试最终通过，涵盖冲刺物理、碰撞、破墙、拖尾及原情绪切换折射回归。", "Compilation and shader checks passed; all 11 targeted tests ultimately passed, covering dash physics, collisions, breakable walls, trails and existing emotion-transition optics.") },
+      { title: text("正式关卡受控实验", "Controlled official-level experiment"), detail: text("在无阻挡的受控测试中验证八剪影、四扩散环、角色比例恢复和镜头反馈绑定。冻结审计零项硬保护失败。Unity 提交 8ff4362。", "A controlled unobstructed test verified eight silhouettes, four trail crests, restored visual scale and camera feedback binding. The freeze audit reported no hard protection failures. Unity commit 8ff4362.") }
+    ],
+    limitations: [
+      text("当前为实验版而非最终冻结规格。镜头、压缩与速度参数仍待人工实机体验；多人模式不触发全局顿帧，完整多人回归与发行设备尚未验收。", "This is an experimental implementation, not a frozen specification. Camera, compression and speed parameters await hands-on review; global hit-stop is disabled in multiplayer, and full multiplayer and release-device validation remain open."),
+      text("配图为隔离光学测试实际渲染，证明形状与折射，不代表完整冲刺实机录像。", "The images are actual isolated optical test renders, not footage of the complete gameplay dash.")
+    ],
+    nextStep: text("进入实际关卡反复试调不同情绪的爆发、镜头跟随、顿帧与沿途玻璃波清晰度。", "Playtest each emotion in real levels and tune burst timing, camera follow, hit-stop and trail legibility."),
+    comparison: [
+      image("dash-v7-grid-baseline.webp", "原始测试网格", "Baseline test grid", "隔离光学测试的原始背景。", "Original background for the isolated optical test.", 960, 540),
+      image("dash-v7-grid-happy.webp", "快乐 · 起点折射", "Joy · Origin refraction", "V7 起点波对网格的实际折射，固定采样相位。", "Actual V7 origin-wave refraction on the grid at a sampled phase.", 960, 540)
+    ],
+    gallery: [
+      image("dash-v7-grid-happy.webp", "快乐 · 五角星玻璃", "Joy · Star glass", "隔离测试的真实起点波，非完整冲刺截图。", "Actual origin wave in an isolated test, not a full dash capture.", 960, 540),
+      image("dash-v7-grid-neutral.webp", "平静 · 方形玻璃", "Calm · Square glass", "固定相位光学渲染。", "Optical render at a fixed sampled phase.", 960, 540),
+      image("dash-v7-grid-angry.webp", "愤怒 · 圆形玻璃", "Anger · Circle glass", "固定相位光学渲染。", "Optical render at a fixed sampled phase.", 960, 540)
+    ]
+  },
+
   {
     id: "worldmap-v066-bluestudy04",
     date: "2026-12-02T22:05:25+08:00",
@@ -3469,7 +3503,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-    const tags = entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
