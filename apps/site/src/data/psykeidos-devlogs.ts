@@ -31,6 +31,43 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy22-west-double-cliffs",
+    date: "2026-12-02T12:45:44+08:00",
+    title: text("黄域：左侧前后双崖与收腰", "Yellow: staggered western cliffs and recessed waist"),
+    summary: text("根据母图重新组织黄域左侧前低后高的两块崖体，收缩中部连接处的完整三维体积，并在固定眺望视角拉开前后层次。", "Reorganize the western low front and high rear escarpments against the mother reference, recessing the full connecting volume and increasing separation in the fixed overview."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("Study20对左侧实体轮廓做连续空间变形，Study21降低前崖并局部调整后崖露出，Study22进一步增加前后崖的投影错位。", "Study20 reshapes the western volume; Study21 lowers the near bench and exposes more of the rear scarp; Study22 increases their projected lateral offset."),
+      text("保持中右部及浮空城不变，重新贴合受影响的风车。", "Retain the central-eastern terrain and floating city, and reseat affected windmills.")
+    ],
+    checks: [
+      {title: text("结构保护", "Preservation"), detail: text("三版均保留318个非黄域网格及54个相机，地形为1301顶点、2539面，单一闭合连通体。Study21及22渲染资产检查通过；未制作UV。", "All three preserve 318 non-Yellow meshes and 54 cameras. Each terrain has 1301 vertices and 2539 faces in one closed component. Studies 21 and 22 pass render-asset QA; UVs remain unauthored.")},
+      {title: text("多视图", "Multiple views"), detail: text("三版各完成并检查四张1280×720无云实际渲染。", "Four 1280×720 cloud-free renders per variant were produced and inspected.")}
+    ],
+    limitations: [
+      text("Study22眺望图的前后崖分离明显改善，前崖宽度有所损失，后崖的顶部仍偏山包，左侧岩壁及中右部台地还需进一步修整。未达到最终美术验收，未替换Unity资产。", "Study22 improves the separation of front and rear cliffs in the overlook, but loses some foreground width and retains a rounded rear summit. Western cliff faces and central-eastern terraces still need work. Art approval remains pending; Unity assets are unchanged.")
+    ],
+    nextStep: text("保留左侧前低后高的双崖及内收轮廓，复核前崖宽度、后崖平缓顶部与崖面连续性。", "Preserve the recessed outline and low-front/high-rear structure while reviewing the near bench width, broad rear top and cliff continuity."),
+    comparison: [
+      image("yellowstudy19-after-overview-color.png","Study19眺望","Study19 overview","修改前。","Before the western reshaping.",1280,720),
+      image("yellowstudy20-after-overview-color.png","Study20眺望","Study20 overview","首次收腰。","Initial waist contraction.",1280,720),
+      image("yellowstudy21-after-overview-color.png","Study21眺望","Study21 overview","前后崖分离。","Separated front and rear cliffs.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy22-after-overview-color.png","整体眺望","Overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy22-after-yellow.png","黄域聚焦","Yellow focus","实际渲染。","Actual render.",1280,720),
+      image("yellowstudy22-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy22-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy20-after-yellow.png","Study20聚焦","Study20 focus","实际渲染。","Actual render.",1280,720),
+      image("yellowstudy20-after-yellow-top.png","Study20俯视","Study20 top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy20-after-yellow-side.png","Study20侧视","Study20 side","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy21-after-yellow.png","Study21聚焦","Study21 focus","实际渲染。","Actual render.",1280,720),
+      image("yellowstudy21-after-yellow-top.png","Study21俯视","Study21 top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy21-after-yellow-side.png","Study21侧视","Study21 side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy19-regional-relief",
     date: "2026-12-02T11:53:21+08:00",
     title: text("黄域：横向高原与宏观地势对照", "Yellow: transverse highlands and regional relief studies"),
