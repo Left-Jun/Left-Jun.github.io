@@ -32,6 +32,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-bluestudy03",
+    date: "2026-12-02T21:45:39+08:00",
+    title: text("蓝域右岸降势与眺望近取景", "A lower Blue shore and a closer crop from the overlook"),
+    summary: text("从 BlueStudy02 降低蓝域右岸前段山势，让近海和东侧小瀑上方多露出一段水面。沿母图确定的原眺望机位另设约 1.36 倍的近景取景。", "From BlueStudy02, lower the near part of Blue’s east ridge to reveal more of the bay and the pool above the smaller falls. A separate crop uses roughly 1.36× the focal length of the original overlook based on the concept composition."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("右岸山脊最高点降低约 59 个场景单位，临海坡脚向后最多退约 77 个单位，显露低处海面的空隙。", "The ridge crest comes down by about 59 scene units. Its near toe recedes by up to 77 units, exposing a band of sea below the shore."),
+      text("东侧小瀑布上游的浅池沿原水位向岸边略作拓宽。后方的窄河继续沿用 BlueStudy02 的形状。", "The shallow pool above the smaller eastern falls extends slightly toward the bank at its original level. The narrow rear river keeps its BlueStudy02 shape."),
+      text("固定眺望继续沿用原机位。近景共享同一个眼点和观察方向，通过调整焦距和取景偏移放大蓝域。", "The fixed overlook keeps its authored camera. The detail view shares its optical center and viewing direction, with a longer focal length and an offset frame around Blue.")
+    ],
+    checks: [
+      { title: text("同机位水路核验", "Water visibility from the fixed overlook"), detail: text("固定眺望里，两道瀑布和各自入海水纹的可见采样与 BlueStudy02 一致。右岸坡脚的俯采窗口里，露出的低海面采样比例由 49% 提高到 63%。", "Visibility samples for both falls and both outflow trails from the fixed overlook match BlueStudy02. Downward samples across the eastern foot record 49% exposed sea before the change and 63% afterward.") },
+      { title: text("模型与镜头", "Geometry and cameras"), detail: text("核对了 54 台原有相机和 520 个未改动的网格对象。右岸改形网格闭合，改动的池面保留开放边界，两者均未检出自相交。", "Verified all 54 authored cameras and 520 untouched mesh objects. The reshaped ridge is closed and the pool surface retains its open boundary. Neither edited mesh showed self-intersections.") }
+    ],
+    limitations: [
+      text("近景受透视压缩，东侧浅池的增宽在俯视更清楚。左瀑下游的部分水纹仍延伸到画外，远处黄域崖面仍占较大背景。", "Foreshortening makes the wider east pool easier to see from above. Part of the left sea trail continues beyond the detail frame, and the distant Yellow escarpment still occupies much of the background.")
+    ],
+    nextStep: text("结合母图近景，复看右岸低岩肩、较远高崖和两层水面之间的遮挡，再判断哪些轮廓值得继续收整。", "Compare the overlaps among the low eastern shoulder, the farther cliff, and the two water levels against the close concept view, then identify the silhouettes that need further refinement."),
+    comparison: [
+      image("worldmap-v066-bluestudy03-before-blue-zoom.webp", "修改前 · 蓝域拉近", "Before · Blue detail crop", "从 BlueStudy02 的原眺望眼点重新取景。", "A tighter frame from the authored BlueStudy02 overlook.", 1280, 720),
+      image("worldmap-v066-bluestudy03-after-blue-zoom.webp", "候选 · 蓝域拉近", "Candidate · Blue detail crop", "用同一个近景框看低岩肩和东侧小瀑的水面。", "Use the matched crop to compare the lowered shoulder and water above the eastern falls.", 1280, 720),
+      image("worldmap-v066-bluestudy03-before-overview.webp", "修改前 · 固定眺望", "Before · fixed overlook", "BlueStudy02 的固定全景。", "BlueStudy02 from the fixed overlook.", 1280, 720),
+      image("worldmap-v066-bluestudy03-after-overview.webp", "候选 · 固定眺望", "Candidate · fixed overlook", "用原机位检查蓝域右岸轮廓与两道瀑布。", "Review the eastern shore’s outline and both falls from the authored camera.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-bluestudy03-after-blue-water.webp", "蓝域水系斜俯", "Oblique Blue water view", "检查前湖、东侧水池和入海口的层次。", "Review the depth between the forelake, eastern pool, and outlets to the bay.", 1280, 720),
+      image("worldmap-v066-bluestudy03-after-blue-top.webp", "蓝域俯视", "Blue from above", "检查退让的岸脚和仍沿旧河谷收窄的上游。", "Check the recessed shoreline and the upstream river where it narrows into the existing valley.", 1280, 720)
+    ]
+  },
+
+  {
     id: "worldmap-v066-bluestudy02",
     date: "2026-12-02T21:06:46+08:00",
     title: text("蓝域岬角的岩脚与登塔路线", "The Blue headland’s lower shelf and lighthouse approach"),
