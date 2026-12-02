@@ -32,6 +32,41 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-bluestudy01",
+    date: "2026-12-02T20:48:16+08:00",
+    title: text("蓝域右岸、灯塔山与入海水路", "Blue’s east shore, lighthouse ridge, and route to the sea"),
+    summary: text("在 LandmarkStudy04 上另存蓝域候选。重排右岸山脊与临海崖面，抬高灯塔山肩，让前方蓄水池接入山间河道，并把两道瀑布的落水延伸到海面。", "Branch Blue from LandmarkStudy04. Rework the eastern ridges and sea cliffs, raise the lighthouse shoulder, lead the fore reservoir back into a mountain river, and carry both falls into the bay."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("把原本分散的两块右岸岩体收成一条连着后山的斜向山脊。临海坡脚错开，山间河道两侧各有高低不同的岩肩，近处留一道较低的肩部给河弯。", "Join the former pair of offshore masses into a diagonal ridge that leads inland. Stagger the sea-facing foot and set uneven rock shoulders along both sides of the valley, with a lower shoulder above the near bend."),
+      text("沿原灯塔山体抬高主山肩约 30 个场景单位，灯塔随基座上移。桥的原高程保留，两段低矮残墙沿灯塔台阶布置。", "Raise the main shoulder by about 30 scene units and lift the lighthouse with its footing. Keep the bridge at its original level and set two low wall remnants along the climb."),
+      text("前方蓄水池的水面范围保留。后方水面面积收窄约 58%，河水沿两岸转折流向桥下。质感较亮的短水纹从两处瀑脚延入海湾。", "Keep the footprint of the fore reservoir. Reduce the upper reach’s surface area by about 58% and curve it between banks toward the bridge. Short, brighter streaks extend from both waterfall landings into the bay.")
+    ],
+    checks: [
+      { title: text("同机位渲染", "Matched Blender renders"), detail: text("用固定眺望、蓝域原机位、水系斜俯、蓝域俯视、全景俯视、侧视和既有云层做了七组对照，并保留 V066 原件眺望。", "Compare seven matched pairs across the fixed overlook, authored Blue view, oblique water view, Blue top, whole-map top, profile, and original cloud layer. Retain a separate V066 overlook render.") },
+      { title: text("水口、网格与相机", "Spills, meshes, and cameras"), detail: text("重开保存文件核对 54 个原相机和 494 个非目标网格。7 个新增或改形实体均闭合，另有 4 个开放水面。11 个网格均未检出内部自相交。84 个上游河心采样都在水面上方开敞，两道瀑布和入海水纹在无云固定眺望中可见。", "After reopening the save, verify 54 authored cameras and 494 untouched meshes. Seven new or reshaped solids are closed, alongside four open water surfaces. No internal self-intersections were detected in the 11 checked meshes. All 84 sampled river center points remained open above the water. Both falls and their sea trails are visible in the cloud-free overlook.") }
+    ],
+    limitations: [
+      text("交叉看图确认河道已连通，灯塔也更高、更容易从原眺望辨认。右岸在总览里仍像一个宽大的楔形体，侧看时上游中段偏直。原云层会掩住海面水纹。水体为静态模型，本轮保留 V066 与正式 Unity 资产。", "Independent review found a connected river and a higher, more distinct lighthouse in the authored view. The right bank still reads as a broad wedge from the overlook, and part of the upper reach appears straight in the oblique view. The original cloud layer hides the sea streaks. Water is static geometry. V066 and the production Unity assets stay in place.")
+    ],
+    nextStep: text("让右岸的大岩面沿同一岩层走向断成不同高度，并在斜俯机位多露出一段中游转弯。保留两处落水和桥下连通。", "Break up the broad eastern planes along the same rock strike and reveal another part of the middle bend in the oblique view. Retain both spillways and the water passage under the bridge."),
+    comparison: [
+      image("worldmap-v066-bluestudy01-before-overview.webp", "修改前 · 固定眺望", "Before · fixed overlook", "沿用 LandmarkStudy04 的保存文件。", "Rendered from the saved LandmarkStudy04 file.", 1280, 720),
+      image("worldmap-v066-bluestudy01-after-overview.webp", "候选 · 固定眺望", "Candidate · fixed overlook", "从原眺望检查蓝域地标、右岸剪影和入海落水。", "Review the Blue landmarks, eastern outline, and sea outlets from the authored overlook.", 1280, 720),
+      image("worldmap-v066-bluestudy01-before-blue-water.webp", "修改前 · 蓝域水系", "Before · Blue water", "共同斜俯机位显示原有宽阔水面与右岸。", "The shared oblique view shows the original wide surface and eastern shore.", 1280, 720),
+      image("worldmap-v066-bluestudy01-after-blue-water.webp", "候选 · 蓝域水系", "Candidate · Blue water", "沿两道瀑布查看落水与海面水纹。", "Trace the falls and the water streaks where they meet the sea.", 1280, 720),
+      image("worldmap-v066-bluestudy01-before-blue-top.webp", "修改前 · 蓝域俯视", "Before · Blue from above", "原蓄水、桥和上游水面。", "Original fore water, bridge, and upstream reach.", 1280, 720),
+      image("worldmap-v066-bluestudy01-after-blue-top.webp", "候选 · 山间河道", "Candidate · mountain river", "俯视检查改造后的岸线、河弯与桥下水路。", "Check the reshaped banks, bends, and passage below the bridge.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-bluestudy01-after-blue.webp", "蓝域原区域机位", "Authored Blue view", "看灯塔、桥头和右岸沿深度排列。", "Shows the lighthouse, bridge landing, and eastern bank in depth.", 1280, 720),
+      image("worldmap-v066-bluestudy01-after-cloud-overview.webp", "原云层下的眺望", "Overlook with the original clouds", "检验现有云带对入海点的实际遮挡。", "Checks how the existing cloud layer masks the sea outlets.", 1280, 720),
+      image("worldmap-v066-bluestudy01-after-profile.webp", "三域侧视", "Three-region profile", "看灯塔山与其余世界的高度关系。", "Shows the lighthouse ridge in relation to the rest of the world.", 1280, 720)
+    ]
+  },
+
+  {
     id: "worldmap-v066-landmarkstudy04",
     date: "2026-12-02T19:43:31+08:00",
     title: text("两道瀑布、黄域浮空残城与红域建筑剪影", "Two waterfalls, Yellow’s floating ruins, and Red’s castle silhouette"),
