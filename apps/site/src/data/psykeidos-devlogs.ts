@@ -32,6 +32,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-landmarkstudy04",
+    date: "2026-12-02T19:43:31+08:00",
+    title: text("两道瀑布、黄域浮空残城与红域建筑剪影", "Two waterfalls, Yellow’s floating ruins, and Red’s castle silhouette"),
+    summary: text("从上一轮独立另存候选。沿原有崖缘恢复蓝域左池溢流和灯塔右侧小瀑，在黄域重建真正承载街巷与残塔的浮空台地，并让红域主副遗构沿高低岩台展开。", "Save a separate candidate from the preceding study. Restore the left Blue reservoir spill and the smaller fall on the right of the lighthouse, build a Yellow floating terrace with lanes and ruins, and extend Red’s keep and lower ruins along their rocky shelves."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("沿原崖缘重建两道彼此独立的水幕。两处都从原高位水面落到原下层海面，保留水位和蓝域地形。灯塔桥头的低墙改为可穿透的残拱门。", "Trace two separate water curtains along the existing cliff edges. Both run from the original upper water to the existing sea below, retaining the water levels and Blue terrain. Replace a low wall at the lighthouse approach with a ruined gate and a real opening."),
+      text("将三个裸浮岩代理整理为一座带有切岩基底的浮空残城。钟楼、拱门、错落院落与断墙形成可辨的建筑轮廓，黄域原高原和四座风车保持原位。", "Replace three bare floating rock proxies with one ruined settlement on a faceted rock slab. The bell tower, arch, staggered courts, and broken masonry read as architecture; keep Yellow’s main plateau and four windmills in place."),
+      text("主堡沿原岩脊向下展开，次级遗构在较低的东岸岩台增高、扩宽。原西拱开口、东段断口及桥墩保留。", "Extend the main castle down the existing ridge, and give the ruins on the lower eastern landing more height and breadth. Retain the western opening, the eastern break, and the original piers.")
+    ],
+    checks: [
+      { title: text("水口和落水点", "Water lips and landings"), detail: text("两条水路都采样核对进水和入海。同一无云固定眺望中，左瀑可见采样从 2,979 增至 8,297，右侧小瀑从 994 增至 1,808。云层预览里小瀑的落点会被部分遮挡。", "Source and sea contacts were checked for both spills. In the same cloud-free overlook, visible samples rise from 2,979 to 8,297 on the left and from 994 to 1,808 on the right. The original cloud preview masks part of the smaller fall’s landing.") },
+      { title: text("网格与机位", "Mesh and camera verification"), detail: text("从保存文件渲染固定眺望、三个原区域机位、蓝域水系检查、俯视、侧视及原云层对照。新增和改形实体逐个验证闭合与自相交，原蓄水面仍为开放水面。54 个相机一致。", "Render the authored overview and regional views, a Blue water inspection, top and profile views, and the original cloud comparison from the saved models. Check each new or reshaped solid for closure and intersections. The original reservoir remains an open water surface. All 54 cameras match.") }
+    ],
+    limitations: [
+      text("独立复评确认两道瀑布和浮空城的主体读得出来，红域建筑更容易与岩峰区分。水幕还是静态预览，远近空气层次与母图仍有距离。红域桥头和次级残垣仍有同色叠合，浮空城仍是小型残城。正式 Unity 资产未替换。", "Independent review found both falls and the floating ruins identifiable, with a clearer Red castle silhouette. Water remains a static preview and atmospheric depth still falls short of the concept. The Red landing and ruins still merge in tone. The airborne precinct remains a small ruin. Production Unity assets are unchanged.")
+    ],
+    nextStep: text("保住两处水口与地标的剪影，继续处理红域桥岸的岩面和建筑层次，再用原机位检查云层、落水点和近景营地的引导关系。", "Keep both water routes and the landmark silhouettes. Refine the relationship between rock and masonry around Red’s bridge landing, then retest cloud placement, water landings, and how the camp leads the eye from the authored overview."),
+    comparison: [
+      image("worldmap-v066-landmarkstudy04-before-overview.webp", "LandmarkStudy03 · 固定眺望", "LandmarkStudy03 · fixed overlook", "上一轮无云实渲染。", "Previous cloud-free Blender render.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-after-overview.webp", "LandmarkStudy04 · 固定眺望", "LandmarkStudy04 · fixed overlook", "同一相机、画幅与灯光。", "Same camera, frame, and lighting.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-before-blue-water.webp", "改动前 · 水系检查", "Before · water inspection", "独立检查机位，用来辨别水池与岩体遮挡。", "Shared diagnostic view of the pools and rock occlusion.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-after-blue-water.webp", "改动后 · 两道瀑布", "After · two distinct waterfalls", "同机位检查两处水源、崖缘和入海点。", "Same diagnostic camera shows both sources, cliff lips, and landings.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-landmarkstudy04-after-yellow.webp", "黄域 · 浮空残城", "Yellow · floating ruins", "浮空岩基与残城在原区域相机中可辨。", "The authored region camera shows the airborne rock slab and the ruins.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-after-city-detail.webp", "黄域 · 残城内部", "Yellow · inside the floating ruins", "独立斜俯近景，检查残街、阶道和两侧遗构。", "An isolated oblique view showing the lanes, steps, and ruins on both sides.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-after-red.webp", "红域 · 山脊遗构", "Red · ruined ridge", "主堡、低处副堡和开口石拱。", "Main keep, lower ruins, and open stone arch.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-after-cloud-overview.webp", "原有云层下的眺望", "Overview with the original cloud preview", "仅打开 V066 既有云层，用来复核实际遮挡。", "Only the existing V066 cloud meshes are shown, to check occlusion.", 1280, 720),
+      image("worldmap-v066-landmarkstudy04-after-profile.webp", "三域侧视", "Three-region profile", "用于检查高度层级和浮空城下方空隙。", "Checks elevation hierarchy and the air gap beneath the floating ruins.", 1280, 720)
+    ]
+  },
+  {
     id: "worldmap-v066-landmarkstudy03",
     date: "2026-12-02T17:13:30+08:00",
     title: text("三域地标与地形联动试作", "Shaping the three landmark groups with their terrain"),
