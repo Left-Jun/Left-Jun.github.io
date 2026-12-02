@@ -32,6 +32,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-bluestudy04",
+    date: "2026-12-02T22:05:25+08:00",
+    title: text("蓝域灯塔山向右延展与水路横移", "Extending the lighthouse ridge and shifting the Blue watercourse"),
+    summary: text("灯塔山的高处向右延展，与原有右岸山体接续。中段水路沿原有地形向右偏移，原岸线和整体占地得以保留。", "The lighthouse crest extends eastward toward the existing outer ridge. The middle watercourse shifts laterally within the original terrain footprint."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("在原有平面位置上抬起灯塔山肩的五个顶点，使高脊沿现有山体向右延伸。灯塔的座台与原海岸保持原位。", "Five vertices on the lighthouse shoulder rise at their original plan positions, extending the crest across the existing landform. The tower seat and original shoreline stay in place."),
+      text("在原山体内部调整右岸肩部和局部河床，中段水路沿右侧展开。两道瀑布、入海水纹和后方河流继续沿用原位置。", "The outer shoulder and local riverbed are reprofiled within their existing footprints to open the middle reach toward the right. Both falls, their outflow trails, and the rear river retain their positions.")
+    ],
+    checks: [
+      { title: text("占地与机位", "Footprint and cameras"), detail: text("对改动网格的平面坐标和低岸点进行复核。保留了 55 台原有相机，包括固定眺望和 BlueStudy03 的同眼点拉近机位。", "The land edits retain their plan coordinates and the checked low shoreline points. All 55 authored cameras carry through, including the fixed overlook and the BlueStudy03 crop from the same eye point.") },
+      { title: text("水路和可见性", "Watercourse and visibility"), detail: text("俯视对照用于检查中段水路横移，固定眺望和拉近图用于检查石拱、灯塔及两道瀑布的可见性。", "The overhead pair shows the lateral shift in the middle reach. The fixed overlook and close crop show the visibility of the arch, lighthouse, and both falls.") }
+    ],
+    limitations: [
+      text("水路变化集中在局部中段，从原眺望看，原右侧山体的轮廓仍容易辨认。整体构图继续复核。", "The watercourse change is concentrated in the middle reach. The original outer ridge remains recognizable from the overlook, and the overall composition is still under review.")
+    ],
+    nextStep: text("用同一拉近图检查灯塔高脊与右岸山肩之间的层次，并以俯视核对水路。", "Use the matched crop to review depth between the lighthouse crest and the outer shoulder, and check the watercourse in plan."),
+    comparison: [
+      image("worldmap-v066-bluestudy04-before-blue-zoom.webp", "修改前 · 蓝域拉近", "Before · Blue detail crop", "从 BlueStudy03 的原眺望眼点拉近。", "The BlueStudy03 crop from the original overlook.", 1280, 720),
+      image("worldmap-v066-bluestudy04-after-blue-zoom.webp", "候选 · 蓝域拉近", "Candidate · Blue detail crop", "用同一画框看向右延展的灯塔山脊。", "Use the matched crop to see the lighthouse crest extend toward the right.", 1280, 720),
+      image("worldmap-v066-bluestudy04-before-blue-top.webp", "修改前 · 蓝域俯视", "Before · Blue from above", "核对改动前的岸线、山体边界和水路。", "Review the shoreline, land footprint, and watercourse before the change.", 1280, 720),
+      image("worldmap-v066-bluestudy04-after-blue-top.webp", "候选 · 蓝域俯视", "Candidate · Blue from above", "对照原占地与中段水路横移。", "Compare the retained footprint and the lateral shift in the middle reach.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-bluestudy04-after-overview.webp", "候选 · 固定眺望", "Candidate · fixed overlook", "从原机位检查灯塔山、右岸与两道瀑布。", "Check the lighthouse hill, eastern shore, and both falls from the authored overlook.", 1280, 720),
+      image("worldmap-v066-bluestudy04-after-blue-water.webp", "蓝域水系斜俯", "Oblique Blue water view", "查看前湖、中段水路与远侧河谷的衔接。", "Review the relation of the forelake, middle reach, and farther valley.", 1280, 720)
+    ]
+  },
+
+  {
     id: "worldmap-v066-bluestudy03",
     date: "2026-12-02T21:45:39+08:00",
     title: text("蓝域右岸降势与眺望近取景", "A lower Blue shore and a closer crop from the overlook"),
