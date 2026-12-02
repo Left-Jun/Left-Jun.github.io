@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "yellowstudy23-depth-overlap",
+    date: "2026-12-02T13:29:15+08:00",
+    title: text("黄域：回到Study11，校准前后山体遮挡", "Yellow: return to Study11 and calibrate depth overlap"),
+    summary: text("直接从Study11原始工程出发，保留原有切面与山势，以前宽、中窄、后宽的三段平面关系控制前崖遮挡。", "Restart directly from the original Study11, preserving its facets and relief while calibrating the broad front, narrow waist and broad rear to control occlusion."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("不重网格化，保留Study11三个原始闭合地形实体；按纵深调整横向宽度，前部缩至适当体量，腰部进一步内收，后部保留原有山势。", "Retain all three original closed terrain meshes without remeshing. Adjust width by depth: a smaller but substantial front, narrower waist and original rear relief."),
+      text("前部略降，受影响风车重新贴合；以原固定眺望相机进行遮挡采样。", "Lower the front slightly, reseat affected windmills, and sample terrain occlusion using the original fixed overlook camera.")
+    ],
+    checks: [
+      {title: text("平面宽度", "Plan widths"), detail: text("在前、中、后三个代表性深度，采样宽度分别为1070、660、1940场景单位；原值为1630、1290、1970。", "At representative front, middle and rear depths, sampled widths are 1070, 660 and 1940 scene units, compared with 1630, 1290 and 1970 originally.")},
+      {title: text("眺望遮挡", "Overlook occlusion"), detail: text("仅针对黄域地形的固定相机320×180射线采样中，后部西侧可见陡崖命中点由244增至987；该测量不包含其他区域与云雾。", "In a fixed-camera 320×180 ray sample of Yellow terrain alone, visible steep western rear-face hits increase from 244 to 987; other regions and clouds are excluded.")},
+      {title: text("结构保护", "Preservation"), detail: text("三个地形网格分别闭合，非流形边为0；318个非黄域网格和54个相机保持不变。完成四张实际渲染。", "All three terrain meshes remain individually closed with zero non-manifold edges; 318 non-Yellow meshes and 54 cameras remain unchanged. Four actual renders completed.")}
+    ],
+    limitations: [
+      text("前后崖遮挡关系得到改善，但腰部可能收缩过度，后部局部轮廓和前崖拼接感仍需视觉评审。保持Study11原来的三实体结构，本轮不声称已融合。未替换Unity模型。", "Depth overlap improves, but the waist may be too narrow, and the rear silhouette and foreground seams require art review. Study11's three-part structure is retained without claiming a union. Unity models are unchanged.")
+    ],
+    nextStep: text("以Study11为基准审查新旧眺望和俯视图，在保留后崖露出量的前提下调整前部体量。", "Review the old and new overlook and top views against Study11, adjusting the foreground mass without hiding the rear escarpment."),
+    comparison: [
+      image("yellowstudy11-after-overview-color.png","Study11眺望","Study11 overview","原始基准。","Original baseline.",1280,720),
+      image("yellowstudy11-after-yellow-top.png","Study11俯视","Study11 top","原始平面关系。","Original plan relationship.",1280,720)
+    ],
+    gallery: [
+      image("yellowstudy23-after-overview-color.png","整体眺望","Overview","固定机位。","Fixed camera.",1280,720),
+      image("yellowstudy23-after-yellow.png","黄域聚焦","Yellow focus","实际渲染。","Actual render.",1280,720),
+      image("yellowstudy23-after-yellow-top.png","俯视","Top","实际灰模。","Actual clay render.",1280,720),
+      image("yellowstudy23-after-yellow-side.png","侧视","Side","实际灰模。","Actual clay render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy22-west-double-cliffs",
     date: "2026-12-02T12:45:44+08:00",
     title: text("黄域：左侧前后双崖与收腰", "Yellow: staggered western cliffs and recessed waist"),
