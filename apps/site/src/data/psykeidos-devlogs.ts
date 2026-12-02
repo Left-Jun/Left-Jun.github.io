@@ -31,6 +31,40 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v110-landmark-study02",
+    date: "2026-12-02T14:05:45+08:00",
+    title: text("三域地标：灯塔、风车与残垣断桥", "Regional landmarks: lighthouse, windmills and ruined arches"),
+    summary: text("基于Study25另开两版地标研究，不改变其候选地形。以母图中的建筑识别度、剪影与层次为目标。", "Two independent landmark variants based on the Study25 candidate terrain, targeting the reference's architectural identity, silhouette and hierarchy."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("LandmarkStudy01重建蓝域灯塔、四座黄域风车、红域主次城堡的残损塔楼。LandmarkStudy02降低红域主塔及后塔，沿原桥墩构建完整拱与断拱。", "LandmarkStudy01 rebuilds the lighthouse, four windmills and ruined castle towers. LandmarkStudy02 lowers two red towers and creates intact and broken arches on the existing piers.")
+    ],
+    checks: [
+      {title: text("保留范围", "Preservation"), detail: text("Study02新增152个建筑构件，隐藏33个旧建筑构件，342个其他网格与54个相机保持不变。新构件分别闭合，原始地形及Unity模型未改动。", "Study02 adds 152 architectural parts, hides 33 old ones, and preserves 342 other meshes and 54 cameras. New parts are individually closed; original terrain and Unity assets are unchanged.")},
+      {title: text("真实渲染与独立评审", "Renders and independent review"), detail: text("两版各五张无云渲染已检查。独立评审Study01指出黄域风车未充分建立天际线、浮石抢视觉，红域建筑未沿山脊展开，桥孔不足。Study02修正塔冠裁切并重建拱洞，仍待独立复评。", "Five cloud-free views per variant were inspected. Independent review of Study01 identified weak windmill skylines, dominant floating rocks, insufficient ridge architecture and bridge openings. Study02 corrects tower-top clipping and rebuilds arch openings; independent reassessment is pending.")}
+    ],
+    limitations: [
+      text("本轮只改建筑，不声称已补齐云下地形。无云总览仍暴露出三域山脚、谷地与远景关系不足；红域原聚焦机位下前桥底部仍裁切，地标整体表现仍未达到母图。", "This is an architecture-only pass, not completion of hidden terrain. The cloud-free overview still exposes incomplete foothills, valleys and distant relationships. The red focus still crops the lower bridge, and landmark composition remains below the reference.")
+    ],
+    nextStep: text("先重构云下的真实地貌与山脊承托，再按母图修正风车天际线、红域沿山脊建筑群和多孔断桥。", "Reconstruct plausible hidden terrain and supporting ridges, then refine the windmill skyline, red ridge architecture and multi-arch ruins against the reference."),
+    comparison: [
+      image("yellowstudy25-after-overview-color.png","原地标","Original landmarks","Study25。","Study25.",1280,720),
+      image("landmarkstudy01-after-overview-color.png","Landmark01","Landmark01","首次地标重建。","First landmark rebuild.",1280,720),
+      image("landmarkstudy01-after-red.png","Landmark01红域","Landmark01 red","主塔裁切。","Tower-top clipping.",1280,720)
+    ],
+    gallery: [
+      image("landmarkstudy02-after-overview-color.png","整体眺望","Overview","固定机位。","Fixed camera.",1280,720),
+      image("landmarkstudy02-after-blue.png","蓝域","Blue","灯塔。","Lighthouse.",1280,720),
+      image("landmarkstudy02-after-yellow.png","黄域","Yellow","风车群。","Windmills.",1280,720),
+      image("landmarkstudy02-after-red.png","红域","Red","废墟与断拱。","Ruins and broken arch.",1280,720),
+      image("landmarkstudy02-after-all-top.png","无云俯视","Cloud-free plan","地形未改。","Terrain unchanged.",1280,720),
+      image("landmarkstudy01-after-blue.png","Landmark01蓝域","Landmark01 blue","实际渲染。","Actual render.",1280,720),
+      image("landmarkstudy01-after-yellow.png","Landmark01黄域","Landmark01 yellow","实际渲染。","Actual render.",1280,720),
+      image("landmarkstudy01-after-all-top.png","Landmark01俯视","Landmark01 plan","实际渲染。","Actual render.",1280,720)
+    ]
+  },
+  {
     id: "yellowstudy25-asymmetric-relief",
     date: "2026-12-02T13:46:20+08:00",
     title: text("黄域：左侧收腰，右侧展开下降", "Yellow: recessed west and descending eastern flank"),
