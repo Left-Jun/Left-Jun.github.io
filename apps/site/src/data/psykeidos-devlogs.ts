@@ -32,6 +32,39 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-landmarkstudy03",
+    date: "2026-12-02T17:13:30+08:00",
+    title: text("三域地标与地形联动试作", "Shaping the three landmark groups with their terrain"),
+    summary: text("从 Blender V066 原件独立分支，同时推敲灯塔岬角、风车台地和残堡峡谷。固定眺望里三域地标更容易辨认，仍需继续整理黄域岩脚和红域桥岸。", "Branch from the original Blender V066 and shape the lighthouse headland, windmill terraces, and ruined-castle gorge together. The landmarks read more clearly in the fixed overlook. The Yellow cliff foot and Red bridge landings still need work."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("蓝域整理原岬角台肩，重建灯室、石拱和两处低矮遗构。灯塔在近处，石拱在后，海水和相机沿用 V066。", "Reform the existing Blue headland and rebuild the lantern, stone arch, and two low ruins. The tower sits forward of the arch. Water and cameras stay as authored in V066."),
+      text("黄域把四座风车分别落在高后脊、前崖、西侧肩部与东侧退台。沿 21 个原有接缝顶点重建前崖，这次保留宽主岩面，在不同高度接入岩肩和山脚。", "Seat four Yellow windmills on the high rear ridge, forward scarp, western shoulder, and eastern descent. Rebuild the scarp along 21 existing seam vertices, leaving one broad main face and letting its shoulders turn into the foot at different heights."),
+      text("红域沿原主峰修出残缺冠线，重塑两侧桥头岩台。沿原桥墩重建一个可穿透的主拱，保留东段断口，并将次级遗构接在较低的东岸岩台上。", "Chip back the silhouette on the original Red summit and reshape the bridge landings. Rebuild a real arch on the original piers, keep the eastern span broken, and seat the secondary ruins on the lower eastern rock terrace.")
+    ],
+    checks: [
+      { title: text("同机位实渲染", "Matched Blender renders"), detail: text("原版与候选各渲染七张无云图。固定总览里，可辨风车由三座增至四座。蓝域灯塔以天空为背景的采样从 16 增至 1,226，红域次级遗构可见采样从 226 增至 1,375。", "Seven cloud-free views for each version. Four windmills now read in the fixed overlook, up from three. Sky-backed lighthouse samples rise from 16 to 1,226. Visible samples on the secondary Red ruins rise from 226 to 1,375.") },
+      { title: text("几何与基准保护", "Geometry and baseline"), detail: text("91 个新增或修改几何的网格逐个检查，均闭合，未检出网格内部自相交。326 个非目标网格和 54 个相机与 V066 一致。", "All 91 new or remodeled meshes are closed, with no detected self-intersections within each mesh. The 326 untouched meshes and 54 saved cameras match V066.") }
+    ],
+    limitations: [
+      text("独立复评认为灯室、风车和红域主拱的轮廓更清楚。黄域后排仍受悬空岩块抢占剪影，局部窄折面从岩肩下插过尖。红域副堡和桥头仍缺少沿峡谷连贯展开的轮廓，蓝域沿海遗构也偏短。候选不替换 Unity 正式地图。", "Independent review found clearer silhouettes for the lantern, windmills, and main Red arch. Floating rocks still compete with the rear mills, and narrow turns wedge too sharply below the Yellow shoulder. The secondary Red ruins and bridge landing need a clearer connection along the gorge, and the coastal ruins in Blue are still short. The candidate stays in Blender.")
+    ],
+    nextStep: text("继续让黄域宽主面通过错落肩部自然接脚，在固定总览中复核风车和浮岩的主次。红域把副堡沿低岩台延展，并保留拱下峡谷的开口。", "Make Yellow’s broad face resolve more naturally into staggered shoulders and a continuous foot. Check the windmill and floating-rock hierarchy from the fixed overlook. Along Red’s lower shelf, extend the secondary ruins while preserving the open gorge below the arch."),
+    comparison: [
+      image("worldmap-v066-landmarkstudy03-before-overview.webp", "V066 · 固定眺望", "V066 · fixed overlook", "原版，无云实渲染。", "Original cloud-free Blender render.", 1280, 720),
+      image("worldmap-v066-landmarkstudy03-after-overview.webp", "LandmarkStudy03 · 固定眺望", "LandmarkStudy03 · fixed overlook", "同一画幅、镜头与光照。", "Same frame, camera, and lighting.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-landmarkstudy03-after-blue.webp", "蓝域灯塔与石拱", "Blue lighthouse and stone arch", "整理岬角后，塔冠、石拱和桥头遗构由近至远展开。", "The tower, arch, and low remains step into the distance.", 1280, 720),
+      image("worldmap-v066-landmarkstudy03-after-yellow.webp", "黄域前后风车群", "Yellow windmill group", "四座风车分别落在高低不同的地表上。", "Four mills sit at different heights on the terraces.", 1280, 720),
+      image("worldmap-v066-landmarkstudy03-after-red.webp", "红域残堡与断桥", "Red ruins and broken crossing", "残缺主堡、低处副堡和主拱分层。", "The broken crown, lower ruins, and main arch form separate layers.", 1280, 720),
+      image("worldmap-v066-landmarkstudy03-after-yellow-front.webp", "黄域前崖与风车脚下", "Yellow scarp and forward mill", "隔离近景，检查崖顶、主切面、岩肩与山脚。", "Isolated view of the brow, main face, shoulder, and foot.", 1280, 720),
+      image("worldmap-v066-landmarkstudy03-after-top.webp", "三域俯视", "Three regions from above", "用于核对岸线、台地宽度和建筑的前后位置。", "Checks the shoreline, terrace width, and relative landmark placement.", 1280, 720),
+      image("worldmap-v066-landmarkstudy03-after-profile.webp", "三域侧视", "Three-region profile", "用于核对整体高差和前后遮挡。", "Checks relative elevation and overlap.", 1280, 720)
+    ]
+  },
+  {
     id: "v072-adventure-design",
     date: "2026-12-02T17:09:55+08:00",
     chapter: "adventure-design",
