@@ -44,7 +44,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ],
     checks: [
       { title: text("网格与保护范围", "Mesh and preservation"), detail: text("单一闭合网格，300 个顶点、588 个面。非流形边和边界开口均为 0，未检出自相交。363 个非目标网格和 54 个相机通过一致性检查。", "One closed mesh with 300 vertices and 588 faces. No non-manifold edges, open boundaries, or detected self-intersections. All 363 other meshes and 54 cameras match V066.") },
-      { title: text("同机位可见性", "Visibility at matched cameras"), detail: text("原版和候选各实际渲染六个 Blender 机位。全场景无云总览以 320×180 网格采样，最先命中重构区的射线为 1,046 条。崖顶、主切面和部分岩肩可见，山脚在独立正面近景可见。", "Six actual Blender renders per version. In the full-scene cloud-free overview, 1,046 out of 320×180 sampled rays first hit the rebuilt area. The brow, main planes, and part of the shoulder are visible. The toe is readable in the isolated front view.") }
+      { title: text("同机位可见性", "Visibility at matched cameras"), detail: text("原版和候选各实际渲染六个 Blender 机位。全场景无云总览以 320×180 网格采样，最先命中该崖段的射线由原版 1,062 条变为候选 1,046 条。崖顶、主切面和部分岩肩可见，山脚在独立正面近景可见。", "Six actual Blender renders per version. In the full-scene cloud-free overview, of the 320×180 sampled rays, 1,062 first hit this section in V066 and 1,046 in FacetStudy04. The brow, main planes, and part of the shoulder are visible. The toe is readable in the isolated front view.") }
     ],
     limitations: [
       text("独立复评确认总览的台地比例与相邻遮挡基本延续 V066，但正面仍读成连续竖条，肩部转折偏集中，斜视中部分暗面落到山脚时收得太尖。正式 Unity 世界地图仍沿用原资产。", "Independent review found that the overview retains V066’s terrace proportions and neighboring overlaps. The front still reads as parallel bands, the shoulder breaks cluster too closely in height, and some dark planes end too sharply at the toe in the oblique view. The Unity world map retains its existing assets.")
