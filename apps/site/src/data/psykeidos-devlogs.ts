@@ -11,7 +11,7 @@ export interface DevlogImage {
 }
 export interface PsykeidosDevlog {
   id: string;
-  chapter?: "emotion-wave";
+  chapter?: "emotion-wave" | "adventure-design";
   date: string;
   title: DevlogText;
   summary: DevlogText;
@@ -31,6 +31,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "v072-adventure-design",
+    date: "2026-12-02T17:09:55+08:00",
+    chapter: "adventure-design",
+    title: text("从单关挑战到情绪冒险：玩法结构的重新定位", "From standalone challenges to an emotional adventure"),
+    summary: text("保留一击死亡、精密平台跳跃与情绪切换的核心，将区域营地探索、每日挑战、多人及创意工坊组织为共享玩法基础的不同体验。新增冒险中间层的设计方向，主动技能优先，卡牌仍待验证。", "Keep one-hit deaths, precise platforming and emotion switching at the core. Regional camp exploration, daily challenges, multiplayer and Workshop creation become distinct experiences on a common foundation. An adventure menu is planned; active abilities take priority and cards remain exploratory."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("核心玩法｜参考《蔚蓝》的精密平台跳跃、一击死亡与快速重试。三种情绪改变行动与空间规则，切换时机及主动技能组合才是主要挑战；不转向生命值、攻击力和装备等级驱动的传统战斗。", "Core gameplay | Celeste informs precise platforming, one-hit deaths and rapid retries. Three emotions change movement and spatial rules; switching and active ability combinations are the main challenge, rather than health, damage or equipment levels."),
+      text("世界探索｜借鉴《怪物猎人》的分区域地图与营地组织，以及《空洞骑士》的支路、捷径、能力成长与空间记忆。区域内部可连续探索，不强求全世界无缝相连，也不强制限时返回营地。三维眺望场景继续承担世界呈现与区域入口。", "World exploration | Monster Hunter informs regional maps and camps; Hollow Knight informs branches, shortcuts, ability progression and spatial memory. Regions can support continuous exploration without requiring a seamless world, timed quests or compulsory camp returns. The 3D vista remains a way to present the world and enter regions."),
+      text("独立挑战｜保留初版单关设计，参考《死亡细胞》的每日挑战，将短周期的独立挑战与长期探索分开。方向是每日统一挑战条件、计时或评分与排行榜，具体生成方式和技能配置仍需验证。", "Standalone challenges | Preserve the original level-based format. Dead Cells is the reference for daily challenges, separating short, focused runs from long-term exploration. Shared daily conditions, timing or scoring and leaderboards are the direction; generation and ability loadouts remain to be validated."),
+      text("冒险中间层｜参考《塞尔达传说》和《空洞骑士》的冒险信息组织，规划统一的角色、情绪技能、道具背包、任务与见闻、地图等入口。它管理玩家在世界中的经历，与已冻结的系统暂停菜单分工；现有小地图与完整地图能力可以复用，不急于冻结独立展开地图。", "Adventure menu | Drawing on The Legend of Zelda and Hollow Knight, plan a shared interface for the character, emotional abilities, inventory, quests and discoveries, and maps. It manages the player's experience within the world, distinct from the frozen system pause menu. Existing minimap and full-map capabilities can be reused; the standalone expanded-map design need not be frozen yet."),
+      text("多人及创作｜保留多人竞速、情绪规则互动和创意工坊。营地间竞速是区域探索的延伸方向；独立关卡及玩家创作仍保留自己的体验和规则。以统一的基础操作、技能与机关支持多种内容，而不是做成互不关联的游戏。", "Multiplayer and creation | Retain racing, interactions between emotion rules and Workshop creation. Camp-to-camp racing is a possible extension of regional exploration; standalone and user-made levels retain their own formats and rules. A shared foundation of controls, abilities and obstacles supports all of them."),
+      text("成长边界｜优先建立逐步解锁的情绪主动技能，探索新的空间行动能力。卡牌是可能的后续扩展，而非本阶段确定的必做系统；不提前决定其是否进入主线、每日挑战或独立模式。", "Progression boundaries | Prioritise gradually unlocked active emotional abilities and new ways to traverse spaces. Cards are a possible later extension, not a committed feature of this phase; their role in the main adventure, daily challenges or separate modes is undecided.")
+    ],
+    checks: [
+      {title: text("定位与保留范围", "Direction and preserved formats"), detail: text("本次讨论确认精密平台跳跃与情绪技能为核心，分营地探索与每日独立挑战并存，多人和创意工坊继续保留。", "The design discussion retains precise platforming and emotional abilities as the core, regional camp exploration alongside standalone daily challenges, and multiplayer and Workshop creation.")},
+      {title: text("界面职责", "Interface responsibilities"), detail: text("新中间层服务角色与世界信息，系统暂停菜单不重做。现有玻璃设计语言继续复用，RGB 和 Alpha 不要求所有局部面板一致。", "The new adventure layer serves character and world information without redesigning the system pause menu. Reuse the existing glass design language without imposing one RGB or alpha on every local surface.")}
+    ],
+    limitations: [
+      text("这是设计方向记录，不是功能上线公告。区域探索、每日挑战、冒险中间层、完整在线竞速及技能成长仍需实际内容与原型验证。", "This is a design direction record, not a feature release. Regional exploration, daily challenges, the adventure menu, full online racing and ability progression still require playable content and prototype validation."),
+      text("卡牌、任务结构、道具类型、区域规模以及不同模式的技能与公平性规则均尚未定案。下方图片来自先前公开的实际 Unity 运行记录，仅用于说明继承的基础，不是新系统截图。", "Cards, quest structure, item types, region size and mode-specific ability and fairness rules are undecided. The images below are previously published Unity captures illustrating the inherited foundation, not screenshots of the proposed systems.")
+    ],
+    nextStep: text("从一小段可玩的区域灰盒开始，制作新的情绪主动技能、机关及动态障碍，验证营地、检查点、探索路径和快速重试的关系。再用实际内容推动冒险中间层与独立挑战的设计，而不是提前建完所有外围系统。", "Begin with a small playable regional greybox, new active emotional abilities, obstacles and dynamic hazards. Validate camps, checkpoints, exploration routes and quick retries together. Let actual content guide the adventure menu and standalone challenges instead of building every peripheral system first."),
+    comparison: [],
+    gallery: [
+      image("emotion-wave-joy-50.webp", "已有基础 · 情绪切换", "Existing foundation · Emotion switching", "此前动效专项的实际 Unity 关卡截图；不是新技能或新区域的展示。", "Previously published Unity level capture from the VFX chapter, not a new ability or region demonstration.",1440,810),
+      image("spatialstudy110-comparison-unity-look06.png", "已有基础 · 三域眺望", "Existing foundation · Regional vista", "12月1日的 Unity 世界地图留档，尚非连续探索实机。", "Unity world-map capture recorded December 1; not a playable continuous exploration map.",1280,720)
+    ]
+  },
   {
     id: "worldmap-v066-facetstudy04",
     date: "2026-12-02T15:41:28+08:00",
@@ -3205,7 +3236,7 @@ export const psykeidosProjectUrl = (lang: SiteLanguage = "zh-cn"): string => `${
 export const psykeidosDevlogUrl = (lang: SiteLanguage = "zh-cn", id = ""): string => `${psykeidosProjectUrl(lang)}devlog/${id ? `${id}/` : ""}`;
 export const orderedPsykeidosDevlogs = (): PsykeidosDevlog[] => [...psykeidosDevlogs].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 export const devlogDate = (date: string, lang: SiteLanguage = "zh-cn"): string => new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "long", day: "numeric" }).format(new Date(date));
-export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): string => ({
+export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): string => entry.chapter === "adventure-design" ? text("设计方向 · 待验证", "Design direction · pending validation")[lang] : ({
   pending: text("美术待验收", "Art review pending"),
   accepted: text("美术验收通过", "Art review accepted"),
   "revision-needed": text("需要继续修改", "Revision requested")
@@ -3241,7 +3272,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-    const tags = entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],

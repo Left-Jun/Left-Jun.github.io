@@ -1,7 +1,7 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-11-30T11:00:00+08:00
+updatedAt: 2026-12-02T17:09:55+08:00
 draft: false
 slug: "psykeidos"
 description: "Building on Emotion Mask's switching mechanic, exploring continuous regional puzzle platforming, camp networks and multiplayer racing while documenting actual world-map, gameplay and creator-tool development."
@@ -40,11 +40,11 @@ projectLinks:
     url: "/en/projects/psykeidos/devlog/"
     icon: "link"
     kind: "report"
-  - label: "v042 latest record · Chinese"
+  - label: "v042 checkpoint · Chinese"
     url: "/projects/psykeidos/devlog/v042/"
     icon: "link"
     kind: "report"
-  - label: "v042 latest record"
+  - label: "v042 checkpoint"
     url: "/en/projects/psykeidos/devlog/v042/"
     icon: "link"
     kind: "report"
@@ -73,7 +73,11 @@ Psykeidos is the next development direction and name for Emotion Mask, continuin
 
 The current implementation retains the foreground camp overlooking three independent regions and closer views for reading level nodes. This is a development checkpoint, not a completed freely explorable world.
 
-## Latest gameplay and world direction · November 30, 2026
+## Gameplay direction update · December 2, 2026
+
+Keep Celeste-like precise platforming, one-hit deaths and quick retries, with emotion switching and active abilities at the core. Monster Hunter informs regional camps; Hollow Knight informs exploration and ability progression within regions. The original standalone level format remains for daily challenges inspired by Dead Cells, alongside multiplayer and Workshop creation. A Zelda-inspired adventure menu is planned for character information, abilities, items, quests and maps; cards remain exploratory. See the [new design record](/en/projects/psykeidos/devlog/v072-adventure-design/). This is a design direction, not a list of implemented features.
+
+## World direction · November 30, 2026
 
 The new roadmap favours a continuous side-scrolling exploration space within each emotional region, unlockable regional camps for travel and race matchmaking, and frequent bench checkpoints for respawning. There are no planned timed quests or compulsory returns to the central camp. Multiplayer races could run from one camp to another, using friendly fire, collisions and shared emotions to explore the competitive potential of the same core mechanic.
 

@@ -47,7 +47,7 @@ const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
                 <div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span class="review-state">{devlogArtStatus(entry, lang)}</span></div>
                 <h3>{entry.title[lang]}</h3>
                 <p>{entry.summary[lang]}</p>
-                <span class="read-link">{isEn ? "View changes and evidence" : "查看修改与实测证据"}<Icon name="chevron-right" /></span>
+                <span class="read-link">{entry.chapter === "adventure-design" ? (isEn ? "Read design direction" : "阅读设计方向") : (isEn ? "View changes and evidence" : "查看修改与实测证据")}<Icon name="chevron-right" /></span>
               </div>
             </a>
           </li>

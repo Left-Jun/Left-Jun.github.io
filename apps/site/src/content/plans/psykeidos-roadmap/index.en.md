@@ -19,6 +19,10 @@ relatedPages:
 
 This is a record of the November 30, 2026 gameplay and presentation direction, not a released version. Psykeidos builds on Emotion Mask's three-emotion switching mechanic, with extensive work on the camera, creator tools, dialogue, world map and interfaces. The next priority is to use that foundation to make actual playable content.
 
+## Gameplay direction update · December 2, 2026
+
+Keep Celeste-like precise platforming, one-hit deaths and quick retries, with emotion switching and active abilities at the core. Monster Hunter informs regional camps; Hollow Knight informs exploration and ability progression within regions. The original standalone level format remains for daily challenges inspired by Dead Cells, alongside multiplayer and Workshop creation. A Zelda-inspired adventure menu is planned for character information, abilities, items, quests and maps; cards remain exploratory. See the [new design record](/en/projects/psykeidos/devlog/v072-adventure-design/). This is a design direction, not a list of implemented features.
+
 ## Core mechanic and direction
 
 The three emotions change both movement abilities and which spaces the player can traverse. Active abilities are intended to unlock gradually, allowing players not only to solve new challenges but also to rediscover familiar spaces. The theme remains the idea that the world takes on the colour of the self that perceives it.
