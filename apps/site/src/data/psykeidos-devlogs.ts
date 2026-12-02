@@ -32,6 +32,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "worldmap-v066-bluestudy02",
+    date: "2026-12-02T21:06:46+08:00",
+    title: text("蓝域岬角的岩脚与登塔路线", "The Blue headland’s lower shelf and lighthouse approach"),
+    summary: text("在 BlueStudy01 上另存一次尺度试作。右岸岩脚从原岬角伸入海面，桥头、旧门和灯塔通过一条顺着山势转折的登塔路线连起来。", "Branch from BlueStudy01 for a scale study. Extend the existing headland’s lower rock shelf into the sea and link the bridge landing, old gate, and lighthouse along a winding approach set into the hillside."),
+    technicalStatus: "passed",
+    artStatus: "revision-needed",
+    changes: [
+      text("在原岬角网格上接出较低的岩脚，沿坡面转向海湾。岩台与主崖共享接缝，小瀑下方的水口和海面来水仍然敞开。", "Extend a lower rock shelf from the existing headland mesh and turn it toward the bay. The shelf shares a seam with the main cliff, leaving the wet notch below the smaller fall and the water’s route into the sea open."),
+      text("把两段藏在山背后的独立矮墙换成连续的登塔路。路从桥头经过旧门，一段藏进岩肩，再沿迎镜的坡面露出，接上灯塔基座。", "Replace the two separate low walls hidden behind the shoulder with a continuous approach. The route passes from the bridge landing through the old gate, disappears behind the rock shoulder, and reappears on the facing slope before reaching the lighthouse footing.")
+    ],
+    checks: [
+      { title: text("同机位渲染", "Matched Blender renders"), detail: text("对照固定眺望、蓝域原机位和水系斜俯实渲染。登塔坡路在蓝域近景和斜俯机位中更容易辨认。两道瀑布及各自的入海水纹仍可见。", "Compare matched renders from the fixed overlook, the authored Blue camera, and the oblique water view. The approach is easier to read in the Blue and water views. Both waterfalls and their sea trails remain visible.") },
+      { title: text("网格与相机", "Meshes and cameras"), detail: text("重新打开保存文件，核对 54 台相机和 518 个未改动的网格对象。两件新建或改形的网格均通过闭合检查。", "Reopen the saved file and verify all 54 authored cameras and 518 untouched mesh objects. Both new or reshaped meshes pass the closure check.") }
+    ],
+    limitations: [
+      text("这一轮改善了蓝域近处的岩岸和登塔关系。固定总览里，几大体块的前后叠压仍偏少，地标与底下的山体容易各自成块，整幅仍有微缩模型感。", "The near Blue coast and the route up to the lighthouse read more clearly. In the fixed overlook, the main masses still overlap too little across depth, and landmarks still tend to read as separate from their supporting terrain. The scene as a whole retains a miniature quality.")
+    ],
+    nextStep: text("先在固定眺望中调整前后岩体的遮挡、尺度差及轮廓呼应，再决定哪里需要补充局部切面。保留水口和地标的识别度。", "Refine overlap, relative scale, and the relationship between near and distant silhouettes in the fixed overlook before adding more rock cuts. Keep the outlets and landmarks legible."),
+    comparison: [
+      image("worldmap-v066-bluestudy02-before-overview.webp", "修改前 · 固定眺望", "Before · fixed overlook", "从 BlueStudy01 保存文件渲染的全景。", "Full view rendered from the saved BlueStudy01 file.", 1280, 720),
+      image("worldmap-v066-bluestudy02-after-overview.webp", "候选 · 固定眺望", "Candidate · fixed overlook", "以原构图检查沿海岩脚和登塔路对全景尺度感的影响。", "Use the authored composition to judge how the rock shelf and new approach affect scale across the whole scene.", 1280, 720),
+      image("worldmap-v066-bluestudy02-before-blue.webp", "修改前 · 蓝域机位", "Before · Blue camera", "原桥头、旧门和灯塔山从近处的关系。", "The bridge landing, old gate, and lighthouse ridge before the trial.", 1280, 720),
+      image("worldmap-v066-bluestudy02-after-blue.webp", "候选 · 蓝域机位", "Candidate · Blue camera", "从原蓝域机位看登塔路如何沿山肩转折。", "The approach bends along the shoulder in the authored Blue view.", 1280, 720),
+      image("worldmap-v066-bluestudy02-before-blue-water.webp", "修改前 · 水系斜俯", "Before · oblique water view", "从上方看原岬角坡脚和两个水口。", "Look down on the original headland foot and both outlets.", 1280, 720),
+      image("worldmap-v066-bluestudy02-after-blue-water.webp", "候选 · 水系斜俯", "Candidate · oblique water view", "沿岩台查看坡脚转折、水口及两处入海水纹。", "Trace the shelf, the break in the coast, and both trails into the bay.", 1280, 720)
+    ],
+    gallery: [
+      image("worldmap-v066-bluestudy02-after-cloud-overview.webp", "原云层下的固定眺望", "Fixed overlook with the original clouds", "查看既有云带下可见的地标、岸线和落水。", "Check which landmarks, shores, and falls remain visible through the existing cloud layer.", 1280, 720)
+    ]
+  },
+
+  {
     id: "worldmap-v066-bluestudy01",
     date: "2026-12-02T20:48:16+08:00",
     title: text("蓝域右岸、灯塔山与入海水路", "Blue’s east shore, lighthouse ridge, and route to the sea"),
