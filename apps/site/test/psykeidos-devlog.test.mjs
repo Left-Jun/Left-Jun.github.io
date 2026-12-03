@@ -143,3 +143,28 @@ test("Yellow retrospective metadata preserves actual development chronology and 
     assert.match(item.data.title, lang === "en" ? /Retrospective/ : /历史补录/);
   }
 });
+
+
+test("dash and jump archive preserves chronology, reciprocal references and evidence labels", () => {
+  const dash = psykeidosDevlogs.find(e => e.id === "v073-dash-v7");
+  const jump = psykeidosDevlogs.find(e => e.id === "3c-jump-presets-20261203");
+  assert.ok(dash?.archive && jump?.archive);
+  for (const entry of [dash, jump]) {
+    assert.equal(entry.archive.type, "retrospective");
+    assert.ok(Date.parse(entry.archive.developmentStart) <= Date.parse(entry.archive.developmentEnd));
+    assert.ok(Date.parse(entry.archive.developmentEnd) < Date.parse(entry.archive.archivedAt));
+    assert.equal(Date.parse(entry.date), Date.parse(entry.archive.developmentEnd));
+    assert.equal(entry.artStatus, "pending");
+    for (const lang of ["zh-cn", "en"]) {
+      assert.ok(entry.changes.length >= 16 && entry.changes.every(c => c[lang]));
+      const item = getPsykeidosDevlogTimelineEntries(lang).find(e => e.url === psykeidosDevlogUrl(lang, entry.id));
+      assert.match(item.data.title, lang === "en" ? /Retrospective/ : /历史补录/);
+    }
+  }
+  assert.ok(dash.archive.relatedIds.includes(jump.id));
+  assert.ok(jump.archive.relatedIds.includes(dash.id));
+  assert.ok(dash.comparison.some(i => i.file === "dash-v1-grid-happy.webp"));
+  assert.equal(jump.gallery.length, 0);
+  assert.match(jump.comparison[0].caption.en, /Not a gameplay capture/);
+  assert.match(jump.changes.map(c => c.en).join(" "), /uncommitted local changes/);
+});
