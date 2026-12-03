@@ -17,7 +17,7 @@ test("published rounds have stable distinct URLs and complete localized review d
   const ids = new Set();
   for (const entry of psykeidosDevlogs) {
     // Preserve existing numbered rounds and dated design chapters.
-    assert.match(entry.id, /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|3c-general|hd-2d-cinematics)-[a-z0-9]+)(?:-[a-z0-9]+)*$/);
+    assert.match(entry.id, /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|3c-general|hd-2d-cinematics|modeling-look)-[a-z0-9]+)(?:-[a-z0-9]+)*$/);
     assert.ok(!ids.has(entry.id), `Duplicate round: ${entry.id}`);
     ids.add(entry.id);
     assert.ok(Number.isFinite(Date.parse(entry.date)));
@@ -67,7 +67,7 @@ test("search exposes each round in both languages under its own project URL", ()
     for (let i = 0; i < entries.length; i++) {
       assert.equal(entries[i].section, "projects");
       assert.ok(entries[i].title.includes("Psykeidos"));
-      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|3c-general|hd-2d-cinematics)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|3c-general|hd-2d-cinematics)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/);
+      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|3c-general|hd-2d-cinematics|modeling-look)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|3c-general|hd-2d-cinematics|modeling-look)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/);
       assert.ok(entries[i].search.includes(entries[i].description.toLowerCase()));
       assert.ok(entries[i].tags.includes("Psykeidos"));
     }
