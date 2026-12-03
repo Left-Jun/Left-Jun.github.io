@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import test from "node:test";
+import ts from "typescript";
+
+async function load(file) {
+  const source = await fs.readFile(new URL(file, import.meta.url), "utf8");
+  const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
+}
+const { classifyDevlog, devlogTopics, devlogTopicUrl } = await load("../src/data/psykeidos-devlog-topics.ts");
+const { psykeidosDevlogs } = await load("../src/data/psykeidos-devlogs.ts");
+
+test("seven topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
+  assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
+  for (const e of psykeidosDevlogs) {
+    const { topic, specialty } = classifyDevlog(e);
+    const t = devlogTopics.find(t => t.id === topic);
+    assert.ok(t, `Classify new devlog explicitly: ${e.id}`);
+    if (t.specialties.length) assert.ok(t.specialties.some(s => s.id === specialty), e.id);
+    for (const lang of ["zh-cn", "en"]) {
+      assert.ok(t.title[lang]);
+      assert.equal(devlogTopicUrl(lang, topic), `${lang === "en" ? "/en" : ""}/projects/psykeidos/devlog/topics/${topic}/`);
+    }
+  }
+});
+test("key historical studies and future studies stay in their intended specialties", () => {
+  for (const [id, topic, specialty] of [
+    ["paper-ui-20261203", "ui", "paper"],
+    ["v062", "ui", "glass"],
+    ["v072-map-and-recovery", "ui", "glass"],
+    ["emotion-wave-v001", "emotion-vfx", "transition"],
+    ["v075-victory-color-peeling", "emotion-vfx", "victory"],
+    ["v073-dash-v7", "3c", "dash"],
+    ["3c-jump-v1", "3c", "jump"],
+    ["v037", "camera", "horizon"],
+    ["worldmap-v066-focus07", "camera", "world-focus"],
+    ["camera-walls-v1", "camera", "walls"],
+    ["camera-zones-v1", "camera", "zones"],
+    ["yellowstudy25-asymmetric-relief", "modeling", "yellow"],
+    ["v072-adventure-design", "gameplay", undefined],
+    ["v021", "dialogue", undefined]
+  ]) assert.deepEqual(classifyDevlog({ id }), { topic, specialty }, id);
+  assert.equal(classifyDevlog({ id: "unrecognized-id" }).topic, "unclassified");
+});

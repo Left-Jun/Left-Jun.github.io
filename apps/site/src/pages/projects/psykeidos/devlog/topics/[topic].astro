@@ -1,0 +1,9 @@
+---
+import PsykeidosDevlogIndex from "../../../../../components/PsykeidosDevlogIndex.astro";
+import { devlogTopicIds } from "../../../../../data/psykeidos-devlog-topics";
+export function getStaticPaths() {
+  return devlogTopicIds.map(topic => ({ params: { topic }, props: { topicId: topic } }));
+}
+const { topicId } = Astro.props;
+---
+<PsykeidosDevlogIndex lang="zh-cn" topicId={topicId} />

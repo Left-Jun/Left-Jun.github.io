@@ -5,10 +5,14 @@ import PsykeidosDashPreview from "./PsykeidosDashPreview.astro";
 import type { SiteLanguage } from "../lib/seo";
 import type { PsykeidosDevlog } from "../data/psykeidos-devlogs";
 import { devlogAsset, devlogArtStatus, devlogDate, orderedPsykeidosDevlogs, psykeidosDevlogUrl, psykeidosProjectUrl } from "../data/psykeidos-devlogs";
+import { classifyDevlog, devlogTopics, devlogTopicUrl } from "../data/psykeidos-devlog-topics";
 
 interface Props { entry: PsykeidosDevlog; lang?: SiteLanguage }
 const { entry, lang = "zh-cn" } = Astro.props;
 const isEn = lang === "en";
+const classification = classifyDevlog(entry);
+const topic = devlogTopics.find(t => t.id === classification.topic);
+const specialty = topic?.specialties.find(s => s.id === classification.specialty);
 const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
 const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
 const guideRecord = entry.id === "v043";
@@ -44,6 +48,7 @@ const sections = [
   <article class="devlog-detail main-article">
     <header class="detail-head">
       <a class="back-link" href={psykeidosDevlogUrl(lang)}><Icon name="chevron-right" />{isEn ? "All development records" : "全部开发记录"}</a>
+      {topic && <p><a class="back-link" href={devlogTopicUrl(lang, topic.id) + (specialty ? "#" + specialty.id : "")}>{topic.title[lang]}{specialty ? " / " + specialty.title[lang] : ""}</a></p>}
       <div class="detail-meta"><span class="version">{entry.id}</span><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span class="pending">{devlogArtStatus(entry, lang)}</span></div>
       <h1>{entry.title[lang]}</h1>
       <p class="lead">{entry.summary[lang]}</p>

@@ -10,6 +10,22 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 - 单轮记录：`/projects/psykeidos/devlog/<version>/`。
 - 公开图片：`apps/site/public/content-assets/projects/psykeidos/`。
 
+## 研发主题与专项（2026-12-03）
+
+日志首页以七大主题为主入口，保留近期更新和按时间浏览的全部记录；旧文章地址、日期及验收状态不变。中英文主题页使用同一分类表 `apps/site/src/data/psykeidos-devlog-topics.ts`，每篇记录只归入一个主主题及至多一个专项。主题 URL 为 `/projects/psykeidos/devlog/topics/<topic>/`，专项使用页内锚点。
+
+| 主题 ID | 主题 | 专项 ID |
+| --- | --- | --- |
+| modeling | 3D 建模迭代 | overview, blue, yellow, landmarks, look |
+| emotion-vfx | 关卡情绪切换及结算演出动效迭代 | transition, victory |
+| 3c | 3C 系统手感及表现迭代 | dash, jump, general |
+| camera | 摄像机系统迭代 | horizon, walls, zones, transitions, world-focus, general |
+| ui | UI 逻辑及审美迭代 | paper, glass, general |
+| gameplay | 玩法及流程架构迭代 | — |
+| dialogue | 对话与文字系统迭代 | — |
+
+新增记录优先沿用既有 ID / chapter 规则，或使用 `<topic>-<specialty>-<identifier>`（无专项则 `<topic>-<identifier>`）。如采用其他 ID，更新分类函数及测试；未经分类的记录仍保留在全部记录和待归类入口。涉及多个领域的记录按主要设计对象归类，例如结算演出归情绪动效，结算纸片布局归 UI，冲刺反馈归 3C。世界地图聚焦机位归摄像机，而地形、地标、着色归建模。新增专项按实际研发范围增设，不为填满目录虚构内容。
+
 ## 每轮发布
 
 1. 先保存独立模型版本，完成本轮修改与必要技术检查，再从同一保存模型输出实际多视图。保留相机与版本记录；概念参考必须单独标明。
