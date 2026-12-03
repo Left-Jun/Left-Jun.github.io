@@ -31,6 +31,47 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "v112-victory-tail-extension",
+    chapter: "victory-resonance",
+    date: "2026-12-03T15:45:00+08:00",
+    title: text("通关演出 · 共振尾部留存精修", "Victory sequence · Extended resonance tail"),
+    summary: text("保留 M/N 版起爆重击、三形构图与镜头运动，仅延长整个玻璃波纹系统的后半段传播及淡出。真实 Unity 关卡前后对照，供美术验收。", "Preserve the M/N impact, three-shape composition and camera motion while extending the shared glass-wave propagation and fade. Actual Unity level comparisons for visual review."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("设计回归｜O–W 的 SVG 试验尝试修改爆发速度、压缩与体积建立；重新查看实机后确认原起爆表现已经足够，真正希望加强的是主波扩散后角色周围仍可感知的玻璃内波与场景折射。舍弃重构爆发曲线及新增高亮聚点的提案。", "Design return | O–W SVG experiments explored blast speed, compression and volume formation. Runtime review showed that the existing impact was already effective; the desired improvement was residual glass and refraction near the character after the main front moved outward. The blast redesign and new bright-point proposal were discarded."),
+      text("统一传播｜参考日常情绪切换的连续波纹载体设计，但通关没有后续操作，因此无需强制最内侧波纹出屏。主波、内波、三形旋转、透明度共用时钟，不拆分，不添加波纹，不按单层出屏清理。演出完整性优先。", "Unified propagation | Take inspiration from the everyday emotion wave's continuous carrier, without requiring the innermost contour to leave the viewport in a completed level. Primary and auxiliary crests, three-shape rotation and alpha share one clock. No extra ring, separate motion or per-crest culling is introduced."),
+      text("时间重映射｜起爆后前 42ms 保持 N 版；接下来 60ms 以 smoothstep 连续将运动时钟速率由 1 降到 588/738，余下维持该速率。原 660ms 的几何传播和共同淡出延至 810ms，保留原速度积分、最终半径和 -110° 旋转量，末端连续减速到零。", "Time remapping | Preserve the first 42ms after impact; over the next 60ms smoothly reduce the motion clock rate from 1 to 588/738, then retain that rate. The original 660ms propagation and shared fade become 810ms, preserving the authored velocity integral, final radius and -110° rotation, with deceleration to zero."),
+      text("关键对照｜原传播结束时刻 +660ms，新版理论扩张进度约 97.1%，透明度约 30.2%（旧版为 0）。这指波纹渲染权重而非保证屏内仍有可见描边；实际可见范围取决于轮廓与镜头。", "Key comparison | At the former +660ms endpoint, theoretical new propagation is approximately 97.1% with alpha around 30.2%, versus zero alpha before. This is a rendering weight, not a guarantee of a visible on-screen crest; actual visibility depends on geometry and framing."),
+      text("光学与结算｜波长、折射增益的衰减使用同一重映射时钟；外星、中圆、内方历史折射仍各保留 380/340/300ms。镜头使用原 660ms 释放和 450ms 恢复；为避免镜头复位时截断最长余波，结果回调延后 80ms，完整演出由 3.775s 到 3.855s。", "Optics and result handoff | Wavelength and refraction decay follow the remapped clock. Historical star, circle and square recovery durations remain 380/340/300ms. The lens retains its original 660ms release and 450ms recovery. The result callback moves 80ms later to avoid truncating the longest wake, yielding a designed total of 3.855s instead of 3.775s.")
+    ],
+    checks: [
+      { title: text("Unity 专项回归：3/3", "Unity targeted regression: 3/3"), detail: text("实测角色前奏与结果交接、三形共振及比例、运动与光学恢复。首次运行的晚段采样时间窗过窄，复测放宽至仍满足同一光学条件的区间，三项均通过。", "Tested character prelude and result handoff, concentric geometry and ratios, motion and optical recovery. The first run missed a narrow late sampling window; a wider window preserving the optical condition was used for the passing rerun of all three tests.") },
+      { title: text("实际运动采样", "Runtime motion sampling"), detail: text("分离起点后 1.92745s（起爆后约 662ms），记录 alpha=0.29888、旋转 -106.961°、镜头倍率 1.05263；2.40136s 时镜头已恢复至 1，最长光学余波仍在恢复。", "At 1.92745s after separation begins (about 662ms after impact), sampled alpha=0.29888, rotation=-106.961°, and lens multiplier=1.05263. At 2.40136s, the lens is restored to 1 while the longest optical wake is still recovering.") }
+    ],
+    limitations: [
+      text("前后均为真实 Unity 截图，按同一名义时间阈值采样，并非严格逐帧对齐；旧、新 Game View 分辨率不同，统一缩放后排版。截图无法完整反映短时动感，最终以正常速度实机体验验收。", "Both sets are actual Unity captures sampled at the same nominal time thresholds, not pixel- or frame-locked comparisons. Game View resolutions differ and are normalized for layout. Still frames do not fully communicate motion; final approval requires runtime playback."),
+      text("本次只执行三项专项测试，不代表全量回归。美术验收待确认；未修改已冻结的日常情绪切换。", "Only three targeted tests were run, not a full regression. Visual approval remains pending. The frozen everyday transition was not edited.")
+    ],
+    nextStep: text("优先查看起爆后 155ms、355ms 和 635ms 的前后图，随后在真实游戏里确认残留强度与淡出自然度。", "Review before/after frames at nominal +155ms, +355ms and +635ms first, then assess persistence and natural fade in actual playback."),
+    comparison: [
+      image("victory-tail-pair-131.webp", "01 · +45ms：起爆", "01 · +45ms: impact", "上 N 版，下延长版。主要起爆阶段保持原设计。", "Top: N; bottom: extended. Original impact design retained.", 832, 944),
+      image("victory-tail-pair-142.webp", "02 · +155ms：玻璃主体", "02 · +155ms: glass body", "上旧下新，对照三形扩张及场景透射。", "Old above, new below: three-shape propagation and scene transmission.", 832, 944),
+      image("victory-tail-pair-162.webp", "03 · +355ms：残留与折射", "03 · +355ms: persistence and refraction", "上旧下新，观察内侧波纹与背景变形。", "Old above, new below: inspect the inner crest and background distortion.", 832, 944),
+      image("victory-tail-pair-190.webp", "04 · +635ms：原结束点前", "04 · +635ms: near original endpoint", "上旧下新，观察尾部淡出。", "Old above, new below: inspect the tail fade.", 832, 944),
+      image("victory-tail-pair-213.webp", "05 · +865ms：光学恢复", "05 · +865ms: optical recovery", "上旧下新，几何传播后对照折射。", "Old above, new below: compare refraction after propagation.", 832, 944),
+      image("victory-tail-pair-234.webp", "06 · +1075ms：镜头恢复末期", "06 · +1075ms: late camera recovery", "上旧下新，核对恢复与背景交接。", "Old above, new below: inspect recovery and scene handoff.", 832, 944)
+    ],
+    gallery: [
+      image("victory-tail-new-142.webp", "新版 · +155ms", "New · +155ms", "实际关卡玻璃共振。", "Runtime glass resonance.", 832, 468),
+      image("victory-tail-new-162.webp", "新版 · +355ms", "New · +355ms", "实际关卡传播与折射。", "Runtime propagation and refraction.", 832, 468),
+      image("victory-tail-new-131.webp", "新版 · +45ms", "New · +45ms", "原起爆段。", "Original impact stage.", 832, 468),
+      image("victory-tail-new-198.webp", "新版 · +715ms", "New · +715ms", "超过旧版传播结束时间。", "Beyond the original propagation deadline.", 832, 468),
+      image("victory-tail-new-206.webp", "新版 · +795ms", "New · +795ms", "接近新版传播结束。", "Near the new propagation endpoint.", 832, 468),
+      image("victory-tail-new-240.webp", "新版 · +1135ms", "New · +1135ms", "镜头复位后最后的光学恢复。", "Final optical recovery after the lens restores.", 832, 468)
+    ]
+  },
 {
   "id": "v072-map-and-recovery",
   "chapter": "map-recovery",
