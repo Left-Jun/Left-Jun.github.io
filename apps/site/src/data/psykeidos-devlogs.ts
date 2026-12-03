@@ -1089,6 +1089,47 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     gallery: []
   },
   {
+    id: "3c-jump-arc-and-tuning-20260814",
+    date: "2026-08-14",
+    archive: { type: "retrospective", developmentStart: "2026-08-10", developmentEnd: "2026-08-14", archivedAt: "2026-12-03", relatedIds: ["gameplay-editor-checkpoint-20260811", "hd-2d-cinematics-scene-transitions-20260811", "3c-jump-presets-20261203"] },
+    title: text("从二次上推到连续圆弧：八月跳跃手感与总控", "From a second upward push to continuous arcs: August jump tuning"),
+    summary: text("历史补录｜一次起跳先减速再突然上推，让长按跳跃变得难以预判。这段研发从重力与墙跳距离的反复试验，推进到一套可以直接试调的三情绪圆弧工具。日期来自当时的测试与提交。", "Retrospective | A jump that slowed and then accelerated upward again made a held jump difficult to predict. Repeated gravity and wall-distance experiments led to a tool for tuning the three emotion arcs directly. The date range comes from surviving tests and commits."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("先消除二次上推。地面和二段跳只设置一次初速，按住、松开、过顶和下落分别选重力。三态保持平静均衡、快乐高而灵活、愤怒低而沉。第一轮初速为 13.5 / 15.6 / 10.2，短跳约为长跳的 65–75%。", "First remove the second push. Ground and air jumps receive a single launch velocity, with separate gravity for holding, release, apex and fall. Calm stays balanced, Joy high and flexible, and Anger low and heavy. The first pass used launch speeds of 13.5 / 15.6 / 10.2 and targeted taps at 65–75% of held height."),
+      text("第二轮保留短跳，把长跳推到约两倍高度并降低下落重力。实机反馈转为长跳太高、下降太飘，第三轮于是将长跳收低约 15%。墙跳从固定接管时长改成按位移交还控制，点按至少为旧基准的 1.2 倍，持续按住最多 3 倍，横向速度比前一轮降约 8%。遇地面及 .35 秒超时会释放，破坏墙定位跳保持独立。", "The second pass kept the tap height, pushed held jumps toward twice that height and reduced fall gravity. Feedback then shifted to excessive height and floaty falling, so the third pass cut held height by roughly 15%. Wall jumps returned control by distance: at least 1.2× the old reference on a tap and up to 3× on a hold, with horizontal speed about 8% lower than in the previous pass. Landing and a .35 s timeout release control. Breakable-wall positioning jumps stay separate."),
+      text("后续把初速再降约 7%，用重力补偿高度。多次要求仅加快下落，但用户报告起跳也变了，暴露了仅凭整段滞空感难以辨别阶段参数的问题。第一版重构独立求解下降，目标为上升时间的 88%，短跳为完整高度的 60%，同时引入 80ms 缓存和保留 100ms 土狼时间。《空洞骑士》的直接控制为主，《蔚蓝》的输入宽容为辅。", "A later pass reduced launch speeds by about 7% while compensating with gravity. After several fall-speed adjustments the developer felt that launch had also changed, showing how difficult it was to isolate a phase by judging total airtime. The first refactor solved descent independently at 88% of rise duration, targeted taps at 60% of full height, introduced an 80 ms buffer and retained 100 ms coyote time. Hollow Knight shaped the direct control goal, with Celeste informing input forgiveness."),
+      text("第一版仍被形容为尖三角，上升速度变化太平均，横向可控路程太少。V3 撤掉松键瞬间截速和顶点计时器。两段 SmoothStep 将上升重力从 .65 送到 1.15，再回到 .85。松键在 .08 秒内混合到较强减速，顶点自然过零；下落重力从初始比例平滑进入完整值。积分与固定步模拟求初速，二分反求保持 55% 短跳目标。", "The first refactor still felt like a pointed triangle, with uniform velocity change and too little steerable horizontal travel. V3 removed the instantaneous release cut and timed apex. Two SmoothStep segments shape rise gravity from .65 to 1.15 to .85. Release blends into stronger deceleration over .08 s, velocity crosses zero naturally, and fall gravity ramps from an initial fraction. Integration and fixed-step simulation determine launch velocity, and bisection targets a 55% tap height."),
+      text("V3 保持完整高度约 4.99 / 7.58 / 2.32，上升时长 .86 / 1.14 / .54 秒。空中换情绪沿用当前跳跃弧，下一跳才采用新档案。用户仍偏爱自己较早调的手感，于是开放 Inspector，并参照相机总控建立独立草稿、三情绪档案、实时预览与选择性 Apply。", "V3 retained full heights near 4.99 / 7.58 / 2.32 with rise times of .86 / 1.14 / .54 s. An emotion change in midair keeps the current arc until the next jump. The developer still preferred the earlier personal tuning, so the Inspector was opened up and the camera tool inspired an editor with draft profiles, live preview and selected-target Apply."),
+      text("窗口最初全部只读，调整 GUI 状态后仍无法输入。实际原因是草稿的 HideAndDontSave 自带 NotEditable。替换标志后，参数可编辑，标签收短为英文技术名加中文悬浮解释。下落重力倍率也成为直接控件，后台二分并仅写回原有下降时间比。限速独立，刚过顶点的比例和增强时间独立。", "Every input was initially read-only, even after GUI-state fixes. The draft's HideAndDontSave flags included NotEditable. Changing the flags restored editing, and the dense bilingual rows became English field names with Chinese tooltips. A direct fall gravity input then used bisection to write only the existing descent ratio. Terminal speed, initial fall fraction and ramp time remain separate controls.")
+    ],
+    checks: [{ title: text("当时的失败与复测", "Historical failures and reruns"), detail: text("V2 最终 31/31；V3 早期 29/31、26/31，涉及高度、情绪切换及墙滑边界，最终 31/31。重力代理定向 EditMode 10/10。8 月 14 日提交 422ab0b 当时独立推送，后续相机集成另有记录。", "V2 finished at 31/31. Early V3 runs scored 29/31 and 26/31, with failures around height, emotion changes and wall-slide boundaries, before a 31/31 rerun. The gravity proxy passed 10/10 focused EditMode tests. Commit 422ab0b was pushed separately on August 14. Camera integration followed in a separate record.") }],
+    limitations: [text("历史实机画面仅说明第四轮运行环境。最终 V3 手感未获明确实机验收，两个总控原始截图和中间逐轮差异未完整恢复。", "The runtime image documents the fourth-pass test environment. Final V3 feel had no explicit gameplay acceptance, and the original editor screenshots and complete intermediate diffs could not be recovered.")],
+    nextStep: text("接续 12 月预设对照，实机检查平台可达性、墙跳纵距和镜头协同，再决定是否应用到选定目标。", "Continue from the December preset comparison, checking platform reach, wall-jump height and camera behaviour in gameplay before applying to selected targets."),
+    comparison: [],
+    gallery: [image("august-jump-fourth-round-joy.webp", "第四轮 · 快乐与检查点", "Fourth pass · Joy and checkpoint", "2026 年 8 月第四轮开发包的 001 实机 QA，画面可见长按教学和再次保存入口。单帧不用于证明跳跃轨迹，也不是最终 V3。", "August 2026 fourth-pass development build, level 001 runtime QA. The hold-to-jump tutorial and Save Again prompt are visible. This still does not establish the jump trajectory and predates final V3.", 1280, 720)]
+  },
+  {
+    id: "gameplay-editor-checkpoint-20260811",
+    date: "2026-08-11",
+    archive: { type: "retrospective", developmentStart: "2026-08-10", developmentEnd: "2026-08-11", archivedAt: "2026-12-03", relatedIds: ["3c-jump-arc-and-tuning-20260814"] },
+    title: text("碎片能放也要能删：编辑器与检查点的两次状态修复", "Placed shards should also be deletable: editor and checkpoint state fixes"),
+    summary: text("历史补录｜8 月 10 日定向验证记录保留了两条故障链：碎片放下后无法选中或擦除，检查点再次保存后偶发不能跳。两项修复各自回到真正拥有状态的系统。", "Retrospective | Focused tests from August 10 preserve two failures: placed shards could not be selected or erased, and saving again at a checkpoint could disable jumping. Each fix went to the system that owned the failing state."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("Overview 与 Visual 共用放置或选中规则：点击已有同类对象即选中，保留工具装备，空格仍能连续放置。属性面板可删除选中项，并刷新选框、预览和目标。点、拖、框擦按类别建立历史命令，保留 Undo/Redo；地形擦除仍只处理对应 Tilemap 层。", "Overview and Visual share the same place-or-select rule: clicking a same-category object selects it while keeping the tool equipped, and blank cells continue placement. The properties panel can delete the selection and update its frame, preview and target. Point, drag and rectangle erasure use category-filtered history commands with undo and redo. Terrain erasure stays on its Tilemap layer."),
+      text("检查点保存并未主动锁定跳跃。玩家可横移、传送后才恢复，引向地面跳跃的消耗状态。修复允许稳定着地重新开放跳跃机会，同时防止上升初期的探针残留命中重置机会。保存流程无需强解锁或重启输入。", "Checkpoint saving did not deliberately lock jumping. Movement remained possible and teleporting restored it, pointing to the ground-jump consumption state. Stable grounding restores jump availability while a lingering ground probe during early ascent cannot grant another jump. The save flow needs neither a forced unlock nor an input reset."),
+      text("同期路线讨论拆出几个方向：2D 相机区域和安全高度、参考自有作品的 NPC 停时字幕与镜头、共享情绪阶段向个人情绪阶段过渡的本地与在线竞速、以及菜单入口整理。愤怒对撞双亡与约 5 秒检查点重生属于当时多人计划，后续交付另按专题记录。", "The roadmap discussion separated several tracks: 2D camera zones and a stable height band, NPC text and camera framing informed by an earlier original game, local and online races transitioning from shared to individual emotion, and a menu-entry rethink. Mutual death on simultaneous Anger impacts and a roughly five-second checkpoint respawn were part of the design at the time. Later implementations have their own records.")
+    ],
+    checks: [{ title: text("同期测试", "Contemporary tests"), detail: text("对象编辑 45/45，跳跃锁存 PlayMode 22/22，重复 Save Again 1/1，完整 EditMode 420/420。", "Object editing passed 45/45, the jump-state PlayMode run 22/22, repeated Save Again 1/1, and the full EditMode run 420/420.") }],
+    limitations: [text("未找到原始问题录屏或实体手柄回归记录。后续相机、对话与多人实现不计入本次历史修复。", "The original repro recordings and hardware-controller validation were not recovered. Later camera, dialogue and multiplayer implementations are outside these historical fixes.")],
+    nextStep: text("在后续关卡与创作流程中，分别验证对象类别擦除、历史命令和检查点恢复。", "Continue verifying category-specific erasure, history commands and checkpoint recovery as levels and creator workflows evolve."),
+    comparison: [],
+    gallery: [image("august-jump-fourth-round-joy.webp", "同期开发包 · 再次保存入口", "Contemporary build · Save Again prompt", "8 月第四轮跳跃调校期间的 001 实机画面。它说明检查点入口的玩法语境，并非故障复现。", "Level 001 runtime capture from the fourth August jump-tuning pass. It shows the checkpoint interaction in context rather than reproducing the bug.", 1280, 720)]
+  },
+  {
     id: "gameplay-workshop-in-game-loop-20261203",
     date: "2026-12-03",
     archive: {
@@ -3297,6 +3338,10 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     {
       "zh-cn": "起点｜快速加载关卡需要许多黑方块从零长大，沿对角线错开而不是同时出现。初议20×12或24×14网格、约0.5秒覆盖；实际实现更快，以18列、按宽高比求行、对角距离叠加正弦及确定性抖动构成波浪。0.28秒覆盖、0.24秒同向揭开，1.04倍重叠防缝；未完成退出反向且0.24/0.20秒，保持中性。",
       "en": "Starting point | Fast level loading needed black squares growing from zero in a staggered diagonal wave. Early proposals used 20×12 or 24×14 grids and roughly half a second to cover. The implementation instead uses 18 columns, aspect-derived rows, diagonal distance, sine modulation and deterministic jitter: 0.28 s cover, 0.24 s same-direction reveal and 1.04× overlap. Incomplete exits reverse the wave at 0.24/0.20 s without celebration."
+    },
+    {
+      "zh-cn": "加载轮盘补遗｜黑屏时原渐隐面具偏到左下且部分越界。调位置没有解决观感，根源是只取了裁切图且缺少三槽关系。改用三个完整 Sprite 的主题色轮廓，右下留 48px，中心 128、两侧 80、间距 116、侧边下移 24 对齐底部。轮盘停 .45 秒后用 .28 秒交接，右小图向中放大、中心向左缩小、左图消隐后换到右边淡入。三张 Image 常驻并使用 Alpha 轮廓 Shader，Reduced Motion 只淡入淡出。8 月 11 日提交已有源码，最终轮盘原始实机图未恢复。",
+      "en": "Loading carousel addendum | The old fading mask appeared at the bottom left and partly off-screen. Moving it did not solve the visual problem: it used a cropped image and lacked the three-slot relationship. Three complete sprite silhouettes now sit 48 px from the bottom-right edges. The centre is 128 px, the sides 80 px, with 116 px spacing and a 24 px downward offset that aligns their bottoms. After a .45 s hold, a .28 s transition enlarges the right portrait into the centre, shrinks the centre into the left, and fades the left portrait out before it reappears on the right. Three reused Images share an alpha-silhouette shader, with an all-fade Reduced Motion mode. The August 11 commit contains the implementation. The original capture of the final carousel was not recovered."
     },
     {
       "zh-cn": "成功语义｜返回菜单时以大星带小星扩散表达完成。四角星方案被用户纠正为五角星；初版黑色主体与彩色小星不协调，改用快乐黄主星，深色辅助遮罩只负责补齐屏幕并在末段接管。用户明确评价成功返回动画非常好。保留星形开口揭开菜单，未完成退出不用星星。",
@@ -12907,4 +12952,4 @@ psykeidosDevlogs.push(...[
       }
     ]
   }
-] satisfies PsykeidosDevlog[] satisfies PsykeidosDevlog[]);
+] satisfies PsykeidosDevlog[]);
