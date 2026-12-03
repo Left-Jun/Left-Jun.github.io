@@ -10407,3 +10407,162 @@ psykeidosDevlogs.push({
   "comparison": [],
   "gallery": []
 });
+
+// Historical development-process evidence; the two images visualize original November 15 audit data,
+// reconstructed on the archival date, and are NOT Unity screenshots or contemporary acceptance evidence.
+psykeidosDevlogs.push({
+  id: "gameplay-workspace-audit-cleanup-20261115",
+  date: "2026-11-15T21:06:56+08:00",
+  archive: {
+    type: "retrospective",
+    developmentStart: "2026-11-15",
+    developmentEnd: "2026-11-15T21:06:56+08:00",
+    archivedAt: "2026-12-03"
+  },
+  title: text(
+    "从磁盘占用猜测到可验证的安全清理：研发工作区七轮审计",
+    "From disk-space guesses to verifiable cleanup: seven rounds of workspace auditing"
+  ),
+  summary: text(
+    "历史补录｜11 月 15 日，围绕长期游戏研发的缓存、历史工作树与实机验证资料，从零散的容量调查转为完整磁盘元数据清单、定向 SHA-256 对比和 Git 保护式清理；两批清理实测增加约 30.66 GiB 空闲空间。本篇为工程流程史，不是新增玩法或 Unity 实机验收。",
+    "Retrospective | On November 15, an investigation into build caches, old worktrees and visual QA history evolved from fragmented size checks into a full accessible-file metadata inventory, targeted SHA-256 comparisons and Git-protected cache cleanup. Two executed batches increased measured free space by approximately 30.66 GiB. This is production-process history, not new gameplay or Unity runtime acceptance."
+  ),
+  technicalStatus: "passed",
+  artStatus: "pending",
+  changes: [
+    text(
+      "起因与范围｜随着独立开发、测试自动化、网站开发、旧游戏版本和 Blender 建模并行，电脑保存了大量导入缓存、历史截图、临时编译结果和独立代码工作树。最初任务是定位导致空间下降的对象，识别可以安全重建的缓存，同时保护唯一源码、QA 截图与最终交付。它不涉及角色操作、场景内容或游戏规则修改。",
+      "Motivation and scope | Independent game development, test automation, website work, earlier game builds and Blender modelling left build caches, historical captures, temporary outputs and isolated worktrees on the same machine. The goal was to recover space without losing unique source code, visual QA evidence or deliverables. This task did not change character controls, scenes or gameplay rules."
+    ),
+    text(
+      "第一轮容量普查｜使用文件及目录元数据建立多层索引：约 13.4 万目录条目、582 个超过 128 MiB 的大文件和 809 个疑似过程目录；形成 49 条人工核对候选以及 HTML、Word 报告。最初 C 盘空余约 7.7 GiB、D 盘约 29.35 GiB。该方法只能指示体积，不能确认同尺寸文件相同、名称带“临时”就可删除，更不能宣称逐一读过所有文件内容。",
+      "First-pass size inventory | Directory and file metadata produced an index of roughly 134,000 folders, 582 files larger than 128 MiB and 809 candidate process directories, distilled into 49 review items and HTML/Word reports. Initial free space was about 7.7 GiB on the system drive and 29.35 GiB on the data drive. Names and sizes alone cannot demonstrate duplicate content, deletion safety or an exhaustive byte-level review."
+    ),
+    text(
+      "关键纠错：主项目 Logs 并非纯文本｜当时约 22.708 GiB、57,540 个文件的历史日志目录里，约 11.692 GiB 是 PNG、8.006 GiB 是 Unity 资源数据、1.932 GiB 是场景，真正的文本日志约 0.523 GiB。39 套历史 Assets 快照又占约 7.827 GiB。整棵删除 Logs 的快捷方案因此被否决：它可能包含可追溯的场景恢复点和唯一的实机测试截图。",
+      "Key correction: Logs were not plain text | The main project's historical Logs folder held about 22.708 GiB across 57,540 files: roughly 11.692 GiB of PNG captures, 8.006 GiB of Unity assets, 1.932 GiB of scenes and only 0.523 GiB of text logs. Thirty-nine historical asset snapshots accounted for about 7.827 GiB. Wholesale removal was rejected because the directory also represented recoverable scene states and potentially unique runtime QA evidence."
+    ),
+    text(
+      "第二轮源文件与 Git 核对｜旧网站检出和代理工作目录进行了逐文件大小、哈希、差异及 Git 祖先检查。某个旧个人站检出存在 567 份完全相同源码、153 份不同内容，另一旧开发日志检出有 606 份相同、158 份不同；旧研究项目、构建脚本与异常工作目录还具有独有源文件。历史 Git Bundle 属于可恢复资料。完全相同的运行时 DLL 也不能从完整游戏交付包中随意抽删。",
+      "Second-pass source and Git checks | Old website checkouts and agent workspaces were compared by file content, revisions and Git ancestry. One older site checkout contained 567 identical source files and 153 differing ones; another devlog checkout contained 606 identical and 158 differing files. Research copies, build scripts and anomalous workspaces still contained unique code. Git bundles remained recovery evidence. Identical runtime libraries inside different complete game builds were not treated as individually disposable."
+    ),
+    text(
+      "第三轮查漏｜在历史下载包中匹配 24 对压缩与已解压目录，其中 17 对的全部成员 CRC32 一致；四对大包合计约 3.922 GiB 潜在重复，但仅可择一保留。旧 Codex runtime 含多套不同版本，当前运行中的程序与其活动路径不能删除。文档 QA 和摄影 PDF 的逐文件 SHA-256 又证明，很多叫临时输出的文件并没有足够大或足够多的真实重复。Windows、WSL、驱动、照片、申请文件与会话历史归保护范畴。",
+      "Third-pass omissions | Twenty-four archive/extraction pairs were compared, 17 with fully matching member CRC32 values. Four large pairs represented about 3.922 GiB of potential duplicate storage, but only one side could ever be removed. Old Codex runtimes held genuinely different versions, while the active runtime was in use. Hashing document QA and photography PDF outputs found far fewer exact duplicates than their temporary names suggested. Windows, WSL, drivers, original photographs, applications and session history remained protected."
+    ),
+    text(
+      "用户否决碎片化执行｜在前三轮不断补漏后，开发者明确要求单轮做得更全面、深入，不要每发一句就只检查一点。这不是要求跳过验证，而是要求把扫描、Git 风险、内容哈希、保护列表和统一交付合在同一轮。第四轮随即转成项目级审核，不再只靠目录关键词抽样。",
+      "Developer feedback changed the process | After repeated discoveries, the developer explicitly rejected a fragmented pattern in which each prompt triggered only a tiny additional check. The required improvement was a complete batch covering inventory, Git risks, hashes, protected data and a consolidated deliverable—not less validation. The fourth pass therefore became project-oriented rather than a succession of name-based guesses."
+    ),
+    text(
+      "第四轮统一调查｜额外检查约 572,936 个项目文件、47,973 个目录；将 67 个项目或工作区、123 条人工决策和 511 个过程目录候选关联到统一表，并核对 34 个 Git 位置。对主项目日志与现有 Assets 的 5,584 个同尺寸候选计算 SHA-256：1,219 个日志内部相同内容组，若每组保留一份，理论重复约 9.762 GiB；约 4.869 GiB 还与正式 Assets 内容相同。两组重复范围重叠，不可求和。",
+      "Fourth-pass consolidated audit | An additional 572,936 project files and 47,973 directories were surveyed, with 67 projects/workspaces, 123 reviewed decisions, 511 process-directory candidates and 34 Git locations tied to one master register. SHA-256 comparison across 5,584 equal-size Logs and live Assets candidates found 1,219 identical-content groups inside Logs, representing about 9.762 GiB of logical extra copies if one remains per group. About 4.869 GiB also matched current Assets; these categories overlap and must not be summed."
+    ),
+    text(
+      "跨项目哈希的误用边界｜另外 3,544 个大文件同尺寸候选形成 760 个完全相同内容组，约 25.851 GiB 的逻辑冗余；13 份安装器临时目录里也发现两组相同清单，约 1.739 GiB 的重复。数字可能包含 Unity 缓存、完整发行包内相同 DLL，也与其它分类重叠。因此明确区分“字节一致”“可再生”“有权删除”和“真的释放空间”，避免把这些 GiB 全部叠加。",
+      "Limits of cross-project hashing | Another 3,544 large equal-size candidates yielded 760 exact-content groups, about 25.851 GiB of logical redundancy. Thirteen installer extraction directories included two sets of identical contents, around 1.739 GiB in repeat copies. These figures overlap regenerable caches and complete deliverable packages, sometimes just shared game libraries. Byte identity, regenerability, deletion authority and actually freed disk blocks are distinct claims and cannot be added together."
+    ),
+    text(
+      "第五轮纠正“全盘”的含义｜开发者进一步要求除 E 盘外真正遍历全部磁盘。新 Python 扫描器不按项目筛选，逐个记录 C、D 两盘所有可访问普通文件的路径、大小、修改时间与属性；不跟随重解析点，避免循环与越盘。实际记录 3,308,662 个文件、615,330 个目录，另保留 112 个拒绝访问位置与 256 个重解析点。重新读取所有压缩 CSV 并核对逐盘数量与字节数，结果通过。它是完整可访问文件的元数据普查，并不是 330 万文件逐个计算 SHA-256。",
+      "The fifth pass redefined 'full disk' | The developer requested every accessible file on both disks, explicitly excluding a third drive. The new Python scanner recorded metadata for 3,308,662 ordinary files across 615,330 directories, while separately recording 112 access-denied locations and 256 reparse points that were not followed. All compressed CSV rows were read back and per-volume counts and bytes verified. This was comprehensive accessible-file metadata enumeration, not a SHA-256 hash of all 3.3 million file contents."
+    ),
+    text(
+      "清理之前的范围协议｜只有在说明哪些缓存可重建、哪些文件仍应保护之后，用户才确认可以开始。C 盘实际 npm 默认缓存并不在 C 盘，因此专门确认 uv 当前缓存路径和 C 盘的旧 npm 目录。Unity Editor 当时没有运行，但 Unity Hub 仍在运行；共享 Unity 缓存因此暂缓，绝不按旧工具清单直接删除当前使用目录。",
+      "Execution boundaries before deletion | Cleanup began only after the developer reviewed the regenerable-cache and protection categories. The active npm cache was actually configured on the data drive, so the system drive's stale npm cache needed an explicit path. Unity Editor was absent, but Unity Hub was still running, so shared Unity caches were deferred. Old inventory recommendations were never used as an unrestricted deletion script."
+    ),
+    text(
+      "第一批 C 盘实际清理｜uv 官方清理报告删除 668,053 个缓存文件，名义约 8.9 GiB；旧 npm 缓存由官方命令清空。三条 Codex/Unity 工作树只删除各自 Library，保留 worktree 根、Assets、Packages、ProjectSettings 及所有未提交修改。清理前后它们的 tracked/untracked 项分别保持 100/100、30/2、49/25，Git HEAD 均一致。C 盘实际空闲由 7.3677 增至 21.8463 GiB，净增 14.4786 GiB。",
+      "Executed system-drive cleanup | The uv command reported 668,053 cache files removed, nominally 8.9 GiB; the stale npm cache was cleared by its official command. Three Codex/Unity worktrees lost only their Library subfolders, preserving roots, Assets, Packages, ProjectSettings and all uncommitted changes. Tracked/untracked counts stayed 100/100, 30/2 and 49/25; all Git HEAD values matched. Measured free space rose from 7.3677 to 21.8463 GiB, a net gain of 14.4786 GiB."
+    ),
+    text(
+      "第二批 D 盘 Unity 缓存｜四个旧 Unity 项目的 Library 经源目录和重解析点检查后删除，项目源码不动。第三个工程的根目录不是 Git 仓库，最初脚本却假设一定有 Git，因此检查报错并阻止了删除；修正为检查其嵌套脚本仓库后才继续。四套 Library 完成时 D 盘空闲由约 28.84 增至 40.64 GiB，说明安全检查失败应先停再修，不应跳过错误继续删。",
+      "Executed data-drive Unity cleanup | Four historical Unity Library directories were removed after checking source folders and reparse points. The third project's root was not a Git repository; a guard script initially assumed otherwise and correctly stopped before deletion. Inspection then protected an embedded script repository, allowing the remaining caches to be removed safely. Free space reached roughly 40.64 GiB after the four Libraries. A failed precondition must stop deletion until the assumption is corrected."
+    ),
+    text(
+      "第二批 D 盘 npm 清理与失败修正｜npm 官方缓存清理额外释放约 2.94 GiB，但没有删除旧 _npx 临时安装依赖。进程过滤条件最初误判有人使用缓存，被逐一核对真实 Node 命令行后纠正；第一次内联 Python 链接检查因引号解析错误而停止。改用独立 Python 检查约 135,119 个目录/文件条目，无重解析点，再清理十个旧 npx 安装目录，约增加 1.44 GiB 空闲。D 盘最终空闲 28.8406 → 45.0262 GiB，净增 16.1856 GiB。",
+      "Executed npm cleanup and corrected failures | Official npm cache clearing released about 2.94 GiB but left old npx temporary installations. An overly broad process filter initially triggered a false safety stop; direct Node command-line inspection resolved it. The first inline Python junction checker failed due to Windows quoting, so a separate script verified about 135,119 filesystem entries with no reparse points before removing ten old npx installations, yielding roughly 1.44 GiB more. Data-drive free space ultimately increased from 28.8406 to 45.0262 GiB, a net 16.1856 GiB."
+    ),
+    text(
+      "验收与后续关系｜两批实际空闲增量约 30.6642 GiB。四个旧 Unity 项目的源目录文件数、累计字节和最新修改时间与清理前一致，三个关联 Git 仓库的 HEAD 和修改状态也一致。此处的源目录统计比逐文件哈希更弱，且没有运行游戏 PlayMode，不能叫全游戏通过回归。12 月 2 日的工作树回收另有可恢复压缩快照与候选源码迁移；这些后续资料比 11 月 15 日的历史工作树清单更新，不能将旧状态当今日权威。",
+      "Acceptance and later context | The two measured free-space gains total approximately 30.6642 GiB. Source-folder file counts, total sizes and latest write times remained unchanged in four older Unity projects, and HEAD and status data were unchanged for three associated Git repositories. These checks are weaker than hashing all source files; no gameplay PlayMode regression was run. A separate December 2 recovery archived historical worktrees and selected code candidates, superseding the November snapshot for current migration status."
+    )
+  ],
+  checks: [
+    {
+      title: text("全盘文件清单完整性", "Full-file inventory integrity"),
+      detail: text(
+        "当日 C 盘 1,926,949 个文件、D 盘 1,381,713 个文件；覆盖 615,330 个目录。压缩文件清单、目录清单、递归大小清单重新解压并逐行计数，逐盘总字节匹配；访问受限 112 处复试仍拒绝。每项为文件元数据，不是内容全哈希。",
+        "1,926,949 files on the system drive and 1,381,713 on the data drive, across 615,330 directories. Compressed file, directory and subtree-size inventories were fully reread and reconciled against per-volume byte totals. All 112 denied paths remained denied on retry. This verifies enumeration, not universal content hashes."
+      )
+    },
+    {
+      title: text("定向文件内容与软件副本核验", "Targeted content and software-copy verification"),
+      detail: text(
+        "主项目日志同尺寸候选 5,584 个文件、1,219 组相同哈希；跨项目大文件 3,544 个候选、760 组相同哈希；13 套安装器解包目录按文件清单哈希验证，12 份网站 Git Bundle 校验通过。所有重复容量为逻辑重叠量。",
+        "5,584 equal-size candidates around the main Logs and Assets yielded 1,219 matching-hash groups. Another 3,544 cross-project large-file candidates yielded 760 exact groups. Thirteen installer extraction folders were manifest-hashed and twelve Git bundles verified. All logical duplicate volumes may overlap."
+      )
+    },
+    {
+      title: text("C 盘已执行操作与 Git 保护", "Executed system-drive operations and Git protection"),
+      detail: text(
+        "官方 uv/npm 缓存命令成功；三份工作树 Library 已移除而源目录、HEAD、已跟踪和未跟踪清单逐项不变。实际磁盘空闲增加 14.4786 GiB；不能将并行操作期间的单步差作为单项目精确回收值。",
+        "Official uv/npm cache commands succeeded; three worktree Libraries were removed while source folders, HEAD and tracked/untracked lists remained identical. Actual free space gained 14.4786 GiB; concurrent operations prevent exact per-item attribution."
+      )
+    },
+    {
+      title: text("D 盘已执行操作与 Git 保护", "Executed data-drive operations and Git protection"),
+      detail: text(
+        "四个旧 Unity Library、npm _cacache 和旧 npx 依赖清理成功；四个项目源目录统计不变，三个相关 Git 仓库状态对照一致。D 盘实测增加 16.1856 GiB；未对主工程、游戏构建或实机 QA 做删除。",
+        "Four historical Unity Libraries, npm cached packages and old npx installs were removed; source-tree metadata remained unchanged, and three related Git repositories matched their baseline status. Measured data-drive gain was 16.1856 GiB. The active project, complete game builds and visual QA history were not deleted."
+      )
+    },
+    {
+      title: text("历史文件证据与当前有效性", "Source provenance and current relevance"),
+      detail: text(
+        "完整证据仍在本机历史审计文件夹：分轮报告、逐文件 CSV、扫描器代码、错误清单、SHA-256、CRC32 和两批操作 JSON。本次对其中 40 份关键文件重新计算哈希并在游戏内部 Docs 建索引；12 月 2 日恢复文档作为后续阶段对照。未执行 Unity 实机测试。",
+        "Original reports, per-file inventories, scanner source, denied-path lists, SHA-256/CRC32 comparisons and both cleanup acceptance JSONs remain in the local archive. Forty key evidence files were rehashed into a private Docs manifest on December 3. A separate December 2 recovery document provides later context. No Unity runtime test was performed for this archive."
+      )
+    }
+  ],
+  limitations: [
+    text(
+      "这一段聊天的确切发起时刻、早期逐轮完整原文及部分中间命令操作未全部留存；可核实研发窗口为 2026 年 11 月 15 日凌晨至 21:07。文章日期按最后一次可核实操作标记，12 月 3 日只是补录日期，不能倒填新开发成果。",
+      "The exact conversation opening time, all early per-message exchanges and some transient command attempts are not fully preserved. Verifiable work spans the early hours through approximately 21:07 on November 15. The article date reflects the final evidenced operation; December 3 is the retrospective archive date, not a new development event."
+    ),
+    text(
+      "两幅配图是 12 月 3 日根据保留的历史 JSON 重新绘制的数据可视化，不是 11 月 15 日电脑截图，更不是 Unity 游戏截图；本次对话没有可归属的新关卡画面、Shader、场景或玩法实现。",
+      "Both figures are December 3 visualizations reconstructed from retained November JSON records, not original November desktop captures or Unity gameplay screenshots. The conversation produced no attributable level imagery, shaders, scenes or gameplay features."
+    ),
+    text(
+      "扫描访问限制等边界不得抹掉：正式统计为 112 处拒绝访问及 256 个不跟随的重解析点。并非所有 330 万文件内容哈希通过，前四轮的逻辑重复数也不得与已释放空间相加。",
+      "The scan had 112 access-denied paths and 256 untraversed reparse points. The 3.3 million listed files were not all content-hashed. Logical duplicate estimates from earlier passes cannot be added to actual freed space."
+    ),
+    text(
+      "当前工程与网站持续有并行开发，11 月 15 日的缓存/QA/工作树状态不是 12 月 3 日的实时状态。后续工作树恢复进度及当前删除安全性均须单独复核；本次历史补录没有修改任何游戏运行逻辑，亦不授予新的清理权限。",
+      "The game and website continued evolving after November 15, so the old cache, QA and worktree inventory is not a live December status report. Later worktree recovery and any new deletion decision require fresh checks. This retrospective changed no runtime game logic and grants no further cleanup permission."
+    )
+  ],
+  nextStep: text(
+    "若以后再次明确授权清理，应先按当前版本重新核对主项目 Logs 的场景快照、最新 QA 图片和完全相同哈希组，备份关键恢复版本，再执行可追溯的精确清理；同步检查旧工作树的后续回收状态。每次保留 Git、源码、磁盘空闲值的清理前后证据。",
+    "If a future cleanup is explicitly authorized, reassess the main project's historical Logs against current scene snapshots, recent QA captures and exact hash groups, preserve recoverable milestones, and only then remove traceable redundant files. Recheck later worktree recovery separately and retain before/after Git, source and free-space evidence for each operation."
+  ),
+  comparison: [],
+  gallery: [
+    image(
+      "archive-workspace-audit-coverage-20261115.png",
+      "全盘扫描覆盖与限制：补录时按当日数据重绘",
+      "File-inventory coverage and limitations: retrospective chart",
+      "基于 2026-11-15 全盘元数据清单和拒绝访问登记，在 2026-12-03 重新制图；不是原始桌面截图，也不是 Unity 实机图。仅代表 C、D 可访问文件元数据。",
+      "Redrawn on December 3 from the November 15 full-file metadata inventory and denied-path records. Not an original desktop capture or a Unity runtime screenshot; covers only accessible files on the two scanned drives.",
+      1600, 900
+    ),
+    image(
+      "archive-workspace-cleanup-20261115.png",
+      "C/D 两批缓存清理的实际空闲容量：历史记录复盘图",
+      "Measured free-space changes for both cleanup batches",
+      "按当日验收 JSON 制图：系统盘 7.3677→21.8463 GiB，数据盘 28.8406→45.0262 GiB。2026-12-03 补录制作，非当时截屏；空闲容量不等于各缓存的逻辑字节和。",
+      "Based on original acceptance JSON: system drive 7.3677→21.8463 GiB and data drive 28.8406→45.0262 GiB. Visualized on December 3 rather than captured at the time; observed free-space changes are not the sum of logical cache sizes.",
+      1600, 900
+    )
+  ]
+});
