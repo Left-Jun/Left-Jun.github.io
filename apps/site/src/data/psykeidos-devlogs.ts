@@ -3773,13 +3773,17 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
 {
   "id": "paper-ui-20260922",
   "chapter": "paper-ui",
-  "date": "2026-09-22T13:23:00+08:00",
+  "date": "2026-09-22T15:51:45+08:00",
   "archive": {
     "type": "retrospective",
     "developmentStart": "2026-09-22T09:49:00+08:00",
-    "developmentEnd": "2026-09-22T13:23:00+08:00",
-    "archivedAt": "2026-12-03T16:12:00+08:00",
-    "relatedIds": ["paper-ui-20260920-settings", "paper-ui-20261203"],
+    "developmentEnd": "2026-09-22T15:51:45+08:00",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "paper-ui-20260920-settings",
+      "paper-ui-20261203",
+      "gameplay-runtime-robustness-20260922"
+    ],
     "supersededBy": "paper-ui-20261203"
   },
   "title": {
@@ -3840,30 +3844,84 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     {
       "zh-cn": "10月5日续接检查点｜2026-10-05 21:14 的“继续精修设置页”新会话只询问“还记得我们做到哪了吗”。助手回顾了暂停/Back、画面与键鼠统一、控制器图示方向和音频页重构，并把下一步描述为继续逐页审计。该会话没有代码、参数、截图、测试或提交，因此这里只把它作为对9月研发的上下文恢复记录，不把它计入新的开发时间线。",
       "en": "October 5 continuation checkpoint | The new “continue refining Settings” chat at 21:14 on 5 October 2026 only asked where development had stopped. The assistant recalled pause/back behaviour, display and keyboard alignment, controller-diagram direction and the audio rebuild, then suggested another page-by-page audit. No code, tuning, captures, tests or commits occurred in that chat, so it is recorded only as a context-restoration checkpoint for the September work, not as new development."
+    },
+    {
+      "zh-cn": "从手机截图到明确反馈｜10:39 起通过游戏内暂停打开设置。手机端看不到最初的图片交付，后来以内嵌实机画面供对照。用户以工程自己的手柄页为基准，音频参考构图保留两个分组但只留一层灰底。",
+      "en": "From a phone preview to actionable feedback | The 10:39 request opened Settings through the in-game pause menu. The initial image delivery was inaccessible on mobile, so later comparisons used embedded runtime captures. The developer chose the game's own controller page as the layout reference and asked for two audio groups with a single grey backing layer."
+    },
+    {
+      "zh-cn": "12:46–12:55 同层焦点｜滑块直接调节、开关一按切换；同层只保留当前项的短粗线。原先从下方开关回到上方滑块会留下两条线。SettingsOptionRowInteraction 将鼠标悬停与 EventSystem 选择合到同一焦点；保留已有子层细长线及返回规则。",
+      "en": "12:46–12:55, same-level focus | Sliders adjust directly and toggles flip on one press. Only the active row gets the thick short mark. Moving from a lower toggle back to a slider formerly left two markers. SettingsOptionRowInteraction unified hover and EventSystem selection while preserving the existing thin child-layer marker and back rules."
+    },
+    {
+      "zh-cn": "13:05 起，六页共用标题｜以 1700×1087 参考面板、字号 30／普通字重／框高 48／距顶 131 建立共享标题；内容约从 196 开始。音频标题上移约 85、卡片上移约 80，保留组内节奏。画面加主标题，键盘重置、说明和滚动列表置于标题之下，手柄图示保留。生成器同步预制体，覆盖清理收窄到受影响的 Audio/About 直接子项几何。",
+      "en": "From 13:05, one heading system across six pages | In the 1700×1087 reference panel, headings used size 30, normal weight, a 48-unit frame and a centre 131 units from the top. Content began around 196. Audio moved the heading up about 85 units and the cards about 80, retaining their internal rhythm. Display gained a page heading. Keyboard reset, guidance and scrolling moved below it, while the controller diagram stayed intact. The generator synced the prefab with cleanup limited to affected Audio/About direct-child geometry overrides."
+    },
+    {
+      "zh-cn": "13:27–15:47，留白与笔刷一起调整｜先放大 15% 至 34.5、上移 8（距顶 123）。反馈不协调后下移 6（129），主笔刷按字号缩放高度、加左右余量。随后标题距顶依次 131、133、135、136；正文分两次各上移 2，字号在距顶 133 阶段升到 35.5。手柄二级绑定页不参与。最后这些微调只有源码与提交证据。",
+      "en": "13:27–15:47, brush and spacing tuned together | The heading first grew 15% to 34.5 and rose 8 units, to 123 from the top. After the spacing felt off, it moved down 6 to 129; the main brush gained horizontal room and font-scaled height. The distances then became 131, 133, 135 and 136. Content rose twice by 2 units, and the type reached 35.5 at the 133 stage. The secondary controller binding page was excluded. The final nudges are documented by source and commit evidence."
+    },
+    {
+      "zh-cn": "15:36 后，暂停来源卡恢复移动｜重启/返回主菜单的来源卡被位置、旋转、缩放快照锁住，邻卡仍展开。对照 f37465d，移除锁定，恢复 InlineFanLift×.72 的上移、8 单位右移与 .72 权重的转平，仍按展开比例推进。ddfe038 在 15:51:45 提交。此修正属于 9 月，12 月 2 日 PAUSE 完全冻结以另行认可的现行基线为准。",
+      "en": "After 15:36, restoring motion to the pause source card | A position, rotation and scale snapshot locked the Restart or Return to Main Menu card while its neighbours moved. Comparing with f37465d led to removing the lock and restoring InlineFanLift × .72 upward, 8 units right and .72 flattening toward horizontal, driven by branch progress. The cumulative commit ddfe038 landed at 15:51:45. The December 2 complete pause freeze uses its own approved baseline."
     }
   ],
   "checks": [
     {
-      "title": {"zh-cn": "快捷卡运行时结构核对", "en": "Runtime shortcut structure review"},
-      "detail": {"zh-cn": "实际 Inspector 对比确认透明根、PaperBody 与独立 Shadow；后续运行时采样确认左/右 PaperAccent alpha 约 .239/.302、箭头对象不再显示、Prompt 14.5 粗体居中。", "en": "Runtime Inspector comparison confirmed the transparent root, PaperBody and independent shadow. Later sampling measured left/right PaperAccent alpha at about .239/.302, no visible arrow object, and a 14.5 bold centred prompt."}
+      "title": {
+        "zh-cn": "快捷卡运行时结构核对",
+        "en": "Runtime shortcut structure review"
+      },
+      "detail": {
+        "zh-cn": "实际 Inspector 对比确认透明根、PaperBody 与独立 Shadow；后续运行时采样确认左/右 PaperAccent alpha 约 .239/.302、箭头对象不再显示、Prompt 14.5 粗体居中。",
+        "en": "Runtime Inspector comparison confirmed the transparent root, PaperBody and independent shadow. Later sampling measured left/right PaperAccent alpha at about .239/.302, no visible arrow object, and a 14.5 bold centred prompt."
+      }
     },
     {
-      "title": {"zh-cn": "音频服务 EditMode：24/24", "en": "Audio-service EditMode: 24/24"},
-      "detail": {"zh-cn": "现有专项记录显示 CoreServicesTests 24/24 通过，覆盖新增音频选项的旧数据迁移、持久化、克隆和范围限制。", "en": "The surviving targeted record reports 24/24 CoreServicesTests passing for legacy migration, persistence, cloning and range checks of the new audio options."}
+      "title": {
+        "zh-cn": "音频服务 EditMode：24/24",
+        "en": "Audio-service EditMode: 24/24"
+      },
+      "detail": {
+        "zh-cn": "现有专项记录显示 CoreServicesTests 24/24 通过，覆盖新增音频选项的旧数据迁移、持久化、克隆和范围限制。",
+        "en": "The surviving targeted record reports 24/24 CoreServicesTests passing for legacy migration, persistence, cloning and range checks of the new audio options."
+      }
     },
     {
-      "title": {"zh-cn": "设置与音频 PlayMode：4/4 + 1/1", "en": "Settings and audio PlayMode: 4/4 + 1/1"},
-      "detail": {"zh-cn": "设置页四项专项通过；新增控件行为 1/1 通过，覆盖 UI Mixer 参数、失焦静音/恢复、单声道输出以及切页后的状态保持。", "en": "Four targeted Settings tests passed; one dedicated audio-behaviour test also passed, covering the UI mixer parameter, mute/restore on focus loss, mono output and state retention across page switching."}
+      "title": {
+        "zh-cn": "设置与音频 PlayMode：4/4 + 1/1",
+        "en": "Settings and audio PlayMode: 4/4 + 1/1"
+      },
+      "detail": {
+        "zh-cn": "设置页四项专项通过；新增控件行为 1/1 通过，覆盖 UI Mixer 参数、失焦静音/恢复、单声道输出以及切页后的状态保持。",
+        "en": "Four targeted Settings tests passed; one dedicated audio-behaviour test also passed, covering the UI mixer parameter, mute/restore on focus loss, mono output and state retention across page switching."
+      }
     },
     {
-      "title": {"zh-cn": "后续同层焦点互斥：3/3", "en": "Later same-level focus exclusivity: 3/3"},
-      "detail": {"zh-cn": "同日后续修复避免鼠标与 EventSystem 焦点同时留下两条短粗横线；3/3 定向 PlayMode 回归通过。该检查属于同日页面收尾，不等于全项目回归。", "en": "A later same-day fix prevented mouse and EventSystem focus from leaving two thick row markers at once; 3/3 targeted PlayMode regressions passed. This was same-day page polish, not a full-project regression."}
+      "title": {
+        "zh-cn": "后续同层焦点互斥：3/3",
+        "en": "Later same-level focus exclusivity: 3/3"
+      },
+      "detail": {
+        "zh-cn": "同日后续修复避免鼠标与 EventSystem 焦点同时留下两条短粗横线；3/3 定向 PlayMode 回归通过。该检查属于同日页面收尾，不等于全项目回归。",
+        "en": "A later same-day fix prevented mouse and EventSystem focus from leaving two thick row markers at once; 3/3 targeted PlayMode regressions passed. This was same-day page polish, not a full-project regression."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "六页统一版，两档实机",
+        "en": "Unified six-page layout at two sizes"
+      },
+      "detail": {
+        "zh-cn": "1280×720 定向 4/4，1920×1080 标题回归 1/1。中英日韩活动文字扫描未报截断。画廊是 30 号版，后续标题微调与暂停回退未跑 PlayMode。",
+        "en": "Four targeted checks passed at 1280×720 and one heading check passed at 1920×1080. Active text scans found no truncation in Chinese, English, Japanese or Korean. The gallery shows the size-30 version. The later nudges and pause restoration did not receive a PlayMode run."
+      }
     }
   ],
   "limitations": [
     {
-      "zh-cn": "这是 2026-09-22 的历史开发记录补录，不是 2026-12-03 新完成的功能。首条讨论的精确分钟无法从现存上下文完整恢复；09:49 起的截图、13:23 前后的统一页实机、同日文档和 15:51 的 ddfe038 提交共同提供时间锚点。",
-      "en": "This is an archive of development on 22 September 2026, not a feature completed on 3 December. The exact minute of the earliest discussion is not fully recoverable; captures from 09:49 onward, unified runtime evidence around 13:23, same-day documents and the 15:51 ddfe038 commit provide the verifiable anchors."
+      "zh-cn": "先前快捷页签截图从 09:49 开始。原始会话可复核的游戏内设置请求是 10:39:20，实机统一稿约 13:23 收尾；覆盖终点是 15:51:45 的累计提交。补录于 12 月 3 日。",
+      "en": "Earlier shortcut captures start at 09:49. The recovered conversation records the in-game Settings request at 10:39:20, with unified runtime captures ending around 13:23 and the cumulative commit at 15:51:45. This archive was supplemented on December 3."
     },
     {
       "zh-cn": "页面结构与音频功能当时通过了定向测试，但没有执行全量套件、独立 Windows 构建或物理设备听音验收；technicalStatus=passed 只代表这里列出的专项范围。",
@@ -3889,15 +3947,27 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   "comparison": [
     {
       "file": "settings-shortcut-structure-20260922.png",
-      "title": {"zh-cn": "快捷卡结构修复", "en": "Shortcut structural fix"},
-      "caption": {"zh-cn": "2026-09-22 真实 Unity 截图：可见纸面改为独立 PaperBody 后，白纸不再因根 Graphic 合成结构而显灰；此时尚未加入最终 PaperAccent 深度层。", "en": "Actual Unity capture, 22 Sep 2026: after moving visible paper into a separate PaperBody, the card no longer reads grey from root-graphic composition. This predates the final PaperAccent depth layer."},
+      "title": {
+        "zh-cn": "快捷卡结构修复",
+        "en": "Shortcut structural fix"
+      },
+      "caption": {
+        "zh-cn": "2026-09-22 真实 Unity 截图：可见纸面改为独立 PaperBody 后，白纸不再因根 Graphic 合成结构而显灰；此时尚未加入最终 PaperAccent 深度层。",
+        "en": "Actual Unity capture, 22 Sep 2026: after moving visible paper into a separate PaperBody, the card no longer reads grey from root-graphic composition. This predates the final PaperAccent depth layer."
+      },
       "width": 580,
       "height": 326
     },
     {
       "file": "settings-shortcut-depth-20260922.png",
-      "title": {"zh-cn": "PaperAccent 深度层", "en": "PaperAccent depth layer"},
-      "caption": {"zh-cn": "2026-09-22 真实 Unity 截图：独立后衬纸加入，左右快捷卡开始与顶部纸片标签形成一致的叠片厚度。", "en": "Actual Unity capture, 22 Sep 2026: the separate backing paper is present, giving the shortcut cards the same layered depth language as the top paper tabs."},
+      "title": {
+        "zh-cn": "PaperAccent 深度层",
+        "en": "PaperAccent depth layer"
+      },
+      "caption": {
+        "zh-cn": "2026-09-22 真实 Unity 截图：独立后衬纸加入，左右快捷卡开始与顶部纸片标签形成一致的叠片厚度。",
+        "en": "Actual Unity capture, 22 Sep 2026: the separate backing paper is present, giving the shortcut cards the same layered depth language as the top paper tabs."
+      },
       "width": 940,
       "height": 529
     }
@@ -3905,19 +3975,145 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   "gallery": [
     {
       "file": "settings-audio-rebuild-20260922.png",
-      "title": {"zh-cn": "音频页整页重构", "en": "Whole audio-page rebuild"},
-      "caption": {"zh-cn": "2026-09-22 真实 Unity 视觉核对：独立静音行已退出最终结构，页面改为四条音量与播放/辅助两项。该图是历史版本，不代表 12 月当前美术。", "en": "Actual Unity visual review, 22 Sep 2026: the standalone mute row is gone, with four volume controls and two playback/accessibility options. This is a historical state, not December's current art."},
+      "title": {
+        "zh-cn": "音频页整页重构",
+        "en": "Whole audio-page rebuild"
+      },
+      "caption": {
+        "zh-cn": "2026-09-22 真实 Unity 视觉核对：独立静音行已退出最终结构，页面改为四条音量与播放/辅助两项。该图是历史版本，不代表 12 月当前美术。",
+        "en": "Actual Unity visual review, 22 Sep 2026: the standalone mute row is gone, with four volume controls and two playback/accessibility options. This is a historical state, not December's current art."
+      },
       "width": 1880,
       "height": 1058
     },
     {
       "file": "settings-audio-unified-20260922.png",
-      "title": {"zh-cn": "六页统一后的音频页", "en": "Audio page after six-page unification"},
-      "caption": {"zh-cn": "2026-09-22 1920×1080 VisualQA：同日后续统一主标题尺寸、位置与页面间距后的音频页，用于多分辨率和多语言检查。", "en": "1920×1080 VisualQA from 22 Sep 2026: the audio page after the later same-day pass aligned primary heading size, position and content spacing across all six Settings pages."},
+      "title": {
+        "zh-cn": "六页统一后的音频页",
+        "en": "Audio page after six-page unification"
+      },
+      "caption": {
+        "zh-cn": "2026-09-22 1920×1080 VisualQA：同日后续统一主标题尺寸、位置与页面间距后的音频页，用于多分辨率和多语言检查。",
+        "en": "1920×1080 VisualQA from 22 Sep 2026: the audio page after the later same-day pass aligned primary heading size, position and content spacing across all six Settings pages."
+      },
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "settings-unified-20260922-controller.webp",
+      "title": {
+        "zh-cn": "手柄布局对照",
+        "en": "Controller layout reference"
+      },
+      "caption": {
+        "zh-cn": "9 月 22 日 1920×1080 Unity 实机，字号 30 的六页统一版，早于后续微调。",
+        "en": "Actual 1920×1080 Unity capture, September 22. The unified size-30 layout, before later nudges."
+      },
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "settings-unified-20260922-display.webp",
+      "title": {
+        "zh-cn": "新增主标题的画面页",
+        "en": "Display with its primary heading"
+      },
+      "caption": {
+        "zh-cn": "9 月 22 日 1920×1080 Unity 实机，字号 30 的六页统一版，早于后续微调。",
+        "en": "Actual 1920×1080 Unity capture, September 22. The unified size-30 layout, before later nudges."
+      },
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "settings-unified-20260922-keyboard.webp",
+      "title": {
+        "zh-cn": "共享标题下的键盘布局",
+        "en": "Keyboard below the shared heading"
+      },
+      "caption": {
+        "zh-cn": "9 月 22 日 1920×1080 Unity 实机，字号 30 的六页统一版，早于后续微调。",
+        "en": "Actual 1920×1080 Unity capture, September 22. The unified size-30 layout, before later nudges."
+      },
       "width": 1920,
       "height": 1080
     }
   ]
+},
+{
+  "id": "gameplay-runtime-robustness-20260922",
+  "date": "2026-09-22T11:17:23+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-09-21T17:55:25+08:00",
+    "developmentEnd": "2026-09-22T11:17:23+08:00",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "paper-ui-20260922"
+    ]
+  },
+  "title": {
+    "zh-cn": "脚本健壮度精修：写盘失败后的恢复与可验证边界",
+    "en": "Script robustness: recovery after a failed write and the limits of validation"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜从 9 月 21 日只读评估到 22 日授权精修，记录事务回滚、事件推迟、失败后仍可复活与退出地图，以及全量检查暴露的输入和本地竞速遗留。",
+    "en": "Retrospective | A read-only audit on September 21 led to a focused September 22 repair pass: transactional rollback, deferred events, reliable respawn and map exit, and larger-suite gaps in input and local racing."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "先诊断，后写入｜9 月 21 日先只读评估。次日上午先查看警告和错误，再由开发者授权精修。键位仍在改动，不能凭旧默认绑定断言反推应恢复旧键位。本地竞速测试和线上 Steam 双端属于不同验收对象。",
+      "en": "Diagnosis before edits | The September 21 pass was read-only. The next morning moved from warning and error review to an authorised repair. Bindings were still in progress, so old default-binding assertions could not settle the intended mapping. Local racing and two-client Steam validation were separate concerns."
+    },
+    {
+      "zh-cn": "失败时保留事务上下文｜AtomicProfileStore 把事务移除推迟到外层写盘成功之后，失败保留原始 IOException，并允许释放和重试。GamePersistenceCoordinator 恢复存档、成就、进度、榜单及配装的内存快照，只有落盘后才发布业务事件。订阅者失败与存储失败独立处理，避免 UI 提前展示未来不复存在的进度。",
+      "en": "Preserve transaction context on failure | AtomicProfileStore removes its transaction after the outer write succeeds. On failure it retains the original IOException and permits cleanup and retry. GamePersistenceCoordinator restores save, achievement, progress, leaderboard and loadout snapshots and publishes domain events after the write commits. Listener failures are handled separately so the UI does not announce progress that never reached disk."
+    },
+    {
+      "zh-cn": "让流程从异常中继续｜死亡统计写入失败后仍安排复活；地图退出检查 Unity 对象是否已经销毁；刷新率迁到 RefreshRate API 并保持当时的整数存储接口。设置页首次打开时避免当前字体覆盖日/韩自称，移除一次初始 Canvas 强制重建。",
+      "en": "Let the flow continue after an exception | A death still schedules respawn if recording the statistic fails. Map exit now handles a destroyed Unity object, refresh-rate calls move to the RefreshRate API while preserving integer storage, and first-open Settings no longer overwrites Japanese and Korean autonyms with the active locale's font or forces an initial canvas rebuild."
+    },
+    {
+      "zh-cn": "版本与归属｜修复随 9 月 22 日 15:51:45 的 ddfe038 累计提交留档。该专题用流程架构承载持久化和可恢复性，纸片布局及暂停分支另见同期 UI 档案。脚本修复没有独立实机画面，UI 图集为同期背景证据。",
+      "en": "Version and scope | The repair was recorded in the cumulative ddfe038 commit at 15:51:45 on September 22. This entry covers flow architecture, persistence and recovery. Paper layout and pause branch motion are in the companion UI archive. That gallery provides contemporaneous UI context; these script failures have no verified dedicated runtime capture."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "定向检查与发布门禁",
+        "en": "Targeted tests and development gate"
+      },
+      "detail": {
+        "zh-cn": "EditMode 完成 27 项，PlayMode 完成 4 项，无记录失败。桥接未返回完整结果对象；Steam Development Gate 通过。",
+        "en": "The bridge recorded 27 completed EditMode and four completed PlayMode checks with no failures, without a full result object. Steam Development Gate passed."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "全量结果与阻塞",
+        "en": "Full suite and blocker"
+      },
+      "detail": {
+        "zh-cn": "EditMode 614 项中 7 失败；PlayMode 到 71/196 时记录 8 失败，随后本地竞速 HUD 空引用持续出现。Feature Validator 18 项、Runtime Contracts 5 项失败。",
+        "en": "EditMode recorded seven failures across 614 checks. PlayMode recorded eight failures by 71 of 196 before recurring null references in the local-race HUD blocked progress. Feature Validator reported 18 failures and Runtime Contracts five."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "没有修改前全量基线，不能把失败全部归为既有问题或本轮引入。历史证据不足以确认线上双端、整机发布或后续版本的专项状态。",
+      "en": "No full pre-change baseline exists, so the failures cannot all be attributed to prior work or to this pass. The evidence does not establish online two-client readiness, release readiness or the exact state of later builds."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "按后续版本的输入、持久化、暂停冻结与回归契约读取现行状态。",
+    "en": "Use the later input, persistence, pause freeze and regression contracts when evaluating current behaviour."
+  },
+  "comparison": [],
+  "gallery": []
 },
 {
   "id": "paper-ui-20260920-settings",
@@ -12021,4 +12217,4 @@ psykeidosDevlogs.push(...[
       }
     ]
   }
-]);
+] satisfies PsykeidosDevlog[]);
