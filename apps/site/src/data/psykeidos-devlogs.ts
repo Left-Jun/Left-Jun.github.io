@@ -43,12 +43,12 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
 {
   "id": "ui-general-custom-stamp-20261203",
-  "date": "2026-12-03",
+  "date": "2026-12-03T18:11:00+08:00",
   "archive": {
     "type": "retrospective",
     "developmentStart": "2026-12-03",
-    "developmentEnd": "2026-12-03",
-    "archivedAt": "2026-12-03"
+    "developmentEnd": "2026-12-03T18:11:00+08:00",
+    "archivedAt": "2026-12-03T18:12:00+08:00"
   },
   "designOnly": true,
   "title": {
@@ -56,15 +56,15 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     "en": "From split mask to character echoes: a monochrome custom-stamp study"
   },
   "summary": {
-    "zh-cn": "历史补录｜12 月 3 日围绕实体定制印章完成五阶段视觉探索：三分情绪面具被否决，中心识别改为现有角色；随后明确只用一种印泥颜色、只画半身，并以两层残影表达运动与情绪切换。圆章方向得到阶段性认可，横向长方形方案已生成概念稿但尚未验收。",
-    "en": "Retrospective | A December 3 physical-stamp study moved through five design stages. A split three-emotion mask was rejected in favour of the existing character, then reduced to one ink colour, a half-body crop and two trailing echoes for motion and emotion switching. The circular direction received provisional approval; the horizontal rectangular concept was generated but not yet reviewed."
+    "zh-cn": "历史补录｜12 月 3 日围绕实体定制印章进行多轮视觉探索：三分情绪面具被否决，中心识别改为现有角色；完整人物随后收缩成半身与两层残影，且进一步从“同色相”纠正为“所有着墨区域同一深度”。等深实色圆章进入可继续深化方向，横向长方形方案已生成概念稿但尚未验收。",
+    "en": "Retrospective | A December 3 physical-stamp study moved through several visual rounds. A split three-emotion mask was rejected in favour of the established character; the full figure was reduced to a half-body crop with two trailing echoes, then refined from merely sharing one hue to using exactly one solid ink density throughout. The equal-ink circular direction became viable for further work, while the horizontal rectangular concept was generated but remains unreviewed."
   },
   "technicalStatus": "pending",
   "artStatus": "pending",
   "changes": [
     {
-      "zh-cn": "问题起点｜需求是制作一枚真正可盖印的定制章，而不是把现有完整 Logo 缩小。小尺寸雕刻、单色印泥和留白都要求重新提炼识别元素；因此最初把它视为品牌衍生视觉，而非普通图片缩放。本记录按现有八大主题归到 UI/general，但它不是游戏内 UI，也没有修改任何运行系统。",
-      "en": "Starting point | The goal was a physical stamp, not a reduced copy of the existing full logo. Small-scale engraving, one-colour ink and negative space required a new visual reduction, so the work was treated as derivative brand graphics rather than image resizing. It is filed under UI/general only to fit the current eight-topic taxonomy; it is not in-game UI and changed no runtime system."
+      "zh-cn": "问题起点｜需求是制作一枚真正可盖印的定制章，而不是把现有完整 Logo 缩小。小尺寸雕刻、单色印泥和留白都要求重新提炼识别元素；因此最初把它视为品牌衍生视觉，而非普通图片缩放。本记录仍归入现有八大一级主题中的 UI，但使用独立的 branding（品牌视觉与线下物料）专项；这不意味着印章属于游戏内 UI，也没有修改任何运行系统。",
+      "en": "Starting point | The goal was a physical stamp, not a reduced copy of the existing full logo. Small-scale engraving, one-colour ink and negative space required a new visual reduction, so the work was treated as derivative brand graphics rather than image resizing. It remains under the existing top-level UI topic but uses the dedicated branding / physical-collateral specialty; it is not in-game UI and changed no runtime system."
     },
     {
       "zh-cn": "首版三分面具｜第一轮提出不规则圆章、上方 EMOTION MASK、下方 LIMENAUTS 或三情绪文字，并让一张由三块结构拼合的面具同时暗示平静、快乐、愤怒。还讨论了 25–40 mm 尺寸与约 0.6–0.8 mm 线宽等制造友好建议，但这些没有经过厂家验证，只能视为候选参数。",
@@ -81,6 +81,10 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     {
       "zh-cn": "最终有效约束｜开发者明确要求只有一种颜色、不用画全身、改画半身并在后面加入残影。这使设计从黑白插画转向真正的单色章稿：有墨与无墨两态承担全部层级，白色面具用纸张负形表现；不依赖灰色、渐变或彩色情绪区分，也不再保留腿部与弹簧。",
       "en": "Lasting constraints | The developer explicitly required one colour only, a half-body crop rather than a full figure, and trailing afterimages. This shifted the work from monochrome illustration to actual stamp logic: every layer must read as ink versus paper, the white mask becomes negative space, and neither greyscale nor colour-coded emotions are allowed. Legs and the spring were removed."
+    },
+    {
+      "zh-cn": "深浅纠错｜第一次半身残影稿虽然已经只使用单一色相，却仍用浅灰、网点密度和视觉淡化区分主角与残影。开发者再次指出实体印章“没有深浅之分”，要求颜色深度全部一致。随后一轮把主角、残影、文字和边框统一为同一实色，残影只靠位置、裁切、轮廓删减、像素碎片与遮挡建立层级；前一张带深浅的半身稿因此属于已被纠正的历史试验。",
+      "en": "Density correction | The first half-body echo study used only one hue but still separated the main figure and echoes with pale grey, halftone density and visual fading. The developer clarified that a physical stamp has no such light/dark hierarchy and required every inked region to use the same density. The next circular pass therefore made character, echoes, type and border one solid ink, using only placement, cropping, reduced silhouettes, pixel fragments and occlusion for hierarchy. The tonal half-body pass is consequently a superseded experiment."
     },
     {
       "zh-cn": "残影语义｜主角置于右侧并保持前冲，左后方建议两层残影：近层保留头、耳机和肩部，远层只剩面具、眼睛和少量发型/速度信息。残影不能靠透明度变淡，而应逐层减少实体面积、断开轮廓并稀疏像素或网点。它们既承接原宣传图的三层运动感，也暗示情绪切换。",
@@ -106,8 +110,8 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
         "en": "Confirmed design state"
       },
       "detail": {
-        "zh-cn": "三分面具中心方案已否决；完整全身/弹簧圆章被后续要求替代；单色、半身、后方残影是本轮最后明确的有效约束；圆章为阶段性认可；长方形最终概念图未验收。",
-        "en": "The split-mask centre is rejected; the full-body/spring circle is superseded; one colour, half-body framing and trailing echoes are the last explicit constraints; the circle is provisionally accepted; the final rectangle remains unreviewed."
+        "zh-cn": "三分面具中心方案已否决；完整全身/弹簧圆章被后续要求替代；单一印泥颜色、所有着墨区域同一深度、半身与后方残影是本轮最后明确的有效约束；等深实色圆章为阶段性认可；长方形最终概念图未验收。",
+        "en": "The split-mask centre is rejected; the full-body/spring circle is superseded; one ink colour at one solid density, half-body framing and trailing echoes are the last explicit constraints; the equal-ink circle is provisionally accepted; the final rectangle remains unreviewed."
       }
     },
     {
@@ -116,15 +120,15 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
         "en": "Engineering and media check"
       },
       "detail": {
-        "zh-cn": "没有发现与本轮对应的运行时代码、场景、Shader 或测试提交。用户提供的角色宣传图和四轮概念图只存在于原会话语境；网站不把其他版本截图冒充本轮证据。",
-        "en": "No runtime code, scene, shader or test commit belongs to this design round. The supplied character promo and four concept passes exist in the original chat context; the site does not substitute unrelated screenshots as evidence."
+        "zh-cn": "没有发现与本轮对应的运行时代码、场景、Shader 或测试提交。用户提供的 512×512 参考图与工程既有 EmotionMaskAppIcon.png 一致，并可由 2026-07-18 的 Git 历史追溯；相关对话的后续概念图仍只存在于原会话语境，网站不重新生成近似图冒充历史原稿。",
+        "en": "No runtime code, scene, shader or test commit belongs to this design round. The supplied 512×512 reference matches the existing EmotionMaskAppIcon.png and is traceable in Git to July 18, 2026. Later concept studies remain in their original chat context, and the site does not regenerate approximations and present them as historical originals."
       }
     }
   ],
   "limitations": [
     {
-      "zh-cn": "当前会话界面没有提供首条设计消息的精确分钟级导出，因此研发时间只可靠到 2026-12-03 当日；补录任务开始时间可核实为 18:11（UTC+8）。",
-      "en": "The current conversation view does not expose a minute-precise timestamp for the first design message, so the development date is reliable only to December 3, 2026; the archive task began at 18:11 UTC+8."
+      "zh-cn": "当前会话界面没有提供首条设计消息的精确分钟级导出，因此研发开始时间只可靠到 2026-12-03 当日；同日并行归档初稿约在 18:11 建立，本次合并补齐“着墨深度一致”迭代并于 18:12 记录归档时间。",
+      "en": "The current conversation view does not expose a minute-precise timestamp for the first design message, so the development start is reliable only to December 3, 2026. A parallel archival draft was created at about 18:11 that day; this merge added the equal-ink-density iteration and records 18:12 as the archive time."
     },
     {
       "zh-cn": "尺寸、线宽、负形间距和材料工艺从未经过印章厂家确认；它们不能作为正式生产规范。最终验收还必须包含 1:1 打印与实体盖印。",
@@ -140,99 +144,80 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     "en": "If production continues, first choose either the circular or rectangular direction, then redraw a true one-colour vector against the vendor's minimum stroke and target size. Use 1:1 print and physical proofs to tune negative space, typography and echo density. That work requires new explicit authorization."
   },
   "comparison": [],
-  "gallery": []
+  "gallery": [
+    {
+      "file": "retro-stamp-20261203-app-icon.png",
+      "title": {
+        "zh-cn": "印章提炼所依据的既有角色应用图标",
+        "en": "Existing character app icon used as the stamp baseline"
+      },
+      "caption": {
+        "zh-cn": "这不是 12 月 3 日新创作的印章稿，而是更早已经进入工程的 512×512 品牌资产，也是讨论中明确要求“换成角色图形”时所依据的参考。彩色三态、完整身体和弹簧属于源图信息，不代表最终实体章会全部保留。",
+        "en": "This is not a new December 3 stamp design. It is the earlier tracked 512×512 branding asset used when the developer explicitly asked to replace the split-mask centre with the character. Its coloured states, full body and spring are source material rather than a promise to retain every element in the physical stamp."
+      },
+      "width": 512,
+      "height": 512
+    }
+  ]
 },
-
 {
-  "id": "ui-general-flagship-visibility-20261202",
-  "date": "2026-12-02T19:48:00+08:00",
+  "id": "gameplay-steam-depot-launch-20260807",
+  "date": "2026-08-07",
   "archive": {
     "type": "retrospective",
-    "developmentStart": "2026-12-02T18:43:00+08:00",
-    "developmentEnd": "2026-12-02T19:48:00+08:00",
+    "developmentStart": "2026-08-04",
+    "developmentEnd": "2026-08-07",
     "archivedAt": "2026-12-03",
     "relatedIds": [
-      "v072-adventure-design",
-      "worldmap-v066-landmarkstudy03"
+      "gameplay-steam-store-stage-20260806"
     ]
   },
   "designOnly": true,
   "title": {
-    "zh-cn": "从研发档案到招牌作品：Psykeidos 展示入口与信息架构审计",
-    "en": "From development archive to flagship project: auditing Psykeidos discoverability"
+    "zh-cn": "Steam 发行工程：Depot 与启动路径检查",
+    "en": "Steam release engineering: depot and launch-path diagnosis"
   },
   "summary": {
-    "zh-cn": "历史补录｜12 月 2 日盘点 95 篇双语开发日志后，发现持续研发的代表作仍藏在轮播、项目详情和次级链接之后。记录真实源码审计与信息分层、产品门户的讨论；未执行首页改版。",
-    "en": "Retrospective | An inventory of 95 bilingual development records on December 2 exposed a mismatch: the flagship project was still reached through a carousel, project details and secondary links. This records the source audit and discussion of information hierarchy and a product portal, not an implemented homepage redesign."
+    "zh-cn": "历史 Steamworks 检查发现默认分支启动路径未通过；补录核对8月4–7日配置与上传证据，截图讨论日期未知，修复尚未验证。",
+    "en": "A historical Steamworks checklist flagged the default-branch executable path. August 4–7 configuration and upload evidence was recovered; the screenshot date and resolution remain unverified."
   },
   "technicalStatus": "pending",
   "artStatus": "pending",
   "changes": [
     {
-      "zh-cn": "档案盘点｜当时 95 条独立双语日志，11 月 30 日至 12 月 2 日新增 72 条。按条目历史状态计，技术检查通过 32、待验证 63；美术已验收 3、待验收 47、需修改 45。这些是各轮状态而非游戏完成率。地貌、玻璃/纸片 UI、横版镜头、对白与情绪传播等研究已积累丰富材料。",
-      "en": "Archive inventory | At the time there were 95 independent bilingual records, 72 dated November 30–December 2. Recorded technical states were 32 passed and 63 pending; art states were 3 accepted, 47 pending and 45 requiring revision. These are individual historical review states, not completion percentages for the game. Terrain, glass/paper UI, side-view cameras, dialogue and emotion propagation already had substantial documentation."
+      "zh-cn": "截图显示安装文件夹为 Emotion Mask，Windows x64 默认启动项要求 Emotion Mask/EmotionMask.exe；宣传片仍处理中。启动项与安装目录是独立配置，路径相对于安装根目录。",
+      "en": "The screenshots show an Emotion Mask installation folder, a Windows x64 default launch option expecting Emotion Mask/EmotionMask.exe, and a trailer still processing. Launch paths are relative to the installation root."
     },
     {
-      "zh-cn": "问题发现｜开发者指出，作为招牌作品，Psykeidos 却需要寻找很久。首页轮播按 homeHeroWeight 排序：亚舍拉挽歌 10，Psykeidos 15，Emotion Mask 20，之后为 UE5 等项目。固定代表项目列表则仍选 Emotion Mask、亚舍拉挽歌、UE5 训练场，没有 Psykeidos。首页主要展示个人研发与 AI 工作流身份，未固定突出当前游戏。",
-      "en": "Problem | The developer observed that the flagship was hard to find. The homepage carousel sorts homeHeroWeight: Ashe Lament 10, Psykeidos 15, Emotion Mask 20, then UE5 and other projects. Its fixed featured-project list still selected Emotion Mask, Ashe Lament and a UE5 training range, excluding Psykeidos. The homepage foregrounded the developer's identity and AI workflow rather than consistently foregrounding the current game."
-    },
-    {
-      "zh-cn": "入口层级｜项目页 projectLinks 依次为最新开发路线、英文路线、开发日志、英文日志及旧阶段记录等；ProjectLayout 将首项视为主要入口，开发日志处于次级链接。正文已明确 Emotion Mask 与 Psykeidos 是同一游戏的两个阶段，但首页仍将两者平级展示。问题属于信息架构与产品定位，不是日志内容不足。",
-      "en": "Entry hierarchy | The project page's projectLinks led with the roadmap and its English version, then the devlog, its English version and older records. ProjectLayout treated the first link as primary, leaving the devlog secondary. The article already explained that Emotion Mask and Psykeidos were stages of the same game, while the homepage still presented them as peers. This is an information-architecture and positioning issue rather than a lack of content."
-    },
-    {
-      "zh-cn": "专题分层｜当时独立情绪动效章之外的 94 篇记录基本混排。提出顶层游戏设计（核心体验、定位、世界与路线）、系统专题、逐轮证据三层阅读路径，保留所有失败试验及验收状态。冒险设计 v072 与情绪波专题已经提供两个范例。",
-      "en": "Topic hierarchy | Apart from the dedicated emotion-transition chapter, 94 records were largely grouped together. The discussion proposed three reading levels: overall game design (experience, direction, world and roadmap), system topics, and individual iteration evidence, retaining rejected studies and review states. The v072 adventure design and the emotion-wave chapter provided two existing examples."
-    },
-    {
-      "zh-cn": "方案比较｜较小改动可为 Psykeidos 设置固定的代表作位置，并提高日志链接优先级；更完整的入口方案将游戏介绍、开发日志、路线并列，突出近期研发动态，同时保留其他作品。进一步讨论相对独立的产品门户：个人网站表达开发者身份，游戏入口面向玩家、合作者、发行方，两者相互引流。尚未决定独立域名、实际页面结构或实施计划。",
-      "en": "Options | A limited revision could give Psykeidos a fixed featured position and promote the devlog link. A fuller entry could provide game introduction, development records and roadmap side by side, surface recent work and retain other portfolio projects. A relatively independent product portal was also discussed: the personal site presents the developer, while the game entry addresses players, collaborators and publishers, with links between them. No separate domain, final layout or implementation plan was decided."
-    },
-    {
-      "zh-cn": "权限边界｜用户明确要求先看而不是修改。此次审计没有写入首页、游戏逻辑或网站布局，没有实机验收。门户方案、示意布局和具体入口均为讨论，不能视为已经批准。后续主题分类也不构成对这些改版方案的认可。",
-      "en": "Scope | The developer explicitly requested inspection rather than modification. This audit did not change the homepage, game logic or website layout and did not perform runtime acceptance. The portal, conceptual arrangement and individual entry proposals remained discussion, not approval. Later topic classification does not imply acceptance of those redesign ideas."
+      "zh-cn": "当时提出文件名、旧构建、空格及重复目录四种假设。补录发现现存 Depot 映射将构建目录内容递归映射到根目录，而该目录的 exe 名为 Emotion Mask.exe（含空格），其他构建则使用 EmotionMask.exe。若远端使用该映射，前者是候选启动项。",
+      "en": "The original diagnosis considered filename mismatch, stale builds, spacing and duplicated directories. The recovered depot mapping recursively maps the contents to the root; its local executable is Emotion Mask.exe, while other builds use EmotionMask.exe. The spaced filename is a candidate if the remote manifest matches."
     }
   ],
   "checks": [
     {
       "title": {
-        "zh-cn": "当时源码与公开页面核查",
-        "en": "Historical source and public-page checks"
+        "zh-cn": "上传证据",
+        "en": "Upload evidence"
       },
       "detail": {
-        "zh-cn": "网站提交 56c2f70（12 月 2 日 17:15）为审计基线。读取首页、Psykeidos 项目元数据、项目布局与日志索引；v072 冒险设计和 LandmarkStudy03 详情页返回 HTTP 200、标题匹配。索引页曾返回 200，但一次正文读取未完成，未验证全部 95 篇公网页面。",
-        "en": "Website commit 56c2f70 (December 2, 17:15) was the audit baseline. The homepage, Psykeidos metadata, project layout and devlog index were inspected. The v072 adventure design and LandmarkStudy03 detail pages returned HTTP 200 with matching titles. The index returned 200 but one body retrieval was incomplete; all 95 public pages were not individually verified."
-      }
-    },
-    {
-      "title": {
-        "zh-cn": "后续有效性核对",
-        "en": "Later status check"
-      },
-      "detail": {
-        "zh-cn": "12 月 3 日补录时源码 652cab6 已包含八主题日志目录、近期更新、全部记录与统一历史补录元数据。旧的混排现象已部分解决，属历史状态；首页代表项目数组、轮播权重、首个项目链接仍与审计快照一致。后续并行变化仍需单独核实。",
-        "en": "At the December 3 archive review, source snapshot 652cab6 already included the eight-topic index, recent updates, all records and shared retrospective metadata. The former ungrouped list was partly superseded and is historical; the homepage featured list, carousel weight and first project link still matched the audit snapshot. Further concurrent changes require separate verification."
+        "zh-cn": "8月7日 SteamPipe 日志记录重试后成功生成 Build 和 manifest；现存 VDF 未指定 SetLive。上传成功不证明默认分支已绑定该构建。",
+        "en": "August 7 SteamPipe logs record a successful build and manifest after retries. The recovered VDF has no SetLive setting; upload success does not establish default-branch assignment."
       }
     }
   ],
   "limitations": [
     {
-      "zh-cn": "本对话没有生成历史网页截图或游戏实机证据；原布局示意不是实际页面，不能作为改版前后对照。没有用户访问时长、转化统计、A/B 测试或新视觉验收。95 条是 12 月 2 日历史快照，不代表当前档案总量。",
-      "en": "No historical website captures or game runtime evidence were produced in this conversation. The conceptual layout was not an actual page and cannot serve as a before-and-after comparison. There were no visit-duration or conversion metrics, A/B tests or new visual acceptance. The 95 records describe the December 2 snapshot, not the current archive total."
-    },
-    {
-      "zh-cn": "本记录归通用 UI 与交互，仅因其研究外部展示界面的信息层级；并非新增游戏内 UI 或玩法系统，也不覆盖现行冻结规范。",
-      "en": "This record belongs to general UI and interaction because it concerns hierarchy in an external presentation interface. It is not an addition to in-game UI or gameplay and does not supersede frozen design contracts."
+      "zh-cn": "截图日期未恢复，时间线使用可核实工程证据日期。未访问远端 manifest，未执行修复或客户端测试。原截图为后台证据，不作为实机图公开。",
+      "en": "The screenshot date is unavailable; the timeline uses dated engineering evidence. No remote manifest inspection, fix or client test was performed. The administrative screenshots are not published as gameplay captures."
     }
   ],
   "nextStep": {
-    "zh-cn": "在获得明确改版授权后再确定招牌入口及个人站与游戏门户的职责，比较现有和候选访问路径，使用真实同尺寸截图验证桌面/移动端、双语及稳定旧链接。保留历史日志和真实时间线；此次仅作档案补录。",
-    "en": "Only after explicit authorization, decide the flagship entry and the responsibilities of the personal site and possible game portal. Compare existing and candidate access paths using genuine matched screenshots and verify desktop/mobile, both languages and stable legacy links. Preserve historical records and their actual timeline; this entry is an archive only."
+    "zh-cn": "核对默认分支 Build 与 manifest 文件列表，再确认相对启动路径并测试 Steam 安装启动。",
+    "en": "Inspect the default-branch build and manifest, then confirm the relative executable path and test installation and launch through Steam."
   },
   "comparison": [],
   "gallery": []
 },
-
   {
     id: "gameplay-resumption-reflection-20261008",
     date: "2026-10-08",

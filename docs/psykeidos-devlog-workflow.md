@@ -21,7 +21,7 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 | emotion-vfx | 关卡情绪切换及结算演出动效迭代 | transition, victory |
 | 3c | 3C 系统手感及表现迭代 | dash, jump, general |
 | camera | 2D 摄像机系统迭代 | horizon, walls, zones, transitions, general |
-| ui | UI 逻辑及审美迭代 | paper, glass, general |
+| ui | UI 逻辑及审美迭代 | paper, glass, branding, general |
 | gameplay | 玩法及流程架构迭代 | — |
 | dialogue | 对话与文字系统迭代 | — |
 
