@@ -32,6 +32,725 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    "id": "worldmap-v066-terrain-research-20261203",
+    "date": "2026-12-03T09:41:00+08:00",
+    "title": {
+      "zh-cn": "三域世界地图研究总章 · 母图、自然地貌、切片与地标构图",
+      "en": "World map research chapter · Composition, natural landforms, planar cliffs and landmarks"
+    },
+    "summary": {
+      "zh-cn": "汇总黄域、全局空间、三域地标与局部切片的早期建模研究、用户确认与否决、实际技术证据和后续关联工作。设计约束已明确；正式基底仍为Unity V066，所有试作仅供对照，绝非最终模型或配色标准。",
+      "en": "Archive the early Yellow, regional spatial, landmark and planar-cliff studies, developer decisions, rejections, actual evidence and related work. The design constraints are clearer; Unity V066 remains the production baseline. All trials are comparisons, not final models or palettes."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "revision-needed",
+    "changes": [
+      {
+        "zh-cn": "归档范围与权威｜这是早期建模研究总章，不是最终模型标准。记录本轮长对话中已经确认的方向、否决意见、YellowStudy11–25、地标、全局空间、V066 局部切片实验与关联工作线，保留实图及失败证据。母图控制三域构图与空间关系，蓝金悬崖参考控制岩面形态。用户在黄域实验中曾认为11最好，最终比较全局后明确现有Unity V066更好，因此以66作为当前正式资产与最低比较基准；11及其后续试作只是研究。没有冻结新模型或色板，当前颜色调校独立进行。",
+        "en": "Scope and authority | This is an early modelling research archive, not a final asset standard. It records the decisions, rejected alternatives, YellowStudy11–25, landmark and spatial trials, V066 scarp studies and related work, with actual renders and negative results. The mother concept governs composition; the blue-gold cliff reference governs rock morphology. Study11 was preferred among Yellow trials, but the developer subsequently preferred the existing Unity V066 overall. V066 remains the production asset and comparison baseline. No new geometry or palette is frozen."
+      },
+      {
+        "zh-cn": "世界构图出发点｜从营地前方悬崖固定眺望16:9真实空间，角色与营地位于右下，2D角色与3D山川共存。蓝左下最近且低，黄居中较远、高原落地，红右侧高耸、比黄更靠前；三域错位三角而非等距横排。母图主视图决定剪影、负空间及表现力，侧视、简化顶视、关键机位补充高低和前后关系；画作不是精确正交工程图。各域的占地、尺度、相互遮挡及远山须一起看，蓝黄视觉呼应但地貌仍独立，不强行填平云谷。海仅属蓝，黄红下方为云及合理山谷。营地、固定眺望和原聚焦机位是保护对象，不移镜头掩饰几何退步。",
+        "en": "World composition | Look into a real landscape from the camp cliff in a fixed 16:9 frame, with the 2D character and foreground camp at lower right. Blue is near-left and low; Yellow is distant-center and grounded; Red is high on the right, closer than Yellow. Stagger the regions rather than lining up three equal islands. The main painting governs silhouette and negative space; the simplified plan, profile and key views inform depth, not exact survey geometry. Review footprint, overlap and distant mountains together. Blue and Yellow have visual continuity without indiscriminately filling the cloud-filled valleys. Sea belongs to Blue. Protect camp and authored overview/focus cameras."
+      },
+      {
+        "zh-cn": "云下地貌与画面意境｜云遮挡的母图部分仍须做出真实地貌：推断崖脚、鞍部、河谷、岸线和远处山脊，依据可见地势和辅助视图，而不是沿云边截断网格，也不填掉真实海域、峡谷或拱洞。无云先审可信山川，有云再审国画自上而下渐淡、实体白云带絮边、远近层次与大色块。当前灰模、着色预览及历史云层均是研究手段，不是最终氛围或色值。",
+        "en": "Hidden terrain and atmosphere | Reconstruct plausible cliff feet, saddles, valleys, shores and distant ridges behind the painted clouds. Infer them conservatively from visible landforms and auxiliary views, rather than truncating geometry at cloud edges or filling genuine sea, gorge or arch openings. Review complete cloud-free terrain first; then consider layered ink-like fading, solid white clouds with soft edges, depth and broad colour masses. Clay, colour and historical cloud renders are research evidence, not final atmosphere or colour values."
+      },
+      {
+        "zh-cn": "黄域的确认结构｜母图是宽阔连续高原而非一整块斜山、挤出台座或孤立山包。左侧前宽、中窄、后再宽（葫芦形的折线关系），前崖近低且有体量、后崖远高且宽，前部必须适度遮住而不能挡完后部；中间是真实三维内收。右侧不做镜像收腰，沿不等宽岩肩与台地向低处舒展；中部是有起伏的宽广地表，后部保留辽阔高地。风车与道路落在不同高程，少量浮空残城是点缀。早期还强调前端回收、后山保持、浮空城适当靠前及原聚焦留白；具体体量仍待实图验证。用户反复纠正前部太宽遮挡后山、左右形态不应相同。",
+        "en": "Yellow structure | A continuous broad highland, not one tilted mountain, extruded pedestal or isolated rock. On the west, a substantial low foreground lobe, recessed middle, and broad higher distant lobe form a faceted gourd-like plan. The near cliff partly overlaps but never hides the rear one. The east remains broad and descends through unequal shoulders and terraces, not a mirrored waist. Keep a spacious rolling center and extensive rear hills. Mills occupy varied elevations; airborne ruins remain a minor accent. Earlier feedback also asks for a shorter projecting nose, preserved rear heights and framing room. Exact geometry remains a study, not a standard."
+      },
+      {
+        "zh-cn": "自然与切片｜自然是山川的形成逻辑，而非陆地光滑。蓝金参考的大岩面具有共同近纵向走向、不同宽度/高度/倾角、前后错位和疏密留白。宏观山脉、谷地、海岸、台地先成立；中尺度崖顶、宽主面、次级岩肩、山脚退台决定体量；少量小裂隙只在有依据处出现。陆地禁止圆润曲面、曲面细分、圆角和以平滑着色隐藏结构；水可用曲线。三角网格不等于每个三角都要有视觉独立法线。大面为主、中面建结构、小面局部集中。蓝为海蚀低崖和水系，黄为高原纵崖与下降台地，红为方向性尖锐山脊、断裂和峡谷，共用风格而非同一种生成算法。",
+        "en": "Natural planar language | Naturalness comes from geological organisation, not rounded land. The blue-gold reference has a common near-vertical strike, unequal widths, heights and inclinations, real offsets, and areas of uninterrupted rock. Establish ridges, valleys and coasts at macro scale; form brows, dominant planes, shoulders and irregular toes at middle scale; reserve small fractures for selected places. No curved land, subdivision smoothing, rounded bevels or smooth normals used to conceal geometry; water may curve. Triangulation need not create visually separate facets. Blue uses marine erosion, Yellow plateau escarpments, Red fractured directional ridges and gorges."
+      },
+      {
+        "zh-cn": "地标建筑群参与构图｜用户强调地标原本就在母图中，不是地形完工后添加的装饰。形状尺寸不拘泥原代理，按固定眺望及聚焦的剪影、主次、尺度与空间表现力推敲。蓝灯塔、崖顶基座、后石拱和桥头遗构形成近远层次，保护两瀑与水路；黄风车群有不同位置、高度、大小和叶角，在天际线和台地建立尺度，浮空城不能抢主体；红主堡、次级塔楼/残墙、断桥/真实拱孔沿山脊与峡谷展开。建筑群与承托岩台同步塑造，不悬浮穿插，也不能掩盖不自然山势。后来工作线仍需反复检查地标是否存在和可读。",
+        "en": "Landmark groups as composition | The developer stressed that buildings are already part of the mother painting, not props added after the terrain. Shapes and dimensions are flexible; judge silhouette, hierarchy, relative scale and overlap in authored views. Blue's lighthouse, supporting headland, rear arch and coastal ruins establish depth while preserving both falls. Yellow's mill groups vary position, elevation, size and sail angle; airborne ruins must not dominate. Red's main keep, secondary towers and walls, broken bridge and real arch openings follow ridges and gorges. Shape foundations and architecture together, without floating, intersections or concealing weak geology."
+      },
+      {
+        "zh-cn": "Study07–14：最初调整和地形统一｜07/08 相对06宽缩约26%、纵深缩约33%，回收前长岩与右肩，保后高地及机位。09 前中丘陵和浅鞍改善但右长面仍硬。11 重新对照母图增加/整合西宽岬、中前崖、东低肩，仍有三个可见实体和中前崖拼接问题。12/13 试图统一连续闭合地形并增加次级台地，却分别变成巨型挤出台座和规律环阶。14 从11重来，hills field + 30轮热侵蚀，局部前台地；423顶点、698面，单连通、0非流形边。顶部改善并未解决外围崖壁沿轮廓下挤和后丘不辽阔的问题。14四张旧图本次补档。01–06及10更早细节不冒称完整复原。",
+        "en": "Studies 07–14 | 07/08 reduced width about 26% and depth 33% versus 06, shortened the long foreground rock and reorganised the east shoulder while retaining rear height and framing. 09 added rolling relief and shallow saddles, with a stiff eastern face. 11 revised the west headland, central scarp and lower east shoulder against the painting, retaining three visible terrain bodies. 12/13 unified terrain but produced an extruded pedestal and regular concentric steps. 14 restarted from 11 with a hills field and 30 thermal erosion passes: 423 vertices, 698 faces, one component, zero non-manifold edges. The top improved but the perimeter remained extruded and rear hills lacked breadth. Four archived renders are newly included. Earlier undocumented details are not claimed."
+      },
+      {
+        "zh-cn": "Study15–19：融合与宏观变形｜15从11的三个体积出发，延伸中岩肩根部，以16单位体素融合、有限松弛和减面，得到1301顶点2539面；拼接观感仍在，坡面出现灰斑。16局部抬高、松弛鞍部，转移11地表材质。17–19分别从16独立改形：17横向台地但前崖抬过高挡后山、尖锐拉伸；18统一采样场减轻失衡；19温和坐标位移保后脊、抬中西、降东肩，相对稳定却仍像整体斜坡。四视角及结构检查不能替代母图视觉。",
+        "en": "Studies 15–19 | 15 extended the middle shoulder root and fused Study11's three volumes with 16-unit voxel remeshing, limited relaxation and reduction (1,301 vertices, 2,539 faces); blocky seams and slate patches persisted. 16 refined local saddles and transferred Study11 materials. 17–19 independently branch from 16: transverse highlands in 17 lift the front too high and distort planes; 18 uses a continuous sample field; 19 uses a gentler spatial warp, preserving rear ridges and lowering the east. The right remains an overall slope. Four-view renders and topology do not establish art acceptance."
+      },
+      {
+        "zh-cn": "Study20–25：前后遮挡与左右差异｜20从19全体积收西侧腰部；21修前崖台地和后崖露出；22加大前后错位，却损失前崖宽度且后部仍偏山包。23回到11原三网格不重网格，前中后截面宽1630/1290/1970→1070/660/1940，后西陡崖射线244→987，但把右侧也收窄了。24从11仅收左侧；25进一步展开右中凹口、保原右高程，宽1240/1010/1940，24/25后西陡崖命中1016。采样为场景单位、仅黄域320×180固定相机，不包含其他域和云。用户明确右侧往低走且不明显收缩；上述修改仍无法成为最终模型。",
+        "en": "Studies 20–25 | 20 contracts the full western waist from 19; 21 reshapes the near bench and rear exposure; 22 increases overlap separation but loses foreground breadth. 23 returns to the three original Study11 meshes without remeshing: sampled front/middle/rear widths 1630/1290/1970 become 1070/660/1940, visible rear-west steep-face hits 244 to 987, but contraction wrongly affects both sides. 24 contracts only the west; 25 expands the east recess without changing eastern elevations: widths 1240/1010/1940 and rear-west hits 1016 for both. These are scene-unit and Yellow-only 320×180 samples, excluding other regions and clouds. The developer explicitly requires an uncontracted descending east. None is final."
+      },
+      {
+        "zh-cn": "Landmark01–02 和 Spatial110｜从25做01：灯塔收分、灯室与塔冠、四风车、红破损塔楼及桥头。02重新降低红主塔/后塔，在原桥墩上做完整拱及断拱；新增152构件、隐藏33旧件，342非目标网格及54相机不变。地形未补，桥底仍裁切。Spatial110从02整体调整：黄横向×1.09、后移260–350场景单位、相对基准高程×0.87；红收回右侧过宽体量、后移部分；蓝仅改后海岸，保水系及灯塔。六视角、341非目标网格/54相机；云下山脚、蓝黄衔接仍不足。Study11无云全局、Unity V066 Look06（12月1日19:20实际运行留档）与新候选对照；着色、云雾、营地不同。用户认为新结果不如现有66，故停止继承该系列。",
+        "en": "Landmark01–02 and Spatial110 | Branch from 25: rebuild lighthouse taper/lantern, four varied mills, ruined towers and bridgeheads. 02 lowers two Red towers and builds intact and broken arches on retained piers: 152 new parts, 33 hidden originals, 342 protected meshes and 54 cameras. Terrain remains incomplete; the bridge bottom still clips. Spatial110 from 02 widens Yellow 9%, moves it back 260–350 scene units and scales elevation relative to the baseline by .87; contracts Red's eastern flank and locally moves it back; adjusts only Blue's rear coast, preserving water and lighthouse. Six renders, 341 protected meshes and 54 cameras. Compare Study11 clay, Unity V066 Look06 runtime archive (December 1, 19:20), and the candidate. Atmosphere and camp differ; the developer preferred V066, so this branch is no longer the default."
+      },
+      {
+        "zh-cn": "Facet01–03：真实布尔切割失败｜回到与Unity安装清单哈希匹配的原V066。01主台地四组定向多面楔切830/1656→951/1730顶点/面，大多被前台地挡；布尔非首修改器警告。02改前台地，以表面射线深度做不同宽深角度裂隙290/576→404/651，形成明显黑色尖缝，墙仍完整。03宽后切面凹入290/576→453/686，眺望能看见大切口但像人工挖槽。各自只改一个目标网格、363非目标及54相机一致，原包围范围、连通闭合；未进行新Unity运行、自交或独立复评。三次均不作为改善采用，本次补发真实原/后总览及近景。失败证明裂隙不等于岩层。",
+        "en": "Facet01–03: failed boolean studies | Return to original V066, whose source hash matches the Unity installation. 01 cuts four planar wedges in the main plateau (830/1656 to 951/1730 vertices/faces); foreground occlusion hides most, with a modifier-order warning. 02 cuts the forward terrace using measured surface depth (290/576 to 404/651); narrow dark slits remain on a slab. 03 uses broad recessed rear planes (290/576 to 453/686); larger cuts still resemble carved slots. Each preserves 363 non-target meshes, 54 cameras, target bounds and closed connectivity. No fresh Unity run, self-intersection or independent review for these three. All rejected as art improvements; actual matched renders are archived here."
+      },
+      {
+        "zh-cn": "Facet04：切片结构重构（后续工作线）｜从V066原件前崖21接缝顶点构造崖顶、宽主面、岩肩和山脚，保其他523面、材质和外包范围，300顶点588面，单闭合、0非流形边/边界、未检出自交；363其他网格、54相机一致。各6张实渲染，全景320×180采样该崖段首命中1062→1046，山脚在独立近景可见。独立复评仍有连续竖条、肩部过集中与尖暗折面；不能宣称结构式切片已成功。后补三域地标检查，蓝有灯塔后拱但部分海崖遗构关闭，黄只有三风车可见，红副堡/低桥孔不清。用户强调建筑群须参与构图，不能只验局部岩面。",
+        "en": "Facet04: structural rebuilding (related work) | From V066, stitch brow, main planes, shoulders and foot into the forward terrace using 21 original seam vertices; preserve 523 other faces, material and bounds. 300 vertices, 588 faces, closed, no non-manifold or boundary edges or detected self-intersection; 363 protected meshes, 54 cameras. Six renders per version; full-overview first-hit count 1062 to 1046 on a 320×180 grid. Independent review found parallel bands, clustered shoulder breaks and pointed dark returns. This method is not yet proven visually. Landmark review found some hidden Blue ruins, only three visible mills and weak Red lower ruins/bridge openings, prompting the renewed emphasis on landmark groups."
+      },
+      {
+        "zh-cn": "关联 Landmark03–04｜03直接从V066同时重塑蓝岬角与灯室石拱、黄四风车分后脊/前崖/西肩/东退台及21接缝前崖、红残缺主峰与桥头主拱/低副堡。91个改形或新增网格闭合且未检出内部自交，326其他网格/54相机一致；总览风车三→四、灯塔天际采样16→1226、副堡226→1375。仍有裸浮石抢剪影、黄尖折面、桥头衔接不足。04恢复蓝两瀑原高水面到原海、桥头真实残拱；三裸浮岩变切岩基底、钟楼、残街与院落的浮空残城，保原高原风车；红主堡沿岩脊向下、低东岸副堡扩展，西拱/东断口保留。无云左瀑可见样本2979→8297、右994→1808，原云仍挡小瀑落点，水为静态；54相机一致。关联研究并未替换正式Unity。",
+        "en": "Related Landmark03–04 | 03 branches from V066 and shapes Blue's headland and arch, Yellow's four mills on distinct elevations and 21-vertex scarp seam, Red's ruined crown, bridge landings and lower ruins. 91 altered/new meshes closed with no detected internal intersections, 326 protected meshes and 54 cameras. Visible mills three to four; sky-backed lighthouse 16 to 1226 samples, Red secondary ruins 226 to 1375. Floating proxies and sharp returns remain. 04 restores two separate falls at original levels and a real gate opening; replaces three bare floating rocks with a faceted ruin precinct, bell tower, lanes and courts; retains plateau/mills and extends Red masonry along ridges. Cloud-free fall samples left 2979 to 8297, right 994 to 1808; clouds still hide a landing, water is static. 54 cameras preserved. No Unity replacement."
+      },
+      {
+        "zh-cn": "关联 BlueStudy01–02｜01从Landmark04重组右岸为连后山的斜向脊，河两侧不等高岩肩；灯塔肩抬约30场景单位、塔随基座、桥高不变；前蓄池保留，后水面积缩约58%成桥下连通河道，两瀑水纹延伸到海。7闭合实体+4开放水面，11网格未检出内部自交，84河心采样开敞，54相机与494非目标一致；右岸仍宽楔、河偏直、云遮水纹。02接出低岩脚，桥头—旧门—登塔路连续转折，保两水口与落水，54相机、518其他网格、两改动网格闭合。整体仍有微缩感，前后叠压不足。",
+        "en": "Related BlueStudy01–02 | 01 from Landmark04 joins the eastern ridge inland, raises the lighthouse shoulder about 30 scene units, preserves bridge level and fore reservoir, narrows upper water area about 58% into a river under the bridge, and extends both sea trails. Seven closed solids and four open water meshes, no detected internal intersections, 84 open river-centre samples, 54 cameras and 494 untouched meshes. Wedge-like east shore, straight middle reach and cloud occlusion remain. 02 extends a lower shelf and builds a continuous bridge–gate–tower approach, keeping both spillways; 54 cameras, 518 other meshes and two edited meshes closed. Overall scale still reads miniature."
+      },
+      {
+        "zh-cn": "关联 BlueStudy03–04｜03右岸前段最高点降约59单位、坡脚后退最多77，小瀑上游浅池拓宽，后窄河不变；原眺望保持，另设同眼点方向约1.36倍焦距的诊断框。右岸低海面采样49%→63%，两瀑和水纹可见采样一致，54原相机/520未改网格，改形岩闭合、水面开放、未检出自交。04原平面上抬灯塔山肩5点向右延伸，中段水道沿原岸线向右移，保护两瀑、基座和上游，55台相机含诊断机位。仍需看整体构图。以上为另一工作线的已保存日志，不冒称本轮重新验证或验收。05归档时只有目录，无可用成果，未记完成。",
+        "en": "Related BlueStudy03–04 | 03 lowers the near east ridge about 59 units and recedes its toe up to 77, widens the small-fall pool, keeps the rear river, and adds a diagnostic crop from the same eye/direction at about 1.36× focal length. Exposed sea samples 49% to 63%; falls/trails match, 54 original cameras and 520 untouched meshes, ridge closed/water open, no detected self-intersection. 04 raises five lighthouse shoulder vertices in place and shifts the middle watercourse east within the retained shoreline, preserving both falls, tower seat and upper river; 55 cameras including the diagnostic one. These are saved related-work records, not newly verified or accepted here. Study05 has no available saved result at archival time."
+      },
+      {
+        "zh-cn": "Skill与失败出发点｜本轮接力时确认38个本地技能，曾安装blender-agent-skills、blender-skills、cc-blender-skill、Hesiod；实际Blender 5.2.3运行，Hesiod独立程序历史下载不完整，不声称可运行。environment-kits可推导基础地势、侵蚀；modeling/sculpting做平面塑形，geometry-nodes和NPR辅助；reference-to-3d/multiview-fit-loop强调多视角；visual-gate要求母图及独立评审，quality-refinement-autoloop要求冻结正确基底、诊断重复失败、改变方法；asset-qa负责有限技术检查。项目专用Skill已补入云下真实地形、三域地标、黄非对称、V066最低基准及禁止刻槽式重复。错误是用拉伸压缩、重网格、布尔细缝代替对山川中尺度结构的理解，用技术检查替代视觉进步；版本增加不代表质量提升。",
+        "en": "Skills and lessons | At handoff 38 local skills and four downloaded repositories were recorded (blender-agent-skills, blender-skills, cc-blender-skill, Hesiod). Blender 5.2.3 was used; standalone Hesiod installation was incomplete. Environment kits provide base terrain/erosion; modelling and sculpting provide plane construction; geometry nodes and NPR assist. Reference-to-3D and multiview fitting guide comparisons; visual gates require reference and independent review; refinement loops require preserving the baseline and changing failed methods; asset QA checks specific technical properties. Project rules now include hidden landforms, landmark groups, Yellow asymmetry, V066 baseline and no repeated slit cutting. More versions and successful topology are not evidence of visual progress."
+      },
+      {
+        "zh-cn": "后续方法与验收｜从V066真实可见地貌找崖顶、山脊、岩脚及地势转折线，用共享接缝的宽主岩面、不同深度与高程肩部建立结构，先宏观再中尺度与少量裂隙；不继续刻槽、柱阵、全局挤出或噪声直接出最终地形。地标与地形同步构图。固定眺望、三个原聚焦、俯视、侧视及诊断近景使用一致画幅光照对照，无云先验地貌、有云另验意境；区分保存实渲染、概念推断与Unity运行。核对非目标哈希、闭合实体/开放水面、自交、建筑承托、瀑布/水路可见性和真正负空间；不以指标代替独立视觉评审。只有后续明确美术认可与授权才做Unity接入并回归节点承托、碰撞、章节坐标、营地及导航。研究结果目前只用于对照，颜色调校不改变已确认设计方向。",
+        "en": "Next method and gates | Extract real visible brows, ridges, toes and relief breaks from V066. Rebuild shared seams into broad dominant planes, unequal shoulder elevations and actual depth, then add sparse fractures. Avoid repeat carving, column arrays, global extrusion or raw noise as final landforms. Shape landmarks alongside geology. Compare authored overview, regional focus, plan, profile and diagnostic views under matching light/framing, geometry first without clouds and atmosphere separately. Distinguish saved renders, concept inference and Unity runtime. Verify protected hashes, closed solids versus open water, intersections, supports, water visibility and real negative space. Independent visual judgement governs. Only explicit art acceptance and authorization permits Unity integration plus node, collision, chapter coordinate, camp and navigation regression. All modelling remains an early reference study; colour work is separate."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "证据与正式基准",
+          "en": "Evidence and production baseline"
+        },
+        "detail": {
+          "zh-cn": "V066 Blender原件SHA256与Unity导入清单一致；正式接入曾核对102可见网格、18节点承托及三项专项PlayMode。该历史检查不代表本次早期研究或全量回归。归档只记录，不修改Unity、Blender、相机、配色。",
+          "en": "The original V066 source hash matches the Unity installation manifest. Integration previously checked 102 visible meshes, 18 node supports and three targeted PlayMode tests. Historical checks do not certify these studies or full regression. Archival only; no Unity, Blender, camera or palette edits."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "实际渲染与缺漏补档",
+          "en": "Actual renders and missing-round recovery"
+        },
+        "detail": {
+          "zh-cn": "复用已发表的真实Study11–25、地标、空间及后续试作图；本次补充Study14四张和Facet01–03九张修改后、三张共享原版图。不将参考母图或第三方素材发布，不以生成图代替渲染。",
+          "en": "Reuse existing published Study11–25, landmark, spatial and later renders. Newly archive four Study14 images, nine Facet01–03 after views and three common baseline views. No private reference or third-party imagery is published, and no generated image substitutes for a render."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "研究状态",
+          "en": "Research status"
+        },
+        "detail": {
+          "zh-cn": "记录分别说明局部技术通过、未检查项、独立评审和用户否决。所有新候选未获正式美术验收，本章technicalStatus=pending、artStatus=revision-needed。",
+          "en": "The archive distinguishes limited technical passes, missing checks, independent reviews and developer rejection. All new candidates lack final art approval; this chapter is pending technically and needs art revision."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "本章是长对话与现存文件的可查证归纳，不是逐字聊天记录。较早未恢复细节、云下不可见地貌均不冒称已准确重建。后续工作线依据保存的实际日志，非本次重新建模。",
+        "en": "This is an evidence-based reconstruction, not a verbatim transcript. Unrecovered details and concealed geology are not presented as exact. Related work is drawn from saved logs, not newly modelled in this archive."
+      },
+      {
+        "zh-cn": "模型均属非常早期，不能把历史灰模、建筑代理、候选尺寸、静态水幕、旧云和着色当最终标准。现有Unity V066是最低比较基准而非最终上限。未进行新实机或整体美术验收。",
+        "en": "Models are at a very early stage. Historical clay, landmark proxies, dimensions, static falls, clouds and colour are not standards. V066 is a comparison floor, not the final ceiling. No new runtime or full art acceptance was performed."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "先在不破坏V066优势的前提下检验结构式切片与地标共构；当前颜色校准独立推进，以实际画面为依据，不把早期模型定稿。",
+      "en": "Validate structural planar terrain and landmark composition without losing V066's strengths. Continue colour calibration separately against actual scenes; do not finalize these early models."
+    },
+    "comparison": [
+      {
+        "file": "spatialstudy110-comparison-unity-look06.png",
+        "title": {
+          "zh-cn": "Unity V066 Look06 · 正式比较基准",
+          "en": "Unity V066 Look06 · production comparison baseline"
+        },
+        "caption": {
+          "zh-cn": "12月1日19:20运行留档；与无云灰模氛围不同。",
+          "en": "Recorded runtime on December 1 at 19:20; atmosphere differs from clay renders."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "spatialstudy110-comparison-study11.png",
+        "title": {
+          "zh-cn": "YellowStudy11 · 早期形态对照",
+          "en": "YellowStudy11 · early shape comparison"
+        },
+        "caption": {
+          "zh-cn": "原无云眺望，非最终模型。",
+          "en": "Original cloud-free overlook, not final geometry."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "spatialstudy110-after-overview-color.png",
+        "title": {
+          "zh-cn": "SpatialStudy110 · 全局候选",
+          "en": "SpatialStudy110 · global candidate"
+        },
+        "caption": {
+          "zh-cn": "用户最终认为不如现有66，保留研究。",
+          "en": "Developer preferred existing V066; retained as research."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy-baseline-before-overview.png",
+        "title": {
+          "zh-cn": "V066 原始无云灰模",
+          "en": "V066 original clay overview"
+        },
+        "caption": {
+          "zh-cn": "同机位切片实验基准。",
+          "en": "Matched baseline for the planar scarp trials."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy03-after-overview.png",
+        "title": {
+          "zh-cn": "Facet03 · 刻槽失败",
+          "en": "Facet03 · rejected carved slots"
+        },
+        "caption": {
+          "zh-cn": "真实渲染，主崖仍读成挖槽的板。",
+          "en": "Actual render; the wall still reads as a carved slab."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-facetstudy04-after-overview.webp",
+        "title": {
+          "zh-cn": "Facet04 · 结构切片",
+          "en": "Facet04 · structural planes"
+        },
+        "caption": {
+          "zh-cn": "后续结构重构试验，未验收。",
+          "en": "Later structural trial, not accepted."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gallery": [
+      {
+        "file": "worldmap-v066-landmarkstudy04-after-cloud-overview.webp",
+        "title": {
+          "zh-cn": "三域地标与原云层 · 关联候选",
+          "en": "Regional landmarks under original clouds · related trial"
+        },
+        "caption": {
+          "zh-cn": "Landmark04；原云预览，不是最终效果。",
+          "en": "Landmark04 with the original cloud preview, not the final look."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy11-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 11 · 聚焦对照",
+          "en": "YellowStudy11 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy13-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 13 · 聚焦对照",
+          "en": "YellowStudy13 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy14-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 14 · 聚焦对照",
+          "en": "YellowStudy14 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy16-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 16 · 聚焦对照",
+          "en": "YellowStudy16 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy19-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 19 · 聚焦对照",
+          "en": "YellowStudy19 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy22-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 22 · 聚焦对照",
+          "en": "YellowStudy22 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy23-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 23 · 聚焦对照",
+          "en": "YellowStudy23 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy25-after-yellow.png",
+        "title": {
+          "zh-cn": "黄域 25 · 聚焦对照",
+          "en": "YellowStudy25 · focus"
+        },
+        "caption": {
+          "zh-cn": "早期保存的实际渲染，非验收版。",
+          "en": "Saved early render, not an accepted asset."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy14-after-overview-color.png",
+        "title": {
+          "zh-cn": "Study14 · 全局",
+          "en": "Study14 · overview"
+        },
+        "caption": {
+          "zh-cn": "此前未发布的真实历史渲染。",
+          "en": "Previously unarchived actual render."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy14-after-yellow-top.png",
+        "title": {
+          "zh-cn": "Study14 · 俯视",
+          "en": "Study14 · plan"
+        },
+        "caption": {
+          "zh-cn": "检查占地及台地。",
+          "en": "Checks footprint and terraces."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy14-after-yellow-side.png",
+        "title": {
+          "zh-cn": "Study14 · 侧视",
+          "en": "Study14 · profile"
+        },
+        "caption": {
+          "zh-cn": "检查高低与后山。",
+          "en": "Checks elevation and rear hills."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy23-after-yellow-top.png",
+        "title": {
+          "zh-cn": "23 · 对称收缩",
+          "en": "23 · bilateral contraction"
+        },
+        "caption": {
+          "zh-cn": "已否决的左右同步收缩。",
+          "en": "Rejected bilateral contraction."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "yellowstudy25-after-yellow-top.png",
+        "title": {
+          "zh-cn": "25 · 非对称轮廓",
+          "en": "25 · asymmetric plan"
+        },
+        "caption": {
+          "zh-cn": "左收腰、右展开的研究。",
+          "en": "Western waist and broad east study."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "landmarkstudy01-after-overview-color.png",
+        "title": {
+          "zh-cn": "Landmark01 · 全局",
+          "en": "Landmark01 · overview"
+        },
+        "caption": {
+          "zh-cn": "第一轮建筑重建。",
+          "en": "First landmark rebuild."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "landmarkstudy02-after-red.png",
+        "title": {
+          "zh-cn": "Landmark02 · 红域断拱",
+          "en": "Landmark02 · Red arches"
+        },
+        "caption": {
+          "zh-cn": "真实拱孔，桥底仍裁切。",
+          "en": "Real openings; bridge foot clips."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "spatialstudy110-after-all-top.png",
+        "title": {
+          "zh-cn": "Spatial110 · 俯视",
+          "en": "Spatial110 · plan"
+        },
+        "caption": {
+          "zh-cn": "占地范围对照。",
+          "en": "Regional footprint comparison."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "spatialstudy110-after-all-profile.png",
+        "title": {
+          "zh-cn": "Spatial110 · 侧视",
+          "en": "Spatial110 · profile"
+        },
+        "caption": {
+          "zh-cn": "高低与纵深对照。",
+          "en": "Elevation and depth comparison."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy-baseline-before-front.png",
+        "title": {
+          "zh-cn": "V066 · 原崖正面",
+          "en": "V066 · original scarp front"
+        },
+        "caption": {
+          "zh-cn": "独立诊断近景。",
+          "en": "Isolated diagnostic close view."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy-baseline-before-oblique.png",
+        "title": {
+          "zh-cn": "V066 · 原崖斜视",
+          "en": "V066 · original scarp oblique"
+        },
+        "caption": {
+          "zh-cn": "独立诊断近景。",
+          "en": "Isolated diagnostic close view."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy01-after-overview.png",
+        "title": {
+          "zh-cn": "Facet01 · 眺望",
+          "en": "Facet01 · overview"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy01-after-front.png",
+        "title": {
+          "zh-cn": "Facet01 · 正面",
+          "en": "Facet01 · front"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy01-after-oblique.png",
+        "title": {
+          "zh-cn": "Facet01 · 斜视",
+          "en": "Facet01 · oblique"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy02-after-overview.png",
+        "title": {
+          "zh-cn": "Facet02 · 眺望",
+          "en": "Facet02 · overview"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy02-after-front.png",
+        "title": {
+          "zh-cn": "Facet02 · 正面",
+          "en": "Facet02 · front"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy02-after-oblique.png",
+        "title": {
+          "zh-cn": "Facet02 · 斜视",
+          "en": "Facet02 · oblique"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy03-after-overview.png",
+        "title": {
+          "zh-cn": "Facet03 · 眺望",
+          "en": "Facet03 · overview"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy03-after-front.png",
+        "title": {
+          "zh-cn": "Facet03 · 正面",
+          "en": "Facet03 · front"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "facetstudy03-after-oblique.png",
+        "title": {
+          "zh-cn": "Facet03 · 斜视",
+          "en": "Facet03 · oblique"
+        },
+        "caption": {
+          "zh-cn": "实际试验结果，刻槽方法未通过。",
+          "en": "Actual trial; carved-slot method rejected."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-facetstudy04-after-front.webp",
+        "title": {
+          "zh-cn": "Facet04 · 完整崖面",
+          "en": "Facet04 · full scarp"
+        },
+        "caption": {
+          "zh-cn": "共享接缝、岩肩、脚，仍不自然。",
+          "en": "Shared seam, shoulder and toe; still lacks natural relief."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-landmarkstudy03-after-overview.webp",
+        "title": {
+          "zh-cn": "Landmark03 · 地标群",
+          "en": "Landmark03 · landmark groups"
+        },
+        "caption": {
+          "zh-cn": "后续工作线，无云实渲染。",
+          "en": "Related work, cloud-free render."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-landmarkstudy04-after-blue-water.webp",
+        "title": {
+          "zh-cn": "Landmark04 · 两瀑",
+          "en": "Landmark04 · two waterfalls"
+        },
+        "caption": {
+          "zh-cn": "水系诊断。",
+          "en": "Water inspection."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-landmarkstudy04-after-city-detail.webp",
+        "title": {
+          "zh-cn": "Landmark04 · 浮空残城",
+          "en": "Landmark04 · floating ruins"
+        },
+        "caption": {
+          "zh-cn": "诊断斜俯。",
+          "en": "Diagnostic oblique."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-landmarkstudy04-after-red.webp",
+        "title": {
+          "zh-cn": "Landmark04 · 红域遗构",
+          "en": "Landmark04 · Red ruins"
+        },
+        "caption": {
+          "zh-cn": "主副建筑与断桥。",
+          "en": "Main and lower ruins and bridge."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-bluestudy01-after-overview.webp",
+        "title": {
+          "zh-cn": "BlueStudy01 · 关联研究",
+          "en": "BlueStudy01 · related study"
+        },
+        "caption": {
+          "zh-cn": "后续保存的固定眺望，不是最终基准。",
+          "en": "Later saved fixed overlook, not a final baseline."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-bluestudy02-after-overview.webp",
+        "title": {
+          "zh-cn": "BlueStudy02 · 关联研究",
+          "en": "BlueStudy02 · related study"
+        },
+        "caption": {
+          "zh-cn": "后续保存的固定眺望，不是最终基准。",
+          "en": "Later saved fixed overlook, not a final baseline."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-bluestudy03-after-overview.webp",
+        "title": {
+          "zh-cn": "BlueStudy03 · 关联研究",
+          "en": "BlueStudy03 · related study"
+        },
+        "caption": {
+          "zh-cn": "后续保存的固定眺望，不是最终基准。",
+          "en": "Later saved fixed overlook, not a final baseline."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-bluestudy04-after-overview.webp",
+        "title": {
+          "zh-cn": "BlueStudy04 · 关联研究",
+          "en": "BlueStudy04 · related study"
+        },
+        "caption": {
+          "zh-cn": "后续保存的固定眺望，不是最终基准。",
+          "en": "Later saved fixed overlook, not a final baseline."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "worldmap-v066-bluestudy04-after-blue-top.webp",
+        "title": {
+          "zh-cn": "BlueStudy04 · 水路俯视",
+          "en": "BlueStudy04 · watercourse in plan"
+        },
+        "caption": {
+          "zh-cn": "原占地与河道横移。",
+          "en": "Footprint and lateral water shift."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
     "id": "paper-ui-20261203",
     "chapter": "paper-ui",
     "date": "2026-12-03T09:32:00+08:00",

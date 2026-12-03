@@ -16,8 +16,8 @@ const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, getPsykeidosDevlogTim
 test("published rounds have stable distinct URLs and complete localized review data", () => {
   const ids = new Set();
   for (const entry of psykeidosDevlogs) {
-    // Preserve all existing public namespaces, including YellowStudy rounds.
-    assert.match(entry.id, /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3})(?:-[a-z0-9]+)*$/);
+    // Preserve existing numbered rounds and dated design chapters.
+    assert.match(entry.id, /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8})(?:-[a-z0-9]+)*$/);
     assert.ok(!ids.has(entry.id), `Duplicate round: ${entry.id}`);
     ids.add(entry.id);
     assert.ok(Number.isFinite(Date.parse(entry.date)));
@@ -34,7 +34,8 @@ test("published rounds have stable distinct URLs and complete localized review d
 
 test("public review data does not expose private workflow, mailbox or disk references", () => {
   const serialized = JSON.stringify(psykeidosDevlogs);
-  assert.doesNotMatch(serialized, /[A-Z]:[\\/]/i);
+  // Match a drive letter, not the final letter of an HTTPS scheme.
+  assert.doesNotMatch(serialized, /(?:^|[^A-Za-z])[A-Z]:[\\/]/i);
   assert.doesNotMatch(serialized, /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
   assert.doesNotMatch(serialized, /file:\/\/|psykeidos-v005|automation_id|state\.json|workflow\.md/i);
   assert.doesNotMatch(serialized, /\.blend|\.zip/);
@@ -66,7 +67,7 @@ test("search exposes each round in both languages under its own project URL", ()
     for (let i = 0; i < entries.length; i++) {
       assert.equal(entries[i].section, "projects");
       assert.ok(entries[i].title.includes("Psykeidos"));
-      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3})(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3})(?:-[a-z0-9]+)*\/$/);
+      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8})(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8})(?:-[a-z0-9]+)*\/$/);
       assert.ok(entries[i].search.includes(entries[i].description.toLowerCase()));
       assert.ok(entries[i].tags.includes("Psykeidos"));
     }
