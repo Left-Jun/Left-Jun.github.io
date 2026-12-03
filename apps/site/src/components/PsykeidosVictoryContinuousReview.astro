@@ -1,0 +1,18 @@
+---
+import { devlogAsset } from "../data/psykeidos-devlogs";
+import type { SiteLanguage } from "../lib/seo";
+interface Props { lang: SiteLanguage }
+const { lang } = Astro.props;
+const en = lang === "en";
+const clips = [
+  { id: "full", title: en ? "Full sequence · 60 fps" : "完整演出 · 逐帧60fps", caption: en ? "254 rendered frames at normal sequence speed (4.23 s)." : "254张实际渲染帧，正常演出速度（4.23s）。" },
+  { id: "slow", title: en ? "Gather · quarter speed" : "回收阶段 · 0.25倍速", caption: en ? "81 original rendered frames at 15 fps (5.40 s)." : "前81张真实渲染帧，以15fps慢放（5.40s）。" },
+];
+---
+<section id="victory-review" class="continuous-review" aria-labelledby="continuous-title">
+  <header><h2 id="continuous-title">{en ? "Continuous motion review" : "连续时钟 · 动态验收"}</h2><p>{en ? "Fixed-step Unity Game View renders, not a real-time frame-rate benchmark. No interpolated or repeated padding frames. Silent footage, without the results screen." : "Unity Game View 固定步长逐帧渲染，不代表实时帧率。无插帧、无重复补帧；无声，不含正式结算界面。"}</p></header>
+  {clips.map(clip => <figure><figcaption><h3>{clip.title}</h3><p>{clip.caption}</p></figcaption><video src={devlogAsset(`victory-gather-124-continuous-${clip.id}.mp4`)} poster={devlogAsset("victory-gather-124-continuous-poster.webp")} controls playsinline muted loop preload="metadata" aria-label={clip.title}></video><a href={devlogAsset(`victory-gather-124-continuous-${clip.id}.mp4`)} target="_blank" rel="noopener noreferrer">{en ? "Open MP4" : "打开 MP4"}</a></figure>)}
+</section>
+<style>
+  .continuous-review{padding:clamp(20px,4vw,40px);border-top:1px solid var(--card-separator-color);scroll-margin-top:32px}h2{font-size:clamp(23px,2.4vw,30px);margin:0 0 12px}h3{font-size:17px;margin:0}header p,figcaption p{font-size:14px;line-height:1.8;color:var(--card-text-color-secondary)}figure{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--card-separator-color)}video{display:block;width:100%;max-height:78vh;background:#15171a;object-fit:contain;border-radius:6px}figure>a{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--leftjun-primary)}
+</style>

@@ -42,6 +42,28 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "victory-gather-continuous-20261204",
+    chapter: "victory-resonance",
+    date: "2026-12-04T01:10:00+08:00",
+    title: text("通关演出 · 连续回收时钟与逐帧录像", "Victory sequence · Continuous gather clock and frame-by-frame review"),
+    summary: text("恢复 1.24s 原自然减速曲线，消除角色翻转结束时的回收时钟重复。附逐帧 60fps 实际渲染录像及四分之一速度回收片段。", "Restore the original 1.24 s natural deceleration curve and remove the repeated gather clock at the end of character rotation. Includes frame-by-frame 60 fps rendered footage and quarter-speed convergence review."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("回收曲线恢复原有连续自然减速；0/200/400ms 启动、960ms 汇合、1240ms 完成，旋转联动与玻璃光学保持不变。", "Restore the original continuous natural braking curve. Starts remain 0/200/400 ms, join at 960 ms and completion at 1240 ms; rotation and glass optics are unchanged."),
+      text("单人共振演出使用同一回收时钟，角色翻转在 1s 完成后不再重启波纹时钟；多人及原备用演出逻辑不变。", "Solo resonance uses one continuous gather clock, without restarting the wave clock after the character spin finishes at 1 s. Multiplayer and fallback choreography are unchanged.")
+    ],
+    checks: [
+      { title: text("实时衔接", "Real-time handoff"), detail: text("录制测试通过；1s 附近采样从 0.995575s 直接推进到 1.023326s，没有重复位置。实时采集约29fps，不能据此认定游戏达到60fps。", "The recording test passed. Around 1 s, the gather clock advances from 0.995575 s to 1.023326 s without repeating. Real-time capture remains around 29 fps, not evidence of 60 fps gameplay performance.") },
+      { title: text("逐帧录像", "Frame-by-frame capture"), detail: text("编辑器专用固定步长录制测试通过，254张真实渲染帧，演出采样间隔16.67ms。完整录像4.23s；回收慢放取前81帧，以15fps播放，时长5.40s。无插帧或重复补帧。", "The editor-only fixed-step capture test passed, with 254 rendered frames at 16.67 ms sequence intervals. Full clip: 4.23 s. Slow clip: first 81 frames played at 15 fps for 5.40 s. No interpolation or duplicated padding frames.") }
+    ],
+    limitations: [text("逐帧渲染录像用于验收演出运动，不代表实时运行性能；录像无声，不含正式结算界面。完整专项回归尚未完成。", "Fixed-step rendered footage is for choreography review, not real-time performance measurement. Silent footage without the production results screen. Full targeted regression is not yet complete.")],
+    nextStep: text("观看连续时钟版本，确认回收节奏。", "Review the continuous-clock version to assess gather rhythm."),
+    comparison: [],
+    gallery: []
+  },
+
+  {
     id: "victory-gather-brake-comparison-20261204",
     chapter: "victory-resonance",
     date: "2026-12-04T00:47:00+08:00",
