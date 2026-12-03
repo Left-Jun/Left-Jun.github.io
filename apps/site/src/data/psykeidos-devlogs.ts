@@ -107,6 +107,74 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     gallery: [image("retrospective-platform-authoring.webp", "后续创作编辑器的三点路径", "Three waypoints in the later creator editor", "2026-11-30 指南阶段的实际编辑器画面。选中的三点路径和统一停留控件用于说明后续作者入口。", "Actual creator capture from the November 30 guide stage. The selected three-point path and uniform wait control show the later authoring workflow.", 1107, 623)]
   },
   {
+    "id": "gameplay-multiplayer-handoff-20260909",
+    "date": "2026-09-09",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-08",
+      "developmentEnd": "2026-09-09",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-local-race-20260815",
+        "emotion-vfx-victory-local-race-20260815",
+        "gameplay-multiplayer-flow-20260913"
+      ]
+    },
+    "designOnly": true,
+    "title": {
+      "zh-cn": "从同屏回到主线：联机大厅与地图二创交接",
+      "en": "From split-screen back to main: lobby and map remix handoff"
+    },
+    "summary": {
+      "zh-cn": "九月初选择性迁移两项本地双人修复，并清点后续在线竞赛、内容校验与派生地图所需的合同。",
+      "en": "A selective integration of two split-screen fixes, followed by an inventory of contracts for online racing, content verification and map remixing."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "主线已有同屏基础，因此只带回平台真实权限与胜利扩散隔离。9月8日 c21c122 吸收早期同屏，9月9日 0701d0e 落下两项余差。在线、编辑器及输入增量另走各自合流。",
+        "en": "Main already had split-screen fundamentals. The transfer isolated platform access and the independent victory wave. The September 8 merge c21c122 absorbed the earlier work, and 0701d0e added the remaining fixes on September 9. Online, editor and input changes followed separate integration paths."
+      },
+      {
+        "zh-cn": "大厅预研把发现与传输解耦，LAN 和 Steam 各有自己的房间池；Fake 先验证生命周期。房间最多容纳8名成员，可进竞赛2–4人，内容准备和玩家 Ready 分开。Shared World、Classic 和 Free Emotion 分别对应全共享、阶段解锁和独立情绪。",
+        "en": "Discovery and transport were separate, with separate LAN and Steam pools and a Fake backend to validate lifecycle. Up to eight members could occupy a lobby, with two to four runners starting a race. Content readiness was distinct from player Ready. Shared World, Classic and Free Emotion respectively shared emotions, unlocked independent switching at a phase, or started independently."
+      },
+      {
+        "zh-cn": "同标题不能证明地图一致。官方关卡用稳定 ID 和游戏版本；自定义关卡用内容身份、哈希、大小和安全修订。传输先验包再提交，取消或不一致则放弃临时内容。房主确认关键赛事实况，可靠有序控制与高频输入/快照走不同通道。",
+        "en": "Matching titles did not establish map identity. Official levels used stable IDs and game versions; community levels used content identity, hash, size and safety revision. Downloads were checked before committing, with temporary data discarded on cancellation or mismatch. A host adjudicated race events, with reliable control separated from high-frequency input and snapshots."
+      },
+      {
+        "zh-cn": "二创候选将原始来源与直接父地图分开，保留可追溯版本快照。新派生图从独立 UUID、存档和版本起步，不沿用父图的发布标识和派生许可。导入为新图则新建谱系。创作中心按稳定身份合并草稿、工坊、订阅与收藏，不按同名归并。",
+        "en": "The remix proposal distinguished the original map from its immediate parent with versioned source snapshots. Derivatives began with a new UUID, save identity and version, without inheriting the parent's publication ID or remix permission. Copy-as-new created a new lineage. The library merged drafts, Workshop items, subscriptions and favourites by stable identity rather than name."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "源码与 Git 交接",
+          "en": "Source and Git handoff"
+        },
+        "detail": {
+          "zh-cn": "本地两项变更可追到独立提交。联机及创作部分当时是有原型代码的只读交接，9月10日后续合流属于另一个阶段。",
+          "en": "The two local fixes map to a scoped commit. Online play and creation were a read-only handoff of prototype code; integration from September 10 belongs to the next stage."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "本档依据压缩会话和 Git 保存设计决策，没有匹配这次只读交接的联机实机图。真实双端 Steam/LAN 与旧包兼容没有在本次交接验收。",
+        "en": "This archive uses retained conversation fragments and Git. The read-only handoff produced no matching runtime images. Real two-client Steam/LAN play and legacy-package compatibility were not accepted in this handoff."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "参见九月后续多人流程记录，按合同、内容、传输、竞赛、创作分别核对实际落地。",
+      "en": "See the later September archive for what shipped in the lobby flow. Verify contracts, content, transport, racing and creation independently."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
   "id": "hd-2d-cinematics-scene-transitions-20260811",
   "date": "2026-08-11",
   "archive": {
@@ -394,6 +462,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       "relatedIds": [
         "ui-general-local-race-20260815",
         "emotion-vfx-victory-local-race-20260815",
+        "gameplay-multiplayer-handoff-20260909",
         "gameplay-multiplayer-flow-20260913"
       ]
     },
