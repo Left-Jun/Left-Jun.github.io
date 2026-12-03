@@ -42,6 +42,1339 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    "id": "ui-paper-pause-fan-20260917",
+    "date": "2026-09-17",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-17",
+      "developmentEnd": "2026-09-17",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "ui-general-global-back-20260917",
+        "ui-paper-pause-art-20260918",
+        "paper-ui-20261203"
+      ]
+    },
+    "title": {
+      "zh-cn": "暂停菜单：三色绘制、承接贴片与扇形发牌",
+      "en": "Pause menu: paint strokes, bridging artwork and fan-dealt cards"
+    },
+    "summary": {
+      "zh-cn": "9 月 17 日的历史研发：将暂停从普通弹窗变为冻结世界上的情绪化纸片界面，并通过重叠时序将背景绘制过渡到操作。",
+      "en": "A September 17 retrospective: turn a conventional pause dialog into an emotional paper interface over the frozen world, using overlapping choreography to bridge painted scenery and controls."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "架构｜第一层保留世界中心及右侧画面，左侧覆盖不透明三色；快捷卡包括继续、动态上下文操作、必要时教程、设置及返回。第二层采用六类别设置首页与详情，参考 RDR2 的类别入口组织。详情返回类别，再返回暂停，最后恢复游戏；主菜单设置返回其来源。",
+        "en": "Architecture | Keep the centre and right of the world visible. Opaque colour strokes occupy the left. Cards provide resume, contextual actions, optional tutorial, settings and return. A six-category settings home, informed by RDR2's category navigation, leads to detail pages. Back unwinds detail, categories, pause and gameplay; main-menu settings return to their caller."
+      },
+      {
+        "zh-cn": "三色白模｜蓝最大且填满左上，黄红逐级缩短，边缘允许断墨飞白，不做横跨中心的巨大弧形刀片。初期颜色 alpha 均为 1，右端约为屏宽 39%、32.5%、26.5%。先以多边形和碎片探索轮廓，再计划替换独立绘画 PNG。",
+        "en": "Colour blockout | Blue fills the upper-left, with progressively shorter yellow and red layers. Dry-brush gaps replace the large curved blade extending into the centre. All three were opaque, extending approximately 39%, 32.5% and 26.5% across the screen. Polygon silhouettes and flecks preceded independently painted PNGs."
+      },
+      {
+        "zh-cn": "承接态｜左上只有暂停图标及本地化文字，水平滑入且不占独立节拍。左下贴片由左下旋起并带小字提示，不是大型传统面板。最初讨论让贴片晚于卡片落稳，后来考虑选中动效，明确改为贴片先稳定。按钮保持扇形展开，否决平行滑入；选中牌抽出、放大并推开邻牌。",
+        "en": "Bridge | A small localized pause label and icon slide horizontally with the first card, without a separate beat. A lower-left plate rotates into place with a short hint. An initial suggestion to settle after the fan was revised: settle before the fan finishes so later selection motion stays clear. Cards remain fan-dealt rather than sliding in parallel; selection extends and enlarges the card, displacing neighbours."
+      },
+      {
+        "zh-cn": "当时迭代报告｜首卡约 .25s，贴片 .20s 开始/.36s 完成，随后 .19s 开始/.35s 完成；.25s 报告约76%到位。卡片398×70→430×76→448×80，字号上限30→32→34，选中倍率1.10→1.12→1.14，增加左侧楔形焦点。贴片约452×142，细线与斜切深蓝底。此为历史会话报告，不是当前参数。",
+        "en": "Reported iterations | The first card began around .25s; the plate moved from .20–.36s to .19–.35s, with a reported 76% completion at .25s. Card sizes grew from 398×70 to 430×76 to 448×80; font caps 30→32→34; focus scales 1.10→1.12→1.14, with a wedge indicator. The plate reached about 452×142 with a dark-blue cut edge and accent line. These are historical reported values, not current settings."
+      },
+      {
+        "zh-cn": "工程分工｜PauseFanPresentation 管理显现、扇形姿态和焦点过渡，SimplePauseMenu 负责输入、暂停及路由，SettingsPanelController 和类别表现组件管理设置。旧场景按钮作为功能节点保留，隐藏旧布局。历史 HUD 排序冲突通过 PauseCanvas 170→1200 修复；由横向缩放改为原比例裁切显现，为后续绘画素材留接口。",
+        "en": "Implementation | PauseFanPresentation owns reveals, fan poses and focus motion; SimplePauseMenu owns input, pause and routing; settings have their own controller and category presentation. Legacy scene buttons remain functional while their old scaffold is hidden. A historical HUD sorting conflict was addressed by raising PauseCanvas from 170 to 1200. Reveals moved from horizontal scaling to proportion-preserving clipping in preparation for painted assets."
+      },
+      {
+        "zh-cn": "后续 Git 核对｜2762c77（9月19日）已采用490×88卡片，首卡 .325s、时长 .16s，贴片 .255–.415s；蓝黄红分别从0/.075/.175s开始，时长 .175/.175/.185s。9月22日 ddfe038 恢复确认源卡运动，11月20日 0acf3b9 精修展开卡及焦点。12月2日暂停系统完全冻结，历史白模不再是现行参数。",
+        "en": "Later Git evidence | September 19 commit 2762c77 already uses 490×88 cards, first-card start .325s and duration .16s, plate .255–.415s; blue/yellow/red start at 0/.075/.175s with durations .175/.175/.185s. ddfe038 restored confirmation source-card motion on September 22; 0acf3b9 refined focus and expanded cards on November 20. The complete pause system was frozen on December 2; the blockout is not the current baseline."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史源码与提交",
+          "en": "Historical source and commits"
+        },
+        "detail": {
+          "zh-cn": "实际 Git 文件证实后续参数及三色资产整合；历史会话报告 001 检查及菜单契约通过，原始逐帧数据和该批次独立日志未定位。",
+          "en": "Git confirms later parameters and artwork integration. The conversation reported an inspection of level 001 and passing runtime menu contracts; the original frame data and independent logs for that run were not located."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "精确早期起点和白模原图未恢复。配图为9月18日后续真实整合检查，并非9月17日验收。历史插件故障曾中断验证，恢复后报告通过；本次未重跑 Unity。",
+        "en": "The precise early start and original blockout capture could not be recovered. The image is a genuine September 18 integration check, not September 17 acceptance. A plugin failure interrupted historical verification; a later pass was reported. No Unity tests were rerun for this archive."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "仅作历史参考。维持12月2日冻结，任何暂停视觉或交互调整均须明确解冻。",
+      "en": "Historical reference only. Preserve the December 2 freeze; any pause visual or interaction changes require explicit authorization."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "retro-20260918-pause-realart-check-01.png",
+        "title": {
+          "zh-cn": "后续正式素材整合检查",
+          "en": "Later artwork integration check"
+        },
+        "caption": {
+          "zh-cn": "9月18日留存，复用背景美术档案证据；非白模验收。",
+          "en": "Retained September 18 capture, reused from the background artwork archive; not blockout acceptance."
+        },
+        "width": 965,
+        "height": 543
+      }
+    ]
+  },
+  {
+    "id": "ui-general-global-back-20260917",
+    "date": "2026-09-17",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-17",
+      "developmentEnd": "2026-09-17",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "ui-paper-pause-fan-20260917"
+      ]
+    },
+    "title": {
+      "zh-cn": "全局 Back：逐层返回、输入消费与手柄焦点恢复",
+      "en": "Global Back: layer-by-layer navigation, input consumption and controller focus restoration"
+    },
+    "summary": {
+      "zh-cn": "历史补录：从多人页面错误呼出暂停菜单的问题出发，将 ESC/B 定义为返回语义，统一处理弹层、详情、页面及游戏内暂停兜底。",
+      "en": "Retrospective of a multiplayer navigation bug that led to semantic ESC/B handling across popovers, detail regions, pages and gameplay pause fallback."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "用户要求｜ESC 始终是返回；Gameplay 最底层才进入暂停，再按返回游戏。多人房间进入右侧游玩详情后，手柄 B 回到原房间卡。鼠标有自由指针，手柄必须有可用 selection；两者不能机械套同一焦点迁移。",
+        "en": "Requirement | ESC always means back. Gameplay at the bottom layer opens pause, and Back resumes it. Entering room details with a controller moves focus right; B returns to the originating room card. A mouse has a free pointer, while a controller needs a valid selection, so focus restoration is device-sensitive."
+      },
+      {
+        "zh-cn": "路由｜GlobalBackNavigation 按 BackPriority 降序遍历活动 IGlobalBackHandler，首个 true 停止；不是独立持久化页面栈，而是各控制器保存局部状态。GameInputService 消费 Cancel/Pause，防止 ESC 双绑定穿透同帧。Start/Menu 保留独立系统菜单意图。后续 IGamepadFocusScopeProvider 为真实焦点区域建立契约。",
+        "en": "Routing | GlobalBackNavigation visits active IGlobalBackHandler implementations by descending BackPriority and stops at the first true result. It is not a persistent page stack: each controller retains its local state. GameInputService suppresses Cancel/Pause to prevent a dual-bound ESC from crossing layers. Start/Menu retains separate system-menu intent. IGamepadFocusScopeProvider later identifies actual focus regions."
+      },
+      {
+        "zh-cn": "多人及创作｜OnlineHub→ModeSelect→StartMenu，房间码弹窗优先；筛选关闭后回 Filter/MoreFilters，搜索先退出输入；详情返回原 RoomRow 或浏览卡。Workshop 发布协议与 Visibility 下拉先收。双人席位取消确认、退席及未加入设备的 B 保持席位隔离。",
+        "en": "Multiplayer and creation | OnlineHub→ModeSelect→StartMenu, with room-code modal first. Filters restore Filter/MoreFilters, search exits editing first, and detail navigation returns to the original room or browser card. Workshop legal overlays and visibility dropdowns close first. Local-seat cancellation, leaving seats and unjoined devices remain seat-aware."
+      },
+      {
+        "zh-cn": "设置｜EmotionMaskDropdown 提前执行并跟踪上一帧展开状态，处理 TMP 原生取消先关列表的时序，避免父级也返回。设置自身兼容旧下拉：分辨率、显示模式、菜单音乐先关闭；随后显示预览回滚、绑定冲突取消、手柄编辑回概览、类别详情回首页、首页回来源。",
+        "en": "Settings | EmotionMaskDropdown executes early and tracks the previous frame's expanded state, addressing native TMP cancel timing and preventing a second parent-level return. Settings also handles legacy dropdowns. Resolution, display mode and menu music close first; display previews revert, binding conflicts cancel, controller editing returns to overview, details return to category home, and home returns to its caller."
+      },
+      {
+        "zh-cn": "扩展审计｜成就（820）、排行榜（810）、关卡启动（1250）、云存档冲突（1300）、人物菜单（900）、编辑器教程（1200）、试玩起点选择（1210）已有历史源码接入。云冲突 Back 走 Later，不选择存档；人物槽位当时回首槽而非原槽。编辑器素材抽屉、画布与框选，地图及本地席位手动导航仍存在进一步核查空间。",
+        "en": "Expanded audit | Historical source includes achievements (820), leaderboards (810), level launch (1250), cloud conflicts (1300), character menu (900), editor tutorial (1200), and playtest start choice (1210). Cloud Back chooses Later rather than a save; character slots then returned to the first slot rather than the originating slot. Editor drawers, canvas and marquee, map controls and local-seat manual navigation still needed further review."
+      },
+      {
+        "zh-cn": "后续修正｜10月24日加入真实场景虚拟设备回归、文字键盘优先、同帧消费及设备归属。双人 Esc/Start 打开统一暂停，B/M/View 关闭本人地图，恢复暂停保留地图；这是后续多人例外，不应回退成9月的泛化规则。现行 UI 契约仍保留 Back 返回一层和手柄恢复合理父级，暂停于12月2日完全冻结。",
+        "en": "Later refinement | October 24 added real-scene virtual-device regression, on-screen keyboard priority, same-frame consumption and device ownership. In local co-op, Esc/Start opens shared pause and B/M/View closes the player's own map; resuming preserves that map. This later multiplayer exception supersedes an overly broad September rule. Current UI contracts retain semantic Back and focus restoration; pause was fully frozen on December 2."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "9月历史验证",
+          "en": "September historical verification"
+        },
+        "detail": {
+          "zh-cn": "会话报告 OnlineHub 返回主菜单、001 ESC/B 暂停往返及模拟房间详情恢复 RoomRow0；2762c77 确认全局接口存在。逐个临时层的最终输入回归尚未完成。",
+          "en": "The conversation reported OnlineHub back to main menu, level 001 pause/resume via ESC/B, and simulated room-detail focus restoration to RoomRow0. Commit 2762c77 confirms the global interface. Exhaustive transient-layer input regression was unfinished."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "10月后续证据",
+          "en": "October follow-up evidence"
+        },
+        "detail": {
+          "zh-cn": "10月24日新增九项输入用例通过，最终定向10/10；全量 EditMode 608/615，PlayMode 200/211（10失败、1跳过），无新增失败。Runtime Contracts 仍有四项基线错误。",
+          "en": "On October 24, nine new input tests passed and the final targeted run was 10/10. Full EditMode was 608/615 and PlayMode 200/211 (10 failures, one skipped), with no new failures. Four baseline runtime contract errors remained."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "9月逐步截图及原始日志未恢复；本页配图来自10月24日后续真实测试。虚拟设备事件不代表实体手柄验收。本次归档未重新测试或修改游戏。",
+        "en": "September step-by-step screenshots and original logs were not recovered. Images show genuine later October 24 tests. Virtual-device events do not constitute physical controller acceptance. No game code was changed or retested for this archive."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "维护时以现行输入契约及冻结规范为准；只有获得对应授权后才处理仍未验证的展开态和焦点边界。",
+      "en": "Maintain according to the current input contract and freeze rules. Address remaining unverified popover and focus boundaries only with appropriate authorization."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "retro-20261024-back-browser.png",
+        "title": {
+          "zh-cn": "双席位选关",
+          "en": "Two-seat level browser"
+        },
+        "caption": {
+          "zh-cn": "10月24日后续虚拟设备回归截图。",
+          "en": "Later virtual-device regression capture, October 24."
+        },
+        "width": 940,
+        "height": 529
+      },
+      {
+        "file": "retro-20261024-back-keyboard.png",
+        "title": {
+          "zh-cn": "屏幕键盘导航",
+          "en": "On-screen keyboard navigation"
+        },
+        "caption": {
+          "zh-cn": "10月24日后续文字输入与导航检查。",
+          "en": "Later text input and navigation check, October 24."
+        },
+        "width": 940,
+        "height": 529
+      }
+    ]
+  },
+  {
+    "id": "ui-paper-pause-art-20260918",
+    "date": "2026-09-18T10:18:00+08:00",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-18T10:18:00+08:00",
+      "developmentEnd": "2026-09-18T10:18:00+08:00",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "paper-ui-20261203",
+        "v034"
+      ]
+    },
+    "title": {
+      "zh-cn": "暂停菜单背景美术：三色情绪墙与废墟花坡",
+      "en": "Pause menu background art: three emotion colours and a ruined floral silhouette"
+    },
+    "summary": {
+      "zh-cn": "历史补录：9 月 18 日前后的四层独立 PNG 设计与反复修正。回顾概念参考、错误的折返笔触、单层废墟剪影和后续工程整合；12 月 2 日起暂停菜单完全冻结。",
+      "en": "Retrospective of four independently authored PNG layers around September 18: concept references, rejected hooked brushstrokes, a single ruin silhouette and later integration. The pause menu has been fully frozen since December 2."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "设计起点｜以绘画素材替换程序几何白模，参考 RDR2 左侧大形块菜单的空间组织。两张项目概念图分别展示强烈三色刷痕和暖黄天光下的左下废墟。只拆三色背景及角块，按钮、文字和游戏场景保持独立。",
+        "en": "Premise | Replace geometric placeholders with painterly artwork. RDR2 informed the large left-side menu mass. Two project concepts showed forceful three-colour strokes and ruins against warm sunset light. Separate background and corner artwork from buttons, text and the game scene."
+      },
+      {
+        "zh-cn": "分层契约｜蓝为最大底层覆盖左上，黄为中间连接，红为更低的上层推进；三层叠压必须连续覆盖菜单预定区域。左边与底边为覆盖边，外轮廓可有飞白、刷痕和碎边。角块不是补洞层。最初提出窄根起势，后来明确取消折返三角，直接左下向上展开。",
+        "en": "Layer contract | Blue owns the upper-left as the largest base, yellow connects, red advances as the lower top layer. Their overlap must cover the intended menu area continuously. Keep coverage edges solid and dry brush marks on expressive edges. The corner is not a patch for holes. The initial narrow-root idea was corrected to direct upward strokes without hooked triangles."
+      },
+      {
+        "zh-cn": "角块 C1–C3（归档编号）｜初版是有多层远近的蓝色废墟坡。建议降低 15–25%、缩短、压暗及弱化白花；用户明确指出实际占区已经很小，保留蓝白花并提亮。下一版仍有明显分层，用户要求只保留建筑花草、去掉外部蓝色背景，尽量像直接从概念图切下。",
+        "en": "Corner C1–C3 (archive labels) | Initial artwork depicted a layered ruin slope. Suggestions to reduce height 15–25%, shorten, darken and mute flowers were not accepted: the developer wanted blue-white flowers preserved, brighter artwork and no shrinkage. Subsequent depth layers still failed the reference; retain just ruins and flowers without an extra blue backdrop."
+      },
+      {
+        "zh-cn": "角块 C4–C5｜单层深蓝剪影终于获认可：断墙、拱门与花草集中于斜边，左下大面积深蓝留给文本。用户要求保持主体并延伸余量以便旋转更顺滑。输出扩展版本后转入三色制作；未在本对话验收运行时动效。",
+        "en": "Corner C4–C5 | A single deep-blue silhouette finally earned approval: broken walls, arch and plants along the diagonal, with quiet dark space for text. Preserve the approved core and extend the margins for smoother rotation. The conversation then moved to colour layers without a runtime animation acceptance."
+      },
+      {
+        "zh-cn": "蓝 B1–B3｜首版像空心弧形笔刷，左上漏空且左下出现额外三角；第二版填实左上但仍折返。用户最后重新附图，明确只删左下起势、其余不变。最终候选维持厚实蓝面及斜向刷痕，取消卷回尾部。",
+        "en": "Blue B1–B3 | The first looked like a hollow arc, leaving the top-left exposed and adding an unwanted triangle below. The second filled the corner but retained the hook. The final requested correction removed only the hooked tail while keeping the main blue mass and diagonal brushwork."
+      },
+      {
+        "zh-cn": "黄 Y1–Y2｜第一版有金色折返楔块，用户要求去掉所谓起势、直接从左下向上画，其余透明。第二版改成单向金黄色斜刷；随后进入红层，未单独验收。",
+        "en": "Yellow Y1–Y2 | The first had a hooked golden wedge. Remove the supposed anticipation shape, paint directly upward from the lower left and leave the remainder transparent. The second became a single-direction golden stroke; no independent final approval was recorded."
+      },
+      {
+        "zh-cn": "红 R1–R2｜第一版细长、居中、与黄色抢同一主轴，像第三条平行飘带，被否决。重画为更宽、更偏右下的珊瑚红块面；叠压仍需合成验证。",
+        "en": "Red R1–R2 | A narrow central stroke competed with yellow on the same axis and resembled another parallel ribbon; it was rejected. The second was broader and shifted toward the lower-right, with final overlap awaiting composition review."
+      },
+      {
+        "zh-cn": "后续工程整合｜9 月 19 日提交 2762c77 新增四张 PNG 及 Unity 导入元数据；实存尺寸均 1254²，低于初拟 2048²。PauseFanPresentation 依次创建三层，再添加角块和牌片；Resources.Load<Sprite> 加载，白色 tint、非交互图形、归一化四顶点与显现方向。按透明像素范围定位，避免拉伸原画。",
+        "en": "Later integration | Commit 2762c77 on September 19 added four PNGs and Unity import metadata. Actual dimensions are 1254² each, below the proposed 2048². PauseFanPresentation builds the three layers, then the corner and cards; sprites load through Resources.Load<Sprite>, with white tint, non-interactive graphics, normalized vertices and reveal directions. Position by painted alpha bounds to preserve proportions."
+      },
+      {
+        "zh-cn": "历史源码参数｜蓝位置(666,854)、1452²、旋转0°；黄(412,705)、1110²、-0.709°；红(340,535)、870²、-8.543°。角块左下锚定，990²，位置从(-32,-32)到(-10,-10)，旋转-34°到0°，缩放.995到1，SmoothStep透明度与EaseOut姿态。以上是后续源码读值，不是本次新调参。",
+        "en": "Historical source values | Blue position (666,854), 1452², 0°; yellow (412,705), 1110², -0.709°; red (340,535), 870², -8.543°. Corner anchored lower-left, 990², moves from (-32,-32) to (-10,-10), rotates -34° to 0°, scales .995 to 1, with SmoothStep opacity and EaseOut pose. These are later source readings, not newly tuned values."
+      },
+      {
+        "zh-cn": "后续演变｜9 月 22 日 ddfe038 恢复暂停分支动效，11 月 20 日 0acf3b9 精修焦点和展开卡片；12 月 2 日暂停菜单完全冻结，当前视觉和交互权威优先于历史候选。",
+        "en": "Later evolution | ddfe038 on September 22 restored branch motion; 0acf3b9 on November 20 refined focus and expanded cards. Full pause freeze followed on December 2; the current visual and interaction contract takes precedence over historical candidates."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史文件与源码核查",
+          "en": "Historical files and source review"
+        },
+        "detail": {
+          "zh-cn": "四张实际资源及 2762c77 提交记录存在；截图文件修改时间为 9 月 18 日 11:55、11:58 与 14:11。附图为留存素材和历史检查截图。",
+          "en": "Four actual resources and commit 2762c77 exist. Historical capture file modification times are September 18 at 11:55, 11:58 and 14:11. Images are retained assets and historical inspection captures."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "研发日期根据对话起点及历史文件推定，逐轮时间未保留。原概念图和逐轮生成候选在聊天中，未核实其与仓库 PNG 的逐字节对应关系。",
+        "en": "Development date derives from conversation start and historical files; per-round timestamps are unavailable. Concept images and intermediate generated candidates survive in chat, but byte-for-byte identity with repository PNGs is unverified."
+      },
+      {
+        "zh-cn": "阶段性认可限于角块方向；三色最终合成、分辨率与运行时未在本对话独立验收。补录没有新 Unity 测试或美术资产修改。",
+        "en": "Stage approval applies to the corner direction; final three-colour composition, resolution and runtime were not independently accepted in this conversation. No new Unity tests or art changes were made for this archive."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "仅作历史设计与维护参考；任何暂停菜单美术或动效变更必须先获得明确解冻授权。",
+      "en": "Historical design and maintenance reference only. Any pause artwork or motion changes require explicit authorization to lift the freeze."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "retro-20260918-pause-blue.png",
+        "title": {
+          "zh-cn": "蓝层 · 仓库素材",
+          "en": "Blue layer · repository asset"
+        },
+        "caption": {
+          "zh-cn": "9 月 19 日提交中的蓝色 PNG，1254×1254。不是逐轮候选验收图。",
+          "en": "Blue PNG from the September 19 commit, 1254×1254; not an intermediate acceptance image."
+        },
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "file": "retro-20260918-pause-yellow.png",
+        "title": {
+          "zh-cn": "黄层 · 仓库素材",
+          "en": "Yellow layer · repository asset"
+        },
+        "caption": {
+          "zh-cn": "实际独立金黄色 PNG。",
+          "en": "Actual standalone golden PNG."
+        },
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "file": "retro-20260918-pause-red.png",
+        "title": {
+          "zh-cn": "红层 · 仓库素材",
+          "en": "Red layer · repository asset"
+        },
+        "caption": {
+          "zh-cn": "实际独立红色 PNG。",
+          "en": "Actual standalone red PNG."
+        },
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "file": "retro-20260918-pause-cornerplate.png",
+        "title": {
+          "zh-cn": "角块 · 仓库素材",
+          "en": "Corner plate · repository asset"
+        },
+        "caption": {
+          "zh-cn": "独立深蓝废墟与蓝白花剪影。",
+          "en": "Independent dark-blue ruins and blue-white flower silhouette."
+        },
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "file": "retro-20260918-pause-realart-check-01.png",
+        "title": {
+          "zh-cn": "历史检查 01",
+          "en": "Historical inspection 01"
+        },
+        "caption": {
+          "zh-cn": "9 月 18 日 11:55 文件留存；非当前验收。",
+          "en": "File retained September 18 at 11:55; not current acceptance."
+        },
+        "width": 965,
+        "height": 543
+      },
+      {
+        "file": "retro-20260918-pause-realart-check-02.png",
+        "title": {
+          "zh-cn": "历史检查 02",
+          "en": "Historical inspection 02"
+        },
+        "caption": {
+          "zh-cn": "9 月 18 日 11:58 文件留存；非当前验收。",
+          "en": "File retained September 18 at 11:58; not current acceptance."
+        },
+        "width": 965,
+        "height": 543
+      },
+      {
+        "file": "retro-20260918-pause-cornerplate-full-check.png",
+        "title": {
+          "zh-cn": "角块完整展示检查",
+          "en": "Full corner plate inspection"
+        },
+        "caption": {
+          "zh-cn": "9 月 18 日 14:11 文件留存；后续整合阶段。",
+          "en": "File retained September 18 at 14:11; subsequent integration stage."
+        },
+        "width": 967,
+        "height": 544
+      }
+    ]
+  },
+  {
+    "id": "ui-general-browser-preview-20260914",
+    "date": "2026-09-14",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-13",
+      "developmentEnd": "2026-09-14",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-creator-multiplayer-20260914",
+        "v062"
+      ],
+      "supersededBy": "v062"
+    },
+    "title": {
+      "zh-cn": "从关卡全貌预览到共享浏览界面：九月 UI 迭代",
+      "en": "From full-level previews to a shared browser: September UI iterations"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜9 月 13–14 日，创作、本地同屏与在线大厅统一预览源、网格和列表，经历 80/20 分区、逻辑截图、圆角和视觉减法、三层工具栏与分页调整。后续视觉基线由 v062 冻结替代。",
+      "en": "Retrospective | September 13–14 unified previews, grids and lists across creation, local co-op and online lobbies, moving through 80/20 cards, logical shots, rounded surfaces, visual reduction, three-tier controls and pagination. The later v062 freeze supersedes the visual baseline."
+    },
+    "technicalStatus": "passed",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "出发点｜创作模式从零搭建，三色情绪母图直接作为背景。无大型横幅、科技 HUD 或额外创作符号；左侧九格浏览、右侧固定详情。顶部常驻＋与三个一级页，母图和交互结构确定，早期生图仅作构图参考。",
+        "en": "Starting point | The creator browser was built from scratch over the three-emotion world artwork, without large banners, sci-fi HUDs or extra creation symbols. Nine grid slots and a persistent detail panel form the core; a permanent plus and three tabs sit above. Early generated mockups were composition references only."
+      },
+      {
+        "zh-cn": "地图全貌｜游戏背景根据情绪实时变化，地图块才是稳定内容。直接复用人为划定的 Level Boundary；专用正交相机以其中心取景，半高 max(h/2,w/(2×16:9))。官方读取 GameplayLevelBoundaryRuntime，社区使用现有边界构建器。底层固定完整16:9背景，再叠隔离的地图块与固定结构，按边界裁切；不新增边界、不智能推近，极端比例允许偏小。曾建议安全边距与聚焦，初版撤回。",
+        "en": "Full map | Runtime scenery changes with emotion; tile geometry is the stable content. Reuse the authored Level Boundary, center an orthographic camera and set half-height to max(h/2,w/(2×16:9)). Official scenes read GameplayLevelBoundaryRuntime; community maps reuse their boundary builder. A complete fixed 16:9 image lies behind isolated map geometry clipped to the boundary. No new bounds or intelligent zoom; unusual aspect ratios may look small. Extra padding and focus heuristics were withdrawn."
+      },
+      {
+        "zh-cn": "生成与缓存｜Master 1920×1080、Thumbnail 512×288，后者由前者缩小。LevelMapPreviewSystem、LevelMapPreviewBaker 管生成；可选 manifest.mapPreview 记录 revision、结构 hash、dirty、图像 hash。保存/发布等检查结构变化；LevelPreviewProvider、MapPreviewView 只加载合适尺寸，浏览时不渲染世界。旧截图与无新标识的远端封面弃用；新工坊封面可安装前显示缩略图，取得内容后用 master。",
+        "en": "Generation and cache | A 1920×1080 master and its 512×288 derivative serve all views. LevelMapPreviewSystem and LevelMapPreviewBaker generate them; optional manifest.mapPreview tracks revision, structural hash, dirtiness and image hashes. Saving/publishing checks changes; LevelPreviewProvider and MapPreviewView load requested sizes without constructing worlds while browsing. Legacy captures and unmarked remote covers are excluded; new Workshop thumbnails may appear before installation, with the master available after acquisition."
+      },
+      {
+        "zh-cn": "逻辑截图｜作者在编辑器调整固定16:9取景框，保存中心及正交半高而非唯一像素文件。首拖绘制、内部拖移、角柄缩放；编辑期间暂停边界手柄，Undo/Redo 保留约束。运行时编辑器也支持绘制、编辑、启用、重置、保存，旧包兼容。实际 LevelPreviewShotTool、LevelPromotionalPreviewBaker、LevelPreviewWorldText、LevelDraftPromotionalCache 已生成四语言缓存。上传图 > 当前语言取景 > 自动全图。",
+        "en": "Logical shots | Authors set a fixed 16:9 frame, storing its center and orthographic half-height rather than a single definitive bitmap. First drag draws, internal drag moves, a corner scales; boundary handles are suspended during editing and Undo/Redo preserves constraints. The runtime editor supports drawing, editing, enabling, resetting and saving with old-package compatibility. LevelPreviewShotTool, LevelPromotionalPreviewBaker, LevelPreviewWorldText and LevelDraftPromotionalCache produced four locale caches. Priority is uploaded image, current-locale shot, then automatic overview."
+      },
+      {
+        "zh-cn": "关键纠正｜关卡教学文字是人工取景特意要展示的内容，不是污染。逻辑取景用 LocalizedTextBinding 和相应字体重新渲染，保留世界内文字，排除 HUD、调试、编辑器和玩家。自动结构图历史实现排除文本；不把两种规则混用。当前背景选择、玩家姿态记录的完整实现未核实。",
+        "en": "Key correction | Tutorial text was intentionally framed, not contamination. Logical shots render localized world text with LocalizedTextBinding and locale fonts while excluding HUD, debug, editor overlays and players. Historical automatic structural previews omit text; the two rules must not be confused. Full current-background selection and pose recording remain unverified."
+      },
+      {
+        "zh-cn": "卡片取舍｜早期80/20独立信息栏及左右空条使预览显扁，讨论85/15甚至2:1后撤回硬分区：保留16:9源、整卡铺图，底部渐变覆盖两行。列表封面按行高计算16:9宽，贴左边缘并随外轮廓裁切。右栏复用同一图，不增加放大查看器。用户纠正实机已铺图、渐变并非独立黑条。",
+        "en": "Card trade-offs | Early 80/20 cards, separate information strips and side bars made previews feel cramped. After considering 85/15 and even 2:1, the hard split was dropped: retain 16:9 sources, full-face images and two overlay lines. Lists derive a 16:9 cover from row height, flush left and clipped by the outer radius. Details reuse the same image; no zoom viewer. The user corrected a mistaken reading of the existing gradient as a separate black strip."
+      },
+      {
+        "zh-cn": "共用组件｜本地同屏曾漏掉半透明浏览容器、搜索、网格/列表和贴边封面；在线也漏视图切换。BrowserCardLayout/Content、CreatorCardGradient、LevelCardInformation、SoftUiSurface/Interaction、MultiplayerBrowserLayout 共用几何与交互，Context只决定数据。CreatorCardGradient 缺 CanvasRenderer 曾使遮罩不绘制；补齐并修复 stencil 重启。历史动效：选中约5%提亮、1.012缩放，减少动效关闭缩放，详情及视图过渡180ms。",
+        "en": "Shared components | Local co-op initially lost its translucent container, search, view toggle and flush covers; online also lost its view toggle. BrowserCardLayout/Content, CreatorCardGradient, LevelCardInformation, SoftUiSurface/Interaction and MultiplayerBrowserLayout share geometry and interaction while context supplies data. A missing CanvasRenderer prevented the gradient from drawing; it was added and stencil re-enable fixed. Historical feedback used about 5% brightening, 1.012 scale, reduced-motion suppression and 180 ms detail/view transitions."
+      },
+      {
+        "zh-cn": "视觉减法｜母图与预览已很丰富，去掉默认描边、重标签及多余彩色状态，短下划线表示筛选，暖金用于主要动作与细焦点；情绪色保持语义。历史蓝灰 alpha185 只是阶段值。用户要求只修视觉边界及通用感，不改变已调好的在线逻辑。",
+        "en": "Visual reduction | Background and covers are already rich; remove default outlines, heavy tags and unnecessary status colors. Short underlines identify filters; gold marks primary actions and subtle focus, while emotion colors retain meaning. Historical blue-gray alpha 185 was a trial value. The user requested visual boundaries and consistency, leaving tuned online behavior intact."
+      },
+      {
+        "zh-cn": "在线空间｜2列大图滚动太大，改3列3行分页；网格撤回独立加入按钮，列表保留快捷加入，右栏主加入始终存在。页头返回与标题同行；第二层左游戏模式、右筛选占位与搜索；第三层左结果数及全部/官方/工坊，右网格列表及刷新。自然宽度、中等间距、不均分。结果工具栏曾移出 Panel 后又回内；分页留外，几何箭头避免字体裁切。1280×720 历史边距约28/26/22px、卡间12px。",
+        "en": "Online space | Two large scrolling columns were too big, replaced by paged 3×3. Grid join buttons were removed; list shortcuts and persistent detail join remain. Back sits beside the title. The second tier has mode options on the left and filter placeholder/search on the right; the third has count and source tabs on the left and view/refresh on the right. Natural widths and moderate gaps replace equal distribution. Result controls briefly moved outside then returned inside the panel; pagination stays outside, geometric arrows avoid glyph clipping. Historical 1280×720 margins were about 28/26/22 px with 12 px gaps."
+      },
+      {
+        "zh-cn": "末轮与后续｜用户报告62张实机检查后仍发现分页箭头与位置、三页Panel边距、本地详情留白和空状态确认权重不同。目标是共用视觉基准而非复制所有尺寸。11月30日 d3ad1a3 冻结 v062 共享玻璃及浏览布局，12月2日澄清不强制所有玻璃RGB/Alpha一致；旧参数不得恢复覆盖。",
+        "en": "Final review and later state | After a reported 62 captures, pagination arrows/position, panel insets, dispersed local detail spacing and empty-state confirmation weight remained. The goal was a shared visual baseline, not identical dimensions. On November 30, d3ad1a3 froze v062 shared glass and browser geometry; December 2 clarified that not all glass must share RGB/alpha. Historical values must not override the freeze."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史测试与构建",
+          "en": "Historical tests and builds"
+        },
+        "detail": {
+          "zh-cn": "实际读取历史 XML：CreatorDeliveryEditMode 585/585，ShotFinalEdit 600/600，BrowserRulesTargetFinal 与 OnlineInsetsTarget 各2/2。交接记录另有605 EditMode、170 PlayMode通过及1跳过、开发构建通过；不是本次重跑。",
+          "en": "Archived XML verified: CreatorDeliveryEditMode 585/585, ShotFinalEdit 600/600, BrowserRulesTargetFinal and OnlineInsetsTarget both 2/2. Handoff also records 605 EditMode passes, 170 PlayMode passes plus one skip and development builds. These were not rerun for this archive."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "历史真实截图",
+          "en": "Historical runtime evidence"
+        },
+        "detail": {
+          "zh-cn": "四语言、两分辨率；OnlineInsets交接记录128张，早期CreatorDelivered 68张，和对话报告62张是不同批次。20个模拟房间分页9/9/2；截图不代表线上Steam房间、延迟或真实社区评分。",
+          "en": "Four locales and two resolutions; OnlineInsets records 128 captures and early CreatorDelivered 68, distinct from the reported 62. Twenty fixture rooms paginate 9/9/2. Images are not live Steam rooms, latency or real community ratings."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "早期对话有截断，末轮验收、用户亲调具体差异与全部截图对应关系无法恢复。历史 validator 保留 QA time-scale 和003边界问题；无生产联机或实体双手柄认证。",
+        "en": "Some early messages are truncated; final acceptance, exact manually adjusted diffs and mapping of all captures are unavailable. Historical validator retained QA time-scale and level 003 boundary issues; no live multiplayer or physical dual-controller certification."
+      },
+      {
+        "zh-cn": "截图为九月测试构建，当前视觉以 v062 与冻结规范为准；未确认的面具、作者、排行和谱系数据不冒充已实现。",
+        "en": "Screenshots are September test builds; current visuals follow v062 and the freeze. Unverified mask, author, ranking and lineage integration is not claimed complete."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "维护时复用统一预览与浏览组件，保留本地化文字与真实关卡语义；当前视觉按冻结约束，待授权后再细化信息与空状态。",
+      "en": "Maintain shared previews and browser components, preserving localized world text and real level semantics. Follow the current freeze; refine metadata and empty states only under separate authorization."
+    },
+    "comparison": [
+      {
+        "file": "sept14-creator-early.png",
+        "title": {
+          "zh-cn": "早期创作网格",
+          "en": "Early creator grid"
+        },
+        "caption": {
+          "zh-cn": "9月13日 CreatorDelivered，早期测试布局，非现行视觉。",
+          "en": "September 13 CreatorDelivered QA layout, not current visuals."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "sept14-creator-grid.png",
+        "title": {
+          "zh-cn": "全图覆盖式网格",
+          "en": "Full-face overlay grid"
+        },
+        "caption": {
+          "zh-cn": "9月14日 BrowserRulesFinalCreator，测试作品。",
+          "en": "September 14 BrowserRulesFinalCreator, fixture works."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gallery": [
+      {
+        "file": "sept14-preview-frame.png",
+        "title": {
+          "zh-cn": "编辑器逻辑取景",
+          "en": "Logical framing in the editor"
+        },
+        "caption": {
+          "zh-cn": "9月14日 CreatorRepairDelivery 英文测试，真实编辑器截图。",
+          "en": "September 14 CreatorRepairDelivery English QA, actual editor capture."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-creator-list.png",
+        "title": {
+          "zh-cn": "创作列表",
+          "en": "Creator list"
+        },
+        "caption": {
+          "zh-cn": "BrowserRulesFinalCreator，历史列表视图。",
+          "en": "BrowserRulesFinalCreator historical list."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-local-grid.png",
+        "title": {
+          "zh-cn": "本地九格",
+          "en": "Local grid"
+        },
+        "caption": {
+          "zh-cn": "OnlineInsets 本地地图 QA fixture。",
+          "en": "OnlineInsets local-map QA fixture."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-local-list.png",
+        "title": {
+          "zh-cn": "本地列表",
+          "en": "Local list"
+        },
+        "caption": {
+          "zh-cn": "OnlineInsets，本地列表封面贴边。",
+          "en": "OnlineInsets, local list flush covers."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-online-grid.png",
+        "title": {
+          "zh-cn": "在线三层布局",
+          "en": "Online three-tier layout"
+        },
+        "caption": {
+          "zh-cn": "OnlineInsets，离线模拟房间，不是线上数据。",
+          "en": "OnlineInsets offline fixture rooms, not live data."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-online-ja.png",
+        "title": {
+          "zh-cn": "日语在线浏览",
+          "en": "Japanese online browser"
+        },
+        "caption": {
+          "zh-cn": "OnlineInsets 日语实机测试，世界文字按语言生成。",
+          "en": "OnlineInsets Japanese runtime QA, world text rendered per locale."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "gameplay-creator-multiplayer-20260914",
+    "date": "2026-09-14",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-13",
+      "developmentEnd": "2026-09-14",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "ui-general-browser-preview-20260914",
+        "v040"
+      ]
+    },
+    "title": {
+      "zh-cn": "创作模式、创意工坊与多人流程：统一关卡库和衍生关系",
+      "en": "Creation, Workshop and multiplayer: shared level library and derivative relationships"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜9月13–14日，确立我的关卡、创意工坊、官方关卡的统一浏览架构，并提出可实时增长的二创谱系及多人共用关卡数据。",
+      "en": "Retrospective | September 13–14 established a shared browser for My Levels, Workshop and Official Levels, proposed a growing remix lineage and reused level data in multiplayer."
+    },
+    "technicalStatus": "passed",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "三入口｜我的关卡是本地库，包含自制原创、二创、订阅和官方本地关卡；工坊负责发现社区内容，官方是同一数据的独立入口。右上＋为全局新建，适合的本地筛选保留新建卡。取消自制下的三级菜单，平铺全部/自制原创二创/已订阅收藏，保持分组。",
+        "en": "Three entrances | My Levels is a local library including originals, derivatives, subscribed and official local maps; Workshop discovers community content; Official is a separate view over the same data. A global plus and an in-library creation card remain. Remove third-level navigation: All / Self-made, Original, Remix / Subscribed, Favorites form a flat grouped row."
+      },
+      {
+        "zh-cn": "工坊浏览｜推荐/热门/最新，难度按钮右侧竖排上下三角，两暗无条件、上亮高难优先、下亮低难优先、重复点击取消；搜索与视图独立。章节由官方 catalog 动态生成，不硬编码假章节或评分。",
+        "en": "Workshop browsing | Recommended, popular and recent; difficulty has vertically stacked triangles to the right: both dim is neutral, up highlights high difficulty, down low difficulty, repeat cancels. Search and view tools are separate. Official chapter labels come from catalog data, not invented chapters or scores."
+      },
+      {
+        "zh-cn": "操作｜自制游玩/编辑/发布更新；工坊未订阅主订阅、成功安装后变游玩，次级基于此创作与收藏；官方本地直接游玩、二创与衍生谱系。订阅确认不等于安装，损坏包不能启动，二创可在同一操作获取包。官方需有可编辑包，历史缺失时提示限制。完整发布与谱系页面只预留入口。",
+        "en": "Actions | Own levels play/edit/publish or update; Workshop primary action changes from subscribe to play only after successful installation, with remix and favorite secondary. Official levels play directly, with remix and descendants. Subscription acknowledgement is not installation; corrupt packages cannot launch; remix can acquire content in the same action. Official remixes require editable packages and historically report their absence. Full publisher and lineage pages were reserved."
+      },
+      {
+        "zh-cn": "谱系｜每个衍生保存直接父 ID，所有代统一称二创；普通版本更新不生新节点。下架中间节点保留占位，不能把祖孙错误连接。官方为根，社区作品可看来源和后代；设想实时增长、横向祖先/当前/后代、作者及作品搜索、节点跳转与继续二创。CreationMetadata、CreateDerivative 已记录父关系、克隆包、新UUID并清除发布身份；实时树后端与完整UI未实现。",
+        "en": "Lineage | Each derivative records its direct parent ID; all generations are remixes. Ordinary version updates do not create nodes; delisting an intermediate node preserves a tombstone instead of rewriting ancestry. Official roots and community ancestry/descendants motivate a growing tree, horizontal traversal, author/work search and node navigation. CreationMetadata and CreateDerivative already record the parent, clone the package, issue a new UUID and clear publication identity; full tree UI and real-time backend were not implemented."
+      },
+      {
+        "zh-cn": "流程接入｜CreatorSceneSetup、CreatorLibraryView、CreatorLibraryService、CreatorOfficialCatalog 复用原 draft、Workshop 和包校验/启动接口。旧退出编辑器曾回旧库；9月14日改回正式 CreatorHub/MyLevels，空作者校验失败改为有效本地化作者，转场中防重复创建。删除与取消订阅的最终状态未验收。",
+        "en": "Flow integration | CreatorSceneSetup, CreatorLibraryView, CreatorLibraryService and CreatorOfficialCatalog reuse drafts, Workshop, validation and launch. An earlier editor exit returned to a legacy library; September 14 corrected it to CreatorHub/MyLevels, supplied a valid localized self-author after validation failure and prevented duplicate creation during transitions. Final deletion/unsubscription status is unverified."
+      },
+      {
+        "zh-cn": "多人｜本地同屏浏览 Level，保留来源、搜索、模式选择和双人确认；在线浏览 Room，引用同一个 Level 与预览，优先人数、模式、公开性及延迟。列表快捷加入与详情主加入保留，网格只选房。RoomMap按 published-file ID/content UUID 解析，刷新重试元数据；没有另造预览缓存或网络协议。",
+        "en": "Multiplayer | Local co-op browses levels with source/search/mode and two-player confirmation. Online browses rooms referencing the same level and preview; population, mode, visibility and latency take priority. List quick join and detail join remain; grid selects rooms. RoomMap resolves published-file ID/content UUID and retries metadata on refresh. No separate preview cache or new networking protocol was introduced."
+      },
+      {
+        "zh-cn": "数据语义纠正｜游戏本来就是平台跳跃，不再堆虚构类型或预计时长；用已有排行榜最快纪录及有样本的平均值，突出可扩展面具情绪、Steam作者身份、衍生树。具体字段与后端整合仍待后续；卡片布局先稳定。后续公共岛等流程另有设计记录。",
+        "en": "Metadata correction | All levels already belong to the platforming game; drop invented genre and estimated duration. Use existing leaderboards' fastest times and measured averages, highlight extensible emotion masks, Steam author identity and the lineage. Specific fields and backend integration remain future work while layout stabilizes. Later public-island flow has its own record."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史实现验证",
+          "en": "Historical implementation evidence"
+        },
+        "detail": {
+          "zh-cn": "585/585 CreatorDeliveryEditMode；后续交接记录605 EditMode、170 PlayMode及1跳过，真实退出与两处创建入口验证。20房间fixture按9/9/2分页，定向BrowserRulesTargetFinal与OnlineInsetsTarget均2/2。",
+          "en": "585/585 CreatorDeliveryEditMode; later handoff records 605 EditMode passes, 170 PlayMode passes and one skip, plus actual editor return and both creation entrances. Twenty fixture rooms paginate 9/9/2; BrowserRulesTargetFinal and OnlineInsetsTarget both passed 2/2."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "完整谱系、实际 Steam 账号事务与最终排行榜字段未获本轮验收。历史样例和离线房间不是生产数据。早期命名及标题讨论缺部分原文；当前入口与视觉须参照后续公共岛和 v062。",
+        "en": "Full lineage, actual Steam account transactions and final ranking fields were not accepted in this round. Fixtures are not production data. Earlier naming/title discussions are partly missing; current entry flow and visuals follow later public-island and v062 records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "在现行流程和冻结规范下，另行验证作者身份、排行榜、谱系检索与下架语义；不恢复九月旧UI。",
+      "en": "Under current flow and freeze rules, separately validate author identity, leaderboards, lineage search and delisting semantics; do not restore September UI."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "sept14-workshop.png",
+        "title": {
+          "zh-cn": "工坊未订阅状态",
+          "en": "Unsubscribed Workshop state"
+        },
+        "caption": {
+          "zh-cn": "9月13日 CreatorDelivered 中文测试作品；仅说明操作状态。",
+          "en": "September 13 CreatorDelivered Chinese fixture; demonstrates action state only."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "sept14-official.png",
+        "title": {
+          "zh-cn": "官方关卡入口",
+          "en": "Official level entrance"
+        },
+        "caption": {
+          "zh-cn": "9月13日 CreatorDelivered 官方页历史测试。",
+          "en": "September 13 CreatorDelivered historical official-page QA."
+        },
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "ui-paper-pause-presentation-20260918",
+    "date": "2026-09-18T16:14:00+08:00",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-18T13:50:00+08:00",
+      "developmentEnd": "2026-09-18T16:14:00+08:00",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "paper-ui-20261203",
+        "v034"
+      ]
+    },
+    "title": {
+      "zh-cn": "暂停页研发：世界黑白定格与三色纸片扇形",
+      "en": "Pause presentation: monochrome freeze and three-colour paper fan"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜9月18日暂停菜单从原画保真、角块完整展示到世界黑白波纹、扇形撤出与按钮层级的迭代。区分当时实验、用户纠正、9月19日后续实现及12月2日完全冻结规范。",
+      "en": "Retrospective | September 18 iterations from lossless artwork and full corner framing to a monochrome sweep, fan exit and card hierarchy. Distinguishes experiments, developer corrections, later September 19 implementation and the December 2 freeze."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "起点｜暂停页以左侧三色绘画和斜切纸片作为操作主体，右侧保留游戏画面。原角块1155²、位置(-220,-150)故意出屏，用户要求完整展示、缩小右上收、左下贴边，最多约1%出血；不重做三色或按钮。",
+        "en": "Premise | Three painted colours and angled paper cards occupy the left, preserving gameplay on the right. The original 1155-square corner at (-220,-150) was intentionally cropped. The developer wanted its complete silhouette, smaller and returned inside the lower-left edges with roughly 1% bleed, preserving the existing artwork and cards."
+      },
+      {
+        "zh-cn": "素材保真｜原蓝图1254² RGBA、962730 B。中间调色板文件162629 B出现像素变化，弃用；无损重编码954484 B据当时像素哈希核查等价，最终直接复制原PNG并核对SHA-256。四张暂停素材当时均报告与原文件一致；Unity纹理导入压缩未专项审计，文件保真不等于GPU纹理无压缩。",
+        "en": "Asset fidelity | Original blue PNG: 1254 square RGBA, 962730 bytes. A 162629-byte indexed intermediate altered pixels and was rejected. A lossless 954484-byte re-encode reportedly preserved decoded pixels, but the original PNG was ultimately copied directly and SHA-256 checked. All four assets were reported identical to their originals at the time; Unity texture import compression was not audited."
+      },
+      {
+        "zh-cn": "角块｜1155²→1040²，位置(-220,-150)→(-10,-10)，左下锚点与pivot不变；入口(-32,-32)→(-10,-10)，-34°→0°，scale .995→1，SmoothStep alpha与EaseOut姿态。角块负责连接绘画与卡片，不是补洞层。",
+        "en": "Corner | 1155² to 1040²; position (-220,-150) to (-10,-10), preserving lower-left anchors and pivot. Entrance travels (-32,-32) to (-10,-10), rotates -34° to 0°, scales .995 to 1 with SmoothStep opacity and EaseOut pose. It bridges paint and cards, not holes in coverage."
+      },
+      {
+        "zh-cn": "黑白前置｜用户要求Pause按下高亮瞬间冻结Gameplay，原菜单不重做。柔性波前左→右抽走颜色，带轻微起伏噪声与4–8%短曝光；未到区域保留原色，UI永远彩色。三色不是同时起步，而在波前70–80%（默认75%）后启动；目标约0.10s，波纹约0.12–0.15s扫完。",
+        "en": "Monochrome prelude | Freeze gameplay at Pause activation. Preserve the authored menu entrance. A softly irregular left-to-right wave removes colour with a brief 4–8% exposure lift. Unswept regions remain coloured, as does all pause UI. Start the colour fan only at 70–80% sweep coverage (default 75%), around 0.10s, with full sweep by 0.12–0.15s."
+      },
+      {
+        "zh-cn": "技术结构｜SimplePauseMenu持有暂停与输入所有权；PauseFanPresentation管理视觉；PauseWorldTransition.cs创建sortingOrder 1150的独立全屏Canvas与非交互RawImage，采样冻结帧，暂停UI位于其上。使用UnscaledDeltaTime推进、Busy防重复、结束或销毁释放材质与截图。",
+        "en": "Engineering | SimplePauseMenu owns time and input; PauseFanPresentation owns visuals. PauseWorldTransition.cs creates a full-screen canvas at sorting order 1150 with a non-interactive RawImage sampling a frozen frame below the menu. Unscaled time drives transitions, busy state guards repeated input, and textures/materials are released at cleanup."
+      },
+      {
+        "zh-cn": "初版Shader｜PauseWorldTransition.shader按Rec.709亮度(.2126,.7152,.0722)混合灰度.94；frontier -.025→1.025，反向恢复；纵向正弦扰动振幅.009/.004，频率29/71，羽化.018。局部曝光带进入.06、宽.09，退出.032、宽.075；末端mask固定。宽度是空间参数，不等同实测曝光持续时长。",
+        "en": "Prototype shader | Rec.709 luminance (.2126,.7152,.0722), grayscale mix .94, frontier -.025 to 1.025 and reversed restoration. Vertical sine perturbations use amplitudes .009/.004 and frequencies 29/71, feather .018. Exposure band: enter .06 with width .09, exit .032 with width .075. Endpoints force the mask; band width is spatial, not a measured flash duration."
+      },
+      {
+        "zh-cn": "捕获失败及修复｜直接截图时渲染目标654×643与请求967×544不匹配，未到EndOfFrame，导致overlay inactive且texture null。改用WaitForEndOfFrame捕获，失败时退化为无截图菜单；取消协程并释放资源。复测得到967×544冻结图。",
+        "en": "Capture failure and repair | An immediate screenshot requested 967×544 against a 654×643 active render target before end of frame, leaving an inactive overlay and null texture. WaitForEndOfFrame fixed capture; failure falls back to a menu without a screenshot. Cleanup cancels capture and releases resources. Retest captured a 967×544 frame."
+      },
+      {
+        "zh-cn": "原型时间｜EnterDuration .135s，实际EnterProgress≥.74再启动原有PlayOpen（约.100s，不含捕获帧等待），.18s兜底。原OpenDuration .50s，三色开始0/.035/.075，时长.23/.23/.21；角块.19起、.16时长，卡片.25起、.16时长。退出原型.23s：UI先起撤出，.04s后右→左复色、历时.19s，最后释放暂停。",
+        "en": "Prototype timing | Enter duration .135s; begin the original PlayOpen at actual progress .74 or later (about .100s excluding capture latency), timeout .18s. Original menu open .50s; colour starts 0/.035/.075 with durations .23/.23/.21; corner starts .19 for .16; cards .25 for .16. Prototype exit .23s: UI begins withdrawing, colour returns right to left after .04s over .19s, then pause ownership is released."
+      },
+      {
+        "zh-cn": "撤出设计｜按钮沿原扇形收拢；角块取视觉左上铰点向下旋转-96°；三色共用屏幕左下顶点，用户明确蓝→黄→红，不是红→黄→蓝或平移。三层开始0/.035/.070、各.12s，末28%淡出。",
+        "en": "Exit design | Cards fold along their fan. The corner rotates down -96° around its visual upper-left hinge. The three brush layers share the screen's lower-left vertex, in developer-corrected blue–yellow–red order, not red–yellow–blue or lateral translation. Starts 0/.035/.070, duration .12 each, fading in the last 28%."
+      },
+      {
+        "zh-cn": "布局实机迭代｜初版黄(428,710)/1055²、红(320,600)/820²；用户要求黄红下延、角块略缩。黄→(405,682.5)/1110²，红→(300,575)/870²，矩形上沿近似不变而下缘延55/50单位；角块→990²（-4.8%），退出铰点y1030→980。蓝下缘越过黄色的问题留待新图，未擅自裁素材。",
+        "en": "Layout refinement | Initial yellow (428,710)/1055² and red (320,600)/820². Extend both downward and shrink the corner: yellow (405,682.5)/1110², red (300,575)/870², nearly fixed upper edges and 55/50-unit lower extension. Corner to 990² (-4.8%), exit hinge y1030 to 980. Blue spill beyond yellow remained for a later image replacement rather than an unauthorized crop."
+      },
+      {
+        "zh-cn": "角度修正｜黄→(388,705)，红→(318,555)；用户指出仍太平行，遂仅红图本体转-5°并移(340,535)，尺寸870²不变。独立原画姿态与外层旋收父节点分离。用户随后认可布局并转入退出问题。",
+        "en": "Angle refinement | Yellow moved to (388,705), red to (318,555). The developer still found the strokes too parallel; rotate only the red artwork -5° and move to (340,535), preserving 870². Separate the artwork's static pose from its exit parent. Layout was then acknowledged before discussing exit motion."
+      },
+      {
+        "zh-cn": "失败方向｜蓝色退出看似向左上，助手将+132°改为-132°，用户纠正真正问题是旋转顶点：蓝也须绕屏幕左下逆时针收，不能单独反转。该轮未执行再次修复；后续提交三层均+132°、父节点pivot=zero，但静态代码不证明实际铰点和运动正确。两张所谓midclose截图与按钮检查逐字节相同，不作中间帧证据。",
+        "en": "Rejected exit fix | Blue appeared to lift upper-left. Reversing +132° to -132° was the wrong diagnosis: the developer specified the actual pivot, lower-left and counterclockwise like the others. The immediate follow-up was not executed. A later commit uses +132° for all and parent pivot zero, but source alone does not prove the visual hinge or path. Two purported mid-close captures are byte-identical to the button check, not independent motion evidence."
+      },
+      {
+        "zh-cn": "纸片按钮｜古早概念图背景并非实机；借用其较大的操作主体、默认继续项和底部文本留白。建议整组上移80–100、右移25–35，448×80→490×88，保留扇形、抽出、选中放大及相邻反馈；未选中整卡CanvasGroup alpha .78（用户范围.75–.80），选中1.00，避免读成禁用。用户认可任务单，本对话未执行；9月19日源码证实490×88、offset(30,90)、.78/1.00落地。",
+        "en": "Paper cards | The early concept's landscape was not runtime evidence; borrow its larger interaction mass, prominent Continue and bottom text space. Proposed group shift up 80–100 and right 25–35, 448×80 to 490×88, retaining fan geometry, pull-out, scaling and adjacent response. Whole-card CanvasGroup alpha .78 (requested .75–.80) versus selected 1.00, without implying disabled state. The task was agreed but not executed in this conversation; September 19 source confirms 490×88, offset (30,90), and .78/1.00."
+      },
+      {
+        "zh-cn": "后续替代｜9月19日2762c77包含黄(412,705)/-0.709°、红(340,535)/-8.543°及角块990²；菜单开场.56s，卡片.325s、角块.255s，三色开始0/.075/.175。黑白改全屏电影式定格，进入/退出均.14s；完全黑白后才开始菜单，退出先撤菜单.23s，再复色.14s，最后恢复模拟。旧74%重叠与.23s总退出已被替代。",
+        "en": "Later replacement | September 19 commit 2762c77 includes yellow (412,705)/-0.709°, red (340,535)/-8.543° and a 990² corner. Menu open .56s, cards .325s, corner .255s, colour starts 0/.075/.175. Monochrome became a full-screen cinematic freeze, .14s in and out; menu begins only after monochrome completes, and exit withdraws menu for .23s before .14s colour restoration and simulation resume. The old 74% overlap and .23s total exit are superseded."
+      },
+      {
+        "zh-cn": "电影定格参数与后续维护｜当前Shader读值灰度1、对比1.26、黑点.085、高光.075、曝光-.075EV、进入闪动.075EV、缩放1.024/1.010、暗角.13、颗粒.10、局部对比.075；Linear项目显式解码截图。9月22日ddfe038恢复确认分支源卡运动，11月20日0acf3b9精修焦点。12月2日PAUSE完全冻结，历史补录不授权任何修改。",
+        "en": "Cinematic grade and maintenance | Later shader readings: monochrome 1, contrast 1.26, black point .085, highlights .075, exposure -.075 EV, entry punch .075 EV, zoom 1.024/1.010, vignette .13, grain .10, local contrast .075; explicit screenshot decoding in Linear colour space. September 22 ddfe038 restored confirmation source-card motion; November 20 0acf3b9 refined focus. PAUSE was fully frozen December 2; this archive authorizes no changes."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史运行检查",
+          "en": "Historical runtime checks"
+        },
+        "detail": {
+          "zh-cn": "当时脚本调用Pause得到timeScale=0、Holding、progress=1及活动截图层；Resume后timeScale=1、overlay inactive。右侧抽样HSV平均饱和度.345→.014→.361，左侧.309→.483，支持该样本的世界去色/UI保色。最后控制台0 error/0 warning；此前一次NullReferenceException原因未定位。",
+          "en": "Historical scripted Pause produced timeScale=0, Holding, progress=1 and active screenshot overlay. Resume restored timeScale=1 and hid the overlay. Sampled right-side HSV saturation .345→.014→.361; left .309→.483, supporting world desaturation and retained UI colour in that capture. Final console had no errors or warnings; an earlier NullReferenceException remained unexplained."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "历史与现行区分",
+          "en": "Historical versus current"
+        },
+        "detail": {
+          "zh-cn": "核对9月19日提交、后续源码和12月2日冻结规范。附图是9月18日历史检查文件，尺寸967×544，不是今天的验收。",
+          "en": "Reviewed the September 19 commit, later source and December 2 freeze contract. Images are retained September 18 inspection files, 967×544, not present-day acceptance."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "13:50为首个可核实时钟，16:14为最后已知对话时间提示；此后按钮讨论确切时间未保留。16:21是后续文件修改时间，不冒充本对话精确结束。",
+        "en": "13:50 is the earliest visible clock and 16:14 the last known conversation time marker. Exact times for later button discussion are unavailable. The 16:21 file timestamp is later evidence, not an exact end time."
+      },
+      {
+        "zh-cn": "冻结截图原件、逐轮高分辨率截图对应关系、逐帧录像和每轮独立提交未完整恢复；没有完整手柄/键盘实测、导入设置审计或退出方向最终视觉验收。补录未重跑Unity。",
+        "en": "Original freeze capture, exact per-round high-resolution image correspondence, frame-by-frame video and independent commits were not fully recovered. Full controller/keyboard tests, import audit and final visual exit-path acceptance are unavailable. Unity was not rerun for this archive."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "历史参考；暂停系统保持冻结，任何进一步调整需明确解冻授权。另有同期四层背景美术专题，勿将素材生成史与运行时迭代混为一谈。",
+      "en": "Historical reference only. Keep pause frozen; any further change requires explicit authorization. The companion background-art study covers the four authored layers separately from runtime presentation."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "retro-20260918-pause-layout-refine.png",
+        "title": {
+          "zh-cn": "历史实机检查 · 黄红下延",
+          "en": "Historical runtime inspection · extended yellow and red"
+        },
+        "caption": {
+          "zh-cn": "9月18日15:18留存文件；黄红与角块布局检查阶段，非当前验收。",
+          "en": "Retained September 18 at 15:18; yellow/red and corner layout inspection, not current acceptance."
+        },
+        "width": 967,
+        "height": 544
+      },
+      {
+        "file": "retro-20260918-pause-card-inspection.png",
+        "title": {
+          "zh-cn": "后续按钮检查文件",
+          "en": "Later card inspection file"
+        },
+        "caption": {
+          "zh-cn": "9月18日16:21留存。文件名为按钮检查，与两张midclose文件内容相同；不证明动画中间帧或本对话执行最后任务单。",
+          "en": "Retained September 18 at 16:21, named as a button check. Identical to both mid-close files; not proof of motion or execution of the final task in this conversation."
+        },
+        "width": 967,
+        "height": 544
+      }
+    ]
+  },
+  {
+    "id": "worldmap-v060-bluestudy-retrospective",
+    "date": "2026-11-15T11:04:47+08:00",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-13T10:45:00+08:00",
+      "developmentEnd": "2026-11-15T11:04:47+08:00",
+      "archivedAt": "2026-12-03T15:49:00+08:00",
+      "relatedIds": [
+        "v022",
+        "v023",
+        "v024",
+        "v025",
+        "v026",
+        "v027",
+        "v028",
+        "v029",
+        "v030",
+        "v031",
+        "v032",
+        "v033",
+        "worldmap-v066-terrain-research-20261203",
+        "worldmap-v066-bluestudy01",
+        "worldmap-v066-bluestudy04"
+      ],
+      "supersededBy": "worldmap-v066-unity"
+    },
+    "title": {
+      "zh-cn": "蓝域地貌历史档案：从水陆连续到自然岩层（V020–V060）",
+      "en": "Blue-region retrospective: from water continuity to natural geology (V020–V060)"
+    },
+    "summary": {
+      "zh-cn": "2026年11月13–15日的蓝域研发历史补录，以11月12日V020为前置基底。追溯水域连接、开放海岸、湖湾比例、岩层切片及三轮地貌重建的完整取舍。41个保存版本的证据目录与原逐轮日志互相对应；没有一版获得最终美术认可。后续正式Unity场景采用V066，本篇不代表今日新增地貌或重新验收。",
+      "en": "Retrospective of the November 13–15, 2026 Blue-region work, with the November 12 V020 foundation. It traces the inlet, open coast, lake-to-river proportions, angular geology and three unsuccessful terrain rebuilds. An internal index covers 41 saved version directories and links to the original per-round records. None received final art approval; V066 later became the Unity baseline. This is not a new terrain release or renewed acceptance."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "revision-needed",
+    "changes": [
+      {
+        "zh-cn": "设计出发点｜蓝域为营地固定眺望中左近低的海岸世界：灯塔高地、桥、后河、前湖与两道瀑布共同参与构图。最高母图提供空间和地貌语言，辅助投影不是精确测绘。初期用户指出灯塔左下水域视觉上分离；随后反对为打通而扩张外圈、缩湖，明确仅修连接处。",
+        "en": "Design origin | The near-left low coastal region includes the lighthouse highland, bridge, upstream river, forelake and two waterfalls. The master composition establishes spatial and geological language, not an exact survey. Initial feedback identified a visually disconnected inlet below-left of the lighthouse; subsequent feedback prohibited exterior expansion and lake shrinkage merely to repair it."
+      },
+      {
+        "zh-cn": "前置V020–022（11月12–13日）｜以原V020独立检查及蓝域双瀑记录为前置。V021调整三域构图，V022撤回红域前突陆地并重做；蓝水和固定相机保留。V020的闭合、自交及承托验证不能自动转移给后继网格。",
+        "en": "Foundation V020–022 (November 12–13) | V020's independent inspection and two-waterfall design precede this work. V021 revises the three-region composition; V022 withdraws the protruding red foreland and reworks it while retaining blue water and cameras. V020's manifold, intersection and footing evidence does not transfer to later meshes."
+      },
+      {
+        "zh-cn": "V023–027（11月13日11:41–11:55）｜局部湿干顶点抬升造成巨大岩帘，023/024否决；025将相同平面变形用于三个陆地对象和上水，026按干岸距离作全柱位移。026的1452处水床抽样无漏床，未进行全套自交回归；027更强水平收窄出现黑缝。暂留026只是回退选择。",
+        "en": "V023–027 (November 13, 11:41–11:55) | Wet/dry vertex lifts produced vertical rock curtains, rejecting 023/024. V025 warped three land meshes and water together in plan; V026 used dry-bank whole-column displacement. Its 1,452 waterbed samples showed no missing bed but full intersection regression was not rerun. V027's stronger narrowing created gaps; 026 was only a rollback candidate."
+      },
+      {
+        "zh-cn": "V028–035（12:19–12:41）｜028局部布尔切口、029重建单水面；030从026重新融合为单实体（34488顶点、34486面、0坏边），031重新生成水网；032改变4867顶点，033/034倒角及区分河岸。034的3190处抽样有39处穿水；035重新裁水，2837处为0漏床/0穿水。用户仍明确否决扩大外围、湖面失去原边缘的造型。技术闭合无法证明自然。",
+        "en": "V028–035 (12:19–12:41) | A local Boolean cut and water rebuild (028/029) led to a unified terrain from 026 (030: 34,488 vertices, 34,486 faces, zero bad edges); 031 rebuilds water, 032 reshapes 4,867 vertices, and 033/034 bevel and distinguish banks. V034 had 39 exposed-rock hits across 3,190 samples; V035 recut water and found zero bed misses or exposed rock among 2,837 samples. The exterior expansion and lost original shoreline were rejected despite these checks."
+      },
+      {
+        "zh-cn": "V036–040（13:19–18:06）｜回026，仅在灯塔左下短连接带切口。036/037使用局部布尔，038改用无布尔的平滑连接，2959新水点无漏床与穿插。039只新增视图指导线：黄色可编辑范围、青色连续水路、绿色外围和地标保护，非实体修改。040用BVH高程检查与约束Delaunay三角化补齐原水网漏面，实际增加4336.43平方场景单位，外围10单位网格抽查无变化。",
+        "en": "V036–040 (13:19–18:06) | Return to 026 and restrict edits to the short inlet. 036/037 use local cutters, 038 uses a Boolean-free connector, with no missing bed or clashes at 2,959 new-water samples. V039 is a viewport-only guide, not a terrain revision: amber edit bounds, cyan flow direction, green protected extent and landmarks. V040 combines BVH elevation probes with constrained Delaunay triangulation to fill missing water triangles (+4,336.43 square scene units), with no exterior change at sampled 10-unit spacing."
+      },
+      {
+        "zh-cn": "V041–043（11月14日）｜用户要求地形多变形多切面、只有水为弧形。041将29个地貌对象设为硬法线，微三角噪声被否决；042/043对15个主要地形使用可撤销的减面修改器，043蓝后岸、前岸、灯塔山比例约0.014、0.035、0.57。大切面更清晰，但机械减面不是自然岩层。水不改；旧1560处射线测试从水位附近向下，不能排除水面上方岩体。",
+        "en": "V041–043 (November 14) | The developer requires angular, multi-plane land and curved water. Flat shading on 29 terrain objects (041) produced noisy microfacets. Reversible decimation on 15 major meshes (042/043) used ratios around 0.014, 0.035 and 0.57 for the back coast, near cape and lighthouse headland in 043. Larger faces did not establish natural strata. Water remained unchanged; the old 1,560-sample downward test starting near the water level could miss rocks above it."
+      },
+      {
+        "zh-cn": "V044–046（11月15日01:04–01:15）｜用户指出湖太大太空，山显得小而素。三轮山肩挤入旧湖面，046可见湿点减少约6.58%，但反馈明确否决这种局部凸块。正确目标是左岸整段收窄，前湖宽度接近后河并向右前弯出；不是往湖中插岩石。",
+        "en": "V044–046 (November 15, 01:04–01:15) | The oversized empty lake made hills look small. Three trials pushed rock shoulders into the water; 046 reduced sampled visible wet area by about 6.58%, but the inserted-looking capes were explicitly rejected. The revised goal was an entire left-bank alignment that keeps the forelake near upstream river width and turns toward the front-right, not rock inserts."
+      },
+      {
+        "zh-cn": "V047–051（01:45–02:12）｜047抬升旧湖床、048连续水平压缩、049限制拉伸与增加岸线密度，均出现高坡、岩帘或裂缝。测得旧床约-239而上水-225后，050用最大约25.4单位浅层抬升与重新裁水，051增加不均匀斜切层面。v=-240截面约660→350，v=-300约240；高位水面积452585.9→382239.2（-15.5%），8815三角、单水网。用户随后仍否决整体人工岸坡。",
+        "en": "V047–051 (01:45–02:12) | V047 uplifted the lakebed; 048 used continuous plan compression and 049 restricted warping with greater shoreline density. Wedges, curtains or tears caused rejection. A surveyed bed around -239 versus water at -225 led to the shallow ~25.4-unit uplift and water clipping of 050; 051 added uneven angled strata. At v=-240 the section narrowed ~660 to 350, and at v=-300 to ~240. Upper-water area fell from 452,585.9 to 382,239.2 (-15.5%), with 8,815 triangles in one network. The artificial slope/rim still failed the developer's visual review."
+      },
+      {
+        "zh-cn": "V052–057（10:00–10:26）｜052干岸18117点、最大抬升67.7；053外崖16807点、最大水平移动52.9；054定向断槽、055局部崖缘剪切。056扩灯塔山产生大三角块，回退至055；057下切12745点、最大11。水域面积不再改变，C形围墙却依旧存在，用户最终明确指出完全不像自然地形。",
+        "en": "V052–057 (10:00–10:26) | V052 reshaped 18,117 dry-bank vertices (max uplift 67.7); V053 sheared 16,807 cliff vertices (max horizontal shift 52.9). V054 adds erosion cuts and V055 shears the crest. V056's expanded lighthouse base creates a large triangle and is discarded; V057 restarts from 055, lowering 12,745 points by at most 11. Water is retained but the C-shaped artificial wall remains, and the developer explicitly rejects the result as unnatural."
+      },
+      {
+        "zh-cn": "V058–060（10:55–11:04）｜全部从051独立重建。058按水岸距离生成12816面前岸，矩形接缝及悬水；059整合前后岸36590面，单调大坡，2939水面中心123处穿水；060以16站Catmull-Rom中心线、181截面生成360水面三角和58988面地貌，结果像人工深渠，出现尖刺裂口。三版全部否决，不继承到正式Unity。",
+        "en": "V058–060 (10:55–11:04) | All restart independently from 051. V058 generates a 12,816-face near-bank distance field with rectangular seams and suspended water; V059 integrates both banks into 36,590 faces but creates a featureless hill and 123 exposed-rock hits among 2,939 samples. V060 uses a 16-station Catmull-Rom centerline and 181 sections, yielding 360 water triangles and 58,988 terrain faces; a dug trench, spikes and cracks remain. All three are rejected and never integrated into the production Unity scene."
+      },
+      {
+        "zh-cn": "技术结构｜历史局部坐标以灯塔为原点、主相机水平右向和远向为两轴；上水-225、低海-320。地形为闭合实体，水为开放平面；用世界坐标BVH射线、约束三角化、共享边邻接及单连通检查验证。分色诊断、真实固定主视和俯/侧/近景分别检查对象归属、比例、承托和高差。旧报告的米数为模型单位，不是对母图的真实地理测量。",
+        "en": "Implementation | Historical plan coordinates use the lighthouse origin with camera horizontal right/away axes. Upper water is -225, sea -320. Closed land solids and an open water surface are checked by world-space BVH rays, constrained triangulation and edge-connected components. Object-color diagnostics and real fixed overview, overhead, side and close-up renders distinguish ownership, massing, support and elevation. Reported metres are model units, not geographic survey measurements."
+      },
+      {
+        "zh-cn": "可继承的设计判断｜先建立宏观山脉、河谷、台地、岩肩及真实开放海岸，再做有层次的切片；水的自然连续不能用连通分量替代。不要把规则高度场、均匀减面、圆形围墙、机械切槽、孤立凸块作为自然地质。这里没有新增Shader、玩法或Unity运行系统。",
+        "en": "Transferable design lessons | Establish mountain-scale landforms, valley, terraces, shoulders and open coastal escarpments before angular detailing. Water continuity must be visually inspected as well as measured. Regular heightfields, indiscriminate decimation, retaining rings, mechanical grooves and inserted capes are not natural geology. No new shader, gameplay or Unity runtime system was implemented in this work."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "证据链与时间",
+          "en": "Evidence and chronology"
+        },
+        "detail": {
+          "zh-cn": "实际研发按历史保存与发布记录取11月13日10:45–11月15日11:04；V020的11月12日验证仅为前置。补录时间独立为12月3日。原逐轮v022–v033保持稳定URL。内部档案核对41个版本目录、原脚本和验证报告；这里复用既有公开真图。",
+          "en": "Development dates use saved models and original logs: November 13 10:45 to November 15 11:04, with V020's November 12 inspection as foundation. December 3 is the separate archive date. Original v022–v033 URLs are retained. The internal archive inventories 41 version directories, scripts and validation reports; this page reuses original public evidence."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "抽样与视觉验收分离",
+          "en": "Sampling versus visual approval"
+        },
+        "detail": {
+          "zh-cn": "040局部5单位湿点1084、0漏床/0露石；051/055/057报告2939中心0漏床、3旧露石；059达123露石，060仅120中心中1露石，样本不同不能等量比较。边缘裂缝及形态失真由渲染判定。未进行本次重新仿真。",
+          "en": "V040 locally samples 1,084 wet points at five-unit spacing with no bed misses or exposed rock. V051/055/057 report zero bed misses and three inherited exposed-rock hits among 2,939 centers. V059 reaches 123; V060 has one hit in only 120 centers, not comparable as an equivalent regression. Renders reveal edge cracks and implausible shapes. No new simulation was run for this archive."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "后续版本关系",
+          "en": "Later baseline"
+        },
+        "detail": {
+          "zh-cn": "2026年11月30日V066接入正式Unity场景，102个可见网格、18节点及3项专项PlayMode通过。12月2日BlueStudy01–04为另一工作线的自然岩岸、灯塔山和河道研究；未将它们视为本历史候选的认可。",
+          "en": "On November 30 V066 was integrated into the production Unity scene with 102 visible meshes, 18 nodes and three targeted PlayMode tests. December 2 BlueStudy01–04 are later independent studies of banks, headland and river. They do not retroactively approve these candidates."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "对话早期被截断；具体网上参考、逐句讨论、未保存中间操作及部分审批无法恢复。未将早期目录、助手建议或历史抽样扩写成不存在的认可。",
+        "en": "Early chat context is incomplete; exact online references, verbatim discussions, unsaved operations and some approval context could not be recovered. Earlier directories, suggestions and sampling do not establish undocumented approvals."
+      },
+      {
+        "zh-cn": "所有V023–060候选均不构成本轮最终美术成果；部分仅为阶段比较，V046、051、057及058–060已被明确否决。历史地形没有替换Unity现行地图。",
+        "en": "No V023–060 candidate constitutes final approved art. Some were comparison studies; V046, 051, 057 and 058–060 were rejected. The historical geometry did not replace the current Unity map."
+      },
+      {
+        "zh-cn": "未重跑历史完整网格自交、碰撞、路径、动态水或Unity导入。历史截图均标记原版本；本次不是新的美术验收，也不解除冻结。",
+        "en": "Historical full intersection, collision, traversal, dynamic-water and Unity-import tests were not rerun. Captures retain their original version labels; this archive neither grants art approval nor lifts freezes."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "本篇结束于失败复盘而非可交付新模型。未来研究以实际V066场景及后续用户确认规范为准，先验证母图构图与自然山川尺度，再验证水系、岩层和地标，避免继续沿废弃V060迭代。",
+      "en": "This archive ends with a failure analysis, not a deliverable new model. Future work follows the actual V066 scene and later confirmed constraints, validating composition and geological massing before water, strata and landmarks. Do not continue from rejected V060."
+    },
+    "comparison": [
+      {
+        "file": "v024-12-v022-v026-top.png",
+        "title": {
+          "zh-cn": "早期蓝域体块：V022→V026",
+          "en": "Early blue-region massing: V022→V026"
+        },
+        "caption": {
+          "zh-cn": "历史同机位真实俯视，暂留候选而非通过。",
+          "en": "Historical matching Blender views; comparison candidate, not approved."
+        },
+        "width": 1960,
+        "height": 610
+      },
+      {
+        "file": "v025-11-v026-v035-blue-top.png",
+        "title": {
+          "zh-cn": "整体融合的错误路线：V026→V035",
+          "en": "Integrated terrain trial: V026→V035"
+        },
+        "caption": {
+          "zh-cn": "实际旧渲染；用户否决扩大外围与缩湖。",
+          "en": "Historical native render; exterior expansion and lake shrinkage were rejected."
+        },
+        "width": 1960,
+        "height": 610
+      },
+      {
+        "file": "v029-09-v041-v043-close.png",
+        "title": {
+          "zh-cn": "硬面试验：V041→V043",
+          "en": "Faceting trial: V041→V043"
+        },
+        "caption": {
+          "zh-cn": "密集小三角与减少面片的实拍对比。",
+          "en": "Native comparison of microfacet noise and reduced geometry."
+        },
+        "width": 1960,
+        "height": 608
+      },
+      {
+        "file": "v031-08-v043-v051-blue-top.png",
+        "title": {
+          "zh-cn": "左湖整体收窄：V043→V051",
+          "en": "Left-lake reshaping: V043→V051"
+        },
+        "caption": {
+          "zh-cn": "水湾轮廓变窄，但整版仍被否决。",
+          "en": "The bay narrows, but the model remains rejected."
+        },
+        "width": 1960,
+        "height": 610
+      },
+      {
+        "file": "v032-11-v055-v056-failure.png",
+        "title": {
+          "zh-cn": "V056 灯塔山脚扩展失败",
+          "en": "V056 lighthouse base expansion failure"
+        },
+        "caption": {
+          "zh-cn": "实际同机位对比；右侧三角凸块未进入V057。",
+          "en": "Matching historical renders; the right-hand triangular projection was not retained in V057."
+        },
+        "width": 1960,
+        "height": 610
+      },
+      {
+        "file": "v033-08-v057-v060-close.png",
+        "title": {
+          "zh-cn": "旧围墙与新挖渠：V057/V060",
+          "en": "Retaining ring versus artificial trench: V057/V060"
+        },
+        "caption": {
+          "zh-cn": "两版均否决，展示错误路线而非进步宣告。",
+          "en": "Both models rejected; illustrates failure rather than a release."
+        },
+        "width": 1960,
+        "height": 610
+      }
+    ],
+    "gallery": [
+      {
+        "file": "v033-03-v060-local-close.png",
+        "title": {
+          "zh-cn": "V060 最终失败近景",
+          "en": "V060 final failed close-up"
+        },
+        "caption": {
+          "zh-cn": "2026-11-15保存模型真实Blender输出，非正式Unity画面。",
+          "en": "Native Blender render from November 15; not the production Unity scene."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "v027-01-water-boundary-top.png",
+        "title": {
+          "zh-cn": "V039 施工边界标注",
+          "en": "V039 scope annotation"
+        },
+        "caption": {
+          "zh-cn": "基于V038真实渲染叠加说明，非地形改动。",
+          "en": "Annotation on native V038 capture; not a geometry change."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "v028-04-local-close.png",
+        "title": {
+          "zh-cn": "V040 缺水修复近景",
+          "en": "V040 water-gap repair close-up"
+        },
+        "caption": {
+          "zh-cn": "补水后仍有旧岩岸造型问题。",
+          "en": "Water fill leaves earlier bank-shape problems unresolved."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "v030-09-v043-v046-top.png",
+        "title": {
+          "zh-cn": "V046 山肩试验俯视对比",
+          "en": "V046 rock-shoulder trial comparison"
+        },
+        "caption": {
+          "zh-cn": "历史被否决的岩肩方案；原图为同机位对比。",
+          "en": "Rejected historical shoulder trial; same-camera comparison."
+        },
+        "width": 1960,
+        "height": 610
+      },
+      {
+        "file": "v031-03-v051-blue-top.png",
+        "title": {
+          "zh-cn": "V051 右前弧形水湾",
+          "en": "V051 forward-right bay"
+        },
+        "caption": {
+          "zh-cn": "真实俯视，后续用户仍认为不自然。",
+          "en": "Actual overhead render, subsequently rejected as unnatural."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "v033-05-v058-failure.png",
+        "title": {
+          "zh-cn": "V058 拼接失败",
+          "en": "V058 failed terrain join"
+        },
+        "caption": {
+          "zh-cn": "真实重建试验渲染。",
+          "en": "Actual failed rebuild render."
+        },
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "file": "v033-06-v059-failure.png",
+        "title": {
+          "zh-cn": "V059 平坡及水岸失败",
+          "en": "V059 featureless slope and shore failure"
+        },
+        "caption": {
+          "zh-cn": "真实重建试验渲染。",
+          "en": "Actual failed rebuild render."
+        },
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "camera-transitions-gris-20261125",
+    "date": "2026-11-25T23:59:59+08:00",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-25T00:00:00+08:00",
+      "developmentEnd": "2026-11-25T23:59:59+08:00",
+      "archivedAt": "2026-12-03T15:48:00+08:00",
+      "relatedIds": [
+        "v036",
+        "v037",
+        "v038"
+      ],
+      "supersededBy": "v038"
+    },
+    "designOnly": true,
+    "title": {
+      "zh-cn": "GRIS 的运镜启发：过渡时长、运动曲线与水平基线",
+      "en": "Lessons from GRIS: transition duration, motion curves and horizon framing"
+    },
+    "summary": {
+      "zh-cn": "11 月 25 日的历史设计讨论：在已有横版摄像机系统上审视固定过渡时长、中段线性运动与水平基线的表现品质，并与 11 月 27–28 日后续真实研发对照。",
+      "en": "Retrospective of the November 25 design discussion: examine fixed transition durations, sustained linear motion and horizon framing in an existing side-scrolling camera system, then compare the documented November 27–28 engineering work."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "研究起点｜开发者游玩 GRIS 后关注运镜品质；讨论随即限定为关卡内 2D 摄像机。HD-2D 大地图眺望、聚焦与演出另属其他主题。已有跟随、Zone、地平线及安全保护，目标是精修而非重建。",
+        "en": "Research premise | Playing GRIS drew attention to camera motion quality. Scope was explicitly narrowed to the 2D level camera, not HD-2D world-map framing or cinematics. Follow, Zones, horizons and safety mechanisms already existed; the aim was refinement."
+      },
+      {
+        "zh-cn": "固定时长｜用户指出不同幅度的过渡使用相同时长。对位移 D 和时长 T，平均速度 D/T；同一曲线可在长距离显得急促、短距离显得拖沓。原讨论用 2 与 20 格均 1 秒、以及 0.8/2.5 秒自适应示意解释差异，均非实测参数。",
+        "en": "Fixed duration | The developer noted that transitions of different magnitudes shared the same duration. With distance D and duration T, average speed is D/T; the same curve can feel rushed for long moves and sluggish for small ones. Examples of 2 and 20 units in one second and adaptive 0.8/2.5-second illustrations were hypothetical."
+      },
+      {
+        "zh-cn": "候选策略｜按平移和缩放变化估计时长，考虑基准速度、上下限、区域独立覆盖；中断、折返继承实际机位和速度。未确认新调参字段或全局算法。平移世界距离也不能直接代表镜头的视觉倍率变化。",
+        "en": "Candidate strategy | Estimate duration from pan and lens change, considering baseline speeds, bounds and local overrides; inherit actual pose and velocity on interruption or reversal. No new parameters or global algorithm were approved. World-space pan alone does not measure visual magnification."
+      },
+      {
+        "zh-cn": "线性阶段｜GRIS 的过渡具有较长的近线性阶段。候选曲线为短缓入、长近匀速、短缓出，示意 10/80/10，未定稿。单纯延长 Ease In Out 不是同一回事；线性正交半高也不等于均匀视觉倍率。",
+        "en": "Linear phase | GRIS appeared to sustain a longer near-linear phase. A short ease-in, long near-constant-speed segment and short ease-out were illustrated as 10/80/10, never approved. Stretching ease-in-out is different; linear orthographic half-height is not uniform visual magnification."
+      },
+      {
+        "zh-cn": "水平基线｜用户欣赏 GRIS 的水平基线及类似安全域的表现。最初区分响应阈值与构图锚点，比较短跳、攀登、短暂下落、持续坠落及新平台落地。用户明确指出这些功能原本已有；撤回新增死区的建议，聚焦现有机制的响应、交接、恢复质量。",
+        "en": "Horizon | The developer admired GRIS's stable horizontal baseline and apparent safety region. Initial discussion separated response thresholds from framing anchors for hops, climbing, brief drops, sustained falls and landing. The developer clarified these functions already existed. Adding dead zones was withdrawn in favour of tuning existing response, handoff and recovery."
+      },
+      {
+        "zh-cn": "既有基础｜九月历史平台状态包含基线 H、实际跟随目标及脚底高度。安全换台区 H+2.5 至 H+8、换台 1 秒、越阈值 1.25 秒、Y 阻尼 0.20。Offset Follow 的构图软区、玩家可见性、地平线与全局边界职责不同。这些是九月基线而非 11 月 25 日实测配置。",
+        "en": "Existing foundation | The September platform state tracked baseline H, ordinary follow target and actual foot height. Historical safe band H+2.5 to H+8, one-second handoff, 1.25-second threshold follow and 0.20 vertical damping. Offset Follow's shoulder, actor visibility, horizon and global bounds serve different roles. These are September settings, not measured November 25 values."
+      },
+      {
+        "zh-cn": "后续研发｜11 月 27 日统一 handoff 与对白构图（19ec503）；28 日地平线几何与速度连续性（1ae2ca2）、旧状态收敛（ba4e1b1）、几何驱动及直接跟随（24c8aa1）。既有 v036–v038 已记录过程，不把这些后续成果算作 11 月 25 日实现。",
+        "en": "Later development | Unified handoffs and dialogue framing on November 27 (19ec503); horizon geometry and continuity (1ae2ca2), legacy convergence (ba4e1b1) and geometry-driven direct follow (24c8aa1) on November 28. Existing entries v036–v038 document this work; it is not backdated as November 25 implementation."
+      },
+      {
+        "zh-cn": "后续取舍｜曾试两端短缓动、中间线性及 0.105–0.19 秒自适应响应；独立平移/缩放仍有分段感，改为对数镜头尺度驱动的统一构图步长。当前普通 Zone 保留作者时长与 SmoothStep，复杂跨墙接管才按平移和倍率差延长时长；继承前帧速度已实现。",
+        "en": "Later trade-offs | Short easing at both ends, a longer linear segment and adaptive 0.105–0.19-second response were tried. Separate pan/zoom still felt segmented and gave way to a log-lens-driven shared composition step. Ordinary Zones retain authored duration and SmoothStep; compound wall handoffs can extend duration for pan/lens gaps. Inherited rendered velocity is implemented."
+      },
+      {
+        "zh-cn": "现行基线｜11 月 28 日认可的普通跟随读取实时脚点，默认脚下 7 格、纵向死区为零，X/Y 阻尼 0.75/0.40，地平线框以几何软约束限制画面下沿。旧平台状态机、动态死区和专用短跳增益已淘汰。历史启发不等于恢复旧机制或解除现行保护。",
+        "en": "Current baseline | Accepted November 28 direct follow uses live foot position, a seven-unit foot margin, zero vertical dead zone, X/Y damping 0.75/0.40 and a geometric soft horizon constraint. Legacy platform state, dynamic dead zone and special short-hop gain were removed. This archive does not authorize restoring them or reopening the accepted contract."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "时间与范围",
+          "en": "Chronology and scope"
+        },
+        "detail": {
+          "zh-cn": "11 月 25 日为可核实讨论日期，01:37 是首条会话时间；起止按同一自然日范围记录，不表示全天研发。12 月 3 日仅补录，本会话无新实现或运行测试。",
+          "en": "November 25 is the verified discussion date; 01:37 is the opening-message time. The range covers that calendar day, not a full day of work. December 3 is archival only. No new implementation or runtime tests occurred in this discussion."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "后续源码与历史测试",
+          "en": "Later source and historical tests"
+        },
+        "detail": {
+          "zh-cn": "核对 GameplayCameraDirector.Transition 的前帧速度、0.30 秒末段重定向、复杂交接延时及统一构图；11 月 28 日阶段 EditMode 810/810，最终阻尼专项 PlayMode 10/10。后者并非全量回归，本次未重跑 Unity。",
+          "en": "Source review confirms previous-frame velocity, the 0.30-second late-retarget minimum, compound duration extension and unified composition. November 28 intermediate EditMode 810/810 and final damping PlayMode 10/10 are historical results; the latter was not a full regression. Unity was not rerun."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "没有本会话对应实机截图、GRIS 逐帧测量或其内部算法证据。引用图片均来自明确标注的后续阶段；不将示意值写成现行参数。",
+        "en": "No runtime images from this discussion, frame-by-frame GRIS measurements or evidence of its internal algorithm survive. Images are explicitly labelled later evidence; illustrative values are not current parameters."
+      },
+      {
+        "zh-cn": "长线性曲线和全局自适应时长未被批准为统一方案；部分历史设想已被后续版本替代。Offset Follow 是否另行精修仍待核实。",
+        "en": "A long linear curve and globally adaptive duration were not approved as universal solutions. Later revisions supersede parts of the historical ideas. Further independent Offset Follow refinement remains to be verified."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "如获授权继续精修，从现行契约出发实机比较不同距离的 Zone、折返、地平线和高台构图，保留已认可的统一构图与直接跟随。",
+      "en": "If further refinement is authorized, compare varying Zone distances, reversals, horizon and high-platform framing using actual rendered frames; preserve accepted unified composition and direct follow."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "v036-ground.webp",
+        "title": {
+          "zh-cn": "后续 v036 · 地平线样板",
+          "en": "Later v036 · Horizon fixture"
+        },
+        "caption": {
+          "zh-cn": "11 月 28 日发布的早期实机证据，不是 11 月 25 日截图。",
+          "en": "Earlier runtime fixture published November 28, not a November 25 capture."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "v036-high.webp",
+        "title": {
+          "zh-cn": "后续 v036 · 高台构图",
+          "en": "Later v036 · High platform"
+        },
+        "caption": {
+          "zh-cn": "同一早期样板，历史留白规则已被替代。",
+          "en": "Same early fixture; its historical clearance rules were superseded."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "v037-velocity.webp",
+        "title": {
+          "zh-cn": "后续 v037 · 速度连续性实测",
+          "en": "Later v037 · Measured velocity continuity"
+        },
+        "caption": {
+          "zh-cn": "11 月 28 日真实运行采样统计图，非实机截图，也不是 GRIS 测量。",
+          "en": "Chart from November 28 runtime samples, not a screenshot or a GRIS measurement."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "v038-motion.webp",
+        "title": {
+          "zh-cn": "后续 v038 · 统一构图试验",
+          "en": "Later v038 · Unified composition trials"
+        },
+        "caption": {
+          "zh-cn": "基于后续真实跨墙测试的数据图，非当日实现。",
+          "en": "Chart from later actual wall-crossing tests, not original-day implementation."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "v038-jumps.webp",
+        "title": {
+          "zh-cn": "后续 v038 · 最终直接跟随",
+          "en": "Later v038 · Final direct follow"
+        },
+        "caption": {
+          "zh-cn": "最终阻尼下跳跃实测图，非当前版本重新验收。",
+          "en": "Jump measurements at final damping, not fresh current-build acceptance."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+
+  {
     id: "camera-general-foundation-20260910",
     date: "2026-09-10",
     archive: {

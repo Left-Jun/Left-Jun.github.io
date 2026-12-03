@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext }
 }).outputText;
 const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, getPsykeidosDevlogTimelineEntries, psykeidosDevlogUrl, devlogAsset } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
-const devlogIdPattern = /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look|emotion-vfx-victory|camera-general)-[a-z0-9]+)(?:-[a-z0-9]+)*$/;
+const devlogIdPattern = /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-(?:general|paper|glass)|3c-(?:general|dash|jump)|hd-2d-(?:cinematics|world-focus|general)|modeling-(?:look|overview|blue|yellow|landmarks)|emotion-vfx-(?:victory|transition)|camera-(?:general|transitions|horizon|walls|zones))-[a-z0-9]+)(?:-[a-z0-9]+)*$/;
 
 test("published rounds have stable distinct URLs and complete localized review data", () => {
   const ids = new Set();
