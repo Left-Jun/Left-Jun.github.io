@@ -41,6 +41,284 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+  "id": "hd-2d-cinematics-scene-transitions-20260811",
+  "date": "2026-08-11",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-08-02",
+    "developmentEnd": "2026-08-11",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "hd-2d-cinematics-entry-20261201"
+    ]
+  },
+  "title": {
+    "zh-cn": "从黑色方块到情绪残影：六种场景过渡的视觉语言",
+    "en": "From black tiles to emotional echoes: a visual language for six scene transitions"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜以 8 月 2–11 日工程证据为时间范围，记录快速加载遮罩、成功五角星、三色创作波浪及下一关组合过渡的形成。成功返回曾获明确认可；创作波残影及下一关组合仍待独立实机验收。",
+    "en": "Retrospective | Engineering evidence from August 2–11 traces the loading mask, success star, three-colour creation waves and combined next-level transition. The success return received explicit approval; the final creation echoes and next-level sequence still await separate runtime acceptance."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "起点｜快速加载关卡需要许多黑方块从零长大，沿对角线错开而不是同时出现。初议20×12或24×14网格、约0.5秒覆盖；实际实现更快，以18列、按宽高比求行、对角距离叠加正弦及确定性抖动构成波浪。0.28秒覆盖、0.24秒同向揭开，1.04倍重叠防缝；未完成退出反向且0.24/0.20秒，保持中性。",
+      "en": "Starting point | Fast level loading needed black squares growing from zero in a staggered diagonal wave. Early proposals used 20×12 or 24×14 grids and roughly half a second to cover. The implementation instead uses 18 columns, aspect-derived rows, diagonal distance, sine modulation and deterministic jitter: 0.28 s cover, 0.24 s same-direction reveal and 1.04× overlap. Incomplete exits reverse the wave at 0.24/0.20 s without celebration."
+    },
+    {
+      "zh-cn": "成功语义｜返回菜单时以大星带小星扩散表达完成。四角星方案被用户纠正为五角星；初版黑色主体与彩色小星不协调，改用快乐黄主星，深色辅助遮罩只负责补齐屏幕并在末段接管。用户明确评价成功返回动画非常好。保留星形开口揭开菜单，未完成退出不用星星。",
+      "en": "Success semantics | A large star and smaller expanding stars communicate completion. The developer corrected the proposed four-point shape to a five-point star. A black main star clashed with colourful satellites, so the revision uses joy-yellow and a dark backing that completes coverage and takes over near the end. The developer explicitly approved this return animation. A star-shaped aperture reveals the menu; incomplete exits use no celebration."
+    },
+    {
+      "zh-cn": "成功实现｜源码默认主星 RGB(244,196,58)，底色(5,7,11)，14颗小星、3圈、16°旋转、1.08回弹；0.65秒覆盖、0.10秒停留、0.55秒揭开。程序化UI网格绘制，不要求每颗星使用独立Prefab。",
+      "en": "Success implementation | Source defaults use RGB(244,196,58) for the main star and (5,7,11) for the backing, 14 satellites in three rings, 16° rotation and 1.08 overshoot; 0.65 s cover, 0.10 s hold and 0.55 s reveal. Procedural UI geometry avoids requiring a separate prefab per star."
+    },
+    {
+      "zh-cn": "创作入口与出口｜左向右打开画布，右向左收回；固定沿用平静蓝方块、快乐黄五角星、愤怒红圆形。蓝平稳、黄弹跳旋转、红加速追赶，不以尖角替换红圆。创作星保持中小尺寸，与成功唯一大星区分。保存退出候选为规则排列和轻微确认亮起，未保存更快。",
+      "en": "Creation entrance and exit | Left-to-right opens the canvas; right-to-left retracts it. Established identities remain calm-blue squares, joy-yellow five-point stars and anger-red circles. Blue is steady, yellow bounces and rotates, red accelerates and catches up without changing into a pointed shape. Creation uses only small or medium stars. Saved exits propose alignment and a subtle confirmation highlight; unsaved exits are quicker."
+    },
+    {
+      "zh-cn": "失败与修正｜稀疏图形不能遮挡场景，故改为只在波浪最前端显示图形，后方连接连续不透明同色拖尾。三层全高交错又导致用户看到全屏红色，否决此前拒绝三色带的方案，固定上蓝、中黄、下红各约1/3，保留横向推进的错位起伏。失败版本未恢复，具体渲染层级原因尚未证实。",
+      "en": "Failures and corrections | Sparse shapes could not mask the scene, so symbols became the leading edge of continuous opaque same-colour trails. Full-height overlapping layers then appeared entirely red in the developer's review. This overturned the earlier rejection of three bands: blue above, yellow in the middle, red below, roughly thirds, with staggered moving fronts. The failed version was not recovered, so the precise rendering-order cause remains unverified."
+    },
+    {
+      "zh-cn": "残影｜用户要求保留移动前沿的历史帧、逐层变淡，形成渐变影像而不显平涂。实际 AddEchoes 重算较早进度及偏移，而不是保存截图或精确历史帧；蓝/黄/红默认4/3/3层、0.06秒采样、最大宽0.12，HSV明度增加0.08–0.18、alpha 0.75→0.35。残影下方保留不透明底色。三分区是固定比例，动态横向交界和可调区域比例只是提案。",
+      "en": "Echoes | The developer requested progressively lighter previous poses to break flat colour. AddEchoes reconstructs earlier progress plus offsets rather than storing screenshots or exact historical frames. Defaults are 4/3/3 echoes, 0.06 s sampling, maximum width 0.12, HSV value increase 0.08–0.18 and alpha 0.75→0.35. Opaque underlay remains beneath echoes. Bands are fixed thirds; animated horizontal seams and adjustable band ratios were proposals."
+    },
+    {
+      "zh-cn": "连续波实现｜SceneTransitionEmotionGraphic 使用 VertexHelper 依次绘制拖尾、残影、主图形、深色覆盖。每条拖尾36段四边形，振幅0.045/0.075/0.065、速度1/1.03/1.10、归一化延迟0.065；进入0.75/0.65秒，未保存退出0.65/0.55秒，深色接管从0.76进度开始。",
+      "en": "Continuous waves | SceneTransitionEmotionGraphic uses VertexHelper to draw trails, echoes, fronts and a dark overlay in sequence. Each trail uses 36 quad segments; amplitudes are 0.045/0.075/0.065, speeds 1/1.03/1.10 and normalized delay 0.065. Entry is 0.75/0.65 s, unsaved exit 0.65/0.55 s, and dark takeover starts at progress 0.76."
+    },
+    {
+      "zh-cn": "组合下一关｜玩家认可成功覆盖与普通入关揭开的组合：大星→深色加载→黑方块揭开。SceneTransitionType.CompleteAndEnterNextLevel 已存在，Service 在覆盖选星、揭开选网格，保持统一底色并刷新几何后揭开；0.10秒停留、0.02秒衔接。没有重新播放方块覆盖。",
+      "en": "Next-level combination | The developer agreed to combine success cover with ordinary level-entry reveal: large star, dark loading, then black tiles. CompleteAndEnterNextLevel exists; the service selects the star for cover and grid for reveal, retaining a shared dark colour and refreshing geometry before reveal, with a 0.10 s hold and 0.02 s lead-in. There is no second grid cover."
+    },
+    {
+      "zh-cn": "架构｜实际为持久化 SceneTransitionService、GridGraphic、StarGraphic、EmotionGraphic 与 VisualSettings，统一协程、非缩放时间、输入上下文、Canvas排序保护、异步激活和清理。不是早期提示词中的独立 TransitionManager 或每图形对象池。后续世界公共岛与创作入口继续复用服务。",
+      "en": "Architecture | The implementation uses a persistent SceneTransitionService with grid, star and emotion graphics plus visual settings. A shared coroutine handles unscaled time, input context, canvas sorting, asynchronous activation and cleanup. This differs from the proposed independent manager and per-shape pools. Later public-island and creation routes reuse the service."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "历史代码证据",
+        "en": "Historical source evidence"
+      },
+      "detail": {
+        "zh-cn": "8月2日交接记录、8月5日 32f5ca8、8月11日 a4e0c37（已包含六种类型及残影）；8月14日 8206e37、9月9日 0701d0e、11月10日 e15b645 为后续修改。当前源码仍存在组合过渡、分区与残影。",
+        "en": "August 2 handoff, August 5 commit 32f5ca8, and August 11 a4e0c37 (all six types and echoes already present); later changes include 8206e37 on August 14, 0701d0e on September 9 and e15b645 on November 10. Current source still includes the combination, bands and echoes."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "历史测试",
+        "en": "Historical tests"
+      },
+      "detail": {
+        "zh-cn": "8月6日网格 EditMode 1/1、PlayMode 2/2，暂停过渡初次及复跑2/3，最终3/3；ReleasePolish EditMode 58/58。9月12日菜单入口最终3/3。均为历史结果，不是六类最终动画的全量验收。",
+        "en": "August 6 grid EditMode 1/1 and PlayMode 2/2; pause-transition initial and repeat runs 2/3, final 3/3; ReleasePolish EditMode 58/58. September 12 menu-entry final 3/3. These are historical results, not comprehensive acceptance of all six final effects."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "聊天逐轮时间戳缺失，8月2–11日是可验证工程窗口，不是精确对话日期。未找到对应历史实机图像，不使用其他情绪演出截图代替。",
+      "en": "Individual chat timestamps are unavailable; August 2–11 is a verifiable engineering window rather than exact conversation dates. Matching historical runtime imagery was not located; unrelated emotion effects are not substituted."
+    },
+    {
+      "zh-cn": "成功返回有用户认可，但创作残影、保存差异、组合下一关及当前路由未获独立实机验收。本次未重新运行Unity，也不修改冻结规范。",
+      "en": "Success return received user approval, but creation echoes, save distinctions, combined next-level loading and current routing lack separate runtime acceptance. Unity was not rerun for this archive, and frozen specifications remain unchanged."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "保留已认可成功星形；后续在实际运行中检查三色覆盖、残影与揭开方向、不同宽高比、暂停/Reduced Motion、下一关遮罩接力与最后一关边界。",
+    "en": "Retain the accepted success star; verify three-band coverage, echoes and reveal direction, aspect ratios, pause/Reduced Motion, next-level mask handoff and final-level edge cases in runtime."
+  },
+  "comparison": [],
+  "gallery": []
+},
+
+{
+  "id": "gameplay-overworld-colour-acquisition-20260914",
+  "chapter": "adventure-design",
+  "date": "2026-09-14",
+  "designOnly": true,
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-09-14T17:37:00+08:00",
+    "developmentEnd": "2026-09-14",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "gameplay-prologue-entry-20260820",
+      "hd-2d-cinematics-overworld-reveal-20260914",
+      "gameplay-foundation-20260919",
+      "v072-adventure-design"
+    ]
+  },
+  "title": {
+    "zh-cn": "从空间选关到三情绪着色成长",
+    "en": "From spatial level entrances to three-emotion colour acquisition"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜9 月 14 日从自由移动的三维世界地图出发，重新构思白房教学、三域情绪取得和后续章节的成长逻辑。",
+    "en": "Retrospective | On September 14, a freely navigable 3D overworld led to a reconsideration of white-room tutorials, acquiring emotions in three domains, and progression into later chapters."
+  },
+  "changes": [
+    {
+      "zh-cn": "原始构想｜参考《胡闹厨房》《茶杯头》的关卡外地图，点击开始游戏进入可自由移动的3D空间，到真实地点进入关卡或决斗场。统一空间承接逐渐增多的剧情、多人及创作功能，二维平台玩法仍是主体。助手建议地图负责地点、现有UI负责匹配、房间、筛选等具体业务；不撤销八月已明确的直接入口与不强制跑图原则。",
+      "en": "Original premise | Inspired by the overworlds in Overcooked and Cuphead, Start Game would enter a freely navigable 3D space where locations lead to levels or arenas. A shared space could organize campaign, multiplayer and creation while the 2D platformer remains central. The proposed division assigns destinations to the map and matching, rooms and filters to existing interfaces; it does not revoke August's direct-access or optional-traversal decisions."
+    },
+    {
+      "zh-cn": "空间组织候选｜白房为中性起点，蓝色海岸/灯塔、黄色风车/浮空建筑、红色岩壁/废墟作为地标。多人和创作建筑调用原有UI，排行榜、挑战等可扩展。助手估算环游30–60秒、中心到主要地点10–20秒、3–5个交互入口，借地标和远景营造规模；断桥、船、新道路只是扩展例子，未获逐项确认。",
+      "en": "Spatial proposals | A neutral white house, blue coast and lighthouse, yellow windmills and floating structures, and red cliffs and ruins could anchor destinations. Multiplayer and creation buildings would call existing UI, with challenges and leaderboards as possible extensions. Suggested estimates were 30–60 seconds for a loop, 10–20 seconds to major locations, and 3–5 entrances. Bridges, boats and roads were illustrative expansions, not approved specifications."
+    },
+    {
+      "zh-cn": "关键纠正｜用户确认半固定俯视与出门拉远后，进一步指出白房不能直接授予全部能力：仅演示三种情绪，进入对应区域使用并收集单个情绪，集齐三种才进入新章节。由此撤回白房一次取得全部能力的前提，把教程、成长、关卡组织和世界进度统一为染色过程。",
+      "en": "Key correction | After confirming the semi-fixed overhead view and the reveal outside the house, the developer clarified that the white room should only demonstrate three emotions. Players use and collect individual emotions in their corresponding regions, then advance to a new chapter after collecting all three. This replaces the premise of granting every ability in the white room and connects teaching, growth, level organization and world progression through colouring."
+    },
+    {
+      "zh-cn": "教学候选｜助手提出临时借用能力、离开白房后收回；区域前段基础移动，中段取得情绪，后段专项使用，永久收集后才出现持久进度变化。三域之后再逐步挑战多情绪组合。临时面具、获得时点、永久存档字段、面具数量及关卡后半段结构均未确定。",
+      "en": "Teaching proposal | Temporary access in the white room could be withdrawn on departure; a region could introduce basic movement, acquisition, then focused practice, with lasting progress after collection. Later challenges could combine multiple emotions. Temporary masks, exact acquisition timing, persistent save fields, mask count and level structure were not decided."
+    },
+    {
+      "zh-cn": "顺序比较｜固定平静→快乐→愤怒易于控制教学复杂度；三域任意顺序增加自主性，但每域须允许首次进入；首域固定、后二域自由是助手提出的折中，蓝域先行未确认。若允许自由顺序，不能假定玩家拥有某个未收集情绪。",
+      "en": "Order comparison | Calm → Joy → Anger simplifies teaching progression; free ordering gives agency but every region must support first entry. A fixed first region followed by two optional regions was an assistant compromise, with Blue first unconfirmed. Free ordering cannot assume an uncollected emotion."
+    },
+    {
+      "zh-cn": "主题延伸｜着色、混色是助手概括的候选阶段：认识、获得、使用、组合、熟练。白色可从空白转为容纳颜色；未来增加复杂情绪仅为扩展建议，未批准新增类型或正式章节命名。具体视觉揭示另见同期HD-2D记录。",
+      "en": "Thematic extension | Colouring and mixing were suggested phase concepts: recognition, acquisition, use, combination and mastery. White could shift in meaning from blankness to containing colours. Additional emotions were speculative, not approved types or chapter names. The parallel HD-2D record covers the visual reveal."
+    },
+    {
+      "zh-cn": "后续演进｜10月建立真实地图原型，11月29日公共岛复用CreatorHub与MultiplayerHub。11月30日至12月3日转向域内连续探索、营地/检查点、已有档直达恢复及区域营地竞速，独立关卡成为挑战基础；正式面罩开场暂缓、三域顺序仍未确定。逐关回图及决斗场是历史候选，不能覆盖新方向。",
+      "en": "Later evolution | October established a real world-map prototype; on November 29 the public island reused CreatorHub and MultiplayerHub. November 30–December 3 discussions shifted toward connected regional exploration, camps and checkpoints, direct save restoration and camp-to-camp racing, with standalone levels serving as a challenge foundation. The formal mask opening was deferred and region order remained unsettled. Mandatory returns and arenas are historical candidates, not current rules."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "后续工程对照",
+        "en": "Later engineering context"
+      },
+      "detail": {
+        "zh-cn": "10月文档提交1835014、11月WIP提交75d3d02记录后续实际基础；现有WorldMapController、WorldChapterDefinition、WorldPublicIsland、WorldSaveService及WorldMapPlayModeTests可定位相关职责，未验证本轮情绪取得实现。",
+        "en": "October documentation commit 1835014 and November WIP commit 75d3d02 record later foundations. WorldMapController, WorldChapterDefinition, WorldPublicIsland, WorldSaveService and WorldMapPlayModeTests identify related responsibilities, not a verified implementation of September's acquisition design."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "本会话仅为设计讨论，无可归属代码、Shader、实机截图、测试或实现提交。9月13–16日可见Git提交属于浏览器/多人精修。相关后续实机图见同期HD-2D记录，不能证明本轮设计。",
+      "en": "This was design discussion only, without attributable code, shaders, runtime captures, tests or implementation commits. Visible September 13–16 commits concern browser and multiplayer refinements. Later runtime images in the companion HD-2D record do not prove this design."
+    },
+    {
+      "zh-cn": "起始时间依据对话最初可见时间约17:37（UTC+8）；当日后续轮次精确时间未保留。历史补录不改变现行或冻结规则。",
+      "en": "The first visible conversation timestamp is approximately 17:37 (UTC+8); exact times of subsequent exchanges that day are unavailable. This archive changes no current or frozen rules."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "继续原型前核对最新剧情、能力、存档和连续探索方向，再验证临时演示、持久取得、不同进入顺序、集齐门槛与长期进度的一致性。",
+    "en": "Before prototyping, reconcile the current narrative, abilities, save and exploration directions, then validate temporary demonstrations, persistent acquisition, region order, collection gates and lasting progress."
+  },
+  "gallery": [],
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "comparison": []
+},
+{
+  "id": "hd-2d-cinematics-overworld-reveal-20260914",
+  "date": "2026-09-14",
+  "designOnly": true,
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-09-14T17:37:00+08:00",
+    "developmentEnd": "2026-09-14",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "gameplay-overworld-colour-acquisition-20260914",
+      "gameplay-prologue-entry-20260820",
+      "worldmap-v007-focus-retrospective",
+      "hd-2d-cinematics-entry-20261201",
+      "worldmap-v066-unity"
+    ]
+  },
+  "title": {
+    "zh-cn": "白房出门：半固定俯视与三域揭示",
+    "en": "Leaving the white house: semi-fixed framing and a three-domain reveal"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜9月14日明确大地图采用类似《饥荒》的半固定俯视，从白房出门逐渐拉远展示世界，并讨论情绪成长如何成为世界视觉进度。",
+    "en": "Retrospective | On September 14 the developer confirmed a semi-fixed overhead viewpoint inspired by Don't Starve, a gradual reveal outside the white house, and discussed how emotional growth might shape world progression visually."
+  },
+  "changes": [
+    {
+      "zh-cn": "视角选择｜用户参考《胡闹厨房》《茶杯头》的自由移动地图，确认类似《饥荒》的半固定俯视，以及从白房出门时视野逐渐拉远。助手建议3D舞台布景式建模与固定/半固定镜头，以限制自由第三人称的背面资产、碰撞及动画成本，并衔接二维本体。未确定正交/透视、FOV、角度与轨道。",
+      "en": "Viewpoint | Inspired by Overcooked and Cuphead's navigable maps, the developer confirmed semi-fixed overhead framing reminiscent of Don't Starve and a gradual pullback when leaving the white house. Stage-like 3D scenery and constrained cameras were suggested to limit unseen assets, camera collision and animation costs while preserving continuity with 2D gameplay. Projection, FOV, angle and path remained unspecified."
+    },
+    {
+      "zh-cn": "空间气质候选｜白色起点与三域地标；蓝为低势水岸、灯塔和长桥，黄为草坡、风车和浮空建筑，红为崖壁、断桥和废墟。空间轮廓和起伏表达情绪差异，低/中低模、手绘色块、剪纸和晕染为当时建议，不能倒写为后来严格的切削地貌规范。",
+      "en": "Spatial proposals | A white origin and three distinct landmarks: low blue shores, lighthouse and bridges; yellow slopes, windmills and floating structures; red cliffs, broken bridges and ruins. Silhouette and relief communicate emotional differences. Low-to-mid-poly scenery, painted colour blocks, paper-cut forms and washes were suggestions, not the later strict planar-landform specification."
+    },
+    {
+      "zh-cn": "镜头信息顺序｜助手建议先见门槛小路，再见房屋周围、分叉、远处地标，最后停在可游玩俯视构图。上升、后移及拉远可形成连续镜头，避免过场结束后突切；旁白、文字、音乐及具体时长未定。用户确认的是出门拉远和半固定视角。",
+      "en": "Reveal order | The suggested sequence exposes the threshold and path, the house surroundings, branching routes, distant landmarks, and finally the playable overhead composition. Rising and pulling back could form a continuous transition rather than cutting after a cinematic. Narration, text, music and duration were not fixed; the confirmed points were the outward reveal and semi-fixed view."
+    },
+    {
+      "zh-cn": "染色候选｜用户明确白房只演示、三域收集单情绪、集齐后进入新章。助手进一步建议初见灰白世界与淡色征兆，逐次取得后持久着色，最后第二次拉远呈现完整三色。白房仍可白色；两次镜头、初始色值、传播算法与状态变化时序均未确认。此为世界进度表现，不是关卡情绪切换或结算VFX。",
+      "en": "Colouring proposal | The developer specified demonstrations only in the white room, acquisition of individual emotions in each domain, and a new chapter after collecting all three. Suggested visual treatments included a nearly colourless first view, faint hints, lasting regional colour as progress advances, and a second pullback after all three. The second reveal, exact colours, propagation algorithm and timing were not approved. This concerns world progression, not level-switching or victory VFX."
+    },
+    {
+      "zh-cn": "后续对照｜10月营地固定2.5D、崖尖眺望和分域聚焦逐步实现；11月V066接入真实三域地貌并保留既有导航。12月1日进一步提出主菜单、存档选择、角色及真实三维世界的一镜到底与进度渐显；已有档直达恢复优先，白房出门不作为每次开局的强制规则。",
+      "en": "Later context | October developed a fixed 2.5D camp, cliff overlook and regional focus. November's V066 integrated real domain geometry while retaining navigation. December 1 proposed a continuous shot through the real 3D title backdrop, saves and character, with progressive world-state reveals. Existing saves should restore directly; leaving the white house is not a mandatory opening every time."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "后续工程证据",
+        "en": "Later engineering evidence"
+      },
+      "detail": {
+        "zh-cn": "11月30日V066接入记录包含18节点承托检查及三项专项PlayMode通过；WorldMapCameraRig、WorldMapController及WorldMap场景是现有定位路径。这些结果只验证后续地图基础，不验证9月白房镜头或染色。",
+        "en": "The November 30 V066 integration recorded support checks for 18 nodes and three targeted PlayMode passes. WorldMapCameraRig, WorldMapController and the WorldMap scene identify later implementation areas. These results cover later map foundations, not the September white-house shot or colouring."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "本会话无代码、Shader、具体相机参数、模型版本或实机验收。一次图像生成调用痕迹没有可核实输出，不作为证据。以下配图是11月29日后续真实Unity灰模，不是9月实机。",
+      "en": "No code, shaders, camera settings, model revision or runtime acceptance belongs to this conversation. An image-generation call has no verifiable output and is not evidence. The image below is an actual later Unity blockout from November 29, not September footage."
+    },
+    {
+      "zh-cn": "实际讨论起始约17:37（UTC+8），同日后续轮次精确时间缺失。当前开场方案及完整进度渐显仍需验证；不覆盖后续规范。",
+      "en": "Discussion began around 17:37 (UTC+8), with later exact times unavailable. The current opening and full progression reveal still require validation; this archive does not override later specifications."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "继续前先核对最新开场与存档规则，区分首次游玩、已有档恢复和区域转场，再实测取景、输入交接、加载、遮挡及进度渐显。",
+    "en": "Before continuing, reconcile opening and save rules, separate first play from restoration and regional transitions, then test framing, input handoff, loading, occlusion and progression reveals."
+  },
+  "gallery": [
+    {
+      "file": "v040-overview.webp",
+      "title": {
+        "zh-cn": "后续工程对照 · v040三域与公共岛",
+        "en": "Later engineering context · v040 domains and public island"
+      },
+      "caption": {
+        "zh-cn": "2026-11-29真实Unity灰模总览；非9月白房演出、染色实机或最终美术验收。",
+        "en": "Actual Unity blockout overview, November 29, 2026; not a September white-house cinematic, colouring implementation or final art acceptance."
+      },
+      "width": 890,
+      "height": 500
+    }
+  ],
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "comparison": []
+},
 {
   "id": "gameplay-overworld-colour-acquisition-20260914",
   "chapter": "adventure-design",
