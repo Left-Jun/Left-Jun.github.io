@@ -42,6 +42,162 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "gameplay-workshop-in-game-loop-20261203",
+    date: "2026-12-03",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-12-03",
+      developmentEnd: "2026-12-03",
+      archivedAt: "2026-12-03T19:34:00+08:00",
+      relatedIds: [
+        "gameplay-creator-multiplayer-20260914",
+        "ui-general-browser-preview-20260914",
+        "gameplay-multiplayer-flow-20260913",
+        "gameplay-local-coop-shared-focus-20261203",
+        "v072-adventure-design"
+      ]
+    },
+    designOnly: true,
+    title: text(
+      "把创意工坊留在游戏里：编辑、发布、浏览与多人共用一条内容通路",
+      "Keeping Workshop inside the game: one content path for editing, publishing, browsing and multiplayer"
+    ),
+    summary: text(
+      "历史补录｜2026 年 12 月 3 日的一次短设计讨论明确：关卡构建、试玩、发布、Workshop 浏览与多人选图应尽量由游戏内连续流程承接，Steam 负责分发、身份、法务和网络后端。现行工程已具备单人链的大部分骨架与多人内容合同，但真实在线内容获取、版本证明和双端启动尚未闭环；本篇记录产品方向与工程差距，不宣称新增实现。",
+      "Retrospective | A short design discussion on Dec 3, 2026 established that level building, playtesting, publishing, Workshop discovery and multiplayer map selection should form a continuous in-game flow, with Steam remaining the distribution, identity, legal and network backend. The current project already contains much of the solo pipeline and multiplayer content contracts, but live online acquisition, version proof and two-client launch are not yet a verified loop. This entry records the product decision and engineering gap, not a new implementation."
+    ),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text(
+        "可恢复的原始需求｜开发者先提出游戏内与创意工坊的连接通路，包括关卡构建与发布；随后追问能否在游戏内部完全消化，并最终明确范围还要包括编辑器发布、浏览与多人。对话的精确分钟和部分助手中间答复没有保留，因此不冒充逐句完整记录。",
+        "Recoverable request | The developer first raised the in-game path to Workshop, including level construction and publishing, then asked whether it could be absorbed entirely inside the game and finally included editor publishing, browsing and multiplayer. Exact minutes and part of the assistant's intermediate replies are unavailable, so this is not presented as a verbatim complete transcript."
+      ),
+      text(
+        "产品原则｜完全游戏内化指玩家日常可见的流程和状态机，不是重新实现 Steam。游戏负责创建、验证、试玩、发布配置、发现、安装状态、游玩和多人准备；Steam 继续负责 UGC 分发、作者身份、订阅、法务页面、好友/大厅与网络设施。",
+        "Product principle | Full in-game integration refers to the player-facing workflow and state machine, not reimplementing Steam. The game owns creation, validation, playtesting, publish settings, discovery, installation state, play and multiplayer preparation; Steam remains responsible for UGC distribution, author identity, subscriptions, legal pages, friends/lobbies and networking."
+      ),
+      text(
+        "连续创作链｜目标路径为我的关卡→创建/编辑→保存草稿→验证→试玩→生成预览→发布设置→首次发布或更新→返回详情。修改内容后旧试玩资格失效，待发布内容必须与最近一次成功试玩的 SHA-256 一致。",
+        "Continuous authoring path | The target is My Levels → create/edit → save draft → validate → playtest → generate preview → publish settings → first publish or update → return to details. Editing invalidates the old playtest qualification; the content to publish must match the SHA-256 of the latest successful playtest."
+      ),
+      text(
+        "连续发现链｜目标路径为创作中心→Workshop→搜索/筛选/排序→详情→订阅/安装→校验→游玩→返回 Workshop。外部 Steam 项目页可以作为可选详情或故障兜底，但不应成为普通浏览和游玩的必经主流程。",
+        "Continuous discovery path | The target is Creator Hub → Workshop → search/filter/sort → details → subscribe/install → validate → play → return to Workshop. The external Steam item page may remain an optional detail or recovery route, but should not be required for ordinary discovery and play."
+      ),
+      text(
+        "三来源同库不同动作｜Official、My Levels 与 Workshop 可以共享预览、搜索和详情模型，但业务动作仍按来源区分：本地草稿负责编辑/试玩/发布，Workshop 负责订阅/安装/收藏/游玩/允许时二创，官方关卡直接游玩并只在存在可编辑包时派生。",
+        "One library, source-specific actions | Official, My Levels and Workshop may share preview, search and detail models, while actions remain source-specific: local drafts support edit/playtest/publish, Workshop supports subscribe/install/favourite/play and authorised remixing, and official levels play directly and derive only when an editable package exists."
+      ),
+      text(
+        "多人复用同一内容｜多人大厅不另建第二份关卡库或缩略图系统。房主从相同目录选图并锁定精确内容描述；加入者获取、安装和验证同一版本后才 Ready。房间预览只能证明选择了什么，不能证明本机已经具备可运行内容。",
+        "Multiplayer reuses the same content | The lobby should not maintain a second level library or preview cache. The host selects from the same catalogue and locks an exact content descriptor; peers become Ready only after acquiring, installing and validating that version. A room preview identifies the selection but does not prove the local content is runnable."
+      ),
+      text(
+        "身份合同｜稳定内容至少需要 source kind、content UUID、Published File ID、content SHA-256、游戏版本、catalog revision 和 multiplayer safety revision。仅传标题、旧 LevelId 或 Workshop 项目号不足以证明所有成员运行同一关卡版本。",
+        "Identity contract | Stable content requires at least source kind, content UUID, Published File ID, content SHA-256, game version, catalogue revision and multiplayer safety revision. A title, legacy LevelId or Workshop item ID alone cannot prove every participant is running the same level version."
+      ),
+      text(
+        "订阅不等于可用｜订阅成功只是平台关系；下载完成、安装成功、数据包通过校验以及哈希一致才代表本地可运行。多人还要等待所有成员证明同一内容，不能把订阅回调直接映射为 Ready 或启动。",
+        "Subscription is not readiness | Subscription only establishes a platform relationship. Local play requires completed download, successful installation, package validation and a matching hash. Multiplayer must also wait for every member to prove the same content; a subscription callback must not become Ready or launch."
+      ),
+      text(
+        "离线边界｜已安装且验证通过的缓存关卡可继续在游戏内浏览和游玩；新查询、首次订阅、发布及在线多人内容准备仍依赖平台连接。离线回退不能把过期或损坏缓存包装成最新 Workshop 版本。",
+        "Offline boundary | Installed, validated cached levels may remain browsable and playable in-game. New queries, first subscriptions, publishing and online multiplayer preparation still require platform connectivity. Offline fallback must not present stale or corrupt cache as the latest Workshop version."
+      ),
+      text(
+        "现有单人基础｜CreatorHubController 已统一 My Levels、Workshop、Official；LocalLevelDraftService 保存关卡草稿与内部状态元数据，并以当前哈希和最近试玩哈希控制 CanPublish；WorkshopPublishController、WorkshopBrowserController 与 CommunityLevelLaunchBridge 已覆盖发布、查询、订阅/收藏、离线缓存、游玩及 Editor/MyLevels/Workshop 返回路由。",
+        "Existing solo foundation | CreatorHubController already unifies My Levels, Workshop and Official. LocalLevelDraftService stores the level draft and its internal state metadata, gating CanPublish with current and last-playtested hashes. WorkshopPublishController, WorkshopBrowserController and CommunityLevelLaunchBridge cover publishing, queries, subscribe/favourite, offline cache, play and Editor/MyLevels/Workshop return routes."
+      ),
+      text(
+        "现有安全基础｜CommunityPackageIO、CommunityLevelValidation 与 WorkshopContracts 采用数据包、内容哈希、目录白名单、大小和预览校验；社区内容不是可执行模组。补录同时发现发布 staging 可写 preview-master.png，而旧安全说明常只列 manifest.json、level.json、preview.png，发行前需要单独核对规则一致性。",
+        "Existing safety foundation | CommunityPackageIO, CommunityLevelValidation and WorkshopContracts use data packages, content hashes, catalogue whitelists, size and preview checks; community content is not executable mod code. The archive check also found that publish staging can write preview-master.png while older security notes commonly list only manifest.json, level.json and preview.png, so release rules need a separate consistency audit."
+      ),
+      text(
+        "现有多人合同｜CommunityMultiplayerSelection、MatchLaunchRequest、ContentDescriptor、MultiplayerLobbyMetadata 与 MultiplayerContentHandshake 已表达来源、社区身份、内容哈希、兼容修订、房间锁定和准备校验；非官方内容会路由到 WorkshopLevelShell。这些类型存在不等于正式在线链已接通。",
+        "Existing multiplayer contracts | CommunityMultiplayerSelection, MatchLaunchRequest, ContentDescriptor, MultiplayerLobbyMetadata and MultiplayerContentHandshake already express source, community identity, content hash, compatibility revisions, lobby locking and preparation checks; non-official content routes to WorkshopLevelShell. The existence of these types does not prove the live online path is connected."
+      ),
+      text(
+        "当前关键缺口｜浏览选择、强版本 ContentDescriptor、各端自动获取/校验、Ready、正式场景启动与结算返回之间仍缺少经真实 Steam 双端证明的一条权威链。补录没有证据表明每个正式房间都填充并验证了所有版本字段。",
+        "Current critical gap | Browser selection, strong-version ContentDescriptor, per-peer acquisition/validation, Ready, live scene launch and result return still lack one authoritative chain proven on two real Steam clients. This archive found no evidence that every live room populates and validates every version field."
+      ),
+      text(
+        "平台例外｜Steam Workshop Legal Agreement 必须由平台页面承接，项目详情也可保留外部入口。完全游戏内化应解释为普通流程不依赖外跳，而不是承诺所有法务、账号与社区页面永久不离开游戏。",
+        "Platform exceptions | The Steam Workshop Legal Agreement must remain on the platform page, and item details may keep an external route. Full in-game integration means ordinary flow does not depend on leaving the game, not that every legal, account and community page is copied into it."
+      ),
+      text(
+        "不构成 UI 定稿｜本对话没有确定页面布局、按钮位置、动效、纸片/玻璃归属或完整手柄导航。Creator 与多人浏览器继续受 v062、全局交互保护和后续专项约束；产品流程确认不解除任何冻结。",
+        "Not a UI approval | This discussion did not decide layout, button positions, motion, paper/glass roles or complete controller navigation. Creator and multiplayer browsers remain governed by v062, global interaction protection and later specialist records; confirming product flow lifts no freeze."
+      ),
+      text(
+        "与九月工作的关系｜九月记录已经建立三来源共享库、统一预览、Grid/List、Workshop 订阅/游玩动作及多人复用关卡的基础。本篇不重复其 UI 迭代，而是在十二月把这些局部系统提升为明确的产品原则：从编辑到多人准备都应是同一条游戏内内容通路。",
+        "Relationship to September work | September records already established the three-source shared library, unified previews, Grid/List, Workshop subscribe/play actions and multiplayer reuse of levels. This entry does not repeat their UI iterations; it elevates those local systems into a December product principle: editing through multiplayer preparation should be one in-game content path."
+      )
+    ],
+    checks: [
+      {
+        title: text("当前源码只读核对", "Read-only current-source check"),
+        detail: text(
+          "补录读取 CreatorHubController、WorkshopPublishController、WorkshopBrowserController、LocalLevelDraftService、CommunityLevelLaunchBridge、WorkshopLevelShellController、CommunityMultiplayerSelection、MultiplayerContracts、MultiplayerLobbyMetadata 与 MatchLaunchRequest。确认已有单人骨架和多人合同，也确认不能从类型存在推导真实双端闭环。",
+          "The archive read CreatorHubController, WorkshopPublishController, WorkshopBrowserController, LocalLevelDraftService, CommunityLevelLaunchBridge, WorkshopLevelShellController, CommunityMultiplayerSelection, MultiplayerContracts, MultiplayerLobbyMetadata and MatchLaunchRequest. This confirms a solo foundation and multiplayer contracts, while explicitly not inferring a two-client loop from type existence."
+        )
+      },
+      {
+        title: text("历史图片的证据性质", "Nature of the historical images"),
+        detail: text(
+          "配图复用 2026 年 9 月真实 Unity QA：Workshop 浏览器和在线房间浏览器。它们证明早期已有游戏内页面与共享预览，不是 12 月 3 日本次讨论新增的界面，也不证明真实 Steam 数据、下载或多人启动。",
+          "The images reuse actual September 2026 Unity QA captures of the Workshop browser and online room browser. They prove earlier in-game surfaces and shared previews, not a UI built during this Dec 3 discussion, and not live Steam data, downloads or multiplayer launch."
+        )
+      },
+      {
+        title: text("本次没有运行时验收", "No runtime acceptance in this discussion"),
+        detail: text(
+          "本对话只形成设计方向；未修改游戏逻辑、场景、UI、Shader 或参数，未启动 Unity，未运行测试或真实 Steam 双端。technicalStatus 保持 pending。",
+          "This conversation produced a design direction only. It changed no game logic, scene, UI, shader or parameter, did not launch Unity and ran no tests or real Steam clients. technicalStatus remains pending."
+        )
+      }
+    ],
+    limitations: [
+      text(
+        "对话记录只完整保留三条用户原话，精确开始/结束分钟、助手逐轮论证和任何临时流程草图无法恢复。工程核对是补录阶段的后续证据，不冒充当时逐项讨论。",
+        "Only three user statements are fully recoverable. Exact start/end minutes, the assistant's step-by-step argument and any transient flow sketch are unavailable. Current-source inspection is archive-time supporting evidence, not a claim that every detail was discussed then."
+      ),
+      text(
+        "没有本次讨论专属实机截图、录像或参数对照；复用的九月图片只作为既有实现背景。没有真实 Steam 账户交易、Workshop 法务状态、双端网络、断线、房主迁移、损坏缓存或跨版本证据。",
+        "There are no runtime captures, video or parameter comparisons unique to this discussion. Reused September images are implementation context only. There is no real Steam transaction, legal-state, two-client network, disconnect, host-migration, corrupt-cache or cross-version evidence."
+      ),
+      text(
+        "多人自动下载、版本锁定、Ready 与正式启动的具体 UI、超时、取消、重试和错误码尚未在本对话确认。本文列出的状态机是对已确认方向的工程化整理，实施前仍需单独评审。",
+        "The concrete UI, timeout, cancellation, retry and error codes for multiplayer download, version locking, Ready and live launch were not approved here. The state-machine framing is an engineering interpretation of the confirmed direction and still needs implementation review."
+      )
+    ],
+    nextStep: text(
+      "先统一 Draft、Validated、Playtested、Published、Subscribed、Installed、Verified、Ready 状态及失败恢复，再把 Creator/Workshop 选择唯一转换为 ContentDescriptor，贯通 LobbyMetadata、各端 Prepare/Validate、MatchLaunchRequest 与 WorkshopLevelShell。以真实 Steam 双端完成最小闭环：房主选一个加入者未安装的 Workshop 关卡，游戏内自动获取和校验，双方只在哈希一致后 Ready 并进入同一关卡；随后补版本更新、取消、损坏缓存、离线与断线测试。",
+      "First unify Draft, Validated, Playtested, Published, Subscribed, Installed, Verified and Ready states plus recovery. Then make Creator/Workshop selection convert through one ContentDescriptor into LobbyMetadata, peer Prepare/Validate, MatchLaunchRequest and WorkshopLevelShell. Prove the minimum loop on two real Steam clients: the host selects a Workshop level the peer lacks, the game acquires and validates it in-game, and both become Ready and enter only after matching hashes. Then add update, cancellation, corrupt-cache, offline and disconnect tests."
+    ),
+    comparison: [
+      image(
+        "sept14-workshop.png",
+        "九月 Workshop 浏览器实机背景",
+        "September Workshop browser context",
+        "2026-09-14 真实 Unity QA 图，来自更早的共享浏览器实现；用于说明本次产品方向已有界面基础，不是 12 月 3 日新增或验收。",
+        "Actual Unity QA from Sept 14, 2026, documenting the earlier shared browser foundation. It is context for the product decision, not a Dec 3 implementation or acceptance image.",
+        1280,
+        720
+      ),
+      image(
+        "sept14-online-grid.png",
+        "九月在线房间浏览器实机背景",
+        "September online room browser context",
+        "2026-09-14 离线 fixture 房间的 Unity QA 图；说明多人浏览已复用关卡预览，但不代表真实 Steam 房间、自动下载或双端开局。",
+        "Unity QA from Sept 14, 2026 using offline fixture rooms. It shows multiplayer browsing reusing level previews, not live Steam rooms, automatic acquisition or two-client launch.",
+        1280,
+        720
+      )
+    ],
+    gallery: []
+  },
+  {
     id: "ui-general-creator-secondary-interaction-20261203",
     date: "2026-12-03",
     archive: {
