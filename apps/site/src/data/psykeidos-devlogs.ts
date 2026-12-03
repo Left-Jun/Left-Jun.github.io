@@ -2983,6 +2983,10 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     {
       "zh-cn": "Prefab/场景覆盖也是问题的一部分｜旧生成面板在多个场景积累了实例 override，单改共享 Prefab 会让旧音频行和背景作为孤立覆盖残留。重构流程因此精确刷新八个已知场景中源路径匹配 SettingsPanel.prefab 的生成实例，而不是整场景重建；两份保护备份场景保持不变。",
       "en": "Prefab and scene overrides mattered too | Generated Settings panels had accumulated instance overrides in several scenes, so changing only the shared prefab could leave orphaned old audio rows and backgrounds. The rebuild refreshed generated SettingsPanel instances from the exact source path in eight known scenes instead of rebuilding whole scenes; two protected backup scenes remained unchanged."
+    },
+    {
+      "zh-cn": "10月5日续接检查点｜2026-10-05 21:14 的“继续精修设置页”新会话只询问“还记得我们做到哪了吗”。助手回顾了暂停/Back、画面与键鼠统一、控制器图示方向和音频页重构，并把下一步描述为继续逐页审计。该会话没有代码、参数、截图、测试或提交，因此这里只把它作为对9月研发的上下文恢复记录，不把它计入新的开发时间线。",
+      "en": "October 5 continuation checkpoint | The new “continue refining Settings” chat at 21:14 on 5 October 2026 only asked where development had stopped. The assistant recalled pause/back behaviour, display and keyboard alignment, controller-diagram direction and the audio rebuild, then suggested another page-by-page audit. No code, tuning, captures, tests or commits occurred in that chat, so it is recorded only as a context-restoration checkpoint for the September work, not as new development."
     }
   ],
   "checks": [
@@ -3019,6 +3023,10 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     {
       "zh-cn": "本页所有图片均为 2026-09-22 的真实 Unity/VisualQA 输出。聊天中曾生成过用于讨论的音频页概念示意图，但它不是实机证据，因此没有作为本档案图片发布。",
       "en": "Every image on this page is genuine Unity/VisualQA output from 22 September 2026. A concept mock-up was generated during discussion, but it is not runtime evidence and is deliberately excluded from this archive gallery."
+    },
+    {
+      "zh-cn": "2026-10-05 的续接会话只恢复此前状态，没有新的研发产出；其口头总结已经被 11–12 月后续纸片 UI 与 12 月 2 日暂停完全冻结所覆盖。不能把该会话的“下一步”建议视为当前待办，也不能把 10 月 5 日记作本条目的 developmentEnd。",
+      "en": "The 5 October 2026 continuation chat only restored prior context and produced no development output. Its verbal next-step summary is superseded by the November–December paper-UI work and the 2 December full pause freeze. It is not a current task list and does not extend this entry's developmentEnd to October."
     }
   ],
   "nextStep": {
