@@ -11,7 +11,7 @@ export interface DevlogImage {
 }
 export interface PsykeidosDevlog {
   id: string;
-  chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance" | "paper-ui";
+  chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance" | "paper-ui" | "map-recovery";
   date: string;
   title: DevlogText;
   summary: DevlogText;
@@ -31,6 +31,206 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+{
+  "id": "v072-map-and-recovery",
+  "chapter": "map-recovery",
+  "date": "2026-12-03T09:39:00+08:00",
+  "title": {
+    "zh-cn": "工程回收与地图精修：冻结契约、视觉迭代和未来信息层",
+    "en": "Engineering recovery and map refinement: freeze contracts, visual iteration and the adventure layer"
+  },
+  "summary": {
+    "zh-cn": "完整回顾历史工作树选择性迁移、网络和叙事资产验证、玻璃设计冻结边界，以及大小地图从实机问题到局部配色、几何、HUD 层级和分屏构图的迭代。地图仍是候选视觉，未来可纳入冒险中间层。",
+    "en": "A detailed review of selective historical worktree recovery, network and narrative validation, glass freeze boundaries, and compact/expanded map iterations from runtime review to local tint, geometry, HUD order and split-screen composition. Map visuals remain provisional and can support the future adventure layer."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "回收出发点｜主线已持续迭代数月，旧工作树中有尚未进入当前工程的网络、叙事和背景成果；但旧房间、对话、UI、摄像机与存档结构已被现行实现取代。因此先审查差异，归档真实成果，再按现行接口迁移，不整树合并、不恢复旧 UI、不因为旧分支未提交而删除有价值的资产。",
+      "en": "Recovery premise | The current main line has evolved for months. Historical worktrees contain valuable networking, narrative and background work, alongside superseded lobbies, dialogue, UI, camera and save structures. Compare first, archive the actual work, then adapt selected parts to current contracts. Do not merge old trees wholesale or delete uncommitted assets."
+    },
+    {
+      "zh-cn": "可恢复归档｜三条旧工作树分别保留 188、76、32 个实体文件（包括少量原本被忽略的测试场景和元数据），另记 16 个删除项。记录原始提交、Git 状态及文件清单，逐条从压缩包读取并重新计算 SHA-256；两个独有 Git 提交另做增量 bundle 并通过验证。缓存、生成构建物未归档。增量提交包依赖原仓库祖先；原工作树仍保留，不把归档等同完成合并。",
+      "en": "Recoverable archives | Three historical worktrees preserve 188, 76 and 32 files respectively, including a few ignored test scenes and metadata, plus 16 recorded deletions. Original heads, Git status and manifests were retained; each archived file was reread and verified with SHA-256. Two unique commits were preserved in a verified incremental Git bundle. Regenerable caches and build products were excluded. The incremental bundle depends on repository ancestors; original worktrees remain, and archiving is not a completed merge."
+    },
+    {
+      "zh-cn": "在线载荷与插值｜提取 OnlineRacePayloadCodec 与 RemoteAvatarSnapshotBuffer，适配现行 RaceEvent、MatchPhase 和协议容量 8。旧 payload v2 模式值 0/1/2 与现行 1/2/4 不兼容，候选内层载荷改 v3，外层协议 v2 保留。验证非法浮点、版本、消息长度、重复获胜者、席位范围与模式阶段；快照最多保留 8 个，拒绝旧序列、不同玩家、模式变化与非有限坐标，极端浮点插值也不应溢出。",
+      "en": "Online payloads and interpolation | Extract OnlineRacePayloadCodec and RemoteAvatarSnapshotBuffer using current RaceEvent, MatchPhase and protocol capacity of eight. Old payload v2 mode IDs 0/1/2 differ from current 1/2/4, so the candidate inner payload uses v3 while the outer protocol stays v2. Validate non-finite values, versions, lengths, duplicate winners, seats, and mode/phase combinations. The buffer keeps up to eight snapshots, rejects stale ticks, wrong players or modes and non-finite coordinates, and handles extreme finite interpolation."
+    },
+    {
+      "zh-cn": "在线会话｜新增可选 IMultiplayerPeerTransport，既有传输合同不破坏。OnlineRaceNetworkSession 从当前启动请求与锁定大厅提取真实席位、nonce、配置版本及内容规则；不能以配置容量替代实际玩家数。主机推进比赛时钟，客户端只能提交自身输入；验证发送者、频道、序列、会话及 tick（最大领先 4 tick）。处理倒计时、开赛、快照、事件、结算、DNF、离开和断开；不额外创建物理权威或场景。",
+      "en": "Online session | Add an optional IMultiplayerPeerTransport without breaking the base transport contract. OnlineRaceNetworkSession derives real seats, nonce, configuration revision, content and rules from the current launch request and locked lobby, not merely configured capacity. Host time is authoritative; clients submit their own input only, with sender, channel, sequence, session and tick checks (maximum lead four ticks). Handle countdown, start, snapshots, events, results, DNF, departures and disconnects without a second physics authority or scene loader."
+    },
+    {
+      "zh-cn": "Steam 与剩余网络缺口｜候选 Steam P2P 传输使用规范化 string PeerId、锁定名单、主客星形连接、句柄所有权、取消/8秒超时、消息释放和可靠/非可靠通道，复用现有回调泵；没有自动注册正式在线入口。仍需连接启动请求与现行 MatchSession、玩家生成/输入、场景与存档隔离、失败回退和版本协商。LAN UDP 的可靠窗口、包尺寸、身份绑定以及旧谱系的真实版本合同另审；旧四人 bridge 不直接覆盖八人大厅。",
+      "en": "Steam and remaining gaps | The candidate Steam P2P transport uses canonical string PeerId, a locked roster, host/client star topology, handle ownership, cancellation and an eight-second timeout, message release and reliable/unreliable channels. It reuses the current callback pump and does not register a live online entry. Launch-to-MatchSession, player/input, scene and save isolation, failure recovery and version negotiation remain. LAN reliability windows, packet sizes and identity, plus real version lineage, need separate review. Do not overwrite the eight-seat lobby with the old four-player bridge."
+    },
+    {
+      "zh-cn": "叙事回收｜将面具守望者的三段开场、两个选择分支及中英日韩文本转换成三个现行 EN_ShowDialogue 资源；两条分支用当前 DialogueTreeSession 验证均可结束。没有重新接入旧对话画布、NPC Prefab、受击破坏、碎片掉落或持久化规则；候选对白未绑定正式场景。未来 NPC/敌人行为取决于平台玩法需求。",
+      "en": "Narrative recovery | Convert three opening lines, two choice branches and four languages (Chinese, English, Japanese and Korean) for the Mask Watcher into three current EN_ShowDialogue assets. Both branches complete in the current DialogueTreeSession. No old dialogue canvas, NPC prefab, destruction, shard drops or persistence rules were reintroduced. Candidate dialogue is not bound to a shipped scene; NPC and enemy behaviour will follow platforming needs."
+    },
+    {
+      "zh-cn": "背景与角色资产｜14张原始分层背景已在现工程中存在，处理后14张中的3张 Base 重复；其余11张非重复背景连同原 GUID 回收，逐文件比对。保留为候选横版背景，不覆盖三维营地、背景预制体、视差参数、Addressables 与场景。旧11帧 idle 图集在主线已有相同 Git blob，无需重复导入。",
+      "en": "Background and character assets | All 14 original layer images already exist in the current project, and three processed Base images duplicate existing content. Recover the other 11 processed images with original GUIDs and per-file verification. Retain them as candidate side-scrolling backgrounds without replacing the 3D camp, background prefabs, parallax tuning, Addressables or scenes. The old 11-frame idle sheet already has an identical Git blob in main."
+    },
+    {
+      "zh-cn": "冻结规范及用户澄清｜v062 是已确认的共享玻璃基线，包含光学、真实采样、连续圆角、边缘反光、薄玻璃与已认可浏览/编辑布局；暂停菜单完全冻结，已有键鼠/手柄、悬停、焦点、Back 及动画保持。用户明确：玻璃设计冻结不强制所有局部面板 RGB/Alpha 统一。主浏览角色的 RGB(32,32,32) 与 173/255 是该角色配色，不是全局色板。获授权局部表面可用现有 authored tint，不更改共享 Shader、采样或既有冻结页面配色。纸片衬纸透明度规范是独立契约。",
+      "en": "Freeze and clarification | v062 is the accepted shared glass baseline: optics, real capture, continuous corners, edge reflection, thin controls and approved browser/editor layouts. The system pause menu is fully frozen; preserve existing keyboard/controller, hover, focus, Back and animations. The user clarified that glass freeze does not require identical local RGB/alpha. Browser RGB(32,32,32) and 173/255 belong to that role rather than a universal palette. Authorized surfaces can use existing authored tint without changing shared shaders, sampling or frozen pages. Paper backing transparency is a separate contract."
+    },
+    {
+      "zh-cn": "地图初审与问题来源｜进入实际关卡分别检查常驻和展开地图。旧玻璃运行时权重 .68、内部柔焦 .86、亮部衰减 .31、边缘反光 1，实时背景采样正常；问题主要来自浅色地形与场景混淆、细线、弱玩家标记、贴边、检查点重叠和展开地图被 HUD 覆盖。大地图不应成为第二幅场景画面。采用一块完整玻璃、真实轮廓、可读标记和克制的底部操作区，不另造嵌套框。",
+      "en": "Initial map review | Inspect compact and expanded maps in an actual level. Shared glass runtime weight .68, interior blur .86, bright-area dim .31, reflection 1 and live capture were working. Problems were terrain blending into scenery, thin lines, weak player marker, edge crowding, overlapping checkpoints and HUD above the expanded map. The map should not read as another scene image. Use one glass plate, real geometry, clear markers and a restrained footer rather than nested boxes."
+    },
+    {
+      "zh-cn": "渲染与角色复用｜GameplayMinimapGlass 为现有光学的 HUD 适配器：展开/常驻沿用 PanelRadius/NestedRadius；可选 authoredTint 调用 AuthoredGlassSurface.Attach，未传时仍用 AttachBrowserPlate，原通知等调用方不变。独立 MapClip stencil 避免光学缓存持有旧采样纹理。GameplayMinimapGlassFeature 在 Overlay UI 前捕获 URP 2D base camera，按视口匹配；Clear 全尺寸、Scratch/Blur 三分之一尺寸、双向采样 step=1.65/缩小尺寸，复用 EditorBackdropBlur；无额外相机或 CPU readback，关闭时释放纹理。",
+      "en": "Rendering and role reuse | GameplayMinimapGlass adapts existing optics to HUD: PanelRadius/NestedRadius for expanded/compact states, optional authoredTint through AuthoredGlassSurface.Attach and AttachBrowserPlate otherwise, preserving other callers. A separate MapClip stencil avoids stale optical texture variants. GameplayMinimapGlassFeature captures the URP 2D base camera before Overlay UI, matched by viewport, with full-resolution Clear, one-third Scratch/Blur and separable step=1.65/reduced dimension using EditorBackdropBlur. No extra camera or CPU readback; release textures when disabled."
+    },
+    {
+      "zh-cn": "地图配色迭代｜从同一浏览板试配改为常驻 (25,28,30,190) 与展开 (23,26,28,223)，后续展开试调为 (18,22,26,235)。外围独立黑色 scrim 由 .18 调到 .28。玻璃依然共享原光学；这些仅是地图局部试验。地形填充先强化 .45/.34，再减到 .36/.22，末次为常驻 (.66,.71,.73,.30)、展开 (.58,.64,.66,.19)，避免大面积灰色矩形抢焦点。",
+      "en": "Local colour iteration | Move from a single browser palette to compact (25,28,30,190) and expanded (23,26,28,223), then trial expanded (18,22,26,235). Independent outer black scrim rises from .18 to .28. Shared optics remain; these are map-specific trials. Terrain fill first increases to .45/.34, then falls to .36/.22, and finally compact (.66,.71,.73,.30), expanded (.58,.64,.66,.19) to reduce dominant grey blocks."
+    },
+    {
+      "zh-cn": "地形与标记｜真实几何填充、裁剪、路线保持；玻璃版线宽从 1.65/2.5 提升至 2.4/3.2，暗色底描边附加 1.6/2，亮线 (.93,.95,.96,.96)。常驻/展开玩家箭头由9/12到11/16，暗色底与边界限制保留。已访问检查点尺寸7.5/9–11、暗底+2；展开态选中检查点新增持续亮边+4.5，保留原选中涟漪。玩家最后绘制。没有改变检查点、路线、传送权限和键位业务。尺寸均为参考画布单位，而非设备物理像素。",
+      "en": "Geometry and markers | Preserve actual geometry, clipping and routes. Glass-map outline widths rise from 1.65/2.5 to 2.4/3.2 with dark underlays +1.6/+2 and bright line (.93,.95,.96,.96). Player arrows increase from 9/12 to 11/16 with shadow and boundary clamping. Visited checkpoints use 7.5/9–11 with dark +2 underlay; selected expanded markers get persistent bright +4.5 keylines while retaining the original ripple. Player is drawn last. No changes to checkpoint, route, travel or binding logic. Dimensions are reference-canvas units, not physical pixels."
+    },
+    {
+      "zh-cn": "构图与分屏｜1920×1080参考画布，常驻 360×210 保持大小，外距24→32、内距9；分屏196×112、外距18、内距5。地图根层140、HUD1000，展开专用 override sorting 1100，暂停1200；解决头像和计数覆盖。展开板锚点(.065,.045)至(.935,.955)，地图(.095,.175)至(.905,.915)，底部 y=.153 的一单位细分隔，左状态、右提示分别自动22–30/16–22字号。分屏板(.04,.045)至(.96,.955)，地图(.08,.22)至(.92,.915)，底部 y=.20，状态16–22、提示14–18并居中。旧非玻璃调用保留原布局。",
+      "en": "Composition and split screen | At 1920×1080 reference canvas, compact 360×210 is retained, margin 24→32 and padding 9; split compact 196×112, margin 18, padding 5. Map root 140, HUD 1000, expanded override 1100, pause 1200 resolves overlapping avatar and counts. Expanded plate anchors (.065,.045) to (.935,.955), map (.095,.175) to (.905,.915), one-unit footer rule at y=.153, left status and right hints autosize 22–30/16–22. Split plate (.04,.045) to (.96,.955), map (.08,.22) to (.92,.915), rule y=.20, centered status/hints 16–22/14–18. Non-glass legacy callers keep their previous layout."
+    },
+    {
+      "zh-cn": "取舍与下一阶段｜当前常驻和展开地图是可复用的局部实现，未最终冻结。冒险中间层方向成立后，展开地图将有机会作为统一信息页使用，保留现有真实地形、缩放移动、定位和选择业务，不为暂时的单关弹窗建设整套未来世界菜单。最终颜色、地形可读性、标记重叠、手柄键鼠、四语分屏、传送与资源释放仍需实际验证。",
+      "en": "Trade-offs and next stage | Compact and expanded maps are reusable local implementations, not a final visual freeze. With the adventure menu direction, the expanded map may become a common information page. Preserve geometry, pan/zoom, location and selection, and avoid building an entire future world menu around the present standalone-level overlay. Final tint, geometry readability, marker overlap, controller/keyboard, four-language split screen, travel and resource lifetime still require validation."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "历史归档",
+        "en": "Recovery verification"
+      },
+      "detail": {
+        "zh-cn": "三份压缩归档按文件 SHA-256 校验，两个独有提交 bundle 验证通过；原工作树与其状态再次核对。原树未删除。",
+        "en": "Three archives passed per-file SHA-256 verification, two unique commits were preserved in a verified bundle, and original worktree states were checked again. Originals were not deleted."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "定向网络回归",
+        "en": "Targeted network regression"
+      },
+      "detail": {
+        "zh-cn": "独立 C# 源码测试14/14，Unity EditMode 合同、会话和大厅定向测试43/43。八个 Fake 端点仅验证消息流；Steam 类编译加载，不是实机在线完成。",
+        "en": "Independent C# tests 14/14; targeted Unity EditMode contract, session and lobby tests 43/43. Eight Fake endpoints verify messages only. Steam adapter compiled and loaded, not real online play."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "叙事与素材",
+        "en": "Narrative and assets"
+      },
+      "detail": {
+        "zh-cn": "两条对话分支在当前 Unity 会话中均 Completed，四语保留；11张候选分层背景去重并核对文件哈希及 GUID。",
+        "en": "Both dialogue branches completed in the current Unity session, retaining four languages; 11 candidate layers were deduplicated and checked for hashes and GUIDs."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "冻结检查与边界",
+        "en": "Freeze checks and scope"
+      },
+      "detail": {
+        "zh-cn": "回收阶段84项检查、41项待复核、0硬失败；地图精修前33项检查、29项待复核、0硬失败。10个共享玻璃与18个暂停文件、两份受保护场景通过既定检查。并行变化不算本轮成果，最后一轮完整范围审计结果未确认。",
+        "en": "Recovery: 84 checks, 41 review items, zero hard failures. Pre-refinement: 33 checks, 29 review items, zero hard failures. Ten shared glass files, 18 pause files and two protected scenes passed their defined checks. Concurrent changes are not attributed to this task; the final scope audit was not fully confirmed."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "地图测试与截图",
+        "en": "Map tests and captures"
+      },
+      "detail": {
+        "zh-cn": "初审实机截图与第一轮精修截图均保留；初次39项地图 EditMode 中一项反射方法匹配歧义已修正，未取得重跑全部结果。主要精修代码曾成功加载；末次分屏微调和视觉效果未重拍。",
+        "en": "Initial runtime and first-refinement captures are retained. One of 39 map EditMode tests failed due to ambiguous reflection; corrected but a complete rerun was not recorded. Main refinement code loaded; final split-screen tweaks and visuals were not recaptured."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "截至本次整理，候选网络与地图改动仍位于游戏主工作树未提交内容中；本篇是开发记录，不代表所有改动已进入正式发行构建。",
+      "en": "At the time of this archive, candidate network and map changes remain uncommitted in the game's main working tree; this development record is not a released build."
+    },
+    {
+      "zh-cn": "旧在线桥、LAN、工坊谱系及正式场景启动未完成。没有真实 Steam 双端、全量回归或八人实机证据。",
+      "en": "Old online bridge, LAN, Workshop lineage and live scene startup remain incomplete. No real Steam two-client, full-regression or eight-player runtime evidence."
+    },
+    {
+      "zh-cn": "最后一轮地图调色、构图、分屏及传送与性能未完成实机复验。截图分辨率不同、保持原画幅，仅展示当时保留的两个阶段，不是严谨逐像素对照或最后版验收。",
+      "en": "Final map tint, composition, split screen, travel and performance still need runtime review. Captures have different resolutions and preserve their original aspect ratios; they show the two recorded stages, not pixel-matched comparison or final acceptance."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "先核对地图最终实机、多语言与分屏和已有传送行为；保留冻结共享玻璃。在线接入按现行 MatchSession、版本协商与真实双端验证推进。以实际区域灰盒和主动技能决定统一冒险信息层，而非提前重做所有外围界面。",
+    "en": "Validate the final map in runtime, languages, split screen and existing travel behaviour, preserving frozen glass. Continue online integration against current MatchSession, version negotiation and real two-client tests. Let a playable region and active abilities determine the shared adventure information layer before building peripheral screens."
+  },
+  "comparison": [
+    {
+      "file": "map-review-20261202-compact-current.webp",
+      "title": {
+        "zh-cn": "初审 · 常驻小地图",
+        "en": "Initial review · Compact map"
+      },
+      "caption": {
+        "zh-cn": "实际 Unity 关卡留档，显示精修前的地图内容与场景关系；并非最终视觉。",
+        "en": "Actual Unity level capture of the pre-refinement map in context; not final."
+      },
+      "width": 2076,
+      "height": 1168
+    },
+    {
+      "file": "map-review-20261202-expanded-current.webp",
+      "title": {
+        "zh-cn": "初审 · 展开地图",
+        "en": "Initial review · Expanded map"
+      },
+      "caption": {
+        "zh-cn": "实际 Unity 展开地图留档，供检查 HUD 与场景干扰。",
+        "en": "Actual expanded-map capture for assessing HUD and scene interference."
+      },
+      "width": 2076,
+      "height": 1168
+    }
+  ],
+  "gallery": [
+    {
+      "file": "map-review-20261202-compact-refine01.webp",
+      "title": {
+        "zh-cn": "第一轮精修 · 常驻地图",
+        "en": "First refinement · Compact map"
+      },
+      "caption": {
+        "zh-cn": "实际运行截图，第一轮局部配色及内容层强化；不代表后续试调的最终截图。",
+        "en": "Runtime capture after the first local tint and content refinement, before later tuning."
+      },
+      "width": 1381,
+      "height": 777
+    },
+    {
+      "file": "map-review-20261202-expanded-refine01.webp",
+      "title": {
+        "zh-cn": "第一轮精修 · 展开地图",
+        "en": "First refinement · Expanded map"
+      },
+      "caption": {
+        "zh-cn": "实际运行截图，展示当轮地图层级调整；末次构图、留白与配色尚未重拍。",
+        "en": "Runtime capture of that map layer revision; the later composition, margins and tint were not recaptured."
+      },
+      "width": 1381,
+      "height": 777
+    }
+  ]
+},
+
   {
     "id": "worldmap-v066-terrain-research-20261203",
     "date": "2026-12-03T09:41:00+08:00",
@@ -1463,7 +1663,17 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       text("独立挑战｜保留初版单关设计，参考《死亡细胞》的每日挑战，将短周期的独立挑战与长期探索分开。方向是每日统一挑战条件、计时或评分与排行榜，具体生成方式和技能配置仍需验证。", "Standalone challenges | Preserve the original level-based format. Dead Cells is the reference for daily challenges, separating short, focused runs from long-term exploration. Shared daily conditions, timing or scoring and leaderboards are the direction; generation and ability loadouts remain to be validated."),
       text("冒险中间层｜参考《塞尔达传说》和《空洞骑士》的冒险信息组织，规划统一的角色、情绪技能、道具背包、任务与见闻、地图等入口。它管理玩家在世界中的经历，与已冻结的系统暂停菜单分工；现有小地图与完整地图能力可以复用，不急于冻结独立展开地图。", "Adventure menu | Drawing on The Legend of Zelda and Hollow Knight, plan a shared interface for the character, emotional abilities, inventory, quests and discoveries, and maps. It manages the player's experience within the world, distinct from the frozen system pause menu. Existing minimap and full-map capabilities can be reused; the standalone expanded-map design need not be frozen yet."),
       text("多人及创作｜保留多人竞速、情绪规则互动和创意工坊。营地间竞速是区域探索的延伸方向；独立关卡及玩家创作仍保留自己的体验和规则。以统一的基础操作、技能与机关支持多种内容，而不是做成互不关联的游戏。", "Multiplayer and creation | Retain racing, interactions between emotion rules and Workshop creation. Camp-to-camp racing is a possible extension of regional exploration; standalone and user-made levels retain their own formats and rules. A shared foundation of controls, abilities and obstacles supports all of them."),
-      text("成长边界｜优先建立逐步解锁的情绪主动技能，探索新的空间行动能力。卡牌是可能的后续扩展，而非本阶段确定的必做系统；不提前决定其是否进入主线、每日挑战或独立模式。", "Progression boundaries | Prioritise gradually unlocked active emotional abilities and new ways to traverse spaces. Cards are a possible later extension, not a committed feature of this phase; their role in the main adventure, daily challenges or separate modes is undecided.")
+      text("成长边界｜优先建立逐步解锁的情绪主动技能，探索新的空间行动能力。卡牌是可能的后续扩展，而非本阶段确定的必做系统；不提前决定其是否进入主线、每日挑战或独立模式。", "Progression boundaries | Prioritise gradually unlocked active emotional abilities and new ways to traverse spaces. Cards are a possible later extension, not a committed feature of this phase; their role in the main adventure, daily challenges or separate modes is undecided."),
+      text("决策起点｜从小地图精修发现信息组织不足：原单关的地图、结算和菜单主要服务一次通关，营地式探索需要跨区域积累角色、地图、道具与任务信息。用户提出冒险中间层，随后明确游戏虽有类银探索结构，实际核心仍是蔚蓝式平台跳跃、一击死亡、切换与技能。由此保留原单关挑战，而不是让类型标签决定玩法。", "Decision chain | Minimap refinement revealed a missing information layer. Existing level maps, results and menus serve a single run; camp exploration needs persistent character, map, item and quest information. The developer proposed an adventure layer and clarified that despite Metroidvania-like exploration, the core remains Celeste-style platforming, one-hit deaths, switching and abilities. Retain standalone challenges rather than letting a genre label dictate gameplay."),
+      text("三个玩法尺度｜微观为移动、跳跃、冲刺、切换及技能时机；中观为地形、机关、路径、情绪组合与动态威胁；宏观为区域、营地、发现、叙事和成长。世界结构为精密操作创造长期目标，不另造数值战斗核心。一击死亡是迅速重生、低成本反复尝试，并非永久死亡；敌人可作为动态障碍或借力/情绪交互候选，具体敌人规则未定。", "Three scales | Micro: move, jump, dash, switching and ability timing. Meso: terrain, mechanisms, routes, combinations and dynamic threats. Macro: regions, camps, discoveries, narrative and progression. The world gives precise controls long-term context, not a separate stat-based combat core. One-hit death means fast respawn and low-cost retries, not permadeath; enemies may become dynamic obstacles or emotion-interaction opportunities, with rules still open."),
+      text("营地与检查点｜三域各自连续探索，三维眺望保留为宏观呈现与跨区域入口。中央营地综合服务，区域营地稀疏解锁和交通/可能匹配，椅子检查点高频保存与重生。主线倾向营地间传送，独立关卡和工坊维持已有检查点规则；仍需测试回程、死锁和捷径。四档存档、按退出地区显示照片、按最后锚点恢复延续既有规划；没有确认具体存档字段或实施变更。", "Camps and checkpoints | Each of three regions supports continuous exploration, with the 3D vista presenting geography and regional entry. Central camp provides general services, regional camps are sparse unlockable travel points and possible matchmaking, benches frequent save/respawn points. Main-adventure travel provisionally uses camps; standalone and Workshop levels preserve checkpoint rules. Return costs, softlocks and shortcuts need testing. Four slots, last-exit region photo and recovery anchor continue prior direction; no concrete save schema is approved."),
+      text("四类体验的关系｜探索是长期空间认知与成长；独立挑战是核心操作的浓缩；多人是同一规则的竞争及社交；工坊是内容生产、分享、游玩与反馈。每个新机关或情绪技能应尽量复用基础合同，为多种内容提供价值，不把四个模式当作四款游戏。公共岛入口保留，未来营地入口共存方式待定。", "Four experiences | Exploration builds long-term spatial knowledge and progression; standalone challenges concentrate the core controls; multiplayer offers competition and social play on the same rules; Workshop enables creation, sharing, playing and feedback. New mechanisms and abilities should reuse shared contracts and benefit multiple formats. Do not build four disconnected games. The public-island entry remains; coexistence with camp entrances is open."),
+      text("每日挑战明确参考《死亡细胞》｜这是用户确认保留的独立体验，延续初版计时、星级、历史成绩与排行榜，不把所有探索段落做成结算。统一每日关卡、能力及成绩条件是候选公平方案；具体每日刷新时区、种子/关卡生成、计分、重试次数、排行验证、剧情进度隔离均需确认。不能把每日挑战描述为已完成、或误归于蔚蓝。", "Daily challenges explicitly reference Dead Cells | This retained standalone format continues the original timing, stars, historical scores and leaderboard direction without forcing results on every exploration segment. Shared daily level, abilities and scoring conditions are candidate fairness measures. Refresh time zone, seed or generation, scoring, attempts, leaderboard validation and separation from story progression need decisions. Do not describe it as shipped or attribute it to Celeste."),
+      text("冒险中间层的职责｜系统层：暂停、设置、返回主菜单、退出，维持完整冻结；实时层：操控、机关、HUD、常驻小地图；冒险信息层：角色形象与进展、三情绪技能、探索/剧情物品、任务与见闻、地图。收集记录与图鉴是否独立、背包分类、任务状态、材料风格及栏目数量由实际内容决定，不先引入装备数值、货币或完整经济。", "Adventure information responsibilities | System layer: pause, settings, return and exit, fully frozen. Live layer: controls, obstacles, HUD, compact map. Adventure layer: character and progress, emotional abilities, exploration/story items, quests and discoveries, maps. Whether to separate collections and bestiary, inventory categories, quest state, material roles and tab count depends on actual content. Do not introduce gear stats, currency or a full economy upfront."),
+      text("地图三尺度｜宏观三域与营地联系、区域内真实路径与检查点、实时附近地形。三维眺望与功能地图各自服务不同尺度，地图渲染与位置、缩放、移动、标记、传送能力可复用。独立展开地图不急于冻结；M直达地图、I直达角色/情绪是降低点击成本的候选，需核对现有 OpenCharacterMenu、暂停、手柄和 Back，不能擅改。打开时是否停时、多人如何处理、页签和地图切换仍未定。", "Three map scales | Macro regions and camps, regional routes and checkpoints, live nearby geometry. The 3D vista and functional maps serve distinct scales; reuse map geometry, location, pan/zoom, markers and travel capabilities. Do not rush to freeze the standalone expanded map. Direct M to map and I to character/emotion are candidate shortcuts, subject to current OpenCharacterMenu, pause, controller and Back contracts. Time policy, multiplayer behaviour, tab and map transitions remain open."),
+      text("技能与卡牌｜三情绪主动技能逐步解锁，优先横向扩展可达空间与组合，不恢复知识锁；卡牌仍是可能的后期扩展，可考虑临时能力变体、特殊挑战或随机组合，但其模式归属未定，种田暂缓。每日挑战与竞速是否使用预设能力配置需公平性验证。", "Abilities and cards | Gradual active abilities for three emotions expand traversal and combinations horizontally; do not restore knowledge locks. Cards remain a possible later expansion for temporary variants, special challenges or random builds, with mode placement undecided. Farming is deferred. Preset abilities for daily challenges and races require fairness validation."),
+      text("多人与工坊边界｜营地间竞速可以复用单人探索掌握的路径；友伤、冲撞与共享情绪是候选规则。起止、自由路线、反向赛、传送、初始技能、死亡重生、冲突处理、比赛实例和个人存档隔离未定。创作模式继续支持独立关卡与自定义挑战，二创来源方向保留，不冒称谱系已正式完成。", "Multiplayer and Workshop boundaries | Camp-to-camp races can reuse paths learned in solo exploration. Friendly fire, collisions and shared emotions are candidate rules. Start/end, free routing, reverse races, travel, initial abilities, death/respawn, conflicts, match instances and personal-save isolation remain open. Workshop retains independent levels and custom challenges; lineage remains a direction, not a completed live feature."),
+      text("生产与验收顺序｜先保留现有核心及冻结组件，制作两个营地、若干检查点、实际挑战和捷径的小型区域灰盒；验证重生、探索、回程，再增加真实可改变路线的技能与机关。让实际内容决定存档/营地与中间层数据。随后验证每日条件和成绩公平，接通 MatchSession 与真实在线，最后扩展三域内容、剧情、美术及后期卡牌。成功不是菜单数量，而是切换和技能真正改变空间决策、死亡后迅速重试、探索积累知识与多种模式共享核心。", "Production and acceptance | Preserve the core and frozen components. Start with a small region greybox: two camps, several checkpoints, real challenges and a shortcut. Validate respawns, exploration and return trips, then add abilities and mechanisms that alter routes. Actual content determines save/camp and adventure-menu data. Then validate fair daily conditions and scoring, integrate MatchSession and real online play, and expand regional content, narrative, art and later cards. Success means switching and abilities change spatial decisions, fast retries, accumulating knowledge and a shared core across formats, not menu count.")
     ],
     checks: [
       {title: text("定位与保留范围", "Direction and preserved formats"), detail: text("本次讨论确认精密平台跳跃与情绪技能为核心，分营地探索与每日独立挑战并存，多人和创意工坊继续保留。", "The design discussion retains precise platforming and emotional abilities as the core, regional camp exploration alongside standalone daily challenges, and multiplayer and Workshop creation.")},
@@ -4690,7 +4900,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-    const tags = entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],

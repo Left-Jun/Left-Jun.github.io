@@ -95,3 +95,25 @@ test("each published devlog appears once in the monthly update stream in both la
     }
   }
 });
+
+
+test("adventure direction and recovery record preserve the accepted boundaries and historical evidence", () => {
+  const design = psykeidosDevlogs.find((entry) => entry.id === "v072-adventure-design");
+  const recovery = psykeidosDevlogs.find((entry) => entry.id === "v072-map-and-recovery");
+  assert.ok(design && recovery);
+  assert.equal(design.technicalStatus, "pending");
+  assert.equal(recovery.technicalStatus, "pending");
+  assert.equal(recovery.artStatus, "pending");
+  assert.ok(design.changes.length >= 16);
+  assert.ok(recovery.changes.length >= 14);
+  assert.equal(recovery.comparison.length + recovery.gallery.length, 4);
+  assert.equal(new Set([...recovery.comparison, ...recovery.gallery].map((item) => item.file)).size, 4);
+  assert.match(design.changes.map((item) => item["zh-cn"]).join(" "), /每日挑战明确参考《死亡细胞》/);
+  assert.match(recovery.changes.map((item) => item["zh-cn"]).join(" "), /不强制所有局部面板 RGB\/Alpha 统一/);
+  assert.match(recovery.limitations.map((item) => item.en).join(" "), /not.*final acceptance/);
+  for (const lang of ["zh-cn", "en"]) {
+    const result = getPsykeidosDevlogSearchEntries(lang).find((entry) => entry.url === psykeidosDevlogUrl(lang, recovery.id));
+    assert.ok(result?.tags.includes("Unity"));
+    assert.ok(!result?.tags.includes("Blender"));
+  }
+});

@@ -21,7 +21,7 @@ This is a record of the November 30, 2026 gameplay and presentation direction, n
 
 ## Gameplay direction update · December 2, 2026
 
-Keep Celeste-like precise platforming, one-hit deaths and quick retries, with emotion switching and active abilities at the core. Monster Hunter informs regional camps; Hollow Knight informs exploration and ability progression within regions. The original standalone level format remains for daily challenges inspired by Dead Cells, alongside multiplayer and Workshop creation. A Zelda-inspired adventure menu is planned for character information, abilities, items, quests and maps; cards remain exploratory. See the [new design record](/en/projects/psykeidos/devlog/v072-adventure-design/). This is a design direction, not a list of implemented features.
+Keep Celeste-like precise platforming, one-hit deaths and quick retries, with emotion switching and active abilities at the core. Monster Hunter informs regional camps; Hollow Knight informs exploration and ability progression within regions. The original standalone level format remains for daily challenges inspired by Dead Cells, alongside multiplayer and Workshop creation. A Zelda-inspired adventure menu is planned for character information, abilities, items, quests and maps; cards remain exploratory. See the [expanded gameplay design record](/en/projects/psykeidos/devlog/v072-adventure-design/) and [engineering recovery, freeze rules and map refinement](/en/projects/psykeidos/devlog/v072-map-and-recovery/). This is a design direction, not a list of implemented features. Daily challenges are explicitly retained; refresh, scoring, loadouts and fairness still need validation.
 
 ## Core mechanic and direction
 
