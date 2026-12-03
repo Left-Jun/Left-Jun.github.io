@@ -10,6 +10,8 @@ import { classifyDevlog, devlogTopics, devlogTopicUrl } from "../data/psykeidos-
 
 interface Props { entry: PsykeidosDevlog; lang?: SiteLanguage }
 const { entry, lang = "zh-cn" } = Astro.props;
+const publishedDevlogIds = new Set(orderedPsykeidosDevlogs().map(log => log.id));
+const relatedDevlogIds = entry.archive?.relatedIds?.filter(id => publishedDevlogIds.has(id) && id !== entry.id) ?? [];
 const isEn = lang === "en";
 const classification = classifyDevlog(entry);
 const topic = devlogTopics.find(t => t.id === classification.topic);
@@ -61,7 +63,7 @@ const sections = [
       {entry.archive && <div class="provenance"><strong>{isEn ? "Retrospective Development Archive" : "历史开发记录补录"}</strong><p>{isEn ? "Development: " : "实际研发："}{devlogDate(entry.archive.developmentStart, lang)} – {devlogDate(entry.archive.developmentEnd, lang)} · {isEn ? "Archived: " : "补录："}{devlogDate(entry.archive.archivedAt, lang)}</p></div>}
       <h1>{entry.title[lang]}</h1>
       <p class="lead">{entry.summary[lang]}</p>
-      {entry.archive?.relatedIds?.length && <p class="provenance">{isEn ? "Related records" : "关联记录"}: {entry.archive.relatedIds.map(id => <><a href={psykeidosDevlogUrl(lang,id)}>{id}</a>{" · "}</>)}</p>}
+      {relatedDevlogIds.length > 0 && <p class="provenance">{isEn ? "Related records" : "关联记录"}: {relatedDevlogIds.map(id => <><a href={psykeidosDevlogUrl(lang,id)}>{id}</a>{" · "}</>)}</p>}
       <p class="provenance">{regressionRecord ? (isEn ? "Unity regression · historical test evidence · no feature changes" : "Unity 全量回归 · 历史测试证据 · 未改游戏实现") : jumpArchive ? (isEn ? "Unity solver data and editor-tool development archive · not gameplay acceptance" : "Unity 求解数据与编辑器工具研发档案 · 非实机验收") : mapRecoveryRecord ? (isEn ? "Unity development record · historical captures and source review · provisional" : "Unity 开发记录 · 历史实机与源码核查 · 待最终验收") : designRecord ? (isEn ? "Continued from Emotion Mask · design direction · not implemented" : "承继自 Emotion Mask · 设计方向 · 尚待实现验证") : gameplayRecord ? (isEn ? "Continued from Emotion Mask · Unity runtime evidence" : "承继自 Emotion Mask · Unity 运行时证据") : (isEn ? "Continued from Emotion Mask · real Blender model · fixed 16:9 overview" : "承继自 Emotion Mask · 真实 Blender 模型 · 固定 16:9 主视")}</p>
     </header>
     <nav class="section-nav" aria-label={isEn ? "On this page" : "本页内容"}>{sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}</nav>
