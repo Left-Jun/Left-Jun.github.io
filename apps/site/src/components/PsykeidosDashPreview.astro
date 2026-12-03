@@ -1,0 +1,135 @@
+---
+import type { SiteLanguage } from "../lib/seo";
+interface Props { lang: SiteLanguage }
+const {lang}=Astro.props;
+const en=lang==="en";
+const tr=(zh:string, english:string)=>en?english:zh;
+const rings=Array.from({length:5},(_,i)=>({i,q:i*2/9}));
+---
+<dash-design-preview data-lang={lang} class="dash-design">
+  <div class="dash-intro">
+    <h3>{tr("交互预演 · V7 设计规则","Interactive study · V7 design rules")}</h3>
+    <p>{tr("依据已确认的预演与实际参数重建的设计示意。可以对照剪影数量、三种形状和慢放；画布折射为近似，Unity 实测图另列。","A reconstruction of the approved preview and runtime parameters. Compare silhouette counts, shapes and slow motion; canvas refraction is approximate, with actual Unity captures shown separately.")}</p>
+  </div>
+  <div class="dash-controls">
+    <label>{tr("情绪","Emotion")}<select data-emotion><option value="calm">{tr("平静","Calm")}</option><option value="joy">{tr("快乐","Joy")}</option><option value="anger">{tr("愤怒","Anger")}</option></select></label>
+    <label>{tr("剪影 / 环","Ghosts / rings")}<select data-count><option value="6">6 / 3</option><option value="8" selected>8 / 4</option><option value="10">10 / 5</option></select></label>
+    <label>{tr("播放速度","Playback speed")}<select data-speed><option value=".18" selected>0.18×</option><option value="1">1×</option></select></label>
+    <button data-play type="button" aria-pressed="false">{tr("播放","Play")}</button>
+  </div>
+  <canvas width="800" height="385" aria-label={tr("冲刺预演、速度曲线及角色压缩比例","Dash preview, velocity curve and squash ratio")}></canvas>
+  <p class="dash-note">{tr("默认 8 影 / 4 环。主冲结束后只保留自然渐隐的画面，等待时间不属于冲刺。速度图采用实际接入的曲线，而非早期近零速度尾段；形变以原角色比例归一。","Default: eight ghosts, four trail rings. After travel ends only the fading visuals remain; this observation time is not dash duration. The velocity plot uses the integrated runtime curve rather than the early near-zero tail; pose scale is normalized.")}</p>
+  <div class="dash-intro">
+    <h3>{tr("双向衰减与采样位置","Opposing gradients and sample positions")}</h3>
+    <p>{tr("同一出生透明度的剪影按年龄渐隐；沿途环独立按距起点远近降低初始尺寸与光学强度。以下为四个环的目标尺寸与出生强度，不是同一时刻的实际显示值。","Ghosts share an initial opacity and fade by age; each ring also reduces its initial size and optical strength with distance. The values below are target radius and birth strength, not simultaneous rendered values.")}</p>
+  </div>
+  <svg viewBox="0 0 720 224" role="img" aria-label={tr("剪影由旧到新逐渐清晰，环由起点到终点逐渐缩小减弱","Ghosts become clearer toward the endpoint while rings become smaller and weaker")} class="dash-diagram">
+    <rect width="720" height="224" rx="12" fill="#15202c"/>
+    <text x="24" y="24" fill="#c6d4e2" font-size="14">{tr("剪影 · 时间梯度","Ghosts · age gradient")}</text>
+    {Array.from({length:8},(_,i)=><g transform={"translate("+(90+(i+1)*60)+" 58)"} opacity={.15+i*.105}><rect x="-10" y="-15" width="20" height="30" rx="5" fill="#70b8f5"/><circle cy="-12" r="8" fill="#c0ddf6"/></g>)}
+    <path d="M90 87H630" stroke="#7b95aa" stroke-dasharray="3 5" opacity=".5"/>
+    <text x="24" y="110" fill="#c6d4e2" font-size="14">{tr("玻璃环 · 距离梯度","Glass rings · distance gradient")}</text>
+    {rings.map(({i,q})=>(
+      <g transform={"translate("+(90+i*120)+" 159)"}>
+        <circle r={38*(1-.29*q)} stroke="#66baff" stroke-width="5" fill="none" opacity={1-.72*q}/>
+        <circle r="28" stroke="#66baff" stroke-width="3" fill="none" opacity={i===0?.68:0}/>
+        <text y="55" fill="#d7e3ef" font-size="12" text-anchor="middle">{Math.round((1-.29*q)*100)}% / {Math.round((1-.72*q)*100)}%</text>
+      </g>
+    ))}
+  </svg>
+</dash-design-preview>
+<script>
+class DashDesignPreview extends HTMLElement {
+  connectedCallback(){
+    const canvas=this.querySelector("canvas");
+    const emotion=this.querySelector<HTMLSelectElement>("[data-emotion]");
+    const count=this.querySelector<HTMLSelectElement>("[data-count]");
+    const speed=this.querySelector<HTMLSelectElement>("[data-speed]");
+    const play=this.querySelector<HTMLButtonElement>("[data-play]");
+    if(!canvas||!emotion||!count||!speed||!play)return;
+    const g=canvas.getContext("2d"); if(!g)return;
+    const en=this.dataset.lang==="en";
+    const tr=(a:string,b:string)=>en?b:a;
+    const bg=document.createElement("canvas");bg.width=800;bg.height=235;
+    const b=bg.getContext("2d"); if(!b)return;
+    const clamp=(v:number)=>Math.min(1,Math.max(0,v));
+    const smooth=(v:number)=>{const u=clamp(v);return u*u*(3-2*u)};
+    const startup=.055,travel=.19,end=startup+travel,origin=115,D=550,area=1.01075;
+    const integ=(u:number)=>u*u*u-.5*u*u*u*u;
+    const distance=(p:number)=>{p=clamp(p);if(p<=.55){const u=p/.55;return .55*(1.48*u+(1.05-1.48)*integ(u))/area}const v=(p-.55)/.45;return (.55*(1.48+1.05)/2+.45*(1.05*v+(.35-1.05)*integ(v)))/area};
+    const velocity=(t:number)=>{const p=(t-startup)/travel;if(p<0||p>=1)return 0;return (p<=.55?1.48+(1.05-1.48)*smooth(p/.55):1.05+(.35-1.05)*smooth((p-.55)/.45))/area};
+    const pose=(t:number)=>t<startup?1:1-smooth((t-startup)/travel);
+    const colors:Record<string,number[]>={calm:[64,184,255],joy:[255,199,51],anger:[255,51,41]};
+    const rgba=(c:number[],a:number,m=1)=>"rgba("+c.map(v=>Math.round(Math.min(255,v*m))).join(",")+","+clamp(a)+")";
+    let playing=false,t=end,last=0,frame=0;
+    const render=()=>{
+      const kind=emotion.value,c=colors[kind],n=Number(count.value),p=clamp((t-startup)/travel),cam=18*smooth(p),y=142;
+      const rot=kind==="joy"?-Math.PI/3:kind==="calm"?-Math.PI/12:0;
+      const contour=(x:number,yy:number,r:number,a:number,begin=true)=>{
+        if(begin)g.beginPath();
+        if(kind==="anger"){g.moveTo(x+r,yy);g.arc(x,yy,r,0,Math.PI*2);g.closePath();return}
+        const sides=kind==="calm"?4:10;
+        for(let i=0;i<sides;i++){const th=a+i*Math.PI*2/sides-Math.PI/2+(kind==="calm"?Math.PI/4:0),rr=kind==="joy"&&i%2?r*.55:r;
+          const xx=x+Math.cos(th)*rr,py=yy+Math.sin(th)*rr;if(i)g.lineTo(xx,py);else g.moveTo(xx,py)}
+        g.closePath();
+      };
+      const glass=(x:number,yy:number,r:number,a:number,alpha:number,w:number)=>{
+        if(alpha<.003||r<2)return;
+        w=Math.min(w,r*.42);
+        g.save();contour(x,yy,r,a);contour(x,yy,r-w,a,false);g.clip("evenodd");
+        for(let i=0;i<16;i++){const th=(i+.5)*Math.PI/8;g.save();g.beginPath();g.moveTo(x,yy);g.arc(x,yy,r+3,i*Math.PI/8,(i+1)*Math.PI/8);g.closePath();g.clip();g.globalAlpha=alpha*.8;g.drawImage(bg,Math.cos(th)*8*alpha,Math.sin(th)*8*alpha);g.restore()}
+        g.restore();
+        for(let i=0;i<9;i++){const u=(i+.5)/9;contour(x,yy,r-w*u,a);g.strokeStyle=rgba(c,alpha*(.12+.72*Math.sin(Math.PI*u)),.52+.71*Math.sin(Math.PI*u));g.lineWidth=w/8;g.stroke()}
+      };
+      const actor=(x:number,born:number,alpha:number,ghost:boolean)=>{
+        const s=pose(born);g.save();g.translate(x,y+21*.29*s);g.scale(1+.17*s,1-.29*s);g.globalAlpha=alpha;
+        g.fillStyle=rgba(c,1);g.beginPath();g.roundRect(-14,-25,28,46,9);g.fill();g.fillStyle=ghost?rgba(c,1,1.25):"#e0e9f1";g.beginPath();g.ellipse(0,-18,11,12,0,0,Math.PI*2);g.fill();
+        if(!ghost){g.fillStyle="#263440";g.fillRect(2,-20,4,5)}g.restore();
+      };
+      g.fillStyle="#15202c";g.fillRect(0,0,800,385);b.fillStyle="#15202c";b.fillRect(0,0,800,235);b.strokeStyle="#8aa3b536";b.lineWidth=1;
+      for(let i=-28;i<840;i+=28){b.beginPath();b.moveTo(i-cam,0);b.lineTo(i-cam,235);b.stroke()}
+      for(let i=0;i<235;i+=28){b.beginPath();b.moveTo(0,i);b.lineTo(800,i);b.stroke()}
+      b.fillStyle="#253541";b.fillRect(0,163,800,72);b.strokeStyle="#657987";b.beginPath();b.moveTo(0,163);b.lineTo(800,163);b.stroke();g.drawImage(bg,0,0);
+      const stamps=Array.from({length:n},(_,i)=>{const q=(i+1)/(n+1);let lo=0,hi=1;for(let j=0;j<24;j++){const m=(lo+hi)/2;if(distance(m)<q)lo=m;else hi=m}return{q,x:origin+D*q-cam,born:startup+travel*(lo+hi)/2,ring:(i+1)%2===0}});
+      const pulse=(x:number,born:number,q:number,trail:boolean)=>{
+        const age=t-born;if(age<0||age>=.46)return;
+        const u=age/.46,maxR=92*(1-.29*q),r=(trail?maxR*.17:2)+(maxR-(trail?maxR*.17:2))*(1-Math.pow(1-u,1.4));
+        const a=(1-smooth(u))*smooth(u/.055)*(1-.72*q);
+        glass(x,y-4,r,rot*u,a,trail?8:10);if(!trail)glass(x,y-4,r*.73,rot*u-.03,a*.68,5);
+      };
+      pulse(origin-cam,0,0,false);stamps.forEach(s=>{if(s.ring)pulse(s.x,s.born,s.q,true)});
+      stamps.forEach(s=>{const age=t-s.born;if(age>=0&&age<.32)actor(s.x,s.born,.55*(1-age/.32),true)});
+      actor(origin+D*distance(p)-cam,t,1,false);
+      g.fillStyle="#d3e0eb";g.font="15px sans-serif";g.fillText(t<startup?tr("01 顿帧 · 压缩","01 Hold · squash"):t<end?tr("02 释放 · 全程回弹","02 Release · recovery"):tr("03 余波自然消退","03 Independent wake fades"),20,25);
+      const L=48,R=765,X=(v:number)=>L+v/.30*(R-L);
+      const graph=(top:number,bottom:number,label:string,fn:(t:number)=>number,min:number,max:number)=>{
+        g.fillStyle="#acbdca";g.font="12px sans-serif";g.fillText(label,L,top-6);g.fillStyle="#ffffff09";g.fillRect(L,top,X(startup)-L,bottom-top);
+        g.strokeStyle="#ffffff20";g.lineWidth=1;for(let i=0;i<3;i++){const yy=top+(bottom-top)*i/2;g.beginPath();g.moveTo(L,yy);g.lineTo(R,yy);g.stroke()}
+        const py=(v:number)=>bottom-(v-min)/(max-min)*(bottom-top);g.beginPath();for(let i=0;i<=300;i++){const tt=i/1000;if(i)g.lineTo(X(tt),py(fn(tt)));else g.moveTo(X(tt),py(fn(tt)))}g.strokeStyle=rgba(c,1);g.lineWidth=2;g.stroke();
+        const cur=Math.min(t,.30);g.strokeStyle="#ffffff90";g.lineWidth=1;g.beginPath();g.moveTo(X(cur),top);g.lineTo(X(cur),bottom);g.stroke();
+      };
+      graph(257,296,tr("速度 / 平均速度","Velocity / mean velocity"),velocity,0,1.55);
+      graph(324,363,tr("Y 轴比例 · 71% → 100%","Y scale · 71% → 100%"),v=>1-.29*pose(v),.65,1);
+      g.fillStyle="#aebdca";g.font="11px sans-serif";g.fillText("0ms",L,378);g.fillText("55ms",X(startup)-15,378);g.fillText("245ms",X(end)-19,378);
+    };
+    const stop=()=>{playing=false;cancelAnimationFrame(frame);play.textContent=tr("播放","Play");play.setAttribute("aria-pressed","false")};
+    const tick=(now:number)=>{if(!playing)return;if(last)t=(t+(now-last)/1000*Number(speed.value))%1.1;last=now;render();frame=requestAnimationFrame(tick)};
+    play.addEventListener("click",()=>{if(playing){stop();return}playing=true;t=0;last=0;play.textContent=tr("暂停","Pause");play.setAttribute("aria-pressed","true");frame=requestAnimationFrame(tick)});
+    [emotion,count,speed].forEach(el=>el.addEventListener("change",()=>{if(!playing)t=end;render()}));
+    render();
+    this.cleanup=()=>stop();
+  }
+  private cleanup?:()=>void;
+  disconnectedCallback(){this.cleanup?.()}
+}
+if(!customElements.get("dash-design-preview"))customElements.define("dash-design-preview",DashDesignPreview);
+</script>
+<style>
+.dash-design{display:block;padding:24px clamp(16px,3vw,36px);border-block:1px solid var(--card-separator-color);background:var(--leftjun-reading-surface)}
+.dash-intro h3{font-size:1.2rem;margin:0 0 .65rem}.dash-intro p,.dash-note{font-size:.88rem;line-height:1.65;color:var(--card-text-color-secondary);margin:0 0 18px}
+.dash-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;margin:14px 0}.dash-controls label{display:grid;gap:5px;font-size:.78rem;font-weight:650;color:var(--card-text-color-secondary)}
+.dash-controls select,.dash-controls button{font:inherit;padding:7px 11px;color:var(--card-text-color-main);background:var(--leftjun-reading-surface);border:1px solid var(--card-separator-color);border-radius:6px}
+.dash-controls button{cursor:pointer;font-size:.88rem;font-weight:700}
+canvas,.dash-diagram{width:100%;display:block;border-radius:9px;margin-bottom:12px}
+.dash-note{margin-bottom:26px}
+</style>
