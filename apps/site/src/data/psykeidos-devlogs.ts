@@ -42,6 +42,482 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    "id": "gameplay-october-input-and-camp",
+    "date": "2026-10-27",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-23",
+      "developmentEnd": "2026-10-27",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "emotion-vfx-transition-october-deferred",
+        "ui-paper-october-menu",
+        "3c-general-october-avatar-and-rooms",
+        "dialogue-october-camp-npcs",
+        "hd-2d-world-focus-october-unity",
+        "modeling-overview-october-unity-landforms"
+      ]
+    },
+    "title": {
+      "zh-cn": "输入故障、战术键位与营地流程",
+      "en": "Input failures, tactical bindings and the camp loop"
+    },
+    "summary": {
+      "zh-cn": "从全量键鼠和手柄检查起步。接入真实手柄后用户暂不能操作，实体信号覆盖不能据自动化结果补认。双人地图应继续运行，任一玩家都可通过暂停菜单统一暂停。轮盘失效、只能快切、同屏开局和输入设备切换是不同问题。",
+      "en": "The work began with keyboard, mouse and controller checks. Hardware was connected but manual input was unavailable. Co-op maps were intended to remain live, with either player able to open shared pause. Missing wheels, quick-switch-only behavior, launch failures and device switching were separate issues."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "卡牌被定义为一次性道具，角色一击死亡。弃用左肩时缓提案，保留 Y/Ctrl 时缓，LB/RB 前后切、X/Alt 快切；Q/E 或 LT/RT 默认请求主动技/大招，按住修饰键才请求专属/通用道具，十字键左右选道具，上下留空。键盘 Z/X 横向观察，W/S 纵向观察；WASD 四向移动是三维规划。",
+        "en": "Cards were treated as consumables within a one-hit-death game. Slow selection stayed on Y/Ctrl, LB/RB cycled both ways, and X/Alt quick-switched. Q/E or LT/RT requested abilities normally and items with the modifier held. D-pad left/right selected items and up/down stayed open. Z/X and W/S handled looking in 2D; four-way WASD movement was a 3D direction."
+      },
+      {
+        "zh-cn": "流程从主菜单三抽屉试作转向世界存档与可走营地。探索地点与挑战节点分离，联机和创作先进入可跳跃的二维房间，选关沿三域实地路线。原型使用既有关卡与预览；星级设计为通关、三分钟内、三分钟内零死亡，已有排行界面会区分不可用和开发模拟。",
+        "en": "The flow moved from a three-drawer menu trial toward world saves and a walkable camp. Multiplayer and creation opened 2D rooms; chapter nodes belonged to the landscape. The prototype reused existing stages and previews. Stars rewarded clearing, clearing within three minutes, and a deathless clear within that limit. Rankings distinguished offline and development data."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "与当期专项文档和后续现行记录交叉核对。",
+          "en": "Cross-checked against contemporaneous engineering notes and later project records."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "emotion-vfx-transition-october-deferred",
+    "date": "2026-10-24",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-24",
+      "developmentEnd": "2026-10-24",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-october-input-and-camp",
+        "ui-paper-october-menu",
+        "3c-general-october-avatar-and-rooms",
+        "dialogue-october-camp-npcs",
+        "hd-2d-world-focus-october-unity",
+        "modeling-overview-october-unity-landforms"
+      ]
+    },
+    "title": {
+      "zh-cn": "先换面具，再揭示环境",
+      "en": "Switch the mask, then reveal the environment"
+    },
+    "summary": {
+      "zh-cn": "时缓中换面具又使用道具，容易出现角色与画面表达互相打架。用户明确要求按住时先做角色变身，松开后才扩散环境波纹。",
+      "en": "Switching masks and using items during slow selection raised a coordination problem. The requested sequence was to show the character's transformation while held and release the environmental ripple afterward."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "历史方案立即提交角色能力，延后环境直到释放，并只展示最终情绪。多人按 MatchSession 权威请求，不绕开冷却或重放被拒输入；多人不改全局时间，单人当时采用 0.18×。道具与技能请求只是接口。",
+        "en": "The prototype committed the character state immediately, then revealed only the final environment state on release. Multiplayer requests went through MatchSession authority without bypassing cooldowns or replaying rejected input. Multiplayer kept normal clock speed; solo used 0.18×. Item and ability requests were hooks."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "与当期专项文档和后续现行记录交叉核对。",
+          "en": "Cross-checked against contemporaneous engineering notes and later project records."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "ui-paper-october-menu",
+    "date": "2026-10-25",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-24",
+      "developmentEnd": "2026-10-25",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-october-input-and-camp",
+        "emotion-vfx-transition-october-deferred",
+        "3c-general-october-avatar-and-rooms",
+        "dialogue-october-camp-npcs",
+        "hd-2d-world-focus-october-unity",
+        "modeling-overview-october-unity-landforms"
+      ]
+    },
+    "title": {
+      "zh-cn": "纸片主菜单、抽屉与设置动效",
+      "en": "Paper menus, drawers and settings motion"
+    },
+    "summary": {
+      "zh-cn": "白面保实，下面几层衬色未选时更淡、聚焦时更明显。过扁、拥挤、大小重复或过度不规则的按钮被否决。现有设置页小签是参考；Psykeidos 是拟定的英文自造词。参考《死亡细胞》和用户的两张开屏示意，讨论左侧操作、右侧角色背影与三色远景，随后要求大幅简化。",
+      "en": "The white face stayed opaque, with quieter coloured sheets under unfocused buttons. Squashed, crowded, repetitive or overly irregular silhouettes were rejected. Existing settings tabs served as a reference. Psykeidos was the coined English title. Dead Cells and two supplied title sketches informed a side-aligned composition, which the developer then asked to simplify."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "《空洞骑士》的存档入口启发了开始游戏二级抽屉，默认打开存档，切换到多人或创作时收起上组再向右展开。要求放大的是抽屉，不是设置。关卡按钮无法直接开局、退出桌面出现不可选弹层，均曾提出修整。",
+        "en": "Hollow Knight informed a save-first drawer, with multiplayer and creation switching the content revealed to the right. The requested enlargement applied to the drawer. Reported issues included stage launch buttons and an unreachable secondary exit menu."
+      },
+      {
+        "zh-cn": "主菜单的设置笔刷错位而游戏内正常。设置后来恢复居中，收回到按钮轮廓的方案因拖沓而被放弃，改用类似成就页的利落开合、小起始尺寸向两轴扩张并让顶部卡签长出。在线玻璃完成度得到肯定，统一方向转向保留清楚的浏览结构与有节制的纸绘语汇。",
+        "en": "Menu settings had a misplaced highlight while the in-game version aligned. Settings were recentered and the slow return into the originating button gave way to a brisk achievements-like reveal from a smaller shape, with tabs emerging afterward. The online glass UI's polish was acknowledged, favouring readable browsing with restrained paper accents."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "与当期专项文档和后续现行记录交叉核对。",
+          "en": "Cross-checked against contemporaneous engineering notes and later project records."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "3c-general-october-avatar-and-rooms",
+    "date": "2026-10-26",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-25",
+      "developmentEnd": "2026-10-26",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-october-input-and-camp",
+        "emotion-vfx-transition-october-deferred",
+        "ui-paper-october-menu",
+        "dialogue-october-camp-npcs",
+        "hd-2d-world-focus-october-unity",
+        "modeling-overview-october-unity-landforms"
+      ]
+    },
+    "title": {
+      "zh-cn": "营地纸片角色与二维房间手感",
+      "en": "The paper avatar and 2D room movement"
+    },
+    "summary": {
+      "zh-cn": "新序列帧优先试用于大地图和房间，用户要求暂保留正式关卡角色。待机最初看不到，要求验证确有换帧，再尝试接入跑步。随后处理跳跃、下落、部分白底和房间人物过小。",
+      "en": "New frames were trialled on the overworld and in rooms. The developer kept the existing official-level avatar and asked to establish actual idle playback before attempting a running cycle. Jumping, falling, white mattes and undersized room characters followed."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "复用正式关卡跳跃曲线与短按截断，保留正式关卡和营地各自的控制入口。WorldMapPaperAvatar 与 WorldAvatarVisualSet 承载外观；房间以原正式手感为目标，视觉与碰撞不按贴图尺寸随意联动。实际素材与运行证据见原专题。",
+        "en": "Rooms reused the gameplay jump profile with shorter jumps on early release. WorldMapPaperAvatar and WorldAvatarVisualSet carried presentation, keeping art scale separate from the collision contract. The original notes preserve asset and playback evidence."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "与当期专项文档和后续现行记录交叉核对。",
+          "en": "Cross-checked against contemporaneous engineering notes and later project records."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "dialogue-october-camp-npcs",
+    "date": "2026-10-27",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-26",
+      "developmentEnd": "2026-10-27",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-october-input-and-camp",
+        "emotion-vfx-transition-october-deferred",
+        "ui-paper-october-menu",
+        "3c-general-october-avatar-and-rooms",
+        "hd-2d-world-focus-october-unity",
+        "modeling-overview-october-unity-landforms"
+      ]
+    },
+    "title": {
+      "zh-cn": "营地 NPC 与共享分支对话",
+      "en": "Camp NPCs and shared branching dialogue"
+    },
+    "summary": {
+      "zh-cn": "先把 NPC 放到可到达的地面位置，再由远处跟随拉近到接近平视。进入视角时不移动角色，返回可中断；营地向导、制图师、工匠是当时的验收对象。",
+      "en": "NPCs were placed within reach, with interaction moving the camera toward eye level while leaving the player in place. The guide, cartographer and artisan were the historical review cases."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "WorldCampNpc 引用 EN_ShowDialogue，WorldDialoguePresenter 消费 DialogueTreeSession；角色触发、选项数据与展示分开。后续统一左右站位、独白和文本演出的依据为十一月文字系统规范。旧工作树的 DialogueGraph 并行会话不能视为现行权威。",
+        "en": "WorldCampNpc referenced EN_ShowDialogue and WorldDialoguePresenter used DialogueTreeSession, separating the trigger, choice data and presentation. November dialogue rules later defined staging and text performance. A legacy worktree's separate DialogueGraph session remained a separate historical prototype."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "与当期专项文档和后续现行记录交叉核对。",
+          "en": "Cross-checked against contemporaneous engineering notes and later project records."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "hd-2d-world-focus-october-unity",
+    "date": "2026-10-28",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-25",
+      "developmentEnd": "2026-10-28",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-october-input-and-camp",
+        "emotion-vfx-transition-october-deferred",
+        "ui-paper-october-menu",
+        "3c-general-october-avatar-and-rooms",
+        "dialogue-october-camp-npcs",
+        "modeling-overview-october-unity-landforms"
+      ]
+    },
+    "title": {
+      "zh-cn": "Unity 营地跟随、眺望与节点取景",
+      "en": "Unity camp follow, vista reveal and chapter framing"
+    },
+    "summary": {
+      "zh-cn": "《茶杯头》启发可走盘面和二维房间，《饥荒》Unity 样例启发二维精灵进入三维场景，《八方旅人》启发 3D 光照中的纸片人物。营地扩展后，最初平视返回直接切回、点入口不灵、眺望转弯过大，迭代改成统一朝向与可中断过渡。",
+      "en": "Cuphead informed the walkable map and 2D rooms, a Don't Starve-style Unity sample framed sprites in a 3D scene, and Octopath Traveler informed 3D lighting on paper characters. A snapped return, missed clicks and excessive yaw drove revisions toward a shared heading and interruptible transitions."
+    },
+    "technicalStatus": "passed",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "历史取景由 WorldMapCameraRig 拟合地区包围盒；块面前的步行机位高 5.9、距离 14.2、FOV 44°，眺望局部坐标 (5,25,-48)、FOV 50°；地区真实推进，节点横移不带镜头。章节预览复用工坊边框和文字，并从对应节点长出。",
+        "en": "WorldMapCameraRig fitted district bounds. Historical walking height was 5.9 with distance 14.2 and 44° FOV, while overlook used local position (5,25,-48) and 50°. Region selection dolly moved the camera, node browsing held it still, and the existing Workshop preview presentation unfolded from its node."
+      },
+      {
+        "zh-cn": "WorldNodeAnchor 保留 NodePositions 兼容，地面与岛顶用独立 MeshCollider 投射。黄域三地三空、组内连线，跨层用成对符号，无传送行为。山体抬高后地面节点压到页脚，高空卡片超出屏幕；增加下边界构图空间、卡片自动向下展开与边界限制。",
+        "en": "WorldNodeAnchor preserved compatibility with NodePositions. Ground and floating nodes projected onto separate mesh colliders. Yellow used three nodes per layer, with paired markers at the group transition. Taller terrain crowded the footer and pushed sky cards off-screen; extra framing space and downward card reveals corrected both."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "Unity 地图专项按版本为 41/41、42/42、43/43。早期镜头推进和高空卡片出现过回归，修订后的数字仅适用于当时版本。",
+          "en": "Unity map suites passed 41/41, 42/42 and 43/43 across distinct builds. Earlier iterations exposed dolly and sky card regressions; the results apply to those historical builds."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "october-conversation-yellow-nodes.webp",
+        "title": {
+          "zh-cn": "云端节点及预览卡",
+          "en": "Cloud nodes and preview card"
+        },
+        "caption": {
+          "zh-cn": "历史 Unity Game View 实景 · 2026-10-28",
+          "en": "Historical Unity Game View capture · October 28, 2026"
+        },
+        "width": 1440,
+        "height": 810
+      }
+    ]
+  },
+  {
+    "id": "modeling-overview-october-unity-landforms",
+    "date": "2026-10-28",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-10-26",
+      "developmentEnd": "2026-10-28",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-october-input-and-camp",
+        "emotion-vfx-transition-october-deferred",
+        "ui-paper-october-menu",
+        "3c-general-october-avatar-and-rooms",
+        "dialogue-october-camp-npcs",
+        "hd-2d-world-focus-october-unity"
+      ]
+    },
+    "title": {
+      "zh-cn": "从平顶陆地到切削山体和大型地标",
+      "en": "From flat plateaus to cut rock and oversized landmarks"
+    },
+    "summary": {
+      "zh-cn": "原画指定蓝左近低、黄中央更远、红在右近岸。取湖之耶利亚崖边远眺的遮挡与雾湖纵深，剪纸水墨 C 方向胜过模糊混色。营地房屋正视，只有局部岩角向左前伸；未来右后侧环坡、水平绕看和滑船停留在构想。黄域有麦田及地面风车，也有云端风车和浮空城。",
+      "en": "The reference placed blue low and forward-left, yellow farther behind, and red on the near-right shore. Liurnia informed the cliffside view and misty depth, alongside an ink-and-cut-paper direction. Camp buildings faced forward with a local left spur. The rear slope, camera orbit and boat were future ideas. Yellow combined fields and ground windmills with floating mills and a cloud city."
+    },
+    "technicalStatus": "passed",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "第一版把临水低岸错误扩展成三片平顶陆地。随后改为厚崖、蓝岸山谷、红区由低岸上升至废城、黄色丘陵与云城，连续高度场采用真实三角形。圆峰与重复尖锥仍过于雷同。用户引用《旷野之息》《王国之泪》和《马里奥 奥德赛》的体量与可辨认轮廓，明确要求平面切削和大地标。",
+        "en": "The first pass made too much of each shore flat. The next built cliff volumes, blue valleys, rising red ruins and yellow hills. Real triangulated terrain restored depth, but rounded peaks and repeated cones retained a generic silhouette. Breath of the Wild, Tears of the Kingdom and Super Mario Odyssey informed readable land masses, cut planes and larger landmarks."
+      },
+      {
+        "zh-cn": "后续几何版将 190×160 平滑采样网格换为 76×56，使用相交平面和逐面法线，先发现碎切面与锯齿区域边界再放大分块。放大灯塔、格栅风车与云城；红区分三组聚落，以三座残楼、断拱和斜梁建立尺度。海面继续水平。后续独立三域及 Blender 接入另有记录。",
+        "en": "The later geometric pass moved from a 190×160 smooth grid to a 76×56 terrain grid with intersecting planes and face normals. Small facets and jagged region seams led to larger masses. Lighthouse, full lattice windmills and cloud-city buildings grew; three red clusters gained major ruins, broken arches and leaning beams. Later independent regions and Blender integration have separate records."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "Unity 地图专项按版本为 41/41、42/42、43/43。早期镜头推进和高空卡片出现过回归，修订后的数字仅适用于当时版本。",
+          "en": "Unity map suites passed 41/41, 42/42 and 43/43 across distinct builds. Earlier iterations exposed dolly and sky card regressions; the results apply to those historical builds."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "缺逐条时间戳、部分原始答复和现场设备证据；这里的范围按原档案日期。",
+        "en": "Per-message timestamps, some original replies and hands-on device evidence are unavailable; dates follow the surviving development records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "后续维护以现行系统与专项验收为依据。",
+      "en": "Follow the current system contracts and acceptance evidence for future maintenance."
+    },
+    "comparison": [
+      {
+        "file": "october-conversation-flat-overlook.webp",
+        "title": {
+          "zh-cn": "平顶陆地首轮",
+          "en": "Flat-shore blockout"
+        },
+        "caption": {
+          "zh-cn": "历史 Unity Game View 实景 · 2026-10-27",
+          "en": "Historical Unity Game View capture · October 27, 2026"
+        },
+        "width": 1440,
+        "height": 810
+      },
+      {
+        "file": "october-conversation-mountain-overlook.webp",
+        "title": {
+          "zh-cn": "圆峰版眺望",
+          "en": "Rounded mountain study"
+        },
+        "caption": {
+          "zh-cn": "历史 Unity Game View 实景 · 2026-10-28",
+          "en": "Historical Unity Game View capture · October 28, 2026"
+        },
+        "width": 1440,
+        "height": 810
+      },
+      {
+        "file": "october-conversation-faceted-overlook.webp",
+        "title": {
+          "zh-cn": "切削山体版眺望",
+          "en": "Faceted landform study"
+        },
+        "caption": {
+          "zh-cn": "历史 Unity Game View 实景 · 2026-10-28",
+          "en": "Historical Unity Game View capture · October 28, 2026"
+        },
+        "width": 1440,
+        "height": 810
+      }
+    ],
+    "gallery": []
+  },
+  {
     "id": "dialogue-production-20261128",
     "date": "2026-11-28",
     "archive": {
