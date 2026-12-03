@@ -9326,6 +9326,43 @@ psykeidosDevlogs.push({
   gallery: []
 });
 
+// Historical design discussion, distinct from the implemented/reverted October online-hub trial.
+psykeidosDevlogs.push({
+  id: "ui-general-paper-glass-language-20261025",
+  date: "2026-10-25T12:52:00+08:00",
+  archive: {
+    type: "retrospective",
+    developmentStart: "2026-10-25",
+    developmentEnd: "2026-10-25",
+    archivedAt: "2026-12-03T18:03:00+08:00",
+    relatedIds: ["v041", "paper-ui-20261203"]
+  },
+  designOnly: true,
+  title: text("纸片与玻璃：一次跨页面视觉统一方案的否决与修正", "Paper and glass: rejecting a universal UI makeover"),
+  summary: text("历史补录｜通过设置、暂停及在线大厅三张原图，分析手绘纸片与规整玻璃的冲突；一张将大厅全面纸张化的概念拼板遭用户否决，讨论最终转为保留材料分工、共享交互角色与状态规范。", "Retrospective archive | Three reference screenshots exposed the tension between handmade paper and precise glass. A paper-heavy lobby concept was rejected; the discussion shifted toward contextual material roles and shared interaction semantics."),
+  technicalStatus: "pending",
+  artStatus: "revision-needed",
+  changes: [
+    text("起点｜用户发现几套界面单独完成度尚可，放在一起却割裂，并精确指出一个是略微不规则的手绘纸张，一个是高度规整的玻璃。首轮讨论将统一形状、颜色、文字层级、动效和材质作为共同方向，却尚未分析原始画面的视觉价值。", "Starting point | The developer saw a disconnect between individually polished screens, pinpointing irregular handmade paper against rigorously shaped glass. Early proposals sought common shape, palette, typography, motion and material rules without yet accounting for what the original compositions gained from contrast."),
+    text("三张原图｜设置页面为米白主纸、纸签与浅灰功能分组，背景是鲜明的蓝黄红像素关卡；暂停画面为灰阶场景、红黄蓝挥洒笔刷和斜向纸条菜单；在线大厅则在暗色三域风景上叠放克制的玻璃栏、顶部筛选和左右房间／详情面板。前两者以实体纸和情绪标记组织空间，后者靠透射保留场景景深。", "Three originals | Settings used a warm-white cut sheet, paper labels and grey functional groups against a tri-colour pixel level. Pause used a desaturated world, expressive blue-yellow-red paint and slanted paper-strip commands. Online browsing placed restrained glass columns, filters, room list and detail view over a dark three-region panorama. Paper foregrounds physical layers; transmission keeps landscape depth visible."),
+    text("首次提案｜将“背景是画，容器是纸，色彩是情绪，动效是笔触”作为母语；保持严格的布局与点击矩形，而让大厅玻璃外观成为微微不齐的半透明描图纸，增加纸签、手绘状态标记和色彩反馈。该方案讨论了主菜单、设置、暂停与高密度多人功能的不同使用条件，但只停留在设计提议。", "Initial proposal | A framework of painted backgrounds, paper containers, emotional colour and brush-like motion retained aligned hitboxes while imagining translucent tracing-paper lobby panels, irregular edges, labels and marked states. It acknowledged the distinct needs of main menus, settings, pause and dense multiplayer tools, but remained a proposal."),
+    text("生成拼板与实际反馈｜助手制作了原大厅／纸质大厅左右对照、主菜单／设置／暂停示意和组件样板。它是生成概念，不是 Unity 截图或可执行稿。米白大面板、胶带、厚纸边和密集笔刷遮挡背景、增加视觉重量。用户明确评价“原来的单看好看很多啊”，构成对这张示意图及整体纸化倾向的否决。", "Generated board and feedback | An AI-generated sheet contrasted original and paperized lobby designs alongside menu, settings, pause and control studies. It was concept artwork, not Unity evidence. Large cream plates, tape, thick edges and dense brush marks obscured the landscape and made the lobby heavy. The developer's direct verdict was that the originals looked much better individually, rejecting this board and the wholesale paper replacement."),
+    text("反思与收敛｜原版在线大厅的透射、深色层次和三域风景本身就是审美优势。最终讨论转向两种材质按场景共存：纸片服务主菜单、暂停、设置与叙事；玻璃服务在线／本地／创作和编辑器。共享字体职责、动作主次、hover／focus／selected 语义、情绪色及动效节奏；只能考虑极轻量纸绘提示，而不把所有面板变成白纸。所谓保留“约90%”只是意向描述，不是完成比例。", "Reassessment | The existing lobby's transmitted artwork, dark hierarchy and three-region ambience were strengths worth preserving. The revised direction allowed paper in menus, pause, settings and narrative, and glass in online/local/creator browsers and the editor. Common rules would concern typography roles, actions, hover/focus/selection, emotion colours and motion rhythm, with at most restrained hand-painted accents. Retaining “about 90%” was a qualitative proposal, not an implementation metric."),
+    text("关联实际工程｜10月25日在线大厅纸签试版另有代码、真实截图、5/5针对性测试和撤回时4/4回归，最终恢复原透明面板；它不是本次生成概念图的落地。11月29日的 v041 记录了另一轮 UI 跨页面真实实践；11月30日 v062 冻结玻璃基础，12月2日暂停完全冻结。这些后续权威约束高于本次历史想法。", "Related engineering | A separate October 25 lobby paper-accent trial had actual code, captures, 5/5 targeted checks and a 4/4 rollback check, ultimately restoring glass; that work was not an implementation of this generated concept. The November 29 v041 documents later cross-screen work, v062 froze glass on November 30, and pause was fully frozen on December 2. Later authority overrides this historical exploration.")
+  ],
+  checks: [
+    { title: text("资料交叉核对", "Source cross-check"), detail: text("对照工程 Docs/Online_Hub_Paper_Accent_Trial_2026-10-25.md、UI_Visual_Interaction_Contract_2026-09-19.md 和 Glass_UI_Freeze_v062_2026-11-30.md；确认本次对话没有源码、Shader 参数或运行测试。", "Checked the October online paper-accent rollback, UI visual/interaction contract, and v062 glass freeze. This conversation contains no runtime code changes, shader parameters or tests.") },
+    { title: text("素材证据状态", "Visual evidence status"), detail: text("三张用户上传原图及生成拼板可在原始对话中追溯；尚未确认它们与工程或公开网站资源的一一对应文件，故本篇不把其他版本的 Unity 截图当作本次对照，也不发布生成概念作为实机效果。", "Three user-supplied images and the generated concept remain traceable in the original chat. No one-to-one correspondence with exported project/web files has been verified, so unrelated Unity captures are not presented as these references and the generated concept is not passed off as runtime art.") }
+  ],
+  limitations: [
+    text("具体逐条消息时间戳缺失；2026-10-25 仅为可见会话时间上下文的近似日期，不能据此精确拆分版本。原附件的可发布文件位置待核实。", "Per-message timestamps are unavailable. October 25 is an approximate date grounded in the conversation-time context, not a verified version-by-version timeline. Publishable paths for the original attachments remain unverified."),
+    text("从“整套纸化”转为“材料分工”是讨论修正，不是已部署新组件；用户未验收任何新的折中设计。已撤回的在线纸签试版与本次概念拼板必须分别标示。", "The move from paper-everywhere to contextual materials was a discussion outcome, not a new deployed component. No revised hybrid design was formally accepted. The reverted coded trial and this concept board are distinct artifacts.")
+  ],
+  nextStep: text("未来如有明确授权，可在保留原大厅背景及布局下，以真实 Unity 同场景截屏测试小范围的纸绘状态提示，并分别检验指针、手柄焦点与选中、明暗背景的可读性；不解除冻结或自动执行改版。", "Only with renewed authorization, compare restrained drawn-state accents on the existing lobby using real Unity same-scene captures, testing pointer, controller focus, selection and contrasting backdrops; do not unfreeze or auto-implement a redesign."),
+  comparison: [],
+  gallery: []
+});
+
 export const devlogAsset = (file: string): string => `/content-assets/projects/psykeidos/${file}`;
 export const psykeidosProjectUrl = (lang: SiteLanguage = "zh-cn"): string => `${lang === "en" ? "/en" : ""}/projects/psykeidos/`;
 export const psykeidosDevlogUrl = (lang: SiteLanguage = "zh-cn", id = ""): string => `${psykeidosProjectUrl(lang)}devlog/${id ? `${id}/` : ""}`;
