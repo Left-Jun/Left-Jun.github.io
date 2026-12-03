@@ -42,6 +42,124 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
 {
+  "id": "paper-ui-20260920-settings",
+  "chapter": "paper-ui",
+  "date": "2026-09-20T21:56:00+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-09-19T00:00:00+08:00",
+    "developmentEnd": "2026-09-20T21:56:00+08:00",
+    "archivedAt": "2026-12-03T15:52:00+08:00",
+    "relatedIds": [
+      "paper-ui-20261203"
+    ]
+  },
+  "title": {
+    "zh-cn": "早期纸片设置：从单纸展开到控制器图解",
+    "en": "Early paper settings: from a single unfolding sheet to controller diagrams"
+  },
+  "summary": {
+    "zh-cn": "历史补录：9 月 19–20 日的暂停与设置研发，追溯纸张身份、焦点、标题笔触、设备图解与失败试验。",
+    "en": "Retrospective of September 19–20 pause and settings work: sheet identity, focus, title strokes, device diagrams and failed experiments."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "单纸展开｜参考 RDR2 的灰度定格、冲击和扇形菜单。设置小卡实际 FanPaperBody 移入 SettingsExpansion，四边形插值至 12 点轮廓，1700×1087、偏移(115,-48)，关闭恢复父节点和形状；六分类依次出现、逆序关闭。左侧布局不得擅改。",
+      "en": "Single-sheet expansion | Inspired by RDR2's freeze and impact, the actual FanPaperBody moves into SettingsExpansion, morphing four points to twelve at 1700×1087, offset (115,-48). Closing restores parent and shape; six tabs reveal sequentially and close in reverse. Preserve the left fan."
+    },
+    {
+      "zh-cn": "纸张厚度｜暖白 RGB 244/242/234、alpha .995；远、中、接触影及边光尺寸增量 52×46、30×26、12×10、5×5，alpha .052/.068/.085/.105。用户认为阴影不足且偏黄，要求左卡未悬停对应未选顶部卡，实心对应展开和选中，悬停居中。后续近白纸规范替代试色。",
+      "en": "Paper depth | Warm white RGB 244/242/234, alpha .995; far, middle, contact shadows and edge light grew by 52×46, 30×26, 12×10 and 5×5, alpha .052/.068/.085/.105. Shadows remained weak and paper too yellow; idle, hover and solid states should align across menus. Later near-white rules supersede these trials."
+    },
+    {
+      "zh-cn": "交互语义｜短粗下划线表示焦点，细长表示展开或锁定；滑条和开关直接调节，不需 A 进入编辑，Dropdown 打开后 B 先关闭。焦点缩放 VisualRoot 避免与内容生长冲突。用户要求下划线随字宽且笔触中部对齐；X 鼠标可用、手柄跳过，B 模拟按压。",
+      "en": "Interaction semantics | Short thick underline for focus, long thin for expanded/latched. Sliders and toggles respond directly without A-to-edit; B closes dropdown first. Scale VisualRoot to avoid competing with reveal. Underlines should follow text width and align their stroke body. X is mouse-accessible, skipped by controller focus; B simulates a press."
+    },
+    {
+      "zh-cn": "逐笔绘制与语言缺陷｜音频标题双笔刷 226×31、166×15，alpha .28/.20，延迟 .04+order×.075 秒、约 .39 秒，非缩放时间。标题、控件、数值顺序出现。修复重复 Configure 捕获瞬时缩放与 TMP alpha 问题。其他页黑滑条底、深底深字、粗边框及多余引线被指出；语言切换未传播是严重缺陷，完整修复证据缺失。",
+      "en": "Drawn-in content and locale defect | Audio labels use two strokes, 226×31 and 166×15, alpha .28/.20; delay .04+order×.075 seconds, about .39 seconds unscaled. Titles, controls and values appear in sequence. Fix repeated Configure capturing transient scale and TMP alpha. Other pages exposed black tracks, dark-on-dark text, heavy borders and redundant leaders. Locale propagation was a serious reported defect; full fix evidence is missing."
+    },
+    {
+      "zh-cn": "标题失败与手调｜黄色底溢出；灰过渡、三色重叠、过细色片和尖锐双线因脏或平被否决。用户手调主笔 230×70、(95.1,-27.3)、scale(.85,1)、-5.2°、RGBA(38,43,49,199)；副笔 154×54、(72.4,-23)、(1,.97564)、2.858°、RGBA(72,78,86,148)。UI mesh 28→48 段，羽化 1.35/1.15 单位，18 段端帽，默认材质。",
+      "en": "Title failures and manual tuning | Yellow backing overflowed; gray transitions, overlapping colors, thin scraps and angular double lines were rejected. Manual main stroke: 230×70, (95.1,-27.3), scale(.85,1), -5.2°, RGBA(38,43,49,199); flick: 154×54, (72.4,-23), (1,.97564), 2.858°, RGBA(72,78,86,148). UI mesh 28→48 samples, feather 1.35/1.15 units, 18-segment caps, default material."
+    },
+    {
+      "zh-cn": "控制器图解｜要求宽比例正面简笔、透明底、无品牌标、ABXY 单色、LS/RS、十字键单引线加四方向纵排。多次失败为 X/B 引线起点错误和擅改构图。最终用提供的两张 PNG 覆盖正式 Sprite、保留 GUID、修复临时场景 override。1672×941 与 1774×887；DS5 左摇杆与十字引线仍有疑点。",
+      "en": "Controller diagrams | Wide front-view line art, transparency, no logo, monochrome ABXY, LS/RS and one D-pad leader plus stacked directions. Repeated failures were wrong X/B origins and unrelated composition changes. Supplied PNGs replaced existing Sprites, preserving GUIDs and repairing a temporary scene override. 1672×941 and 1774×887; DS5 left-stick/D-pad leaders remain questionable."
+    },
+    {
+      "zh-cn": "最终布局要求｜删除旧线和重复按键名，功能文字直接贴对应标号旁，不做独立左右说明列。标题和切换按钮上移但不改标题样式，图放大，复用通用按钮状态。会话末尾仅见读取源码；后续 f37465d 含 980×551、scale 1.38、隐藏旧 ArrowLine/Tip、动态 actionText。现行源码按有效绑定路径去重动作名、空项隐藏。",
+      "en": "Final layout request | Remove old leaders and duplicate button names; place action text beside each matching symbol, not in separate columns. Raise heading and selectors without restyling the heading, enlarge art and reuse common button states. Visible conversation ends at inspection; later f37465d contains 980×551, scale 1.38, hidden legacy ArrowLine/Tip and dynamic actionText. Current source deduplicates actions by effective binding path and hides empty entries."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "Git 与历史测试",
+        "en": "Git and historical tests"
+      },
+      "detail": {
+        "zh-cn": "2762c77（09-19）、f37465d（09-21 00:58）、ddfe038（09-22）。历史报告单纸展开时四个 FanPaperBody、一个大纸、无重复小纸；关闭阴影清零。09-22 文档记录四项 1280×720 PlayMode、1920×1080 四语言标题复测及 TMP 截断检查通过，非本次复测。",
+        "en": "2762c77 (Sep 19), f37465d (Sep 21 00:58), ddfe038 (Sep 22). Historical report: four FanPaperBody objects, one expanded sheet, no duplicate; depth clears on close. Sep 22 records four 1280×720 PlayMode passes, 1920×1080 four-locale heading retest and TMP truncation checks, not new tests."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "精确开工时间未知，09-19 为 Git 基线日期。早期会话截断，候选图、后续颜色及下划线参数、完整测试日志缺失。截图为 09-22 后续实机，非 09-20 验收。12 月暂停已冻结，后续规范优先。",
+      "en": "Exact start time unknown; Sep 19 is the Git baseline date. Truncated history leaves missing candidates, later color and underline parameters and full test logs. Captures are later Sep 22 runtime evidence, not Sep 20 acceptance. December pause freeze and later rules take precedence."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "以现行冻结规范及真实绑定为准，核对两种设备图的引线拓扑、各语言文字位置和返回焦点。",
+    "en": "Maintain current freeze rules and actual bindings; verify leader topology, localized labels and return focus for both devices."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "settings-early-20260922-controller.webp",
+      "title": {
+        "zh-cn": "09-22 后续控制器页",
+        "en": "Sep 22 later controller page"
+      },
+      "caption": {
+        "zh-cn": "UnifiedSettings 历史实机，1920×1080，后续版本，非本会话最终验收。",
+        "en": "UnifiedSettings historical runtime, 1920×1080, later revision, not final acceptance of this conversation."
+      },
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "settings-early-20260922-audio.webp",
+      "title": {
+        "zh-cn": "09-22 后续音频页",
+        "en": "Sep 22 later audio page"
+      },
+      "caption": {
+        "zh-cn": "UnifiedSettings 历史实机，1920×1080，后续版本，非本会话最终验收。",
+        "en": "UnifiedSettings historical runtime, 1920×1080, later revision, not final acceptance of this conversation."
+      },
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "settings-early-20260922-language.webp",
+      "title": {
+        "zh-cn": "09-22 后续语言页",
+        "en": "Sep 22 later language page"
+      },
+      "caption": {
+        "zh-cn": "UnifiedSettings 历史实机，1920×1080，后续版本，非本会话最终验收。",
+        "en": "UnifiedSettings historical runtime, 1920×1080, later revision, not final acceptance of this conversation."
+      },
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+},
+{
   "id": "gameplay-content-first-20261130",
   "date": "2026-11-30T20:25:00+08:00",
   "archive": {"type":"retrospective","developmentStart":"2026-11-30T20:25:00+08:00","developmentEnd":"2026-11-30T23:59:59+08:00","archivedAt":"2026-12-03","relatedIds":["3c-general-character-pipeline-20261130","hd-2d-cinematics-entry-20261201","v072-adventure-design","gameplay-world-direction-20261130"]},
