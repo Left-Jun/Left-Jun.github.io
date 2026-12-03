@@ -6,7 +6,8 @@ export interface DevlogSpecialty { id: string; title: DevlogText }
 export interface DevlogTopic { id: string; title: DevlogText; description: DevlogText; specialties: DevlogSpecialty[] }
 const specialty = (id: string, zh: string, en: string): DevlogSpecialty => ({ id, title: text(zh, en) });
 export const devlogTopics: DevlogTopic[] = [
-  { id: "modeling", title: text("3D 建模迭代", "3D modeling"), description: text("三域地貌、空间构图、地标建筑、Unity 场景美术与 HD-2D 世界地图取景。", "Terrain, spatial composition, landmarks, Unity scene art and HD-2D world-map framing."), specialties: [specialty("overview", "总体构图与地貌", "World composition and terrain"), specialty("blue", "蓝域地貌", "Blue region"), specialty("yellow", "黄域地貌", "Yellow region"), specialty("landmarks", "地标建筑", "Landmarks"), specialty("look", "场景着色、云与水", "Scene look, clouds and water"), specialty("world-focus", "HD-2D 世界地图取景与聚焦", "HD-2D world-map framing and focus")] },
+  { id: "modeling", title: text("3D 建模迭代", "3D modeling"), description: text("三域地貌、空间构图、地标建筑与 Unity 场景美术。", "Terrain, spatial composition, landmarks and Unity scene art."), specialties: [specialty("overview", "总体构图与地貌", "World composition and terrain"), specialty("blue", "蓝域地貌", "Blue region"), specialty("yellow", "黄域地貌", "Yellow region"), specialty("landmarks", "地标建筑", "Landmarks"), specialty("look", "场景着色、云与水", "Scene look, clouds and water")] },
+  { id: "hd-2d", title: text("HD-2D 世界地图表现与演出迭代", "HD-2D world-map presentation"), description: text("大地图眺望、分域聚焦、视角切换、场景过渡与镜头演出。", "World-map framing, regional focus, viewpoint switching, scene transitions and cinematic presentation."), specialties: [specialty("world-focus", "视角切换与分域聚焦", "Viewpoint switching and regional focus"), specialty("cinematics", "大地图演出与场景过渡", "World-map cinematics and transitions"), specialty("general", "HD-2D 综合表现", "General HD-2D presentation")] },
   { id: "emotion-vfx", title: text("关卡情绪切换及结算演出动效迭代", "Emotion transitions and victory VFX"), description: text("情绪传播、折射、通关共振与演出节奏。", "Emotion propagation, refraction and victory choreography."), specialties: [specialty("transition", "情绪切换", "Emotion transitions"), specialty("victory", "结算演出", "Victory choreography")] },
   { id: "3c", title: text("3C 系统手感及表现迭代", "3C game feel and presentation"), description: text("角色操作、动作反馈与运动表现。", "Character control, action feedback and movement presentation."), specialties: [specialty("dash", "冲刺专项", "Dash"), specialty("jump", "跳跃专项", "Jump"), specialty("general", "通用 3C", "General 3C")] },
   { id: "camera", title: text("2D 摄像机系统迭代", "2D camera systems"), description: text("专用于 2D 横版关卡的摄像机系统：跟随、地平线、镜头墙约束、Camera Zone 与构图过渡。", "Dedicated camera systems for 2D side-view levels: follow, horizon, camera walls, camera zones and framing transitions."), specialties: [specialty("horizon", "地平线专项", "Horizon"), specialty("walls", "摄像机墙与约束专项", "Camera walls and constraints"), specialty("zones", "Camera Zone 专项（区域镜头与固定构图）", "Camera zones and fixed framing"), specialty("transitions", "跟随与过渡专项", "Follow and transitions"), specialty("general", "2D 镜头系统综合记录", "General 2D camera systems")] },
@@ -20,8 +21,9 @@ const c = (topic: string, specialty?: string): DevlogClassification => ({ topic,
 // Historic IDs are stable. Classify by chapter or explicit ID, not by article order.
 export function classifyDevlog(entry: Pick<PsykeidosDevlog, "id" | "chapter">): DevlogClassification {
   const id = entry.id;
-  // HD-2D world-map framing is scene composition, separate from 2D level cameras.
-  if (/^worldmap-(?:manual-views|v\d+-focus)|^camera-world-focus-/.test(id)) return c("modeling", "world-focus");
+  // HD-2D world-map presentation is independent of modeling and 2D level cameras.
+  if (/^worldmap-(?:manual-views|v\d+-focus)|^(?:camera|modeling)-world-focus-/.test(id)) return c("hd-2d", "world-focus");
+  if (/^worldmap-(?:v\d+-)?(?:cinematics?|view-transition|scene-transition)(?:-|$)/.test(id)) return c("hd-2d", "cinematics");
   // New studies can use <topic>-<specialty>-... for explicit classification.
   for (const topic of devlogTopics) {
     for (const specialty of topic.specialties) {

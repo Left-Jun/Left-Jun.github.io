@@ -11,8 +11,8 @@ async function load(file) {
 const { classifyDevlog, devlogTopics, devlogTopicUrl } = await load("../src/data/psykeidos-devlog-topics.ts");
 const { psykeidosDevlogs } = await load("../src/data/psykeidos-devlogs.ts");
 
-test("seven topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
-  assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
+test("eight topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
+  assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "hd-2d", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
   for (const e of psykeidosDevlogs) {
     const { topic, specialty } = classifyDevlog(e);
     const t = devlogTopics.find(t => t.id === topic);
@@ -34,11 +34,14 @@ test("key historical studies and future studies stay in their intended specialti
     ["v073-dash-v7", "3c", "dash"],
     ["3c-jump-v1", "3c", "jump"],
     ["v037", "camera", "horizon"],
-    ["worldmap-v066-focus07", "modeling", "world-focus"],
-    ["worldmap-v066-focus04", "modeling", "world-focus"],
-    ["worldmap-manual-views01", "modeling", "world-focus"],
-    ["modeling-world-focus-v1", "modeling", "world-focus"],
-    ["camera-world-focus-v1", "modeling", "world-focus"],
+    ["worldmap-v066-focus07", "hd-2d", "world-focus"],
+    ["worldmap-v066-focus04", "hd-2d", "world-focus"],
+    ["worldmap-manual-views01", "hd-2d", "world-focus"],
+    ["modeling-world-focus-v1", "hd-2d", "world-focus"],
+    ["camera-world-focus-v1", "hd-2d", "world-focus"],
+    ["hd-2d-world-focus-v1", "hd-2d", "world-focus"],
+    ["hd-2d-cinematics-v1", "hd-2d", "cinematics"],
+    ["worldmap-v066-scene-transition-v1", "hd-2d", "cinematics"],
     ["camera-walls-v1", "camera", "walls"],
     ["camera-zones-v1", "camera", "zones"],
     ["yellowstudy25-asymmetric-relief", "modeling", "yellow"],

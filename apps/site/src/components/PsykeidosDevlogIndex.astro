@@ -14,7 +14,7 @@ const unknown = all.filter(e => classifyDevlog(e).topic === "unclassified");
 const allTitle = isEn ? "All development records" : "全部开发记录";
 const topicTitle = topic?.title[lang] ?? (topicId === "unclassified" ? (isEn ? "Awaiting classification" : "待归类记录") : allTitle);
 const title = `Psykeidos · ${topicId ? topicTitle : isEn ? "Development log" : "开发日志"}`;
-const description = topic?.description[lang] ?? (isEn ? "Follow seven development tracks, their specialized studies and the real evidence behind each revision." : "按七大研发主题与专项，追踪 Psykeidos 的设计演变、实机证据及阶段验收。");
+const description = topic?.description[lang] ?? (isEn ? "Follow development tracks, their specialized studies and the real evidence behind each revision." : "按研发主题与专项，追踪 Psykeidos 的设计演变、实机证据及阶段验收。");
 const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
 const indexUrl = psykeidosDevlogUrl(lang);
 const urlFor = (id: string) => devlogTopicUrl(lang, id);
