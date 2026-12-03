@@ -1,10 +1,13 @@
 ---
 import { devlogAsset } from "../data/psykeidos-devlogs";
 import type { SiteLanguage } from "../lib/seo";
-interface Props { lang: SiteLanguage }
-const { lang } = Astro.props;
+interface Props { lang: SiteLanguage; gather?: boolean }
+const { lang, gather = false } = Astro.props;
 const en = lang === "en";
-const clips = [
+const clips = gather ? [
+  { id: "full", title: en ? "Current sequence · normal speed" : "当前完整演出 · 正常速度", caption: en ? "1.24 s convergence, separation, return, impact and recovery." : "1.24s 回收、三色抽离、归一、爆发与余波恢复。" },
+  { id: "slow", title: en ? "Convergence · quarter speed" : "回收阶段 · 0.25 倍速", caption: en ? "The staggered starts, faster catch-up and common braking." : "观察错峰启动、加速追赶与共同减速收束。" },
+] : [
   { id: "compare", title: en ? "Full sequence · synchronized A/B" : "完整演出 · 同步前后对照", caption: en ? "Top: M/N original. Bottom: V112 extended tail. Normal speed, synchronized to the separation timeline." : "上：M/N 原版；下：V112 延长版。正常速度，以分离时钟同步。" },
   { id: "full", title: en ? "V112 · full sequence" : "V112 · 新版完整演出", caption: en ? "Character prelude, three-colour separation, return, impact and recovery, without the comparison layout." : "单独查看角色前奏、三色抽离、归一、爆发和恢复。" },
   { id: "slow", title: en ? "Impact and tail · quarter speed A/B" : "爆发与余波 · 0.25 倍速对照", caption: en ? "Starts 200ms before impact. Both recordings use the same playback speed; no interpolated motion." : "从起爆前200ms开始，上旧下新，双方同为0.25倍速；不插值生成运动。" },
@@ -13,14 +16,14 @@ const clips = [
 <section id="victory-review" class="review-clips" aria-labelledby="victory-review-title">
   <header>
     <h2 id="victory-review-title">{en ? "Unity playback review" : "Unity 实机动态验收"}</h2>
-    <p>{en ? "Both versions were captured in level 001 at the same 844 × 475 Game View size. Real-time frame timestamps align the comparison; MP4 is encoded at 60 fps with nearest captured frames. GIF uses 24 fps and reduced colour precision. These are rendered recordings, not SVG simulations." : "两版均在 001 关卡、844 × 475 的同一 Game View 尺寸下录制。按实际帧时间对齐，MP4 为60fps输出（取最近实采帧），GIF为24fps、色彩精度较低。均为真实渲染录像，不是 SVG 模拟。"}</p>
+    <p>{gather ? (en ? "152 frames captured in Unity level 001, timestamp-resampled to 60 fps MP4; actual capture rate is lower. Silent Game View footage, without interpolated motion." : "001 关卡实际采集152帧，按时间戳重采样为60fps MP4，实际采集帧率低于60fps。无声 Game View 实机录像，不插帧生成运动。") : en ? "Both versions were captured in level 001 at the same 844 × 475 Game View size. Real-time frame timestamps align the comparison; MP4 is encoded at 60 fps with nearest captured frames. GIF uses 24 fps and reduced colour precision. These are rendered recordings, not SVG simulations." : "两版均在 001 关卡、844 × 475 的同一 Game View 尺寸下录制。按实际帧时间对齐，MP4 为60fps输出（取最近实采帧），GIF为24fps、色彩精度较低。均为真实渲染录像，不是 SVG 模拟。"}</p>
   </header>
   {clips.map(clip => <figure>
     <figcaption><h3>{clip.title}</h3><p>{clip.caption}</p></figcaption>
-    <video src={devlogAsset(`victory-review-${clip.id}.mp4`)} controls playsinline muted loop preload="metadata" aria-label={clip.title}></video>
+    <video src={devlogAsset(`${gather ? "victory-gather-124" : "victory-review"}-${clip.id}.mp4`)} controls playsinline muted loop preload="metadata" poster={gather ? devlogAsset("victory-gather-124-poster.webp") : undefined} aria-label={clip.title}></video>
     <div class="clip-links">
-      <a href={devlogAsset(`victory-review-${clip.id}.mp4`)} target="_blank" rel="noopener noreferrer">{en ? "Open MP4" : "打开 MP4"}</a>
-      <a href={devlogAsset(`victory-review-${clip.id}.gif`)} target="_blank" rel="noopener noreferrer">{en ? "Open looping GIF" : "打开循环 GIF"}</a>
+      <a href={devlogAsset(`${gather ? "victory-gather-124" : "victory-review"}-${clip.id}.mp4`)} target="_blank" rel="noopener noreferrer">{en ? "Open MP4" : "打开 MP4"}</a>
+      {!gather && <a href={devlogAsset(`victory-review-${clip.id}.gif`)} target="_blank" rel="noopener noreferrer">{en ? "Open looping GIF" : "打开循环 GIF"}</a>}
     </div>
   </figure>)}
 </section>

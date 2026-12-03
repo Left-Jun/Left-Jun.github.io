@@ -41,6 +41,29 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "victory-gather-124-20261204",
+    chapter: "victory-resonance",
+    date: "2026-12-04T00:23:00+08:00",
+    title: text("通关演出 · 三层回收时序精修", "Victory sequence · Staggered convergence"),
+    summary: text("三层情绪波错峰启动、加速追赶、共同减速收束；保留玻璃材质与后续释放。附当前 Unity 关卡完整演出及回收慢放。", "Three emotion fronts start in sequence, catch up and decelerate together. The glass material and subsequent release are retained. Full runtime footage and a slow-motion convergence clip are included."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("回收时序｜由分别结束改为共同收束。内、中、外层按最近情绪顺序分配，分别在 0、200、400ms 启动，960ms 进入共同运动时钟，1240ms 同时完成。各层持续移动，不在汇合点停顿等待。", "Convergence | Replace separate arrival times with shared convergence. Ranks follow emotion recency; starts are at 0, 200 and 400 ms, with a common motion clock from 960 ms and completion at 1240 ms. No stationary waiting at the join."),
+      text("旋转联动｜方形与星形分别保留原有 180°、216° 旋转幅度和方向，旋转采用与径向收缩相同的层级时钟；圆形不旋转。", "Rotation | Keep the square and star's original signed 180° and 216° travel while using the same rank clock as radial contraction; the circle does not rotate."),
+      text("光学与界面｜回收波复用冻结的日常情绪切换光学，强度弱于日常效果；通关 HUD 在 550ms 内淡出，旧面具轮转与庆祝脉冲被抑制。快乐世界状态提交及后续释放相对时间轴保持原逻辑。", "Optics and HUD | Reuse the frozen everyday wave optics with lower strength. The gameplay HUD fades over 550 ms and ordinary mask rotation and celebration pulses are suppressed. The joy state commit and release-relative timeline retain their logic.")
+    ],
+    checks: [
+      { title: text("专项回归", "Targeted regression"), detail: text("恢复 1.24s 版本后，三项 PlayMode 测试通过，包含六种层级排列、旋转连续性及释放运动。另一次真实关卡录制测试通过。", "After restoring the 1.24 s version, all three targeted PlayMode tests passed, including six rank permutations, rotation continuity and release motion. A separate runtime recording test also passed.") },
+      { title: text("实机录像", "Runtime recording"), detail: text("001 关卡实际采集 152 帧，按时间戳最近帧重采样为 60fps MP4。完整片约 4.30s，回收片 0.25 倍速约 5.43s；不使用插帧生成运动。", "152 actual level 001 frames were timestamp-resampled to 60 fps MP4 using nearest captured frames. Full clip: about 4.30 s; quarter-speed convergence clip: about 5.43 s. No interpolated motion.") }
+    ],
+    limitations: [text("录像为 Unity Game View 画面采集，未采集音频；实际捕获帧率低于 60fps。录像使用通关演出测试入口，未触发正式结算界面。视觉节奏仍以实机验收为准。", "The Unity Game View capture has no audio. Native capture rate is below 60 fps. The dedicated sequence test does not trigger the production results screen. Visual rhythm remains subject to runtime approval.")],
+    nextStep: text("查看正常速度演出与回收慢放，确认追赶、旋转和共同收束的观感。", "Review the full-speed sequence and slow convergence clip to assess catch-up, rotation and shared braking."),
+    comparison: [],
+    gallery: []
+  },
+
 {
   "id": "ui-general-input-routing-20260910",
   "date": "2026-09-10",
