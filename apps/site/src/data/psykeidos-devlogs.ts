@@ -11,7 +11,7 @@ export interface DevlogImage {
 }
 export interface PsykeidosDevlog {
   id: string;
-  chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance";
+  chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance" | "paper-ui";
   date: string;
   title: DevlogText;
   summary: DevlogText;
@@ -31,6 +31,362 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    "id": "paper-ui-20261203",
+    "chapter": "paper-ui",
+    "date": "2026-12-03T09:32:00+08:00",
+    "title": {
+      "zh-cn": "纸片 UI 专章 · 设置、选关、结算与三域配色全过程",
+      "en": "Paper UI chapter · Settings, expedition, results and chapter colour iteration"
+    },
+    "summary": {
+      "zh-cn": "记录从撤回早期纸片重塑、确立衬纸与六页设置、选关展开及自动抓拍结算，到近色纠偏、十二套三域选色、B/D 文字反色研究与 B 组接入的完整设计过程。保留已确认规则、被否决的试验、历史实机和下一轮蓝色待审问题。",
+      "en": "A full design history from the withdrawn paper redesign, six settings pages and backing-sheet standards to expedition expansion, live result photography, near-colour corrections, twelve palette studies and the B/D ink comparison. Preserve accepted rules, rejected trials, historical runtime evidence and the outstanding blue-button review."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "revision-needed",
+    "changes": [
+      {
+        "zh-cn": "范围与现行设计权威｜本记录整理 2026-12-01 至 12-03 本对话有关纸片 UI 的完整可回查设计链；历史阶段来自聊天决定、留存的实际源码与 output 版本目录，早期未保存的细节不按逐字记录冒称。与独立的三情绪通关共振 VFX 章节不同，本记录处理演出结束后的结算纸片及 UI。12-01 已撤回的纸片重塑不作为基线，以 d3ad1a3 与后续明确授权为准；12-02 PAUSE 完全冻结，设置内部可独立修改，暂停入口/返回、扇形布局、底景定格、确认分支、字体与动画均不动。GLASS v062 光学与既有页面保持冻结。纸片与玻璃按语境选择，主菜单、设置、主线世界交互偏纸片，创作和多人浏览保留玻璃；不把所有窗口强行统一材质。复用现有 UI 组件与已有交互；无授权不得改变业务、焦点、鼠标按压、键鼠/手柄导航、Back、悬停/选中/下划线时序。",
+        "en": "Scope and authority | This archive reconstructs the paper UI design thread of 1–3 December from discussion, saved source and historical captures. It concerns the result screen after the victory VFX, not that separate effect. The withdrawn 1 December redesign is not the baseline; d3ad1a3 and later explicitly authorized decisions govern. Pause is completely frozen as of 2 December, including entry/return, fan cards, backdrop, confirmations, fonts and animation; settings content can be edited independently. Glass v062 remains frozen. Paper suits main menus, settings and main-world interaction; creator and multiplayer browsers retain glass. Reuse existing controls and preserve all business logic, focus, pointer, controller, Back and selection timing."
+      },
+      {
+        "zh-cn": "从撤回重塑到可复用的纸片语法｜早期尝试了三层明暗、单色层叠、硬色面、局部对比、页内分区、不同纸面构成；用户指出画面脏、灰蒙、黄色变土、矩形分块割裂、无用方框叠加，以及笔刷/细线装饰被误删。回到原版而非继续在试错版本上迭代。保留原有不对称的切边、笔刷、装饰线、清晰文字与已有运动；近白纸面不全局染色，不以整页模糊/均匀渐变冒充纸张厚度。实体厚度、投影、主纸及独立彩色衬纸分别处理；用纸片、排版、色面和间距建立层次，不为了层次而嵌套容器。原有纸白 #F8F7F2（设置/主菜单），选关与结果主纸 #F8F6ED，副纸 #F2F0E6；深墨 #262D35，纸白之间的细微差别保留。独立衬纸基础 alpha 按实际绘制由近至远 89%/78%，既有三色情绪叠纸第三层 67%；实际 alpha 乘原状态显现/动画系数；不适用于真实投影、字牌、厚度、玻璃光学、主卡状态 alpha，设置内部已认可的四个选项衬纸及控件是保护例外。",
+        "en": "Paper design language | Early three-tone, layered monochrome and hard-plane trials became muddy, fragmented or overly boxed, and removed accepted brush marks and fine lines. Restore the original instead of iterating on rejected variants. Keep cut edges, asymmetry, marks and motion; separate physical board depth, shadow, warm-white faces and coloured backing sheets. Main-menu/settings paper #F8F7F2; expedition/result main #F8F6ED and secondary #F2F0E6; ink #262D35. Independent back sheets have base alpha 89/78/67% from near to far, multiplied by existing state/animation visibility; the third sheet is only for existing three-colour stacks. Do not apply this to physical shadows, labels, glass or protected settings control backing. No new frames for hierarchy."
+      },
+      {
+        "zh-cn": "设置页：六个具有不同构成的编辑式页面｜外层白纸不随主题染色，两张不等角度、位移的彩色衬纸随分类变化；保留原来进入/退出与切页交互。音频：一张有色功能纸承载音量，四条滑杆（主音量、音乐、音效、UI）；失焦静音/单声道等播放开关作为下方次级功能组，不套第二个大框。画面：显示与辅助功能共享主纸，细分隔线而非独立重复框；背景主题作为偏移的独立色面，保留箭头、锁定状态、选择与应用交互。语言：既有选择卡、清晰状态及笔刷；键盘：按语义分组的动作绑定；控制器：设备样式选择、按键示意、绑定编辑入口，保留已有再绑定流程；关于：左作者、右作品故事的双阅读轴，使用个人标志与独立作者署名、Limenauts、GGJ 2026 单人起源及“以我观物，则物皆着我之色彩”，原有联系方式与复制操作。中文 W04 正文、W05 大命令/标题/章节标题，英文按现有角色使用 Roboto/Bangers 等，技术数字和签名独立；W02 不自行启用。W01–W05 字体研究及 v01–v10 设置设计、v11–v14 关于页为过程目录，不代表每版均独立通过验收。",
+        "en": "Six settings pages | White outer face with two asymmetrically placed and rotated category-colour backing sheets; preserve entry/exit and category navigation. Audio uses one functional sheet for master/music/SFX/UI sliders and unboxed secondary playback toggles. Display and accessibility share one sheet with a rule; background theme occupies an offset sheet with existing arrows, locks and apply controls. Language uses existing choice cards and brush selection; keyboard groups actions semantically; controller retains device illustrations and rebinding flow. About is a two-axis editorial spread: author and logo on the left, work on the right, independent author credit, Limenauts, solo GGJ 2026 origins, quote “以我观物，则物皆着我之色彩”, contact and copy. Chinese W04 body and W05 titles/commands, existing English Roboto/Bangers roles, distinct technical numbers and signature; do not enable W02 without approval. Settings V01–V10 and About V11–V14 are historical studies, not independent acceptance records."
+      },
+      {
+        "zh-cn": "下拉菜单：B 类抽出式纸片｜用户在既有下拉样式候选中选 B；复用 TMP_Dropdown 生命周期、滚动、选择、返回和焦点。EmotionMaskDropdown 通过 ConfigurePaperPopup 局部 opt-in；显示模式、分辨率、菜单音乐的设置下拉采用白纸列表、单张 89% 衬纸、主题标题条、选中楔形/悬停浅色面、几何 chevron（避免缺失字形），标题按目标 RectTransform 四角对齐；约 .18 秒非缩放时间 Y 展开，尊重减少动态。最初标题蓝 #0068D6，近色修正后从画面页颜色读取，文字和箭头改深墨以保证读清；具体菜单音乐调用色仍以代码为准。早期 12/12 专项通过（两轮）；保存显示模式、分辨率、菜单音乐截图，后续近色修正尚未完整重拍。",
+        "en": "Extracted paper dropdown | The user selected dropdown B. Opt in via EmotionMaskDropdown.ConfigurePaperPopup for display mode, resolution and menu music; retain TMP_Dropdown lifecycle, scrolling, focus, selection and Back. White list, one 89% backing, category header, selected wedge and hover tint, geometric chevron instead of missing glyph, alignment via target rect corners, ~.18s unscaled Y reveal respecting reduced motion. Initial header #0068D6 later follows display category, with dark label/arrow for readability; exact caller colours follow source. Two historical runs passed 12/12 tests; near-colour revision was not fully recaptured."
+      },
+      {
+        "zh-cn": "主线选关：与实际世界地图连接的纸片｜从眺望选域 → 域节点与实际预览 → 展开关卡详情 → 明确开始，不改业务路径、节点配置、地形机位或公共岛模式。预览小卡按节点锚点展开；小卡提升、放大、标题与实际关卡截图过渡；主板展开后保留实体厚度与暖白纸，右侧排行/挑战信息从主纸后顺序露出，保持遮挡。挑战星级三条件（完成；完成且≤3:00；≤3:00 且零死亡），个人/全球排行榜及完整排行展开，不由 UI 编造数据。保持锁定、已完成、未完成和已选节点各自语义，保留背景地形和已有 WorldPaperInteraction 缩放/悬停；WorldExpeditionPanel、WorldNodeImage、WorldPaperInteraction、SettingsLanguageCardInteraction 复用现有实现。公共岛颜色独立（基色 #678E80、选中色 #99C3AD、完成色 #D9E9E0），不混入三域新色试验。",
+        "en": "Expedition paper | Overview → region nodes and actual preview → expanded level detail → explicit launch. Preserve geography, unlocks and public-island flow. Small preview grows from the node anchor into a solid warm-white board; secondary challenge/ranking sheet appears sequentially from behind, preserving occlusion. Three star conditions: complete, finish ≤3:00, finish ≤3:00 with no deaths. Personal/global ranking and expanded ranking use real data. Keep locked, available, complete and selected state semantics and WorldPaperInteraction motion. Reuse WorldExpeditionPanel, WorldNodeImage and existing selector. Public island remains separate: #678E80 / #99C3AD / #D9E9E0."
+      },
+      {
+        "zh-cn": "结算：保留原有展开机制，内容重组｜从 expedition-paper-v01 / expedition-visual-refine-v02 到 victory-entrance-v01、victory-art-refine-v03、victory-palette-v04、victory-settings-transfer-v05、victory-live-capture-v06、victory-refinement-v07、victory-color-v08。V05 试过迁移设置页构成，用户偏好原来的入场和非对称布局；不把设置页套壳搬到结算。主卡先居中再向左移动，右侧信息卡从背后滑出，保留几何、遮挡、动画时序。暖白主纸和稍暗副纸形成真实前后层；主要信息由实际游戏画面承担；完成时间横向纸条跨越主纸左边缘并与图像下沿叠接，死亡次数与个人排名在旁，主要操作在右下，副纸上为三颗挑战星/条件与十行排名。保留重试、下一关、返回主菜单及个人/全球页签；最后关隐藏下一关、两操作居中，星级取当次实际通关而非历史最佳。主纸约 920×900、副纸 740×790（当前窗口内部设计单位），主副实体深度倍率 2.15/1.50；不把历史截图当作现行最后配色。",
+        "en": "Result composition and version history | Expedition-paper V01, expedition-visual-refine V02, victory entrance, art V03, palette V04, settings-transfer V05, live capture V06, refinement V07 and colour V08 preserve the progression. V05 attempted transferring the settings composition; the original asymmetric entrance and structure were preferred. Main board centres then moves left; ranking/challenge slides out from behind. Main board 920×900, side 740×790 in design units, depth multipliers 2.15/1.50. Actual gameplay image is central; elapsed-time strip crosses the left edge and image bottom; deaths and rank adjacent, action lower right; side shows three actual run stars/conditions and ten ranking rows. Keep restart, next, main menu and personal/global tabs; last level hides next and centres two actions. Stars are the current run, not saved best."
+      },
+      {
+        "zh-cn": "实际关卡照片：从静态预览到自动抓拍｜设计动机来自 Monster Hunter: World 结算中记录玩家实际游玩时刻的感觉。不是 AI 挑选宣传图，也不是随机静态关卡预览。V06 在 Gamemanager 记录最后一次真实玩家输入触发的情绪切换，约 130ms 后捕获，未切换则在胜利前回退抓拍；只在当前流程保留内存，不写永久存档。V07 使用 Camera.main.Render 到临时 RenderTexture，排除 overlay HUD，失败回退屏幕捕获；世界空间教学文字仍可能出现在画面。当前抓拍与通关共振演出 VFX 分离，后者的 M/N 时间轴及残色逻辑见独立文档。",
+        "en": "Actual gameplay photography | Inspired by the feeling of a Monster Hunter: World result capturing the player's own moment rather than an authored promotional preview. V06 records the last actual player-input emotion transition in Gamemanager, captures after about 130ms, and falls back to a pre-victory capture if no transition occurs. Memory only, no persistent save. V07 uses Camera.main.Render to a temporary RenderTexture, excluding overlay HUD; screen capture is the fallback. World-space tutorial text may remain. Photography is separate from the M/N victory resonance."
+      },
+      {
+        "zh-cn": "配色第一轮：错误地套用系统色与修正｜设置原始六色依次为 #DDB043 #648EBC #709A7A #7087A4 #CD894E #AE605C；上一轮广泛替换为 #FFCC00 #0068D6 #34C759 #5856D6 #FF9500 #CB302D。用户指出绿色太绿、键盘蓝变紫，要找原版最接近颜色而非随意替换。v02 修语言 #6AA078、键盘 #6489B2，连内部色面、选中与笔刷一并修；v03 音频 #EFC044、画面 #518DCA、控制器 #D99550、关于 #BF6661，恢复原来色块用途与按钮 tint 关系。控制器绑定编辑本身原为钢蓝 #7087A4 配中性纸面，撤回错误橙色迁移；设置下拉蓝与画面分类一致，关于引用及细线恢复柔红关系。当前六色（音频、画面、语言、键盘、控制器、关于）即上述 v02/v03 六值，源码 ResolveAccentColorForPage 已核对。主菜单/成就/对话仍保留原始三纸色 #376DC1 #E1AD3E #C44549，成就奖励金及保存成功绿没有被强制套三域色。",
+        "en": "Settings colours: migration and correction | Original six colours: #DDB043 #648EBC #709A7A #7087A4 #CD894E #AE605C. The first replacement incorrectly introduced #FFCC00 #0068D6 #34C759 #5856D6 #FF9500 #CB302D. User rejected vivid green and purple keyboard blue; V02 restores #6AA078 and #6489B2. V03 fixes audio #EFC044, display #518DCA, controller #D99550 and about #BF6661; restores existing button tint relationship, neutral controller rebinding paper and original steel-blue #7087A4, display-related dropdown hue and soft red about details. All six values were checked in current source. Main menu, achievements and dialogue retain original paper trio #376DC1 #E1AD3E #C44549; success green and reward gold are not forcibly changed."
+      },
+      {
+        "zh-cn": "色彩审查方法与被否决的建议｜Oil UI 的存量润色评审要求遵循现有规范、以真实截图对照、只读评审不顺带改实现；Impeccable Colorize 保留已确认的品牌/语义关系；Ugliness Review B-R7 色彩与世界同源、B-T1 材质一致性，客观指出实际缺陷。用户明确反对凭空规定“深色强调、主体、辅助”三档。撤回该方案；已有色块的职责、尺寸、位置和明暗关系以现有认可构成为准，不借统一配色另造体系。Apple 是参考之一，不是游戏标准色板。仅当用户随后明确要求重新选择三域主题色，才开放三域颜色身份重选；设置页其他配色保留。纯色卡、SVG/Canvas 预演只用来比较，不是实机验收；未经明确授权不生图、不制作 GIF。独立 Oil UI 评审曾派发，但本对话未取得完成报告，不记为已独立通过。",
+        "en": "Review discipline and rejected proposals | Oil UI requires current-product standards and screenshot evidence for existing-interface review; Impeccable Colorize preserves brand and semantic conventions; Ugliness Review B-R7 and B-T1 address world-colour and material consistency. The user rejected newly invented three-level colour roles. Do not redefine an existing region, area, hierarchy or interaction under colour unification. Apple is one reference, not the standard palette. Only the explicit later request reopens chapter hues, not settings. SVG/Canvas studies and colour cards are comparison tools, not runtime acceptance. No image generation or GIF without explicit authorization. An independent Oil UI review was dispatched but no finished report was received in the thread."
+      },
+      {
+        "zh-cn": "三域颜色的两次转向｜原始选关 #4D91B1 #C29940 #B65447；Apple 风格迁移后 #0068D6 #FFCC00 #CB302D，选中/动作一度为 #72B8F8 #FFCC00 #FF8178。黄色结算旧棕色笔刷/星（#946200）曾被指出；改为亮黄填充、深墨细轮廓（TMP outlineWidth .16）及深字，避免恢复土黄。近色 v03 选关 #458FBE #FFCC00 #C0524D，按钮 #78B2D6 #FFCC00 #D98177，蓝/红结算时间条 #286FA3/#B9403D。用户随后明确表示三关基调全部太灰、三域主题色需重新选择（包含结算），而其他设置基本可用；因此本轮正式转为开放三域配色探索，而非继续近色迁移。",
+        "en": "Chapter palettes before the new study | Original expedition #4D91B1 #C29940 #B65447; initial replacement #0068D6 #FFCC00 #CB302D with action #72B8F8 #FFCC00 #FF8178. Old brown yellow stars/brush (#946200) were rejected; use vivid yellow, dark contour (TMP outline .16) and dark ink. Near-original V03 expedition #458FBE #FFCC00 #C0524D, action #78B2D6 #FFCC00 #D98177, result blue/red time strip #286FA3/#B9403D. User then explicitly asked to redesign the three chapter base colours including results, because all were too gray, while other settings were acceptable."
+      },
+      {
+        "zh-cn": "十二套三域研究与自由混选｜A–L 为聊天候选编号，不是十二个独立 Unity 实现或版本提交。A 当前 #458FBE/#FFCC00/#C0524D；B 原始纸片 #376DC1/#E1AD3E/#C44549；C Apple 参考 #0088FF/#FFCC00/#FF383C；D Material 参考 #2196F3/#FFEB3B/#F44336；E IBM 混选 #1192E8/#F1C21B/#FA4D56；F Riso 印刷参考 #2142A6/#FFFC14/#F24822；G Riso Aqua 参考 #00AEEF/#FFFC14/#F24822；H 晴空烈日 #168BEE/#FFD000/#F34A40；I 现代原色 #2475ED/#FFD522/#ED343B；J 绘本 #36A5EF/#FFDA35/#FF6050；K 海报 #187BDD/#FFC400/#E93432；L 光谱 #0098EA/#FFE000/#FF4933。厂商名用于当时取色参考，并非断言这些是某品牌官方完整主题。36 个单色选项及同一纸片构成的交互预演允许混选；初筛 H/K/L/C 仅为建议。用户进一步混选蓝 #2475ED、黄 #FFD000、红 #FA4D56，并指出随背景明暗独立反色导致形式不一致。",
+        "en": "Twelve comparison sets | A current #458FBE/#FFCC00/#C0524D; B original paper #376DC1/#E1AD3E/#C44549; C Apple reference #0088FF/#FFCC00/#FF383C; D Material reference #2196F3/#FFEB3B/#F44336; E IBM mix #1192E8/#F1C21B/#FA4D56; F Riso reference #2142A6/#FFFC14/#F24822; G Riso Aqua reference #00AEEF/#FFFC14/#F24822; H sky/sun #168BEE/#FFD000/#F34A40; I modern primary #2475ED/#FFD522/#ED343B; J picture book #36A5EF/#FFDA35/#FF6050; K poster #187BDD/#FFC400/#E93432; L spectrum #0098EA/#FFE000/#FF4933. Reference labels describe study sources, not official complete brand themes. 36 individual swatches and same-composition previews enabled mixing. H/K/L/C were suggestions only. User mixed #2475ED/#FFD000/#FA4D56 and noted inconsistent automatic ink reversal."
+      },
+      {
+        "zh-cn": "反色研究及 B 组接入（当前试验）｜反色方案 A：原混选自动蓝白、黄黑、红黑；B：原混选蓝红白字、黄深字；C：改蓝为 #3085F6，三个均深字；D：蓝 #216FE6、黄 #FFD000、红 #DA3441，蓝红白字、黄深字。B–1 #2373EB/#FFD000/#F34450、B–2 #2271E9/#FFD000/#E83C48 是 B/D 之间的未接入候选。纯白与暖白 #F8F6ED 曾预演，暖白有纸张镂空感，但降低对比度。用户认为 B/D 都不错，并明确“先使用B类替换试一下”，因此准确接入 B（不是前述十二套的 B 原始纸片组，也不是 B–1）：#2475ED/#FFD000/#FA4D56；蓝红 #FFFFFF，黄 #181E26。LevelCompleteMenu.ChapterPaperAccent/Text 为三域选关与结算当前共享入口；WorldExpeditionPanel.RegionAccent/RegionAction/RegionPaperText 调用它，已完成节点沿已有完成状态采用向白混合 .54，禁用仍灰；SettingsLanguageCardInteraction.SetFilledPaperTextColor 是全色纸面的 opt-in，避免每帧覆盖文字色，中性/禁用及设置页面默认墨色不变。原样保留色块用途、动画、纸层；公共岛独立。B 在运行时反射核对精确 RGB 和文字色；不代表美术定稿。",
+        "en": "Ink reversal B trial | A auto white/dark/dark; B original mix white/dark/white; C changes blue to #3085F6 and uses dark throughout; D #216FE6/#FFD000/#DA3441 white/dark/white. B–1 #2373EB/#FFD000/#F34450 and B–2 #2271E9/#FFD000/#E83C48 are unimplemented intermediates. Pure versus warm white #F8F6ED was explored. User liked B and D and authorized B as a trial. Exact B is #2475ED/#FFD000/#FA4D56 with #FFFFFF/#181E26/#FFFFFF (not the earlier original-paper set also named B). LevelCompleteMenu.ChapterPaperAccent/Text is shared by expedition/result; RegionAction uses the same base; completed nodes blend .54 toward white, locked remain gray. SettingsLanguageCardInteraction.SetFilledPaperTextColor is opt-in for fully coloured cards; neutral/disabled/settings behaviour stays intact. Runtime reflection confirmed exact RGB and ink, not final art approval."
+      },
+      {
+        "zh-cn": "最新反馈：开始关卡蓝太艳，下一轮待评审｜实际 UI 上“开始游戏/开始关卡”蓝色过艳、不自然；用户要求 Skill 审查。不能把颜色单独好看等同放入暖白主纸、低饱和世界与实机画面的效果。先比较同一个按钮的 B #2475ED、降低纯度 #397CE0、稍亮 #488FEF、近原纸片 #3978CE；后面三个仅为讨论候选，尚未改动。应以现有真实页面的画面比例、色块面积、与纸白/周围文字及场景关系判断，不凭空扩展到设置/主菜单/其他颜色，不因单个蓝按钮否定整组。B 白字名义对比度蓝约4.34:1、红约3.35:1，黄深字约11.40:1；大数字与按钮小字需分别核验；D 白字蓝约4.69:1、红约4.62:1，是备用方案非已选定。电脑上一轮关机导致真实截图审查未完成；现在归档前不再实施颜色变更。",
+        "en": "Latest feedback and scope | The start-game blue looks overly saturated in the existing UI. Judge it against actual screenshot, warm paper and surrounding artwork/text rather than an isolated colour sample. Candidates #397CE0 (less saturated), #488FEF (brighter), #3978CE (closer to original paper) were shown but not implemented. B white contrast blue ~4.34:1, red ~3.35:1, yellow dark ~11.40:1; check large time digits separately from small buttons. D blue/red ~4.69/4.62:1 is a backup. Prior PC shutdown prevented real visual review. Do not change other settings or dismiss the full trio solely because one button feels too vivid."
+      },
+      {
+        "zh-cn": "验证、证据与工作树边界｜历史 palette-sync 两轮 17/17 专项通过，33 项冻结检查无硬失败；额外黄域解锁态当时因 Unity 正运行未启动。v02 四项 PlayMode 全通过并检查语言/键盘新截图。v03 43 项检查、0 硬失败，35 个复核提示含并行工作；九个任务文件由快照核对，其他 VFX 文件变化为并行任务；测试初始化因 DashEmotionVisual 并行编译问题超时，未执行该轮视觉回归。B 组先修测试引用 TMPro.TMP_Text 后成功编译，运行时读到三色与墨色精确值；33 项冻结检查、0 硬失败（31 个复核项含已有并行改动）；启动 PlayMode 时插件短暂断连，之后 CreatorHub 正在运行，未中断游戏，未完整重拍 B 组选关/结算。红域仍无正式可玩章节，不能声称红域结算已验收。当前归档核对源码与历史文件，未执行新一轮 Unity 测试；全量回归、所有语言/分辨率、减少动态、设备和发行验收均未完成。历史工作树与其他并行修改不得混入本轮文档提交。",
+        "en": "Evidence and acceptance | Earlier palette sync passed 17/17 targeted tests across two runs; 33 freeze checks, zero hard failures, extra unlocked-yellow run did not start. V02 passed 4/4 with language/keyboard captures. V03 had 43 freeze checks, zero hard failures, 35 review notices including parallel edits; PlayMode timed out during a concurrent DashEmotionVisual compilation issue. B compiled after correcting a test TMPro reference; runtime confirmed exact values, 33 freeze checks, zero hard failures and 31 review notices. Plugin disconnected at test launch and CreatorHub was playing afterward; no full B captures or regression. Red lacks a playable official chapter. Archive checks source and existing files only; full suite, locale/resolution, reduced motion, device and release validation remain open."
+      },
+      {
+        "zh-cn": "文件与历史证据索引｜权威：Docs/Freeze_Registry.md、Docs/UI_Visual_Interaction_Contract_2026-09-19.md §0/4/9/13、AGENTS.md；关联通关 VFX：Docs/Psykeidos_Victory_Resonance_Design_and_Implementation_2026-12-03.md。主要实现：Assets/Script/UI/SettingsPanelController.cs、SettingsPaperTabInteraction.cs、SettingsLanguageCardInteraction.cs、KeyboardActionBindingsView.cs、ControllerActionBindingsView.cs、SettingsControllerSelectorInteraction.cs、EmotionMaskDropdown.cs、WorldExpeditionPanel.cs、WorldNodeImage.cs、WorldPaperInteraction.cs；Assets/Script/结局逻辑/排行榜/LevelCompleteMenu.cs、Assets/Script/结局逻辑/结局判定/Gamemanager.cs。字体：UIFontRole.cs、EmotionMaskUIFontCatalog.cs；测试：MenuAndSettingsPlayModeTests.cs（Settings_ShowUsesPaperTabsAndBackClosesToCaller、StartMenu_SettingsUsesQuickPaperMotionAndReturnsFocusAfterClose、PauseSettings_OuterPaperFollowsCategoryWithoutTintingFace、Settings_FunctionalPaperDepthStaysSparseAndNonInteractive、VictoryPaper_CenteredThenSlidesApartWithOcclusion、VictoryPaper_ReportsRunStarsRatherThanSavedBest、VictoryOverlay_FinalLevelCentersTwoActionsAndHidesNext）、WorldMapPlayModeTests.cs（ExpeditionPaperHasDepthHoverAndSequentialOccludedSidebar、ExpeditionChapterPaperUsesClearChapterPalette）。历史 output/settings-typography-design-v10/qa、paper-backing-89-78-67-qa、settings-about-v11–v14、paper-ui-overall-audit-20261202、expedition-paper-v01/qa、expedition-visual-refine-v02/qa、victory-art-refine-v03/qa、victory-palette-v04/qa、victory-settings-transfer-v05/qa、victory-live-capture-v06/qa、victory-refinement-v07/qa、victory-color-v08/qa、settings-paper-dropdown-v01/qa、paper-palette-sync-v01/qa、settings-palette-near-original-v02/qa；paper-near-original-v03/rollback 与 chapter-palette-B-v01/rollback 为修改前备份，qa 目录缺完整新截图。网站公开对应记录：https://leftjun.com/projects/psykeidos/devlog/paper-ui-20261203/。",
+        "en": "Implementation and local evidence | Local archive Docs/Psykeidos_Paper_UI_Design_and_Iteration_2026-12-03.md records exact source/test paths and version folders. Authority: Freeze_Registry, UI_Visual_Interaction_Contract, AGENTS; separate Victory_Resonance design chapter. Main source: SettingsPanelController, SettingsPaperTabInteraction, SettingsLanguageCardInteraction, KeyboardActionBindingsView, ControllerActionBindingsView, SettingsControllerSelectorInteraction, EmotionMaskDropdown, WorldExpeditionPanel, WorldNodeImage, WorldPaperInteraction, LevelCompleteMenu and Gamemanager. UIFontRole and EmotionMaskUIFontCatalog own typography. MenuAndSettingsPlayModeTests and WorldMapPlayModeTests cover paper and expedition behaviour. Historical evidence in settings-typography-design-v10, expedition-paper-v01, victory V03–V08, settings-paper-dropdown-v01, paper-palette-sync-v01 and settings-palette-near-original-v02; V03/B folders retain rollback backups but incomplete new QA screenshots."
+      },
+      {
+        "zh-cn": "后续执行边界｜下一步先取 B 组真实选关/结算画面，针对蓝色主要按钮进行同构图、多色候选对照，检查正常/悬停/选中/按下/禁用、白字/深字、相邻暖白纸和真实截图。对比目前 B、D、局部降纯度候选，用户确认后再写入代码并专项测试；若共享组件需要改动，必须明确影响范围。后续每次变更都记录原值、新值、理由、证据、测试状态和用户确认程度。纸片布局、暂停、玻璃、设置内部已认可规则不因颜色试验而解冻；最终三域颜色须经人工明确验收才能定稿。本记录是归档和交接，不是新的冻结授权。",
+        "en": "Next revision | Capture actual B expedition and results; compare identical compositions and blue candidates under idle, hover, selection, pressed and disabled conditions, including light/dark lettering, warm white paper and actual screenshots. Preserve agreed layout, animation, paper, settings, frozen pause and glass. Only after developer confirmation implement a colour change and targeted regression. Record old/new values, rationale, evidence and acceptance status; explicit final approval is required before freezing chapter colours. This archive does not grant new modification or release authorization."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史专项验证",
+          "en": "Historical targeted checks"
+        },
+        "detail": {
+          "zh-cn": "配色同步 17/17；语言/键盘 V02 4/4；下拉两轮 12/12。各自为当时工作树的定向测试，不能替代 B 组回归。",
+          "en": "Palette sync 17/17; language/keyboard V02 4/4; dropdown 12/12 across two runs. Historical targeted runs are not B regression."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "B 组源码与运行时色值",
+          "en": "B source and runtime values"
+        },
+        "detail": {
+          "zh-cn": "Unity 编译通过，运行时读取 #2475ED/#FFD000/#FA4D56 与 #FFFFFF/#181E26/#FFFFFF；33 项冻结检查 0 硬失败、31 项复核提示。当前归档未重跑测试。",
+          "en": "Unity compiled and runtime values matched the B colours and ink; 33 freeze checks, zero hard failures, 31 review notices. No new tests in this archive."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "实机历史资料",
+          "en": "Historical runtime evidence"
+        },
+        "detail": {
+          "zh-cn": "本篇所有截图来自已存在的 Unity QA 文件，逐张标明阶段；没有把旧图作为 B 组最新验收。",
+          "en": "All captures are retained Unity QA files with explicit stage labels; none is presented as new B acceptance."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "当前 B 是试验而非定稿。开始关卡蓝太艳已收到反馈，下一轮需以真实界面审查；红域没有正式可玩章节。",
+        "en": "B is a trial. The start-button blue was reported too vivid; review actual UI next. No playable official red chapter exists."
+      },
+      {
+        "zh-cn": "V03 初始化超时、B PlayMode 未完整执行；完整截图、全量回归、设备及发行验收未完成。",
+        "en": "V03 initialization timed out; B PlayMode and complete new screenshots remain incomplete, as do full-suite/device/release checks."
+      },
+      {
+        "zh-cn": "早期历史以保存的版本和当前可回查讨论重建；未取得独立 Oil UI 完成报告。十二套研究及 B/D 是预演，不是十二次正式接入。",
+        "en": "Early history is reconstructed from retained versions and available discussion; no completed independent Oil UI report. Palette studies were previews, not twelve integrations."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "保持其余 UI 和冻结契约不动，先以 B 组真实选关/结算同构图对比蓝按钮候选与文字反色。经人工确认后再改代码并重拍、回归；最终色板单独验收。",
+      "en": "Keep other UI and freeze contracts unchanged. Compare blue candidates and ink on identical actual B expedition/result compositions. Change code only after approval, then recapture and regress; freeze the palette separately."
+    },
+    "comparison": [
+      {
+        "file": "paper-ui-20261203-settings-old.webp",
+        "title": {
+          "zh-cn": "画面页 · 原始蓝调构成",
+          "en": "Display · original blue composition"
+        },
+        "caption": {
+          "zh-cn": "历史实机，系统色替换之前。",
+          "en": "Historical runtime capture before the system-colour replacement."
+        },
+        "width": 1319,
+        "height": 742
+      },
+      {
+        "file": "paper-ui-20261203-settings-v02-display.webp",
+        "title": {
+          "zh-cn": "画面页 · 高饱和蓝历史试验",
+          "en": "Display · saturated blue trial"
+        },
+        "caption": {
+          "zh-cn": "V02 时尚未修正画面蓝，后续 V03 已改近色；不是现行截图。",
+          "en": "Display blue was not yet corrected in V02; V03 later changed it. Not current capture."
+        },
+        "width": 1381,
+        "height": 777
+      },
+      {
+        "file": "paper-ui-20261203-victory-centered.webp",
+        "title": {
+          "zh-cn": "结算 · 主纸居中",
+          "en": "Result · centred main board"
+        },
+        "caption": {
+          "zh-cn": "V07 历史采样。",
+          "en": "Historical V07 sample."
+        },
+        "width": 798,
+        "height": 449
+      },
+      {
+        "file": "paper-ui-20261203-victory-sliding.webp",
+        "title": {
+          "zh-cn": "结算 · 错位滑出",
+          "en": "Result · staggered slide"
+        },
+        "caption": {
+          "zh-cn": "V07 历史采样，非等间隔录像。",
+          "en": "Historical V07 sample, not an evenly timed recording."
+        },
+        "width": 798,
+        "height": 449
+      },
+      {
+        "file": "paper-ui-20261203-victory-settled.webp",
+        "title": {
+          "zh-cn": "结算 · 主副纸落位",
+          "en": "Result · settled boards"
+        },
+        "caption": {
+          "zh-cn": "V07 实际运行采样，非 B 组。",
+          "en": "V07 runtime capture, not palette B."
+        },
+        "width": 798,
+        "height": 449
+      },
+      {
+        "file": "paper-ui-20261203-victory-v06.webp",
+        "title": {
+          "zh-cn": "V06 · 自动抓拍试验",
+          "en": "V06 · automatic capture"
+        },
+        "caption": {
+          "zh-cn": "历史实际结算抓拍。",
+          "en": "Historical result capture."
+        },
+        "width": 798,
+        "height": 449
+      },
+      {
+        "file": "paper-ui-20261203-victory-v07.webp",
+        "title": {
+          "zh-cn": "V07 · 摄像机抓拍",
+          "en": "V07 · camera capture"
+        },
+        "caption": {
+          "zh-cn": "历史实际结算，HUD 与世界文字区别。",
+          "en": "Historical result showing camera capture; world text may remain."
+        },
+        "width": 798,
+        "height": 449
+      }
+    ],
+    "gallery": [
+      {
+        "file": "paper-ui-20261203-expedition-expanded.webp",
+        "title": {
+          "zh-cn": "选关 · 详情展开",
+          "en": "Expedition · expanded detail"
+        },
+        "caption": {
+          "zh-cn": "历史真实运行，主副纸展开关系。",
+          "en": "Historical runtime showing expanded board relationship."
+        },
+        "width": 531,
+        "height": 299
+      },
+      {
+        "file": "paper-ui-20261203-victory-settled.webp",
+        "title": {
+          "zh-cn": "结算 · 主副纸落位",
+          "en": "Result · settled boards"
+        },
+        "caption": {
+          "zh-cn": "V07 实际运行采样，非 B 组。",
+          "en": "V07 runtime capture, not palette B."
+        },
+        "width": 798,
+        "height": 449
+      },
+      {
+        "file": "paper-ui-20261203-settings-v02-language.webp",
+        "title": {
+          "zh-cn": "语言页 · V02 柔和绿",
+          "en": "Language · V02 sage"
+        },
+        "caption": {
+          "zh-cn": "历史实际截图，V02 纠偏后。",
+          "en": "Actual historical capture after V02 correction."
+        },
+        "width": 1381,
+        "height": 777
+      },
+      {
+        "file": "paper-ui-20261203-settings-v02-keyboard.webp",
+        "title": {
+          "zh-cn": "键盘页 · V02 钢蓝",
+          "en": "Keyboard · V02 steel blue"
+        },
+        "caption": {
+          "zh-cn": "历史实际截图，V02 纠偏后。",
+          "en": "Actual historical capture after V02 correction."
+        },
+        "width": 1381,
+        "height": 777
+      },
+      {
+        "file": "paper-ui-20261203-expedition-small.webp",
+        "title": {
+          "zh-cn": "选关 · 节点小卡",
+          "en": "Expedition · node preview"
+        },
+        "caption": {
+          "zh-cn": "历史真实运行；展示小卡而非最终配色。",
+          "en": "Historical runtime showing preview structure, not final palette."
+        },
+        "width": 531,
+        "height": 299
+      },
+      {
+        "file": "paper-ui-20261203-victory-v08-yellow.webp",
+        "title": {
+          "zh-cn": "V08 · 黄域结算",
+          "en": "V08 · Joy result"
+        },
+        "caption": {
+          "zh-cn": "历史亮黄版本，非 B 组最终截图。",
+          "en": "Historical bright yellow, not final B capture."
+        },
+        "width": 798,
+        "height": 449
+      },
+      {
+        "file": "paper-ui-20261203-dropdown.webp",
+        "title": {
+          "zh-cn": "设置 · 抽出式下拉",
+          "en": "Settings · extracted dropdown"
+        },
+        "caption": {
+          "zh-cn": "初版 B 下拉菜单，非后续近色版本。",
+          "en": "Initial dropdown B, before near-colour revision."
+        },
+        "width": 844,
+        "height": 475
+      },
+      {
+        "file": "paper-ui-20261203-audio.webp",
+        "title": {
+          "zh-cn": "音频 · 单功能纸",
+          "en": "Audio · one functional sheet"
+        },
+        "caption": {
+          "zh-cn": "历史构成与排版，非最终色值。",
+          "en": "Historical composition, not final colours."
+        },
+        "width": 1319,
+        "height": 742
+      },
+      {
+        "file": "paper-ui-20261203-controller.webp",
+        "title": {
+          "zh-cn": "控制器 · 原版构成",
+          "en": "Controller · original composition"
+        },
+        "caption": {
+          "zh-cn": "历史实机。",
+          "en": "Historical runtime."
+        },
+        "width": 1319,
+        "height": 742
+      },
+      {
+        "file": "paper-ui-20261203-about.webp",
+        "title": {
+          "zh-cn": "关于 · 编辑式排版",
+          "en": "About · editorial layout"
+        },
+        "caption": {
+          "zh-cn": "V10 历史排版，后续仍有 v11–14。",
+          "en": "Historical V10 typography; V11–14 followed."
+        },
+        "width": 1319,
+        "height": 742
+      }
+    ]
+  },
   {
     id: "v075-victory-color-peeling",
     chapter: "victory-resonance",
@@ -3615,7 +3971,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-    const tags = entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
