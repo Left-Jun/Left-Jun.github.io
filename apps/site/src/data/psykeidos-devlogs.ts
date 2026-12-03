@@ -5069,8 +5069,8 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ],
     "archive": {
       "type": "retrospective",
-      "developmentStart": "2026-11-30",
-      "developmentEnd": "2026-11-30",
+      "developmentStart": "2026-11-30T00:00:00+08:00",
+      "developmentEnd": "2026-11-30T11:07:00+08:00",
       "archivedAt": "2026-12-03T15:47:00+08:00",
       "relatedIds": [
         "v040",
@@ -5110,7 +5110,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
         hour: "2-digit", minute: "2-digit", hourCycle: "h23"
       }).format(date),
       data: {
-        title: `Psykeidos ${entry.id} · ${entry.title[lang]}`,
+        title: `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`,
         date, description: entry.summary[lang], image, kind: "project",
         status: "in-progress", developmentLog: true,
         categories: [], tags: ["Psykeidos"], roleTags: [], statusTags: [], columnIds: [],
@@ -5122,7 +5122,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
-    const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
+    const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
     const tags = entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
