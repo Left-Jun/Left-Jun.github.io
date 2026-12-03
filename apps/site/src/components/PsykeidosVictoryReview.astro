@@ -1,0 +1,34 @@
+---
+import { devlogAsset } from "../data/psykeidos-devlogs";
+import type { SiteLanguage } from "../lib/seo";
+interface Props { lang: SiteLanguage }
+const { lang } = Astro.props;
+const en = lang === "en";
+const clips = [
+  { id: "compare", title: en ? "Full sequence · synchronized A/B" : "完整演出 · 同步前后对照", caption: en ? "Top: M/N original. Bottom: V112 extended tail. Normal speed, synchronized to the separation timeline." : "上：M/N 原版；下：V112 延长版。正常速度，以分离时钟同步。" },
+  { id: "full", title: en ? "V112 · full sequence" : "V112 · 新版完整演出", caption: en ? "Character prelude, three-colour separation, return, impact and recovery, without the comparison layout." : "单独查看角色前奏、三色抽离、归一、爆发和恢复。" },
+  { id: "slow", title: en ? "Impact and tail · quarter speed A/B" : "爆发与余波 · 0.25 倍速对照", caption: en ? "Starts 200ms before impact. Both recordings use the same playback speed; no interpolated motion." : "从起爆前200ms开始，上旧下新，双方同为0.25倍速；不插值生成运动。" },
+];
+---
+<section id="victory-review" class="review-clips" aria-labelledby="victory-review-title">
+  <header>
+    <h2 id="victory-review-title">{en ? "Unity playback review" : "Unity 实机动态验收"}</h2>
+    <p>{en ? "Both versions were captured in level 001 at the same 844 × 475 Game View size. Real-time frame timestamps align the comparison; MP4 is encoded at 60 fps with nearest captured frames. GIF uses 24 fps and reduced colour precision. These are rendered recordings, not SVG simulations." : "两版均在 001 关卡、844 × 475 的同一 Game View 尺寸下录制。按实际帧时间对齐，MP4 为60fps输出（取最近实采帧），GIF为24fps、色彩精度较低。均为真实渲染录像，不是 SVG 模拟。"}</p>
+  </header>
+  {clips.map(clip => <figure>
+    <figcaption><h3>{clip.title}</h3><p>{clip.caption}</p></figcaption>
+    <video src={devlogAsset(`victory-review-${clip.id}.mp4`)} controls playsinline muted loop preload="metadata" aria-label={clip.title}></video>
+    <div class="clip-links">
+      <a href={devlogAsset(`victory-review-${clip.id}.mp4`)} target="_blank" rel="noopener noreferrer">{en ? "Open MP4" : "打开 MP4"}</a>
+      <a href={devlogAsset(`victory-review-${clip.id}.gif`)} target="_blank" rel="noopener noreferrer">{en ? "Open looping GIF" : "打开循环 GIF"}</a>
+    </div>
+  </figure>)}
+</section>
+<style>
+  .review-clips{padding:clamp(20px,4vw,40px);border-top:1px solid var(--card-separator-color);scroll-margin-top:32px}
+  header p,figcaption p{color:var(--card-text-color-secondary);font-size:14px;line-height:1.8}
+  h2{font-size:clamp(23px,2.4vw,30px);margin:0 0 12px}h3{font-size:17px;margin:0}
+  figure{margin:24px 0 0;border-top:1px solid var(--card-separator-color);padding-top:20px}
+  video{display:block;width:100%;max-height:78vh;background:#15171a;object-fit:contain;border-radius:6px}
+  .clip-links{display:flex;gap:20px;flex-wrap:wrap;padding:12px 0 0}.clip-links a{font-size:14px;font-weight:700;color:var(--leftjun-primary)}
+</style>
