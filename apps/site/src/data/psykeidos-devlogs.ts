@@ -9,7 +9,16 @@ export interface DevlogImage {
   width: number;
   height: number;
 }
+export interface DevlogArchive {
+  type: "retrospective";
+  developmentStart: string;
+  developmentEnd: string;
+  archivedAt: string;
+  relatedIds?: string[];
+  supersededBy?: string;
+}
 export interface PsykeidosDevlog {
+  archive?: DevlogArchive;
   id: string;
   chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance" | "paper-ui" | "map-recovery";
   date: string;
@@ -4897,6 +4906,179 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       image("v019-blue-rear.jpg", "蓝域斜后视", "Blue region · oblique rear view", "从非主视方向检查实体厚度、山地延伸和水陆关系。", "Checking solid depth, hinterland extent and water–land relations away from the primary camera."),
       image("v019-side-levels.jpg", "实际高度关系", "Actual water levels", "上湖比低海高 95 米。标高来自当前模型，不是对母图的测绘结论。", "The upper lake is 95 metres above the sea. These are model heights, not a geographic survey of the reference.", 2300, 1200)
     ]
+  },
+  {
+    "id": "gameplay-world-direction-20261130",
+    "chapter": "adventure-design",
+    "date": "2026-11-30T11:07:00+08:00",
+    "title": {
+      "zh-cn": "从情绪寓言到可玩的世界：一次玩法架构转折",
+      "en": "From emotional allegory to a playable world: a turning point in game design"
+    },
+    "summary": {
+      "zh-cn": "回顾 11 月 30 日对作品主题、面具开场、多级选关及关卡生产的连续反思。由人与世界的相互塑造出发，重新确立情绪平台跳跃的核心，以及分域探索和共享玩法内容的方向。",
+      "en": "A retrospective of the November 30 discussion about theme, the visor opening, layered level selection and content production. The relationship between player and world reframes emotional platforming, regional exploration and shared playable content."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "背景｜年初 Emotion Mask 的 48 小时 Game Jam 原型以三情绪切换、平台解谜和独立挑战建立了明确体验。随后编辑器、世界地图、交互、存档、对话与多人等系统逐步生长，视觉趋向严肃、简约、安静；正式关卡内容却没有同步增加。此次讨论首先追问作品究竟表达什么，而不是再增加外围系统。",
+        "en": "Background | The original 48-hour Emotion Mask jam prototype offered a clear experience through three emotions, platform puzzles and standalone challenges. Editors, the world map, interactions, saves, dialogue and multiplayer gradually expanded, with a serious, restrained visual tone; playable campaign content did not grow at the same pace. The discussion began by questioning what the work should express, not by adding another peripheral system."
+      },
+      {
+        "zh-cn": "主题选择｜曾讨论情绪与认知、自由、身份、成长、距离，并以 GRIS、Journey、Celeste 作为用简洁命题和游玩过程承载情感的设计对照。最终明确关注人与世界的关系：同一个世界因情绪而产生不同的可达路径，世界中的经历也改变角色能够做什么。具体剧情、结局与台词尚未确定。",
+        "en": "Theme | Cognition, freedom, identity, growth and distance were considered. GRIS, Journey and Celeste were qualitative references for emotional expression through a clear premise and play. The developer chose the relationship between person and world: emotion changes accessible routes, and experience changes what the character can do. Specific plot, ending and dialogue remain open."
+      },
+      {
+        "zh-cn": "面具开场的取舍｜此前设想由极近面具、旋转和反射进入三域（见 v042），但字面上的内外世界会引发外部人物、戴面具动机及回归现实的叙事预期，与实际探索主体割裂。讨论改为独立存在的世界，面具作为感知及作用于世界的媒介；标题与世界的视觉过渡仍可保留。面具穿越叙事暂缓，具体镜头和面具造型未在此轮验收。",
+        "en": "The visor opening | The earlier concept revealed three regions through an extreme visor close-up, rotation and reflection (v042). Literal inner and outer worlds imply a person outside, a motive for wearing the mask and an eventual return, distracting from the journey itself. The discussion instead favoured a world that exists in its own right, with the mask mediating perception and action. Visual transitions remain possible. Literal traversal through the mask is deferred; no final camera or visor design was approved here."
+      },
+      {
+        "zh-cn": "成长即双向作用｜用户指出逐步解锁技能与卡牌本来就承担这一意义。切换情绪改变人与地形的交互，探索所得能力反过来改变可达空间及组合方式；后期卡牌可扩展个人游玩方式。此前取消知识锁的方向继续保留。前、中、后三层表达是讨论中的归纳，不是新增剧情分期或已实现能力。",
+        "en": "Growth as reciprocal influence | The developer pointed out that gradual ability unlocks and cards already serve this purpose. Emotion switching changes interaction with terrain; acquired abilities change reachable spaces and combinations. Later cards may expand personal play styles. The earlier move away from knowledge locks is retained. A three-stage reading is an interpretation, not a new campaign schedule or implemented abilities."
+      },
+      {
+        "zh-cn": "关卡制与旅程｜用户主动以《茶杯头》为反例：大地图加独立关卡本身并不意味着小游戏。讨论对照《蔚蓝》的章节与房间、《空洞骑士》《奥日》的连通探索、GRIS 的旅程与《超级马力欧惊奇》的区域地图。关键是关卡是否具有空间和意义上的联系。灯塔点亮、支路和场景自然连接是候选例子；并未制作这些新内容。独立加载可与连续旅程并存，工坊无须模仿主线的组织方式。",
+        "en": "Levels and journeys | The developer cited Cuphead as a counterexample: an overworld plus standalone levels does not automatically make a minigame. Celeste's rooms, Hollow Knight and Ori's connected exploration, GRIS's journey and Super Mario Bros. Wonder's regional maps informed the discussion. What matters is the spatial and meaningful relationship between challenges. A lighthouse lighting up, branches and natural scene transitions were examples, not new content. Independent loading can coexist with a continuous journey; Workshop need not mirror campaign structure."
+      },
+      {
+        "zh-cn": "入口不统一｜旧流程让玩家反复经过眺望、抬高视角、选域、拉近、选关、开始。用户指出点击多且割裂，随后评价非常不统一。3D 空间与镜头应表达地理和行动结果，而不是不断增加确认层级。让行动触发镜头、抵达后自然进入场景以及域内连续挑战均是候选方向；没有实测点击数、过渡时长，也未授权重做镜头或删除现有入口。",
+        "en": "Fragmented entry | The old flow repeatedly moved through lookout, raised viewpoint, region choice, zoom, level choice and Start. The developer objected to redundant clicks and inconsistency. 3D space and camera movement should express geography and the consequences of action, not add confirmation layers. Action-driven framing, entering naturally on arrival and continuous challenges were proposals; no click-count or timing study was performed and no camera overhaul or removal was authorised."
+      },
+      {
+        "zh-cn": "重新审视原作｜一度提出回归 Emotion Mask 的精致单关制、重构为冒险或将两个作品分离。没有决定分拆或改名。真正的反馈是将近一年仍主要游玩最初 48 小时的关卡，缺少移动机关与敌人等正式内容。编辑器中已有移动平台配置示例（v043），因此工具存在不等于主线已经用它形成成熟关卡。",
+        "en": "Reconsidering the original | Returning to focused standalone challenges, restructuring into an adventure, and separating two projects were briefly considered. No split or rename was decided. The decisive feedback was that nearly a year later, playable levels still largely came from the first 48 hours and lacked developed moving mechanisms and enemies. The editor already had moving-platform examples (v043); tool availability is not evidence of a developed campaign."
+      },
+      {
+        "zh-cn": "内容驱动的方法｜先构思实际谜题，按需制作机关，完成灰盒并游玩，再提炼复用能力。移动、升降、旋转平台、动态地形、风水流、逻辑开关、周期危险及有自主行为的生物都是候选素材；敌人可以是动态解谜元素，不必先引入数值战斗系统。十个测试关卡仅为建议数量，不是完成指标，也没有在此轮产生新增机制、参数或代码。",
+        "en": "Content-led development | Begin with an actual puzzle, make the necessary mechanism, build and play a greybox, then extract reusable capabilities. Moving, lifting and rotating platforms, dynamic terrain, wind and water, logic switches, periodic hazards and autonomous creatures are candidates. Enemies can be dynamic puzzle elements without a separate stat-based combat system. Ten test levels were a suggested experiment, not a delivery target; this discussion produced no new mechanisms, parameters or code."
+      },
+      {
+        "zh-cn": "阶段转折｜11 月 30 日上午，开发者在另一讨论中明确了作品应如何呈现，并总结此前一直造轮子、现在要思考如何使用轮子。同期方向文档核对得到三个独立情绪域、域内连续探索、中央和区域营地、检查点、捷径及同一地图上的营地间竞速。技能、情绪、地形与路线学习共同支撑多种体验。具体规则仍须原型验证，不能把另一对话的提案当作逐项实现和验收。",
+        "en": "Turning point | That morning, the developer clarified the intended presentation in a separate discussion, describing the shift from building wheels to deciding how to use them. The contemporaneous design document confirms three separate emotional regions, continuous exploration within each, central and regional camps, checkpoints, shortcuts and possible camp-to-camp racing on the same map. Abilities, emotions, terrain and route knowledge serve multiple experiences. Specific rules still require prototypes; proposals from the other discussion are not completed or individually accepted features."
+      },
+      {
+        "zh-cn": "与后续记录的关系｜12 月 1 日进一步提出同一个真实三维世界承载首页、存档选择与进度渐显；12 月 2–3 日 v072 冒险结构进一步明确《怪物猎人》式分营地、《空洞骑士》式域内探索、《蔚蓝》式快速重试，以及参考《死亡细胞》的每日挑战和冒险信息层。它们是后续补充，不倒填为 11 月 30 日已实现结果。原独立关卡、工坊、公共岛和冻结组件仍保留。",
+        "en": "Later development | December 1 extended the real 3D world into the title, save selection and progressive appearance of world state. On December 2–3, v072 clarified Monster Hunter-style regional camps, Hollow Knight-style exploration, Celeste-style retries, Dead Cells-inspired daily challenges and an adventure information layer. These are later design extensions, not November 30 implementations. Existing standalone levels, Workshop, the public island and frozen components remain."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史工程基线",
+          "en": "Historical engineering baseline"
+        },
+        "detail": {
+          "zh-cn": "11 月 30 日 WIP 提交 75d3d02 记录四档及旧世界入口。WorldSaveService 仍以四槽及 X/Z、LastLocation、关卡完成与评级数据为基线；WorldMapController、WorldExpeditionPanel、SceneTransitionService 与 MatchSession 是现有职责入口，不证明新主线或营地竞速已落地。",
+          "en": "The November 30 WIP commit 75d3d02 records four slots and the old world flow. WorldSaveService uses four slots, X/Z, LastLocation, completion and ratings; WorldMapController, WorldExpeditionPanel, SceneTransitionService and MatchSession are existing entry points, not proof of the new campaign or camp races."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "证据边界",
+          "en": "Evidence boundaries"
+        },
+        "detail": {
+          "zh-cn": "下方复用 v040、v042、v043 已公开的真实 Unity 截图，分别说明旧流程、四档及编辑器能力。旧四档专项三项通过属于 v042 的历史测试。本对话没有新运行测试或专属实机截图。",
+          "en": "The genuine Unity captures below are reused from v040, v042 and v043 to illustrate the old flow, four slots and editor capabilities. Three passing save-slot regressions belong to v042's historical tests. This discussion has no new runtime tests or exclusive gameplay captures."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "这是 11 月 30 日设计讨论的历史补录，不是 12 月 3 日的新功能发布。首条消息精确时间不可恢复，实际日期按同期文档及可见消息标记确定；另一窗口的完整原始讨论未包含在本记录中。",
+        "en": "This is an archive of November 30 design discussions, not a December 3 feature release. The exact opening timestamp is unavailable; the date is grounded in contemporaneous documents and visible message markers. The full source discussion in the other conversation is not included."
+      },
+      {
+        "zh-cn": "正式剧情、地图连通性、技能和卡牌规则、敌人及机关、存读档迁移、竞速公平性与实际入口仍需内容与原型验证。没有新增实现提交、算法参数或运行验收可以归因于此轮。",
+        "en": "Story, connectivity, ability and card rules, enemies and mechanisms, save migration, race fairness and actual entry flow still require playable prototypes. No implementation commit, algorithm parameters or runtime acceptance can be attributed to this discussion."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "先用真实可玩的区域灰盒串联两个营地、检查点、情绪挑战与捷径，验证快速重生、路径差异与回程；按谜题需要制作新机关，再决定哪些系统值得抽象与复用。随后以同一路线验证多人竞速。",
+      "en": "First build a playable regional greybox connecting two camps, checkpoints, emotional challenges and a shortcut. Validate rapid respawn, route differences and return travel; build mechanisms for actual puzzles before extracting reusable systems. Then test multiplayer racing on the same route."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "v040-overview.webp",
+        "title": {
+          "zh-cn": "历史基线 · 三域与公共岛",
+          "en": "Historical baseline · Three regions and public island"
+        },
+        "caption": {
+          "zh-cn": "2026-11-29 v040 Unity 灰模总览，非正式地貌，也非连续探索实机。",
+          "en": "Nov 29 v040 Unity blockout overview; neither final terrain nor continuous exploration gameplay."
+        },
+        "width": 890,
+        "height": 500
+      },
+      {
+        "file": "v040-region.webp",
+        "title": {
+          "zh-cn": "历史基线 · 情绪域选关详情",
+          "en": "Historical baseline · Regional level detail"
+        },
+        "caption": {
+          "zh-cn": "2026-11-29 v040 真实选关详情，说明旧流程中的额外选择层级，非最终 UI。",
+          "en": "Nov 29 v040 actual level detail, illustrating the old selection layers, not final UI."
+        },
+        "width": 890,
+        "height": 500
+      },
+      {
+        "file": "v042-rejected.webp",
+        "title": {
+          "zh-cn": "历史试验 · 已撤回的景观首页",
+          "en": "Historical trial · Rejected landscape title"
+        },
+        "caption": {
+          "zh-cn": "2026-11-30 v042 景观标题页白模已回退；不是尚未实现的面罩反射方案。",
+          "en": "Nov 30 v042 reverted title blockout; not the unimplemented visor-reflection concept."
+        },
+        "width": 893,
+        "height": 502
+      },
+      {
+        "file": "v042-slots.webp",
+        "title": {
+          "zh-cn": "历史基线 · 四张存档卡",
+          "en": "Historical baseline · Four save cards"
+        },
+        "caption": {
+          "zh-cn": "2026-11-30 v042 实际运行截图，卡片内容当时仍为占位。",
+          "en": "Nov 30 v042 actual Unity capture; card content was placeholder."
+        },
+        "width": 882,
+        "height": 496
+      },
+      {
+        "file": "v043-platform.webp",
+        "title": {
+          "zh-cn": "已有工具 · 移动平台配置",
+          "en": "Existing tool · Moving-platform setup"
+        },
+        "caption": {
+          "zh-cn": "v043 编辑器真实三点路径配置示例，仅说明制作工具能力，不是新的正式主线关卡。",
+          "en": "v043 actual three-point path setup in the editor; evidence of tooling, not a new campaign level."
+        },
+        "width": 1107,
+        "height": 623
+      }
+    ],
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-30",
+      "developmentEnd": "2026-11-30",
+      "archivedAt": "2026-12-03T15:47:00+08:00",
+      "relatedIds": [
+        "v040",
+        "v042",
+        "v043",
+        "v072-adventure-design"
+      ]
+    }
   }
 ];
 

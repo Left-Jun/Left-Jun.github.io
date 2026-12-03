@@ -41,3 +41,8 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 ## v019 首次公开记录
 
 本轮网页图片来自保存的 v019 Blender 模型渲染。对照图将历史真实渲染或原始构图参考与当前模型明确区分。左前湖在总览中仍偏左、机械岸壁与占位瀑布等问题公开保留，美术状态为待验收。不会把结构检查通过写成用户已经接受。
+
+
+## 历史开发记录补录 / Retrospective Development Archive
+
+复用 PsykeidosDevlog 的可选 archive 对象：type 为 retrospective；developmentStart / developmentEnd 为可核实的研发起止（UTC+8，范围不精确时在正文说明依据）；archivedAt 为补录时间；relatedIds 和 supersededBy 为可选的稳定日志 ID。主 date 仍为实际研发日期（范围型专项取实际截止），不是补录日期。现有 ID 和分类规则不变，主题和专项由统一分类函数得出。列表与正文显示历史补录及补录时间；正文另外显示研发范围，时间线以 date 排序，标题标识历史补录。相关记录链接采用现有双语 URL 规则，不覆盖旧美术验收、冻结规范或运行状态。优先补缺、复用真实历史图及关联总章，不重复发布素材；不可将未验收候选称作正式资产。

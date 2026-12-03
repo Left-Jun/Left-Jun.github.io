@@ -50,3 +50,16 @@ test("key historical studies and future studies stay in their intended specialti
   ]) assert.deepEqual(classifyDevlog({ id }), { topic, specialty }, id);
   assert.equal(classifyDevlog({ id: "unrecognized-id" }).topic, "unclassified");
 });
+
+
+test("November 30 gameplay retrospective preserves real chronology and links", () => {
+  const e=psykeidosDevlogs.find(e=>e.id==="gameplay-world-direction-20261130");
+  assert.ok(e); assert.equal(classifyDevlog(e).topic,"gameplay");
+  assert.equal(e.archive.type,"retrospective");
+  assert.equal(e.date.slice(0,10),"2026-11-30");
+  assert.equal(e.archive.developmentStart,"2026-11-30");
+  assert.equal(e.archive.developmentEnd,"2026-11-30");
+  assert.equal(e.archive.archivedAt.slice(0,10),"2026-12-03");
+  for(const id of e.archive.relatedIds) assert.ok(psykeidosDevlogs.some(x=>x.id===id));
+  for(const v of [e.title,e.summary,e.nextStep,...e.changes,...e.limitations]) assert.ok(v["zh-cn"] && v.en);
+});

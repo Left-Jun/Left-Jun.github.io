@@ -70,7 +70,7 @@ const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}`
         {group.entries.map(entry => <li>
           <a class="log-card" href={psykeidosDevlogUrl(lang, entry.id)}>
             <div class="log-card__image"><img src={devlogAsset(entry.gallery[0].file)} width={entry.gallery[0].width} height={entry.gallery[0].height} alt={entry.gallery[0].title[lang]} loading="lazy" decoding="async" /><span class="version">{entry.id}</span></div>
-            <div class="log-card__body"><div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span>{devlogArtStatus(entry, lang)}</span>{!topicId && <span>{devlogTopics.find(t => t.id === classifyDevlog(entry).topic)?.title[lang]}</span>}</div>
+            <div class="log-card__body"><div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span>{devlogArtStatus(entry, lang)}</span>{entry.archive && <span>{isEn ? "Retrospective archive" : "历史补录"} · {devlogDate(entry.archive.developmentStart, lang)} – {devlogDate(entry.archive.developmentEnd, lang)} · {isEn ? "Archived" : "补录于"} {devlogDate(entry.archive.archivedAt, lang)}</span>}{!topicId && <span>{devlogTopics.find(t => t.id === classifyDevlog(entry).topic)?.title[lang]}</span>}</div>
               <h3>{entry.title[lang]}</h3><p>{entry.summary[lang]}</p>
               <span class="read-link">{isEn ? "Read development record" : "查看开发记录"}<Icon name="chevron-right" /></span>
             </div>
