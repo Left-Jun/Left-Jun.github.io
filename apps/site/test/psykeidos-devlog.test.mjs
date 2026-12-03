@@ -117,3 +117,22 @@ test("adventure direction and recovery record preserve the accepted boundaries a
     assert.ok(!result?.tags.includes("Blender"));
   }
 });
+
+test("Yellow retrospective metadata preserves actual development chronology and stable references", () => {
+  const record = psykeidosDevlogs.find(e => e.id === "yellowstudy14-terrain-skill-retrospective");
+  assert.ok(record?.archive);
+  const a = record.archive;
+  assert.equal(a.type, "retrospective");
+  assert.ok(Date.parse(a.developmentStart) <= Date.parse(a.developmentEnd));
+  assert.ok(Date.parse(a.developmentEnd) < Date.parse(a.archivedAt));
+  assert.equal(Date.parse(record.date), Date.parse(a.developmentEnd));
+  assert.equal(record.artStatus, "revision-needed");
+  assert.equal(record.comparison.length + record.gallery.length, 9);
+  const ids = new Set(psykeidosDevlogs.map(e => e.id));
+  for (const id of a.relatedIds) assert.ok(ids.has(id) && id !== record.id, id);
+  for (const lang of ["zh-cn", "en"]) {
+    const item = getPsykeidosDevlogTimelineEntries(lang).find(e => e.url === psykeidosDevlogUrl(lang, record.id));
+    assert.equal(item.data.date.toISOString(), new Date(a.developmentEnd).toISOString());
+    assert.match(item.data.title, lang === "en" ? /Retrospective/ : /历史补录/);
+  }
+});

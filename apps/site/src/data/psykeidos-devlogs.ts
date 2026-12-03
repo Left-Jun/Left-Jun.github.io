@@ -40,6 +40,252 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+{
+  "id": "yellowstudy14-terrain-skill-retrospective",
+  "date": "2026-12-02T10:33:19+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-01T20:31:39+08:00",
+    "developmentEnd": "2026-12-02T10:33:19+08:00",
+    "archivedAt": "2026-12-03T15:45:00+08:00",
+    "relatedIds": [
+      "yellowstudy08-compact-framing",
+      "yellowstudy09-hill-relief",
+      "yellowstudy11-foreground-masses",
+      "yellowstudy13-continuous-terraced-highland",
+      "worldmap-v066-terrain-research-20261203",
+      "yellowstudy16-integrated-hill-country"
+    ]
+  },
+  "title": {
+    "zh-cn": "黄域地貌研究补录 · 从前崖体量、连续高原到侵蚀工具链",
+    "en": "Yellow terrain retrospective · From foreground scarps to continuous highlands and erosion tools"
+  },
+  "summary": {
+    "zh-cn": "补录12月1日晚至2日上午的 Study07–14、Blender Skills 实验与失败原因。真实模型和渲染保留；未形成可替换正式 V066 的新资产。",
+    "en": "Retrospective archive of Studies 07–14 and Blender skill experiments from December 1–2. Actual models and renders survive; none became a replacement for production V066."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "revision-needed",
+  "changes": [
+    {
+      "zh-cn": "研究起点｜早期黄域缺少自然山川的尺度。母图决定三域空间、剪影、前后遮挡和高原形态；蓝金悬崖参考决定纵向岩层和不等宽、不等高的平面切削。黄域应宽广、前低后高、前部大台地与后方丘陵连续，右侧自然下降。固定眺望和原聚焦不动，蓝红营地不改。浮空城只是点缀。陆地不做曲面平滑，水可用曲线；先审无云几何，再审氛围。",
+      "en": "Premise | Early Yellow lacked the scale of natural mountain country. The mother painting governs spatial hierarchy, silhouette, overlap and highland shape; the blue-gold cliff reference governs vertical geology and varied planar cuts. Yellow should be broad, lower in front, higher behind, with continuous forward benches and rear hills and a descending east flank. Preserve authored overview/focus cameras and the other regions and camp. Airborne ruins are accents. Land remains faceted; water may curve. Review cloud-free geometry before atmosphere."
+    },
+    {
+      "zh-cn": "Study07–08：先收缩过大的范围｜12月1日20:31–20:34。收回前端长岩、重组右侧坡肩，保后高地。主网格736顶点1468面、独立鞍部37/70。相对06宽约2770→2058、深2425→1634（缩约26%和33%，场景单位），原机位下留白改善，但右侧长切面仍生硬。",
+      "en": "Studies 07–08: reduce oversized mass | Dec 1, 20:31–20:34. Retract the long nose and reorganise eastern shoulders while preserving high rear terrain. Main mesh 736 vertices/1468 faces; saddle 37/70. Width about 2770 to 2058 and depth 2425 to 1634 (26% and 33% reduction, scene units) versus 06. Framing improves but the eastern long face remains stiff."
+    },
+    {
+      "zh-cn": "Study09：起伏不是装饰｜20:39。局部细分长边，八处宽丘陵控制与三个浅鞍，主体1027/2050、鞍部61/118，最高标高399.64→437.08，平面不变；保留四风车与浮空城。用户反馈前面缺大块，说明单独增加小丘陵无法补足宏观体量。",
+      "en": "Study 09: relief, not decoration | 20:39. Subdivide long upper edges, add eight broad hill controls and three shallow saddles. Main mesh 1027/2050, saddle 61/118, upper elevation 399.64 to 437.08 with unchanged plan bounds. Four mills and floating ruin remain. Feedback identifies missing major foreground masses: adding small hills alone cannot solve macro scale."
+    },
+    {
+      "zh-cn": "Study10–11：前崖重组｜20:46–20:48，均从09出发。西宽岬、中前崖、东低肩分别为闭合多面岩体，底标高-460/-450/-395、外扩.09/.07/.06。Exact Boolean union仅在单连通、无非流形且体积增长时接收。10西岬合并出现33条非流形边被拒；11西东通过，中肩出现两个连通分量被拒，保留独立实体。11主580/1008、鞍61/118、中肩42/73，各自闭合但拼接仍明显。",
+      "en": "Studies 10–11: reconstruct the scarps | 20:46–20:48, both branch from 09. Broad west headland, middle forward scarp and lower east shoulder are closed planar solids with bases -460/-450/-395 and flares .09/.07/.06. Accept exact Boolean union only for one connected component, zero non-manifold edges and increased volume. In 10 the western union fails with 33 non-manifold edges; in 11 west/east pass but the middle yields two components and remains separate. Main 580/1008, saddle 61/118 and middle 42/73 are individually closed; seams remain visible."
+    },
+    {
+      "zh-cn": "回到两张原图｜母图中的上部是连续宽缓高原、下部是高差巨大的崖壁；参考图中的复杂性来自有组织的岩层、柱体和折角，而非随机三角面。提出上缓下陡、横向展开、纵向切削、大尺度连续小尺度破碎。用户授权继续尝试；没有确认新模型为最终标准。",
+      "en": "Return to both references | The painting has wide rolling uplands above huge scarps; the cliff reference derives complexity from organised strata, pillars and breaks rather than random triangles. Establish broad continuous land and steep longitudinal planes, reserving fractures for smaller scales. Permission to explore is not final art approval."
+    },
+    {
+      "zh-cn": "Study12：拓扑统一不等于自然｜12月2日00:08。独立从11重建48点轮廓、高程连续场（顶高405）、约130×125的内采样与约束Delaunay三角化；三层边壁下切至-497。单网格320顶点443面，水平包围范围较11仅略缩；旧体隐藏保存。聚焦和总览显示像整体挤出的台座，缺少自然山脚和区域尺度。",
+      "en": "Study 12: topology is not naturalness | Dec 2, 00:08. Rebuild from 11 using a 48-point outline, continuous height field capped at 405, roughly 130×125 internal sampling and constrained Delaunay triangulation. Three wall tiers reach -497. One mesh with 320 vertices/443 faces; plan bounds only slightly reduced. Old terrain hidden for recovery. Focus and overview resemble an extruded pedestal, lacking natural foothills and regional mass hierarchy."
+    },
+    {
+      "zh-cn": "Study13：次级台地的重复性｜00:09。同源11；在12方法上增强丘陵幅度125/103/91，顶高431，局部高斯内缩与五段边界生成前后错位台地。391/492，单连通。虽然消除独立拼石，次级台地却近似绕周缘连续，呈环状阶梯、等距竖壁感。否决为正式美术。",
+      "en": "Study 13: repetitive terraces | 00:09, also from 11. Increase hill amplitudes to 125/103/91, cap height at 431, use local Gaussian recesses and five boundary stages for offset benches. 391 vertices/492 faces, one component. Independent stones disappear but subordinate terraces become almost continuous rings and regular vertical walls. Rejected as final art."
+    },
+    {
+      "zh-cn": "工具链转向｜12月2日上午引入四个开源项目：blender-skills（地形/几何节点/QA）、cc-blender-skill（参考锁定与多视角/失败诊断）、blender-agent-skills（独立概念图验收）、Hesiod（节点地貌图）。37项技能及项目专属建模 Skill 共38项。专属规范锁定原参考、机位、版本隔离、实际渲染和视觉验收，不因工具安装而降低目标；概念画不能当精确正交图强行像素拟合。",
+      "en": "Toolchain pivot | On Dec 2, introduce four open-source projects: blender-skills (terrain, geometry nodes, QA), cc-blender-skill (reference locking, multiview and diagnosis), blender-agent-skills (concept-target review), and Hesiod (terrain graphs). 37 imported skills plus one project-specific guide. Preserve references, cameras, isolated versions, actual renders and review gates. Installation does not lower the target; a painted panorama is not an exact orthographic template."
+    },
+    {
+      "zh-cn": "实测而非假定兼容｜Blender 5.2.3实际生成129²顶点网格，尺度2000、高500、hills尺度640、seed17、热侵蚀30轮、terrace50；32768三角面、平均坡度18.54°、陡坡比例27.9%，16-bit高度图及1280×720预览导出成功。Geometry Nodes两种节点接口查询成功。Hesiod 旧示例因Windows默认GBK编码、NoiseFbm更名而失败；改UTF-8及CoherentNoise→Thermal→StrataTerrace→ExportHeightmap，257²节点图校验/编译/lint通过。官方v0.6.0运行包下载90秒超时，仅约7.94 MiB，不具备实际Hesiod出图证据。",
+      "en": "Test instead of assuming compatibility | Blender 5.2.3 generated a 129² grid: size 2000, height 500, hills scale 640, seed 17, 30 thermal erosion passes and terrace 50. 32,768 triangles, mean slope 18.54°, steep-rock fraction 27.9%; 16-bit heightmap and 1280×720 preview exported. Two Geometry Nodes interfaces inspected. Hesiod's old example fails due to Windows GBK and renamed NoiseFbm; UTF-8 plus CoherentNoise→Thermal→StrataTerrace→ExportHeightmap validates, compiles and lints at 257². Official v0.6.0 binary download times out after 90 seconds, at about 7.94 MiB. No actual Hesiod render was verified."
+    },
+    {
+      "zh-cn": "Study14：从11重来而非延续环阶｜10:33。实际使用environment-kits的hills噪声场（97²、size2200、scale570、4 octaves、seed31），归一至190、热侵蚀30轮、默认休止角33°，减均值后双线性采样。上部高程由前后抬升、东西下降、宽丘陵与浅鞍控制，后部混入旧表面最高权重.48；地貌起伏叠加.72，低台地.24。旧网格隐藏，不是保留原后部拓扑。",
+      "en": "Study 14: restart from 11, not the ring | 10:33. Use environment-kits hills noise (97², size 2200, scale 570, four octaves, seed 31), normalise to 190, apply 30 thermal erosion passes at the default 33° talus angle, centre and bilinearly sample. Upper heights combine rear ascent, east descent, broad hills and saddles, blending old rear surface samples up to .48; relief weights .72 on top and .24 on the lower bench. Old meshes are hidden, not literally retained as rear topology."
+    },
+    {
+      "zh-cn": "Study14结构｜14点局部上下崖缘与17点前台地，不再整圈退台；内采样100/82单位，种子147，共享两端接点与崖面，三段不等高基础，法线z>.58使用金色顶面，其余灰蓝崖壁，全部平面着色。四座风车沿实际表面落位，保浮空城。423顶点698面，单连通0非流形，范围x -1335..705、y -497..412、z 1972..3586。",
+      "en": "Study 14 geometry | Fourteen-point upper/lower local scarp and 17-point forward bench rather than a continuous ring; interior samples at 100/82 units with seed 147, shared endpoints and scarp faces, three unequal foundation stages. Use gold for normal.z>.58, slate for the rest, all flat shaded. Reseat four mills and retain the airborne ruin. 423 vertices/698 faces, one component and zero non-manifold edges; bounds x -1335..705, y -497..412, z 1972..3586."
+    },
+    {
+      "zh-cn": "失败复盘及后续｜Study14前部连续但外周仍像沿轮廓挤出，后丘不够辽阔；热侵蚀只能辅助基础地势，不能自动创造宏观构图、岩肩与纵向断崖。12–14均非正式模型。后续15–25及地标、局部切片实验另有总章，用户后来整体比较仍认可现有 V066 更好。当前正式基底仍为V066（以当前工程及最新授权为准），不恢复旧参数，不替换Unity。",
+      "en": "Failure and later context | Study 14 joins the front bench, but the outer wall still reads as a perimeter extrusion and rear hills lack breadth. Thermal erosion supports a base field; it cannot establish composition, shoulders or longitudinal geology automatically. 12–14 are research only. Later 15–25, landmarks and local scarp experiments are documented in the broader chapter; the developer later preferred existing V066 overall. The documented production baseline remains V066, subject to current project and authorization; no Unity replacement or old parameter restoration."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "历史时间与版本",
+        "en": "Historical dates and versions"
+      },
+      "detail": {
+        "zh-cn": "07–14保存时间由源文件时间及原始构建/渲染记录核对；12/13/14均从同一11源哈希独立生成。补录时间独立，不代表今天新完成。",
+        "en": "Source timestamps and original build/render logs establish dates; 12/13/14 independently use the same Study11 source hash. Archiving is separate from development."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "几何保护",
+        "en": "Geometry protection"
+      },
+      "detail": {
+        "zh-cn": "07–14历史验证各保318个非黄域网格和54台相机；12–14均为单连通、0非流形。并非自交、运行时或完整美术验收。",
+        "en": "Historical checks preserve 318 non-Yellow meshes and 54 cameras per study; 12–14 have one connected component and zero non-manifold edges. This is not full intersection, runtime or art validation."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "真实图像",
+        "en": "Actual images"
+      },
+      "detail": {
+        "zh-cn": "复用历史保存的1280×720无云Blender渲染；不是实机运行图或补录时新生成图。Study14四图此前已纳入总章，本篇不重复上传。",
+        "en": "Reuse actual historical 1280×720 cloud-free Blender views, not gameplay screenshots or new renders. Study14's four images were already archived in the broader chapter and are reused here."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "前一长对话触顶，Study01–06完整讨论、原始反馈逐字记录及早期传图过程未恢复；07–11由留存报告与文件补证。",
+      "en": "The preceding conversation reached its limit. Full Studies 01–06 discussion, verbatim feedback and early image delivery are unavailable; 07–11 are corroborated by saved reports and files."
+    },
+    {
+      "zh-cn": "12–14未获最终美术认可，未进行Unity导入、碰撞/节点回归或独立全项视觉验收。新工具不等于解决了自然切片问题；Hesiod运行程序未安装完成。",
+      "en": "12–14 received no final art acceptance, Unity import, collision/node regression or complete independent review. New tools do not solve planar geology by themselves; the Hesiod runtime installation was incomplete."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "历史研究仅作对照。后续按总章和最新项目授权，从现行V066及原参考检查真实山川的宏观与中尺度结构，地标参与构图，先固定机位多视角验收再讨论Unity集成。",
+    "en": "Use these studies only as comparisons. Follow the broader archive and current authorization: evaluate actual macro and middle-scale geology from production V066 and the original references, include landmark composition and require authored multi-view review before Unity integration."
+  },
+  "comparison": [
+    {
+      "file": "yellowstudy08-after-yellow.png",
+      "title": {
+        "zh-cn": "Study08 紧凑取景",
+        "en": "Study08 compact framing"
+      },
+      "caption": {
+        "zh-cn": "12月1日原聚焦渲染。",
+        "en": "Dec 1, original focus render."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy09-after-yellow.png",
+      "title": {
+        "zh-cn": "Study09 丘陵起伏",
+        "en": "Study09 hill relief"
+      },
+      "caption": {
+        "zh-cn": "12月1日实际渲染。",
+        "en": "Dec 1 actual render."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy11-after-yellow.png",
+      "title": {
+        "zh-cn": "Study11 前崖体量",
+        "en": "Study11 foreground mass"
+      },
+      "caption": {
+        "zh-cn": "原基线，三可见地形实体。",
+        "en": "Baseline with three visible terrain bodies."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy12-after-yellow.png",
+      "title": {
+        "zh-cn": "Study12 连续高原",
+        "en": "Study12 continuous highland"
+      },
+      "caption": {
+        "zh-cn": "12月2日零点真实渲染，台座感。",
+        "en": "Actual midnight render, pedestal-like."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy13-after-yellow.png",
+      "title": {
+        "zh-cn": "Study13 环状台地",
+        "en": "Study13 ring terraces"
+      },
+      "caption": {
+        "zh-cn": "12月2日零点真实渲染，规律重复。",
+        "en": "Actual midnight render, repetitive tiers."
+      },
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "gallery": [
+    {
+      "file": "yellowstudy14-after-yellow.png",
+      "title": {
+        "zh-cn": "Study14 黄域聚焦",
+        "en": "Study14 Yellow focus"
+      },
+      "caption": {
+        "zh-cn": "12月2日10:33实际无云渲染；未通过美术审查。",
+        "en": "Actual cloud-free render at 10:33 Dec 2; art review did not pass."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy14-after-overview-color.png",
+      "title": {
+        "zh-cn": "Study14 固定眺望",
+        "en": "Study14 fixed overview"
+      },
+      "caption": {
+        "zh-cn": "与原机位一致的历史实际渲染，其他区域未改。",
+        "en": "Historical actual render from the original camera; other regions unchanged."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy14-after-yellow-top.png",
+      "title": {
+        "zh-cn": "Study14 俯视",
+        "en": "Study14 top view"
+      },
+      "caption": {
+        "zh-cn": "历史灰模，检查真实占地与台地。",
+        "en": "Historical clay render of footprint and bench."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "yellowstudy14-after-yellow-side.png",
+      "title": {
+        "zh-cn": "Study14 侧视",
+        "en": "Study14 profile"
+      },
+      "caption": {
+        "zh-cn": "历史灰模，检查前后高差与崖脚。",
+        "en": "Historical clay render of elevation and scarp feet."
+      },
+      "width": 1280,
+      "height": 720
+    }
+  ]
+},
+
   {
     id: "v112-victory-tail-extension",
     chapter: "victory-resonance",
