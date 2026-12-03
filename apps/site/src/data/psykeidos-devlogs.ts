@@ -41,6 +41,77 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "paper-ui-20260919-settings",
+    chapter: "paper-ui",
+    date: "2026-09-19T22:11:29+08:00",
+    archive: { type: "retrospective", developmentStart: "2026-09-18", developmentEnd: "2026-09-19T22:11:29+08:00", archivedAt: "2026-12-03", relatedIds: ["gameplay-foundation-20260919", "paper-ui-20260920-settings"], supersededBy: "paper-ui-20261203" },
+    title: text("暂停纸片与设置展开：从形状试调到真实渲染层排错", "Pause paper and settings expansion: from silhouette trials to render-layer debugging"),
+    summary: text("历史补录｜9月18–19日的暂停纸片与设置展开实验。几何、颜色、悬停/选中与顺序动画经历多轮试错，最后定位旧按钮覆盖白纸的故障；末次候选仍未获得视觉验收。", "Retrospective | September 18–19 pause and settings experiments. Geometry, colour, hover/selection and staggered motion went through repeated trials, eventually locating a legacy layer that obscured the paper. The last candidate remained visually unapproved."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("设计背景｜已有暂停纸片与多人/创作透明圆弧 UI 各自成熟，按系统打断与世界浏览的职责区分材质，而不是强行统一轮廓；焦点、逐层 Back、按压与悬停语义共享。未来世界中的浮层只是当时方向。", "Design context | Existing pause paper and rounded translucent multiplayer/creation UI were mature in different roles. Separate system interruption from world browsing while sharing focus, layered Back, press and hover semantics. Floating interfaces in a future world were a proposal."),
+      text("源卡展开｜保留扇形暂停、白色确认分支、默认取消、返回源焦点；设置从源卡放大为主纸，六分类仅一行，切页不重建主纸。早期局部抗锯齿以 PauseBrushWedgeGraphic 网格透明外环、miter 法线和 Canvas 像素换算实现，最终试值1.5px。", "Source-card expansion | Preserve the pause fan, white confirmation branches, cancel default and restored source focus. Settings enlarges into a sheet with one row of six categories; switching does not rebuild it. Local antialiasing used a transparent mesh fringe, miter normals and canvas pixel conversion, with a historical 1.5px setting."),
+      text("早期布局｜Y=84、高72、全宽伸展、间距12；悬停/确认分别下移20/32设计单位。实际六卡宽约233，轮廓过于规则，用户否决横向散开与下沉。紧凑试版改 Y39→45、间距8、preferred186×66，六组四点轮廓、固定角度；只保留原地缩放。", "Early layout | Y=84, height 72, forced full-width expansion and spacing 12; hover/selection sank 20/32 design units. Tabs were about 233 units wide and too rectangular. The compact trial used Y39→45, spacing 8, preferred size 186×66, six quadrilaterals and fixed angles; state changes scale in place."),
+      text("造型与选择｜主纸先由四点改六点，随后试回四点，再回克制的多边形；用户反对重锯齿，也反对完全规则的标签。随机姿态讨论后撤回，固定终态以保证间距。默认 .94/.78、hover 1.03、selected 1.075 是当时试值。黄色连接块92×18、黄底及下划线一度接入，用户否决整卡发黑/黄褐、硬几何桥与大纸脱节。", "Shape and selection | The sheet moved from four to six vertices, back to four and then a restrained polygon. The user rejected both heavy jagged edges and overly regular tabs. Randomized pose was withdrawn in favor of stable spacing. Idle .94/.78, hover 1.03 and selected 1.075 were trial values. A 92×18 yellow bridge, accent and underline were tested; dark cards, ochre faces and rigid bridges were rejected."),
+      text("动效｜大纸先站稳，六张纸由下向上逐一放大；单张 .18s、间隔 .055s，初始 Y−46、缩放系数 .72。关闭右到左 .14s、间隔 .040s，再淡出 .09s、归还源卡。GamingMenu 的面板交接由展开时长 .68 倍延至 .90 倍；历史用户认可动画技术方向，非视觉全盘通过。", "Motion | The sheet settles first, then six tabs rise and enlarge in sequence: .18s each, .055s stagger, initial Y−46 and scale multiplier .72. Close right to left over .14s with .040s stagger, followed by .09s fade and source-card return. GamingMenu delayed its handoff from .68 to .90 of expansion duration. The motion approach was broadly accepted, not the entire visual result."),
+      text("失败根因｜仅检查 PaperTabBody 的白色数值没有证明屏幕为白。运行层级发现 VisualRoot/Body 仍 active，绘制在新纸之后，旧色为深灰/黄褐。禁用 Button tint 仍无效；最终直接禁用旧 Image，重进 PlayMode 核实六项 legacyEnabled=False。真实截图显示黑卡消失。", "Failure diagnosis | Checking the white PaperTabBody value did not establish white screen pixels. Runtime hierarchy inspection found an active VisualRoot/Body drawn above the new paper, tinted dark grey or ochre. Disabling Button tint alone failed; disabling the legacy Image and re-entering PlayMode confirmed all six legacy layers were disabled. The later screenshot shows the dark cards gone."),
+      text("末轮布局｜1560×900→1650×1055，右偏(115,−48)，标题和内容内边距重排，取消硬黄桥、恢复深墨下划线与白纸。ResponsiveModalWindow 会重新设置大小及中心位置，需修改其逻辑尺寸再保持偏移。最终截图仍缺参考图的手绘纹理、内容分组和主题照片，未达到用户要求的一致性。", "Final layout trial | 1560×900 became 1650×1055 with offset (115,−48), revised title and content insets, no hard yellow bridge, dark underline and white faces. ResponsiveModalWindow reset size and centering, requiring its logical size to be configured before preserving offset. The last capture still lacks the reference's painted texture, grouping and theme photos; it did not establish the requested visual match."),
+      text("技术组织｜SettingsPanelController、PauseFanPresentation、ResponsiveModalWindow、GamingMenu 与 SettingsPaperTabInteraction 管理纸面、标签、焦点及展开/回收。Bounds 会计入透明子物体，设计单位也不是实际像素；此前依据 Bounds 推断可见间距的结论被真实画面推翻。", "Implementation | SettingsPanelController, PauseFanPresentation, ResponsiveModalWindow, GamingMenu and SettingsPaperTabInteraction handle faces, tabs, focus and expansion. Bounds include invisible children and design units are not screen pixels; previous inferred visible gaps were contradicted by actual captures."),
+      text("后续版本｜9月19日 2762c77 为早期基线；9月21日 f37465d、9月22日 ddfe038/24adbef 继续精修。9月22日六页标题与1700×1087面板已有后续验证；10月主页转场分化，12月纸片衬纸与分类配色继续演变。12月2日暂停完全冻结，不能将九月试验作为当前修改依据。", "Later versions | 2762c77 on September 19 is an early baseline; f37465d on September 21 and ddfe038/24adbef on September 22 continued refinement. Later six-page titles and a 1700×1087 panel were checked; October separated title-menu motion, and December evolved backing papers and category colours. Pause was fully frozen December 2; September trials must not override it.")
+    ],
+    checks: [
+      { title: text("历史实机与故障排查", "Historical runtime and debugging"), detail: text("早期定向 Pause→Settings→Back 恢复 Settings 焦点；Reveal=0 时 scale .677、Y−46；旧 Image 禁用后六卡白色，窗口偏移及尺寸实测符合该轮字段。末次桥接断连，未完成全轮验收。", "Earlier targeted Pause→Settings→Back restored Settings focus; reveal=0 measured scale .677 and Y−46. Disabling the legacy Image yielded six white cards; measured window offset and size matched that trial. The final bridge disconnected before full acceptance.") },
+      { title: text("历史测试边界", "Historical test boundary"), detail: text("早期 Console 0 error/warning，但全量 PlayMode 曾停在0/185。9月22日另有1280/1920四语言定向测试4+1项通过；不属于本轮补录重跑。", "Earlier console checks found zero errors/warnings, but a full PlayMode attempt stalled at 0/185. September 22 separately recorded four plus one targeted tests at 1280/1920 across four locales; none was rerun for this archive.") }
+    ],
+    limitations: [
+      text("早期对话原文部分缺失；起止依据为历史截图文件时间及 Git。末轮无完整视频、逐帧动画或人工验收；概念参考不是实机，也不公开含私人资料的截图。", "Some early messages are unavailable; dates derive from historical screenshot timestamps and Git. No final full video, frame-by-frame motion check or manual acceptance survives. Concept references are not runtime captures, and private information is excluded."),
+      text("当前状态以冻结索引、现行 UI 契约及后续纸片记录为准。本篇不改变任何游戏代码或资产，不代表旧参数仍有效。", "Current state follows the freeze registry, UI contract and later paper records. This archive changes no game code or assets and does not endorse old parameters.")
+    ],
+    nextStep: text("保留历史失败与实际渲染证据；维护时优先核对可见层级和实际截图，遵循当前暂停冻结及设置内部独立授权。", "Retain failed trials and actual rendering evidence. Future maintenance should verify visible layers and real captures while respecting the current pause freeze and separate authorization for settings content."),
+    comparison: [
+      image("sept19-paper-black-layer.png", "21:42 · 黑卡故障", "21:42 · dark legacy layer", "真实历史截图：白色字段被旧深色 Image 覆盖，未通过视觉验收。", "Historical runtime capture: the old dark Image obscures white paper; rejected visually.", 967, 544),
+      image("sept19-paper-white-layer.png", "22:11 · 禁用旧层后候选", "22:11 · candidate after disabling legacy layer", "真实历史截图：白卡恢复，布局与目标参考仍有差距；未验收。", "Historical runtime capture: white tabs restored, but still short of the target reference; unapproved.", 967, 544)
+    ],
+    gallery: [
+      image("sept19-paper-pause-baseline.png", "16:31 · 暂停源卡", "16:31 · pause source card", "历史真实截图，文件名为间距检查，实际画面处于暂停菜单，非设置最终页。", "Historical capture named for spacing checks; actual image shows the pause menu, not a final settings page.", 969, 545),
+      image("sept19-paper-compact.png", "20:58 · 紧凑标签试版", "20:58 · compact tab trial", "历史真实 Pause→Settings 画面；间距收紧，但黑卡及暖米色底纸尚未解决。", "Historical Pause→Settings capture; tighter arrangement, but dark tabs and warm beige sheet remain.", 967, 544)
+    ]
+  },
+  {
+    id: "gameplay-foundation-20260919",
+    date: "2026-09-19",
+    designOnly: true,
+    archive: { type: "retrospective", developmentStart: "2026-09-19", developmentEnd: "2026-09-19", archivedAt: "2026-12-03", relatedIds: ["paper-ui-20260919-settings", "v072-adventure-design"], supersededBy: "gameplay-content-first-20261130" },
+    title: text("基础优先的开发路线：三情绪、动态障碍与后期构筑", "Foundation-first roadmap: three emotions, dynamic obstacles and later builds"),
+    summary: text("历史补录｜九月路线从线性功能扩张收束为并行基础建设、现有关卡试验场与完整二维纵切。敌人/Boss、成长及卡牌记录为后期候选，部分方向已被十一月设计替代。", "Retrospective | The September roadmap shifted from linear expansion to parallel foundation work, existing test levels and a complete 2D vertical slice. Enemies, bosses, growth and cards were later candidates, partly superseded by November design."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("基础收口｜用户明确优先完成关卡、多人、创作与编辑器的半成品闭环；UI视觉和系统交互、3C、相机总控、输入与编辑器参数并行推进。已有系统不是从零重写。", "Foundation closure | Complete existing level, multiplayer, creation and editor flows first. UI presentation and interaction, 3C, camera control, input and editor parameters advance in parallel, rather than restarting existing systems."),
+      text("NPC提前接入｜第一段体验需要角色与对话；旧 Worktree 应审计数据、触发、会话、状态及旧输入耦合，尽量共用2D/3D逻辑。越晚接入越易产生冲突。", "Early NPC integration | The first experience needs characters and dialogue. Audit the old worktree's data, triggers, conversations, state and input coupling; reuse logic across 2D and 3D where possible."),
+      text("验证方式｜现有第一、第二关承担 Gameplay Testbed；基础稳定后以白色开场、NPC、三情绪、教学、检查点、死亡复活、暂停、通关组成真实纵切，再进行完整流程、输入设备、多人与创作验证。情绪具体取得顺序当时未定。", "Validation | Existing levels one and two act as gameplay testbeds. Once stable, build a vertical slice spanning the white opening, NPCs, three emotions, tutorials, checkpoints, death/respawn, pause and completion; then verify full flows, devices, multiplayer and creation. The exact emotion acquisition order was not settled."),
+      text("成长与数值｜历史构想是情绪获得后逐步成长，以新增动作、交互与容错优先，避免永久大幅改变跑速、跳高和重力，保护关卡可达性。用户明确先完成基础3C及编辑器数值，成长树以后设计。更多情绪与每关携带三面具也是后期构想。", "Growth and tuning | The historical idea was to deepen each acquired emotion through new actions, interactions and tolerance rather than large permanent run-speed, jump-height or gravity changes that disrupt level reachability. The user prioritized base 3C and editor tuning before trees. Additional emotions and three-mask loadouts were later concepts."),
+      text("敌人与Boss｜用户以《双人成行》部分Boss为启发，强调跑位、闪避、诱导及利用Boss自身攻击。普通敌人是动态关卡障碍，可用情绪穿越、跳过、击退或反制；平静无敌冲刺/反滚仅是候选。Boss可以检验情绪并提供关键成长，不扩张为武器、普攻、连招和传统数值战斗。", "Enemies and bosses | Inspired by some It Takes Two boss encounters, the user emphasized positioning, dodging, baiting and redirecting the boss's own attacks. Enemies are dynamic obstacles to bypass, jump over, repel or counter with emotions; invulnerable calm dashes and rolls were suggestions. Bosses could test emotion mastery and grant growth without a weapon/combo/stat-combat system."),
+      text("卡牌约束｜当时讨论有限次数、少量槽位、容错、捷径、跨情绪及敌人/Boss/多人联动。用户明确当前不需要制作完整牌池，三种基础情绪独立过全关；卡牌可以改变怎么过，不能决定能不能过。旧确定性携带与未来随机模式不是同一个已定方案。", "Card constraint | Limited uses, few slots, tolerance, shortcuts, cross-emotion and enemy/boss/multiplayer interactions were discussed. The user explicitly deferred a full card pool: the three base emotions must clear all base levels independently. Cards may change how, not whether, a level is cleared. The old deterministic loadout and later random mode are distinct proposals."),
+      text("验证边界｜先检验合法出生点、终点、边界、检查点、情绪配置、引用和测试流程；零卡牌解不要求穷举所有技能×情绪×卡牌组合。角色/背景资产替换须同时检查动画、Pivot、碰撞、三态、多人皮肤、视差和边界。", "Validation boundary | First verify valid spawn, finish, bounds, checkpoints, emotion configuration, references and test flow. A zero-card solution does not require exhaustively checking every skill/emotion/card combination. Character and background replacements must account for animation, pivots, collision, three states, multiplayer skins, parallax and boundaries."),
+      text("历史阶段｜并行基础→第一章纵切→二维完整回归→成长/敌人/Boss/更多情绪→少量卡牌→3D Hub。该顺序在当时形成草案并于9月21日 f37465d 收录；不是固定排期。", "Historical phases | Parallel foundations → first vertical slice → complete 2D regression → growth/enemies/bosses/additional emotions → small card prototype → 3D hub. This draft was recorded and included in f37465d on September 21; it was not a fixed schedule."),
+      text("后续替代｜11月方向取消复杂成长树/知识锁的近期独立设计，以情绪主动技能承担成长；卡牌主要转向后期 Roguelike 随机构筑，基础零卡牌原则保留。HD-2D 世界与正式关卡可以并行，不再坚持最后才开始3D；11月30日进一步探索连续区域、营地、检查点与竞速共用地形。", "Later supersession | November removed complex trees/knowledge locks as near-term standalone systems in favor of active emotion skills; cards shifted toward a later roguelike mode while zero-card base solutions remained. HD-2D world and formal levels can progress in parallel rather than delaying all 3D work; November 30 further explored connected regions, camps, checkpoints and racing on shared terrain.")
+    ],
+    checks: [
+      { title: text("设计决定与文档核查", "Decision and document review"), detail: text("原9月19日路线草案真实存在；其后续第17–18节及11月30日玩法方向明确替代部分旧计划。没有本会话专属敌人、Boss、卡牌实现或验证。", "The original September 19 roadmap exists; its later sections 17–18 and November 30 direction supersede parts of the old plan. No conversation-specific enemy, boss or card implementation or validation is evidenced.") }
+    ],
+    limitations: [
+      text("精确讨论时刻缺失，以当日原稿及后续提交为依据。附图仅是当时已有系统基础的真实画面，不演示任何新增玩法。", "Exact discussion times are unavailable; the dated draft and later commit establish the day. The image shows an existing foundation, not new gameplay."),
+      text("不是当前实施排期，不重新授权成长树、卡牌或旧3D顺序；具体敌人和Boss实现状态仍待专项核实。", "This is not a current implementation schedule or renewed authorization for trees, cards or the old 3D sequence. Specific enemy and boss implementation remains to be verified.")
+    ],
+    nextStep: text("沿后续正式设计与实际工程状态继续基础关卡验证，保留动态障碍和零卡牌设计原则，不以历史路线覆盖新决策。", "Continue foundational level validation under later design and actual project state; retain dynamic-obstacle and zero-card principles without overriding newer decisions."),
+    comparison: [],
+    gallery: [image("sept19-paper-pause-baseline.png", "9月19日 · 已有二维系统基础", "September 19 · existing 2D foundation", "当时真实关卡与暂停菜单画面；非成长、敌人、卡牌或3D新功能展示。", "Actual level and pause menu at the time, not a demonstration of new growth, enemies, cards or 3D.", 969, 545)]
+  },
+
+
 {
   "id": "paper-ui-20260920-settings",
   "chapter": "paper-ui",
