@@ -23,7 +23,11 @@ const mapRecoveryRecord = entry.chapter === "map-recovery";
 const dashRecord = entry.chapter === "dash-motion";
 const victoryRecord = entry.chapter === "victory-resonance";
 const paperRecord = entry.chapter === "paper-ui";
-const multiplayerArchive = entry.id === "gameplay-multiplayer-flow-20260913" || entry.id === "ui-general-multiplayer-backdrop-20260913";
+const multiplayerArchive = entry.archive?.type === "retrospective" && (
+  entry.id === "gameplay-multiplayer-flow-20260913" ||
+  entry.id === "ui-general-multiplayer-backdrop-20260913" ||
+  /^(gameplay|ui-general|emotion-vfx-victory)-local-race-20260815$/.test(entry.id)
+);
 const gameplayRecord = multiplayerArchive || mapRecoveryRecord || paperRecord || victoryRecord || dashRecord || waveRecord || ["v034", "v035", "v036", "v037", "v043", "v044", "v045", "v046", "v047", "v048", "v049", "v050", "v051", "v052", "v053", "v054", "v055", "v056", "v057", "v058", "v059", "v060", "v061", "v062", "v063", "v064", "v065", "v066", "v067", "v068", "v069", "v070", "v071"].includes(entry.id);
 const measuredRecord = dashRecord || entry.id === "v037";
 const reviewSummary = multiplayerArchive ? (isEn ? "Historical Unity captures and source review, not current acceptance." : "?? Unity ????????????????") : entry.id === "paper-ui-20260919-settings" ? (isEn ? "September settings trials: the legacy dark layer was removed, but final visual acceptance remained open." : "九月设置试验：旧黑色层已排除，末轮视觉仍未验收。") : mapRecoveryRecord ? (isEn ? "Historical recovery and map trials. Targeted regressions are recorded; final runtime and visual validation remain open." : "历史回收与地图试调记录。保留定向验证证据，末次实机与视觉验收尚待完成。") : paperRecord ? (isEn ? "B palette is a runtime trial; historical evidence and accepted paper rules are preserved. Blue requires further review." : "B 组为接入试验；保留历史实机与已确认纸片规范，蓝色待继续审查。") : dashRecord ? (isEn ? "Integrated V7: hands-on feel is provisionally accepted; formal visual and device acceptance remains open." : "V7 已接入，实机手感阶段认可；正式视觉及设备验收仍保留。") : designRecord ? (isEn ? "Design direction, not a feature release. The playable prototype remains to be validated." : "本篇为设计方向，而非功能上线记录，尚待玩法原型验证。") : entry.artStatus === "accepted"

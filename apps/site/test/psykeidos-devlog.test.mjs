@@ -17,7 +17,7 @@ test("published rounds have stable distinct URLs and complete localized review d
   const ids = new Set();
   for (const entry of psykeidosDevlogs) {
     // Preserve existing numbered rounds and dated design chapters.
-    assert.match(entry.id, /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look)-[a-z0-9]+)(?:-[a-z0-9]+)*$/);
+    assert.match(entry.id, /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look|emotion-vfx-victory)-[a-z0-9]+)(?:-[a-z0-9]+)*$/);
     assert.ok(!ids.has(entry.id), `Duplicate round: ${entry.id}`);
     ids.add(entry.id);
     assert.ok(Number.isFinite(Date.parse(entry.date)));
@@ -43,9 +43,13 @@ test("public review data does not expose private workflow, mailbox or disk refer
 
 test("gallery assets are real local images and preserve the declared frame ratio", async () => {
   for (const entry of psykeidosDevlogs) {
-    // A development round need not have a before/after comparison;
-    // every supplied comparison is still checked below.
-    assert.ok(entry.gallery.length > 0 || (entry.archive && entry.designOnly), entry.id);
+    // Historical records may have no recoverable media. The limitations
+    // explain the evidence gap; every supplied image is still checked below.
+    assert.ok(
+      entry.gallery.length + entry.comparison.length > 0 ||
+        (entry.archive?.type === "retrospective" && entry.limitations.length > 0),
+      entry.id
+    );
     for (const image of [...entry.comparison, ...entry.gallery]) {
       assert.match(image.file, /^[a-z0-9-]+\.(jpg|webp|png)$/);
       assert.ok(image.width > 0 && image.height > 0);
@@ -67,7 +71,7 @@ test("search exposes each round in both languages under its own project URL", ()
     for (let i = 0; i < entries.length; i++) {
       assert.equal(entries[i].section, "projects");
       assert.ok(entries[i].title.includes("Psykeidos"));
-      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/);
+      assert.match(entries[i].url, lang === "en" ? /^\/en\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look|emotion-vfx-victory)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/ : /^\/projects\/psykeidos\/devlog\/(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-general|3c-general|hd-2d-cinematics|modeling-look|emotion-vfx-victory)-[a-z0-9]+)(?:-[a-z0-9]+)*\/$/);
       assert.ok(entries[i].search.includes(entries[i].description.toLowerCase()));
       assert.ok(entries[i].tags.includes("Psykeidos"));
     }

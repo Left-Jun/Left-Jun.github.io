@@ -318,6 +318,339 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   "artStatus": "pending",
   "comparison": []
 },
+  {
+    "id": "gameplay-local-race-20260815",
+    "date": "2026-08-15",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-08-11",
+      "developmentEnd": "2026-08-15",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "ui-general-local-race-20260815",
+        "emotion-vfx-victory-local-race-20260815",
+        "gameplay-multiplayer-flow-20260913"
+      ]
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "title": {
+      "zh-cn": "本地双人竞速：同一关卡，两套情绪权限",
+      "en": "Local split-screen racing: one course, two sets of emotion permissions"
+    },
+    "summary": {
+      "zh-cn": "从本地竞速 V1 到真正可穿过的情绪平台。记录互穿、冲刺命中、复活和地形查询如何收敛到可维护的边界。",
+      "en": "From the first local race to platforms that happy and angry players could actually pass through. How collision, dash hits, respawn and terrain queries settled into one compatible design."
+    },
+    "changes": [
+      {
+        "zh-cn": "这项研究源自 Emotion Mask。先读取已有单人和平台服务契约，再测试同屏竞速。目标是沿用同一张横版关卡、检查点和地形，让每人有自己的操作、碎片和视野。经典原型三秒发车，开始共用情绪，首次到第三检查点或满90秒进入独立切换。个人地图只冻结开图者，共享暂停才冻结比赛。",
+        "en": "This research began in Emotion Mask with a review of its existing solo and platform-service contracts. The prototype ran two players through one side-scrolling course with shared terrain and checkpoints and separate controls, shards and views. A three-second countdown led into shared emotion; the first player to the third checkpoint, or a 90-second timeout, unlocked independent switching. A personal map stopped its owner; shared pause stopped the race."
+      },
+      {
+        "zh-cn": "普通移动不能推挤或伤害同伴。逐对忽略身体 Collider 曾因切换形态重开组件而恢复碰撞；项目改用身体层禁止同层碰撞，让独立攻击 Trigger 只在愤怒冲刺窗口命中，一次冲刺每目标一次，并保留同帧互杀。用户确认互撞消失。",
+        "en": "Ordinary movement should neither push nor hurt the other runner. Pairwise body ignores could be lost when emotion changes re-enabled components. A collision layer disabled body-to-body contact, while a separate trigger handled anger-dash hits once per target per dash, including simultaneous knockouts. Hands-on feedback confirmed body collisions were gone."
+      },
+      {
+        "zh-cn": "复活一度落入地面，曾提议在检查点左右各8单位以0.5步长查找支撑。这个通用选点偏离原关卡的复活契约，用户要求撤回，并以稳定的单人行为作参照。最终调用每席自己的 GetRespawn，在已有的向下地面探测、身体底部偏移和 PlayerCollisionGuard 上恢复，地图传送保留其单独事务。后续体验确认复活位置已修好。",
+        "en": "Respawns could land inside terrain. An abandoned search proposed scanning eight units each side of a checkpoint in half-unit steps. It changed where the course was designed to respawn players, so the design returned to the proven solo chain: the seat's own GetRespawn, downward ground probe, collider-bottom offset and PlayerCollisionGuard. Map travel kept its separate transaction. Later hands-on feedback confirmed the position fix."
+      },
+      {
+        "zh-cn": "平台先遇到只隐藏图像仍可踩踏的问题。曾考虑完整复制两套运动平台，最后保留一套刚体、运动路径和骑乘逻辑，两个相机只看各自的渲染副本。任一人 Calm 时物理平台可运行。非 Calm 席位要忽略其全部固体和骑乘传感器，并立即释放当前平台引用。",
+        "en": "Hiding the platform sprite still let the other player stand on it. Two full physics copies were considered; the design settled on one rigidbody, movement path and rider chain, with renderer-only copies for the two cameras. The platform runs while either seat is Calm. A non-Calm seat ignores every solid collider and rider sensor, and loses its rider reference immediately."
+      },
+      {
+        "zh-cn": "最隐蔽的回归是玩家能站住却不能跟随。刚体碰撞 Pair 已忽略，地面/墙面探测和安全纠偏却仍把平台当作 Terrain。统一按席位过滤三条路径后，射线会越过无效平台选后方真实地面，纠偏也不再把角色抬回顶面。这比单纯增加一个忽略 Collider 更关键。",
+        "en": "The subtle regression was standing still on an invisible platform without inheriting its motion. Physics pairs were already ignored, but ground/wall queries and anti-penetration correction still treated the platform as terrain. Applying the seat rule to all three paths let casts find real terrain beyond it and stopped correction from pushing the player back onto its top."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史证据",
+          "en": "Historical evidence"
+        },
+        "detail": {
+          "zh-cn": "8月15日 Windows Development 实机采样。以下同一轮测试连续记录非 Calm 席位接近、重叠和穿过平台，中央播报遮挡部分位置，完整几何判定另由运行测试负责。",
+          "en": "15 August Windows development captures show a non-Calm seat approaching, overlapping and crossing the platform. The phase announcement obscures part of the overlap frame; runtime tests also checked the collider bounds."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "公布的是本地测试，不代表在线协议或 Xbox/DS5 硬件验证。早期逐轮日期及部分原始证据已缺失。",
+        "en": "This is local testing. It does not cover live networking or physical Xbox/DS5 hardware. Some early iteration dates and original evidence are unavailable."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "九月另行发展大厅、内容选择与联网。回归历史平台能力时，应同时检查画面、站立、骑乘和查询隔离。",
+      "en": "September work added lobbies, content selection and networking separately. Regression checks for platform access should cover visibility, support, riding and terrain queries together."
+    },
+    "comparison": [
+      {
+        "file": "aug15-race-platform-entry.webp",
+        "title": {
+          "zh-cn": "接近平台",
+          "en": "Approaching the platform"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 非 Calm P2 的穿透测试入口。",
+          "en": "15 August 2026 historical Unity development QA · Entry frame of the non-Calm P2 pass-through test."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "aug15-race-platform-overlap.webp",
+        "title": {
+          "zh-cn": "穿入高度范围",
+          "en": "Overlapping the platform height"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 同一测试序列，中央信息遮挡部分画面。",
+          "en": "15 August 2026 historical Unity development QA · Same sequence, with an announcement covering part of the view."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "aug15-race-platform-exit.webp",
+        "title": {
+          "zh-cn": "离开平台底面",
+          "en": "Crossing below the platform"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 测试记录非 Calm 席位通过平台后继续下落。",
+          "en": "15 August 2026 historical Unity development QA · The test records the non-Calm seat continuing below the platform."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gallery": []
+  },
+  {
+    "id": "ui-general-local-race-20260815",
+    "date": "2026-08-15",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-08-11",
+      "developmentEnd": "2026-08-15",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-local-race-20260815",
+        "emotion-vfx-victory-local-race-20260815",
+        "gameplay-multiplayer-flow-20260913"
+      ]
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "title": {
+      "zh-cn": "同屏双人 UI：让两席都能操作",
+      "en": "Split-screen UI: giving both seats control"
+    },
+    "summary": {
+      "zh-cn": "把个人轮盘和共享菜单分开，修复入座误触、结算卡在重开、手柄失效和阶段长文本。",
+      "en": "Separating per-seat wheels from shared menus, and fixing accidental starts, results navigation, controller loss and clipped race announcements."
+    },
+    "changes": [
+      {
+        "zh-cn": "初版按两次才能准备，还会自动发车。新流程让一次有效提交固定入座，两台不同设备都加入后显示开始，等一次新按键。第二席加入的当帧锁住启动；取消只撤自己的席位。方向键不是入座命令，关闭后焦点返回入口。",
+        "en": "An early flow required a second ready press and then launched automatically. The revised version seated a device on its first valid submission and waited for a fresh confirmation after both seats joined. The second join could not also start the race, cancel removed only the sender's seat, and navigation did not count as joining. Closing the page restored focus."
+      },
+      {
+        "zh-cn": "结算投票与双确认让退出很难发现。共享重开与主菜单改为两个标准按钮，任一席可导航；返回键先把焦点放到主菜单，确认才离场。重开保留设备配对。游戏内暂停的双人确认属于另一条规则。",
+        "en": "Votes and two-player approvals made leaving results hard to discover. Restart and Main Menu became two standard buttons available to either seat. Back selected Main Menu and a fresh submit left the scene. Restart retained the paired devices. The in-race pause menu had its own confirmation rules."
+      },
+      {
+        "zh-cn": "轮盘从停用模板创建，先绑定席位输入、预览和冷却，再激活。沿用单人展开、左右切换、松开确认，却不减慢比赛。560×240 根框和224×224圆框不能共用同一视觉边距，经历根锚点与运行时 Bounds 试验后，按0.63缩放离线校准，给两半屏各自约16px可见留白。",
+        "en": "Each wheel was created from a disabled template and activated after its seat input, preview and cooldown were assigned. It reused solo hold, browse and release semantics while the race continued. The 560×240 root and 224×224 visible circle had different edges. After trials with root anchoring and live bounds, fixed offsets at .63 scale targeted roughly 16 px of visible margin in each half."
+      },
+      {
+        "zh-cn": "比赛时间从发车开始向上计，准备三秒排除。共享情绪开场、15秒提醒、提前检查点与超时分别处理。固定660×86窄面板装不下长文本，于是用跨中线区域、换行、自适应高度与字号来容纳简中、英、日、韩。",
+        "en": "Race time counted upward from the start, excluding the three-second countdown. The opening shared emotion, 15-second warning, early checkpoint and timeout each had a distinct announcement. The fixed 660×86 panel was too small for long text, prompting a centre band with wrapping and adaptive height and type size for Chinese, English, Japanese and Korean."
+      },
+      {
+        "zh-cn": "独立 EXE 的另一次故障是自建 Steam 语义设备存在却不产出语义输入，而且真实 Gamepad 被全局过滤。删除自建桥和清单，清理 EventSystem 各动作引用，Unity 原生 Gamepad 恢复参与主菜单，InputUser 继续分席配对。Steam 成就、云存档、工坊和覆盖层独立保留。",
+        "en": "In a separate standalone-build failure, a custom Steam semantic device could exist without producing usable actions while native Gamepads were filtered out. Removing the custom bridge and manifest and cleaning each EventSystem action reference restored native menu input. InputUser still paired each local seat. Steam achievements, cloud saves, Workshop and the overlay remained separate."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史测试与实机图",
+          "en": "Historical tests and game captures"
+        },
+        "detail": {
+          "zh-cn": "八月验证使用 Unity 虚拟 Input System 设备及三个分辨率。页面展示的入座、轮盘和结果来自同日历史运行采样。",
+          "en": "August validation used Unity virtual Input System devices and three screen sizes. The join screen, wheel and results below come from the same historical runtime capture set."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "八月布局、映射和按钮状态属于旧版本。10月另有按住操作跨上下文丢失的确证和修复。两块实体手柄的全程验证未获得。",
+        "en": "The August layout, bindings and buttons belong to that version. October separately confirmed and repaired loss of a held action when switching contexts. A complete two-controller hardware session is unverified."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "参见九月多人流程，了解后来大厅、选关和共享确认如何演进。",
+      "en": "See the September multiplayer archive for the later lobby, level-selection and shared-confirmation flow."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "aug15-race-join.webp",
+        "title": {
+          "zh-cn": "两席已入座",
+          "en": "Both seats joined"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 键盘加虚拟手柄，显式开始按钮可见。",
+          "en": "15 August 2026 historical Unity development QA · Keyboard and virtual gamepad, with an explicit Start button."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "aug15-race-wheel.webp",
+        "title": {
+          "zh-cn": "轮盘展开",
+          "en": "Expanded wheel"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 半屏轮盘与当时的活动比赛 HUD。",
+          "en": "15 August 2026 historical Unity development QA · Seat wheel and the active race HUD of that build."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "aug15-race-results.webp",
+        "title": {
+          "zh-cn": "共享结算",
+          "en": "Shared results"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 当时的双人结算与离场选项。",
+          "en": "15 August 2026 historical Unity development QA · The historical results interface and exit choices."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "emotion-vfx-victory-local-race-20260815",
+    "date": "2026-08-15",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-08-11",
+      "developmentEnd": "2026-08-15",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-local-race-20260815",
+        "ui-general-local-race-20260815",
+        "v074-victory-resonance"
+      ]
+    },
+    "technicalStatus": "passed",
+    "artStatus": "pending",
+    "title": {
+      "zh-cn": "双人通关：把高兴扩散从转场里拆出来",
+      "en": "Split-screen victory: separating the Happy wave from scene transitions"
+    },
+    "summary": {
+      "zh-cn": "在一位玩家抵达终点时，让两边看见同一场庆祝，并保留另一席的情绪世界。",
+      "en": "One finish produces a celebration visible in both views while the other player keeps their own emotional world."
+    },
+    "changes": [
+      {
+        "zh-cn": "最初 P2 经常只看到情绪背景瞬变；设计要求共享阶段由实际切换者的世界坐标发波，两席各播完整效果并共享目标和时间轴。进入独立阶段后，每席视差取自己的分屏相机，运行时铺片和背景服从本席渲染层。自由切换只动发起席位。",
+        "en": "P2 initially saw abrupt background cuts. In the shared phase, the actual initiator supplied the wave origin, while both seats played the effect with the same target and timeline. During independent play, each parallax background and its generated tiles belonged to one split-screen camera. A free switch affected only the seat issuing it."
+      },
+      {
+        "zh-cn": "死亡演出也有同类时序问题。固定0.18秒藏掉角色会裁掉片段末帧，所以等待 Animator 当前死亡片段完成再观战；权威5秒复活仍从死亡事件计。已有动画恢复取保存状态和进度，去掉额外缩放淡入。",
+        "en": "Death had a similar timing problem. Hiding the character after a fixed .18 s cut off the end of the clip. Spectating moved after the actual Animator clip, while the five-second authority timer still started at death. Restoration used the saved state and progress without adding a separate scale-and-fade animation."
+      },
+      {
+        "zh-cn": "胜者提交 Happy 并播放个人演出，另一席保留自己当时的状态。曾用 HUD 的短星形来模拟，又尝试复用场景转场图形。即使关闭黑底，通关仍显得像已经离开关卡，因此撤回。音乐则回到场景绑定的结束曲和单一播放所有者。",
+        "en": "The winner commits Happy and plays the personal sequence; the other seat keeps its state. A short substitute star in the HUD and then a reused scene-transition graphic both missed the intent. Even with the dark backing disabled, the latter looked as though play was already leaving the scene. The ending cue returned to the configured scene track under one playback owner."
+      },
+      {
+        "zh-cn": "透明共享 Canvas 改用专用 Graphic，直接吃单人星边 Sprite、加色材质、透明度和真实时间轴。胜者相机把起点投影到整屏，含右席像素偏移，2.75倍范围让星形凹侧也能扫过远角。Reduced Motion 去掉旋转并使用单调扩张。背景 SpriteMask 仍只影响胜者，平局保留两份角色演出和一份扩散。",
+        "en": "A dedicated Graphic on a transparent shared Canvas used the authored solo star-edge sprite, additive material, alpha and actual timeline. The winner's camera projected the origin into screen coordinates including the right-seat offset. A 2.75× overscan carried even the concave edge past distant corners. Reduced Motion removed rotation and kept expansion monotonic. The background mask affected the winner only; a tie kept both character sequences and one expansion."
+      },
+      {
+        "zh-cn": "全部个人演出结束后才出现 Results，并清掉共享光效。用户随后选择重开或回主菜单，才触发现有加载转场。这个区分后来仍能用于说明十二月共振演出的职责边界。",
+        "en": "Results appeared after all personal sequences and cleanup. A later Restart or Main Menu submission triggered the existing loading transition. That separation also helps explain the visual responsibilities of the later December resonance work."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "原始 Unity 测试",
+          "en": "Original Unity test results"
+        },
+        "detail": {
+          "zh-cn": "8月15日原 XML 为定向 EditMode 2/2、PlayMode 4/4，全量 436/436 与 131/131；初轮并列断言取到零 alpha，复测修正过采样。历史 QA 包含 P1/P2 各三尺寸。",
+          "en": "15 August XML records targeted EditMode 2/2, PlayMode 4/4 and full suites 436/436 and 131/131. An earlier tie assertion sampled zero alpha; the rerun corrected that timing. Historical QA covered three sizes for each winner."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "图片来自8月开发构建。9月续验曾停在许可启动。12月三态共振是后续设计，这组图不能用于确认其当前联机或本地双人表现。",
+        "en": "The images come from the August development build. A September recheck stopped at licensing. December's three-emotion resonance is later work; these images cannot verify its current local or online behaviour."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "将该历史胜者所有权与转场隔离原则同后续共振专项对照，继续以两侧实机与败者状态作为验收依据。",
+      "en": "Compare the historical ownership and scene-transition boundaries with later resonance work. Use both rendered views and loser-state checks to evaluate future changes."
+    },
+    "comparison": [
+      {
+        "file": "aug15-race-p1-before.webp",
+        "title": {
+          "zh-cn": "P1 通关前",
+          "en": "Before the P1 finish"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · P1 方向的扩散前基线。",
+          "en": "15 August 2026 historical Unity development QA · Baseline for the P1 winner run."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "aug15-race-p1-wave.webp",
+        "title": {
+          "zh-cn": "P1 胜利扩散",
+          "en": "P1 victory expansion"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 同一运行的跨屏扩散帧。",
+          "en": "15 August 2026 historical Unity development QA · The shared expansion in the same run."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "aug15-race-p2-wave.webp",
+        "title": {
+          "zh-cn": "P2 胜利扩散",
+          "en": "P2 victory expansion"
+        },
+        "caption": {
+          "zh-cn": "2026-08-15 历史 Unity Development QA · 从右席触发，画面仍保留左席原背景。",
+          "en": "15 August 2026 historical Unity development QA · Triggered from the right seat, with the left backdrop retained."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gallery": []
+  },
 
   {
     "id": "gameplay-multiplayer-flow-20260913",
