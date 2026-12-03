@@ -47,7 +47,7 @@ const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}`
           const first = records[0];
           return <article class="topic-card">
             <a class="topic-main" href={urlFor(t.id)}>
-              {first && <img src={devlogAsset(first.gallery[0].file)} width={first.gallery[0].width} height={first.gallery[0].height} alt={first.gallery[0].title[lang]} loading="lazy" decoding="async" />}
+              {first?.gallery[0] && <img src={devlogAsset(first.gallery[0].file)} width={first.gallery[0].width} height={first.gallery[0].height} alt={first.gallery[0].title[lang]} loading="lazy" decoding="async" />}
               <div class="topic-body"><div class="meta"><span>{String(i + 1).padStart(2, "0")}</span><span>{countText(records.length)}</span></div><h3>{t.title[lang]}</h3><p>{t.description[lang]}</p></div>
             </a>
             {t.specialties.length > 0 && <nav class="specialty-links" aria-label={t.title[lang]}>{t.specialties.map(s => <a href={`${urlFor(t.id)}#${s.id}`}>{s.title[lang]} <span>{records.filter(e => classifyDevlog(e).specialty === s.id).length}</span></a>)}</nav>}
@@ -68,8 +68,8 @@ const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}`
       <div class="section-heading"><h2 id={`${group.id}-title`}>{!topicId ? (isEn ? "Latest updates" : "近期更新") : group.title[lang]}</h2><span>{countText(group.entries.length)}</span></div>
       {group.entries.length === 0 ? <p class="empty-note">{isEn ? "No published records yet." : "暂未发布记录。"}</p> : <ol class="log-list">
         {group.entries.map(entry => <li>
-          <a class="log-card" href={psykeidosDevlogUrl(lang, entry.id)}>
-            <div class="log-card__image"><img src={devlogAsset(entry.gallery[0].file)} width={entry.gallery[0].width} height={entry.gallery[0].height} alt={entry.gallery[0].title[lang]} loading="lazy" decoding="async" /><span class="version">{entry.id}</span></div>
+          <a class:list={["log-card", !entry.gallery.length && "text-only"]} href={psykeidosDevlogUrl(lang, entry.id)}>
+            {entry.gallery[0] && <div class="log-card__image"><img src={devlogAsset(entry.gallery[0].file)} width={entry.gallery[0].width} height={entry.gallery[0].height} alt={entry.gallery[0].title[lang]} loading="lazy" decoding="async" /><span class="version">{entry.id}</span></div>}
             <div class="log-card__body"><div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span>{devlogArtStatus(entry, lang)}</span>{entry.archive && <span>{isEn ? "Retrospective archive" : "历史补录"} · {devlogDate(entry.archive.developmentStart, lang)} – {devlogDate(entry.archive.developmentEnd, lang)} · {isEn ? "Archived" : "补录于"} {devlogDate(entry.archive.archivedAt, lang)}</span>}{!topicId && <span>{devlogTopics.find(t => t.id === classifyDevlog(entry).topic)?.title[lang]}</span>}</div>
               <h3>{entry.title[lang]}</h3><p>{entry.summary[lang]}</p>
               <span class="read-link">{isEn ? "Read development record" : "查看开发记录"}<Icon name="chevron-right" /></span>
@@ -107,6 +107,7 @@ const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}`
   .topic-nav a[aria-current="page"]{color:var(--card-text-color-main);font-weight:800;text-decoration:underline;text-underline-offset:4px}
   .specialty-nav{margin-top:12px}.devlog-index section[id]{scroll-margin-top:90px}
   .log-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .log-card.text-only{grid-template-columns:1fr}
   .log-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
   .log-card:hover,.log-card:focus-visible{transform:translateY(-2px);border-color:var(--leftjun-hover-border)}
   .log-card__image{position:relative;align-self:start;background:#d8dbd8}.log-card__image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}

@@ -45,7 +45,7 @@ test("gallery assets are real local images and preserve the declared frame ratio
   for (const entry of psykeidosDevlogs) {
     // A development round need not have a before/after comparison;
     // every supplied comparison is still checked below.
-    assert.ok(entry.gallery.length > 0);
+    assert.ok(entry.gallery.length > 0 || (entry.archive && entry.designOnly), entry.id);
     for (const image of [...entry.comparison, ...entry.gallery]) {
       assert.match(image.file, /^[a-z0-9-]+\.(jpg|webp|png)$/);
       assert.ok(image.width > 0 && image.height > 0);
@@ -90,7 +90,9 @@ test("each published devlog appears once in the monthly update stream in both la
       assert.equal(entry.data.description, original.summary[lang]);
       assert.equal(entry.data.date.getTime(), Date.parse(original.date));
       assert.equal(entry.filterGroup, "project-progress");
-      assert.equal(entry.asset(entry.data.image), devlogAsset((original.gallery[0] || original.comparison[0]).file));
+      const evidence = original.gallery[0] || original.comparison[0];
+      if (evidence) assert.equal(entry.asset(entry.data.image), devlogAsset(evidence.file));
+      else assert.equal(entry.data.image, "");
       assert.equal(timelineEntryCopy(entry, lang).cta, lang === "en" ? "Read development log" : "查看开发记录");
     }
   }
