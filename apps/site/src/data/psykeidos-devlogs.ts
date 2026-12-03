@@ -1076,6 +1076,147 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
 
 
 {
+  "id": "paper-ui-20260922",
+  "chapter": "paper-ui",
+  "date": "2026-09-22T13:23:00+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-09-22T09:49:00+08:00",
+    "developmentEnd": "2026-09-22T13:23:00+08:00",
+    "archivedAt": "2026-12-03T16:12:00+08:00",
+    "relatedIds": ["paper-ui-20260920-settings", "paper-ui-20261203"],
+    "supersededBy": "paper-ui-20261203"
+  },
+  "title": {
+    "zh-cn": "设置页纸片交互与音频页重构",
+    "en": "Settings paper interactions and audio-page rebuild"
+  },
+  "summary": {
+    "zh-cn": "历史补录：回顾 2026 年 9 月 22 日设置页的一轮集中迭代——从 Q/E 与扳机快捷切页、快捷纸片发灰的结构性排查，到音频页放弃独立静音、加入 UI 音量/失焦静音/单声道，并最终从旧纵向布局重构为与六页统一的纸片页面。",
+    "en": "Retrospective archive of the focused Settings iteration on 22 September 2026: Q/E and trigger page cycling, the structural diagnosis of grey-looking shortcut cards, and the audio page dropping its redundant mute row, adding UI volume, unfocused mute and mono audio, then being rebuilt into the shared paper-page system."
+  },
+  "technicalStatus": "passed",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "快捷切页的出发点｜六个设置分类已有纸片页签，但键盘和手柄仍需在整排控件间移动。新增 Q/E 前后切页，手柄显示 LT/RT 或 L2/R2；切换分类本身不把焦点迁到快捷卡。输入框、下拉、改键监听、冲突和显示确认等 Modal 状态会阻止快捷键穿透。",
+      "en": "Why quick cycling | The six Settings categories already used paper tabs, but keyboard and controller users still had to traverse the row. Q/E now cycles pages, with LT/RT or L2/R2 prompts on gamepads, without moving focus onto the shortcut cards. Text fields, dropdowns, rebinding, conflicts and display-confirmation modals block shortcut leakage."
+    },
+    {
+      "zh-cn": "保留手调纸片几何｜Play Mode 中实际调出的左右快捷卡不是机械镜像：左侧位置 (29.30,36.70)、旋转 2.682°，右侧 (-19.50,61.50)、旋转 1.800°，尺寸 72×60。它们被当作 authored paper offset 保留，而不是为了数学对称自动归一。",
+      "en": "Preserve authored paper geometry | Runtime-tuned shortcut cards deliberately are not perfect mirrors: left at (29.30,36.70), 2.682°, right at (-19.50,61.50), 1.800°, both 72×60. They remain authored paper offsets rather than being normalized into mathematical symmetry."
+    },
+    {
+      "zh-cn": "发灰问题的真正原因｜快捷卡即使设置为与顶部页签相同的近白色，实机仍明显发灰。只改 alpha、Reveal 或 Shadow 没有解决根因。运行时逐组件对照发现：成熟顶部页签的根对象只是近透明命中区，可见纸面位于独立 PaperTabBody；快捷卡却把纸面、阴影、按钮和 CanvasGroup 全挂在根对象。问题来自合成层级，而不是 RGB 数值。",
+      "en": "The real cause of the grey card | Matching the tab's near-white colour still left the shortcut visibly grey. Alpha, reveal and shadow tweaks did not address the cause. Runtime component comparison showed that the proven top tabs use an almost-transparent hit root with a separate PaperTabBody, while the shortcut root itself owned the visible paper, shadow, button and CanvasGroup. The mismatch was structural, not an RGB mistake."
+    },
+    {
+      "zh-cn": "结构修复并获认可｜快捷卡改成透明根 Hit Target + 独立 PaperBody。PaperBody 使用 #F8F7F2、独立 Shadow（约 .14 alpha、偏移 4/-5），Button 仍由根对象负责。用户在这一步明确确认“没问题了”，因此它是本轮最重要的已验收结构决策。",
+      "en": "Accepted structural fix | The shortcut became a transparent root hit target plus a separate PaperBody. PaperBody uses #F8F7F2 with its own shadow (about .14 alpha, offset 4/-5), while the root keeps button interaction. The developer explicitly accepted this state, making it the key approved structural decision of the iteration."
+    },
+    {
+      "zh-cn": "纸张厚度与语义去重｜在白纸结构稳定后，追加独立 PaperAccent 作为后衬纸：左侧 alpha 61/255，右侧因实机偏淡提高到 77/255。卡片本身已经是左右指向五边形，额外的 ‹/› glyph 被认定为重复表达而停用；按键提示字号由 11.5 提到 14.5，粗体居中。",
+      "en": "Paper depth and semantic cleanup | Once the white body was stable, a separate PaperAccent backing added depth: alpha 61/255 on the left and 77/255 on the right after the latter looked too pale in runtime. Because the five-sided cards already point left and right, extra ‹/› glyphs duplicated meaning and were disabled. Key prompts grew from 11.5 to 14.5, bold and centred."
+    },
+    {
+      "zh-cn": "视觉审计没有否定纸片风格｜问题是顶部分类偏散、主体版心偏松、白纸内部信息密度低、背景仍会抢视线。后续方向是让分类更像压在主纸上的标签、加强选中层级、收紧内容带、让背景退后，同时继续坚持“不为层级堆无用方框”。",
+      "en": "The visual audit did not reject the paper style | The issues were loose top-tab grouping, an overly broad content column, low information density and a background that could still compete for attention. The direction was to make tabs read as labels resting on the main sheet, strengthen selected hierarchy, tighten the content band and push the background back without adding decorative boxes for their own sake."
+    },
+    {
+      "zh-cn": "音频页先做信息架构取舍｜旧页独立“静音”行与主音量高度重复，因此退出最终结构。动态范围虽然被解释和讨论，但没有为了填满页面额外引入压缩/快照系统。最终保留两组：音量（主音量、音乐、音效、UI 音效）与播放和辅助（失去焦点时静音、单声道音频）。",
+      "en": "Audio information architecture first | The standalone Mute row largely duplicated Master Volume and was removed. Dynamic range was discussed, but compression or snapshot complexity was not introduced merely to fill the page. The final groups were Volume (master, music, SFX, UI) and Playback & assistance (mute when unfocused and mono audio)."
+    },
+    {
+      "zh-cn": "一次重要失败：只补居中标题｜为了与其他设置页统一，音频页先尝试增加居中“音频”标题，但旧 VerticalLayoutGroup 把标题挤到第一条滑杆上。随后关闭布局并手动下移旧行仍被指出只是“旧页面加补丁”。这个失败直接促成“整页全部重做”的决定。",
+      "en": "A useful failure: adding only a centred heading | To match the other Settings pages, Audio first gained a centred heading, but the old VerticalLayoutGroup pushed it onto the first slider. Disabling the layout and manually moving the old rows still amounted to patching the old page. That failure directly triggered a whole-page rebuild."
+    },
+    {
+      "zh-cn": "最终整页重构｜共享设置生成器直接建立居中页面标题、VolumeSection 与 PlaybackSection，移除旧 MuteRow、AudioSectionBackdrop、音频页 VerticalLayoutGroup 以及临时 EnsureAudioRowGeometry/EnsureAudioPageHeading 补丁。标题复用 LocalizedTextBinding、SettingsSectionTitleReveal 和既有页面进入/退出流程，分组继续使用同系列笔刷表现。",
+      "en": "Final whole-page rebuild | The shared Settings generator creates the centred page heading, VolumeSection and PlaybackSection directly, removing the old MuteRow, AudioSectionBackdrop, audio-page VerticalLayoutGroup and temporary EnsureAudioRowGeometry/EnsureAudioPageHeading patches. The heading reuses LocalizedTextBinding, SettingsSectionTitleReveal and the existing reveal/hide flow, with the same brush family for group headings."
+    },
+    {
+      "zh-cn": "音频行为不是装饰项｜GameSettingsData/Service 同轮加入 UiVolume、MuteWhenUnfocused 与 MonoAudio 的保存、克隆和旧数据默认迁移。UI 音量对应 AudioMixer 的独立 UiVolume 参数；失焦静音只改变实际输出、不覆盖保存的主音量；单声道使用 Unity 输出配置并保存原 speaker mode 以便恢复。没有为了页面完整性虚构新的 UI 点击音素材。",
+      "en": "Audio behaviour is functional, not decorative | GameSettingsData/Service gained persisted UiVolume, MuteWhenUnfocused and MonoAudio state with cloning and legacy defaults. UI volume targets the mixer's separate UiVolume parameter; unfocused mute changes actual output without overwriting saved master volume; mono uses Unity output configuration while retaining the original speaker mode for restoration. No fake UI click-sound content was invented merely to make the page look complete."
+    },
+    {
+      "zh-cn": "Prefab/场景覆盖也是问题的一部分｜旧生成面板在多个场景积累了实例 override，单改共享 Prefab 会让旧音频行和背景作为孤立覆盖残留。重构流程因此精确刷新八个已知场景中源路径匹配 SettingsPanel.prefab 的生成实例，而不是整场景重建；两份保护备份场景保持不变。",
+      "en": "Prefab and scene overrides mattered too | Generated Settings panels had accumulated instance overrides in several scenes, so changing only the shared prefab could leave orphaned old audio rows and backgrounds. The rebuild refreshed generated SettingsPanel instances from the exact source path in eight known scenes instead of rebuilding whole scenes; two protected backup scenes remained unchanged."
+    }
+  ],
+  "checks": [
+    {
+      "title": {"zh-cn": "快捷卡运行时结构核对", "en": "Runtime shortcut structure review"},
+      "detail": {"zh-cn": "实际 Inspector 对比确认透明根、PaperBody 与独立 Shadow；后续运行时采样确认左/右 PaperAccent alpha 约 .239/.302、箭头对象不再显示、Prompt 14.5 粗体居中。", "en": "Runtime Inspector comparison confirmed the transparent root, PaperBody and independent shadow. Later sampling measured left/right PaperAccent alpha at about .239/.302, no visible arrow object, and a 14.5 bold centred prompt."}
+    },
+    {
+      "title": {"zh-cn": "音频服务 EditMode：24/24", "en": "Audio-service EditMode: 24/24"},
+      "detail": {"zh-cn": "现有专项记录显示 CoreServicesTests 24/24 通过，覆盖新增音频选项的旧数据迁移、持久化、克隆和范围限制。", "en": "The surviving targeted record reports 24/24 CoreServicesTests passing for legacy migration, persistence, cloning and range checks of the new audio options."}
+    },
+    {
+      "title": {"zh-cn": "设置与音频 PlayMode：4/4 + 1/1", "en": "Settings and audio PlayMode: 4/4 + 1/1"},
+      "detail": {"zh-cn": "设置页四项专项通过；新增控件行为 1/1 通过，覆盖 UI Mixer 参数、失焦静音/恢复、单声道输出以及切页后的状态保持。", "en": "Four targeted Settings tests passed; one dedicated audio-behaviour test also passed, covering the UI mixer parameter, mute/restore on focus loss, mono output and state retention across page switching."}
+    },
+    {
+      "title": {"zh-cn": "后续同层焦点互斥：3/3", "en": "Later same-level focus exclusivity: 3/3"},
+      "detail": {"zh-cn": "同日后续修复避免鼠标与 EventSystem 焦点同时留下两条短粗横线；3/3 定向 PlayMode 回归通过。该检查属于同日页面收尾，不等于全项目回归。", "en": "A later same-day fix prevented mouse and EventSystem focus from leaving two thick row markers at once; 3/3 targeted PlayMode regressions passed. This was same-day page polish, not a full-project regression."}
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "这是 2026-09-22 的历史开发记录补录，不是 2026-12-03 新完成的功能。首条讨论的精确分钟无法从现存上下文完整恢复；09:49 起的截图、13:23 前后的统一页实机、同日文档和 15:51 的 ddfe038 提交共同提供时间锚点。",
+      "en": "This is an archive of development on 22 September 2026, not a feature completed on 3 December. The exact minute of the earliest discussion is not fully recoverable; captures from 09:49 onward, unified runtime evidence around 13:23, same-day documents and the 15:51 ddfe038 commit provide the verifiable anchors."
+    },
+    {
+      "zh-cn": "页面结构与音频功能当时通过了定向测试，但没有执行全量套件、独立 Windows 构建或物理设备听音验收；technicalStatus=passed 只代表这里列出的专项范围。",
+      "en": "The page structure and audio functions passed targeted tests at the time, but no full suite, standalone Windows build or physical-device listening review was performed. technicalStatus=passed therefore applies only to the targeted scope listed here."
+    },
+    {
+      "zh-cn": "9 月的具体卡片尺寸、标题微调和纸面配色后来被 11–12 月新的纸片 UI 视觉迭代部分替代。当前仍可在源码中找到快捷切页结构和音频功能，但不能把本页截图当成当前最终美术标准。",
+      "en": "Specific September card dimensions, heading micro-adjustments and paper colours were partly superseded by the November–December paper-UI work. The shortcut structure and audio functions remain visible in current source, but these captures are not the current final art standard."
+    },
+    {
+      "zh-cn": "本页所有图片均为 2026-09-22 的真实 Unity/VisualQA 输出。聊天中曾生成过用于讨论的音频页概念示意图，但它不是实机证据，因此没有作为本档案图片发布。",
+      "en": "Every image on this page is genuine Unity/VisualQA output from 22 September 2026. A concept mock-up was generated during discussion, but it is not runtime evidence and is deliberately excluded from this archive gallery."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "以现行 12 月纸片 UI 规范为权威继续设置页美术迭代；保留已经验证的快捷切页和音频功能契约，不恢复 9 月具体布局。若再次调整音频页，只基于现行共享生成器和当前冻结边界修改。",
+    "en": "Continue Settings art from the current December paper-UI rules. Preserve the validated page-cycling and audio behaviour contracts without restoring September's exact layout. Any future audio-page adjustment should start from the current shared generator and freeze boundaries."
+  },
+  "comparison": [
+    {
+      "file": "settings-shortcut-structure-20260922.png",
+      "title": {"zh-cn": "快捷卡结构修复", "en": "Shortcut structural fix"},
+      "caption": {"zh-cn": "2026-09-22 真实 Unity 截图：可见纸面改为独立 PaperBody 后，白纸不再因根 Graphic 合成结构而显灰；此时尚未加入最终 PaperAccent 深度层。", "en": "Actual Unity capture, 22 Sep 2026: after moving visible paper into a separate PaperBody, the card no longer reads grey from root-graphic composition. This predates the final PaperAccent depth layer."},
+      "width": 580,
+      "height": 326
+    },
+    {
+      "file": "settings-shortcut-depth-20260922.png",
+      "title": {"zh-cn": "PaperAccent 深度层", "en": "PaperAccent depth layer"},
+      "caption": {"zh-cn": "2026-09-22 真实 Unity 截图：独立后衬纸加入，左右快捷卡开始与顶部纸片标签形成一致的叠片厚度。", "en": "Actual Unity capture, 22 Sep 2026: the separate backing paper is present, giving the shortcut cards the same layered depth language as the top paper tabs."},
+      "width": 940,
+      "height": 529
+    }
+  ],
+  "gallery": [
+    {
+      "file": "settings-audio-rebuild-20260922.png",
+      "title": {"zh-cn": "音频页整页重构", "en": "Whole audio-page rebuild"},
+      "caption": {"zh-cn": "2026-09-22 真实 Unity 视觉核对：独立静音行已退出最终结构，页面改为四条音量与播放/辅助两项。该图是历史版本，不代表 12 月当前美术。", "en": "Actual Unity visual review, 22 Sep 2026: the standalone mute row is gone, with four volume controls and two playback/accessibility options. This is a historical state, not December's current art."},
+      "width": 1880,
+      "height": 1058
+    },
+    {
+      "file": "settings-audio-unified-20260922.png",
+      "title": {"zh-cn": "六页统一后的音频页", "en": "Audio page after six-page unification"},
+      "caption": {"zh-cn": "2026-09-22 1920×1080 VisualQA：同日后续统一主标题尺寸、位置与页面间距后的音频页，用于多分辨率和多语言检查。", "en": "1920×1080 VisualQA from 22 Sep 2026: the audio page after the later same-day pass aligned primary heading size, position and content spacing across all six Settings pages."},
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+},
+{
   "id": "paper-ui-20260920-settings",
   "chapter": "paper-ui",
   "date": "2026-09-20T21:56:00+08:00",
