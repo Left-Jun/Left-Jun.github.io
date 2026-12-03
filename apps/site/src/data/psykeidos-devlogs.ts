@@ -9994,6 +9994,62 @@ psykeidosDevlogs.push({
   gallery: []
 });
 
+psykeidosDevlogs.push({
+  id: "worldmap-v064-bluestudy-occlusion-retrospective",
+  date: "2026-11-26",
+  archive: {
+    type: "retrospective",
+    developmentStart: "2026-11-20",
+    developmentEnd: "2026-11-26",
+    archivedAt: "2026-12-03",
+    relatedIds: ["worldmap-v008-origins", "worldmap-v019-bluestudy-retrospective",
+      "worldmap-v060-bluestudy-retrospective", "worldmap-v007-focus-retrospective"],
+    supersededBy: "worldmap-v066-unity",
+  },
+  title: text("蓝域 v061–v064 历史复盘：在灯塔前后找回空间层次", "Blue coast v061–v064 retrospective: recovering depth around the lighthouse"),
+  summary: text(
+    "这段工作始于 10 月 30 日从 Unity 试作转向独立 Blender 工程，前半程由关联档案保存。11 月 20 日的四轮蓝域塑形和两次试摆追查了同一个问题：水位正确、岩体完整，为什么前湖、灯塔和主瀑在固定镜头里仍叠成一层？11 月 26 日止于工具选型讨论。",
+    "The wider thread began on October 30 with the move from Unity prototypes to a standalone Blender project. The linked archives cover those earlier stages. On November 20, four blue-coast revisions and two staging trials asked why the outer lake, lighthouse and main falls still collapsed into one visual layer even when water levels and rock volumes checked out. The thread closed with a tool discussion on November 26."
+  ),
+  technicalStatus: "passed",
+  artStatus: "revision-needed",
+  changes: [
+    text("原设计｜固定 16:9 眺望从营地看独立三域。蓝域近且低，湖从塔左侧河道向镜头左前方展开，右支同高，瀑布各落到低海。塔山保持体量，跨河桥头接其侧肩。母图的低海在崖脚间露出，右前方较低的岬角局部遮住更远的主瀑脚。Deep Water 的分层海蚀柱与洞口望海提供了崖面走向、深度和开口参考。",
+      "Design intent | A fixed 16:9 camp vista frames three independent regions. The near, low blue coast carries a river left of the lighthouse into a lake extending toward the front-left. An equal-height branch and the forelake drain to the lower sea. The bridge lands on the lighthouse hill's shoulder. In the reference, the sea peeks through between cliffs and a nearer low headland covers part of the distant main waterfall's toe. Deep Water's sea stacks and cavern opening informed rock strata, depth and openings."),
+    text("v061–v062｜v061 从 v051 保留基本地形，只调整五个网格的坐标。v062 沿旧近岬和塔山增加两个前湖浅岸泄口，保留原右湾瀑口。俯视与局部视角能分辨塔山、近岬和另一级海崖，固定主视仍有坝墙感，最左落水裁边。后来将 v062 留作相对更好的对照。",
+      "v061–v062 | v061 kept the v051 landforms and adjusted five meshes at vertex level. v062 added two forelake notches around existing rock and kept the right-bay outlet. The top and local views retained the hill, front promontory and the other cliff tier. The fixed view still suggested a dam, with the leftmost fall clipped. v062 was later kept as the more useful comparison."),
+    text("v063｜按手绘横断面重建前湖岸和后退海岬，旧近岬部分沉入水下承托。上层水按实际岩面重裁，三处瀑布从 −225 落到 −320 米。修了试稿的缺水接缝和主瀑脚接触。独立礁体和局部切面仍打断大型轮廓，用户否决。",
+      "v063 | Drawn cross-sections rebuilt the forebank and set-back headland over part of the old foundation. The upper surface was clipped to the actual rock, and the three outlets span world heights −225 and −320 metres. A missing-water seam and the main outlet's sea contact were corrected. Discrete rocks and facets still broke up the larger silhouettes, prompting rejection."),
+    text("v064｜前湖岸、塔山与右海岬合入封闭岩床。用单调三次断面插值和受保护的旧塔基/桥台高度塑形，再按岩面裁水。减少了碎片，主视却把三道落水排在近似同一层，塔山也成了圆包。用户明确认为比 v062 退步。",
+      "v064 | The forebank, lighthouse hill and right headland became one closed bedrock mesh. Monotone cubic profiles and protected original support heights shaped the solid before water was clipped against it. The visible fragments diminished, but the main camera read the three falls as a row and the hill as a rounded mound. The developer judged it worse than v062."),
+    text("试摆 A｜保留 v062 蓝域，整块后撤黄域并统一缩放至 74%。固定画面中黄域主体左界约从 19% 退到 32%。塔侧留空，黄域整个底缘却露成浮岛，谷口也变成大裂隙。",
+      "Trial A | Keeping v062's blue coast, the yellow region moved back and scaled to 74%. Its left projected edge moved from roughly 19% to 32% of frame width. This opened space beside the tower while exposing the plateau's underside and producing a broad gap."),
+    text("试摆 B｜另由 v062 小幅调整黄域并保留更多幅宽，压低塔后西侧远山的一段。用主视取样定位遮挡来源：同一塔边射点先打中黄域，试摆 A 打中远西山，试摆 B 留空；稍偏右仍见黄域。这个验证只改善灯塔剪影，前湖和右主瀑的纵深仍未复现。",
+      "Trial B | A separate v062 copy kept more of the yellow plateau's width, with a smaller shift and a lowered section of the distant western range. The same ray beside the tower hit yellow terrain in v062, the western range in Trial A, and empty space in Trial B; a ray farther right still hit yellow terrain. The tower silhouette improved while the forelake and main fall remained unresolved."),
+    text("11 月 26 日工具讨论｜公开 LAP 模板索引列出道具生成及图转 3D。拟验证独立低岬能否挡一截瀑脚并保留低海。该阶段没有内测导出或模型使用证据。11 月 30 日正式 Unity 场景后来选用 v066，见后继接入记录。",
+      "November 26 tool discussion | LAP's public template index listed prop generation and image-to-3D. The suggested test was a standalone low cape that partly masks the waterfall toe while leaving the sea visible. No beta export or incorporated model was evidenced in this stage. The production Unity map later adopted v066 on November 30, as recorded in the integration entry."),
+  ],
+  checks: [
+    { title: text("保存网格与水位", "Saved geometry and water levels"), detail: text("v063 四个新岩体与 v064 岩床闭合，检查水系连通、三瀑上下端点和桥塔承托。v064 重开文件复核。", "Four new v063 rock meshes and v064 bedrock were watertight. Historical checks sampled connectivity, outlet endpoints and bridge/tower supports. v064 was reopened for verification.") },
+    { title: text("同机位原生渲染", "Native fixed-camera rendering"), detail: text("历史检查比对保存源、图像哈希、1920×1080 画幅、主相机矩阵与垂直 50° 视野；两次试摆分别留有灰模、分色和全局俯视。", "Historical verification matched saved sources, image hashes, 1920×1080 framing, camera matrices and 50° vertical FOV. Both trials retained clay, color and top-down renders.") },
+  ],
+  limitations: [
+    text("这些图是历史 Blender 模型渲染。技术状态仅对应保存的定向检查；没有新的 Unity 运行或整体验收。早期未保存的草稿、部分收发证据与原视频未完整恢复。", "These are historical Blender renders. Technical status describes saved targeted checks. They are not new Unity runtime captures or overall acceptance. Some unsaved drafts, delivery evidence and original videos could not be reconstructed."),
+  ],
+  nextStep: text("历史遗留验证是用固定镜头与俯视分开检查低海通道和右前低岬对主瀑脚的局部遮挡，先核对位置再雕形。后续进入现行工程须采用新设计与对应授权。", "The outstanding historical test was to check the lower sea passage and partial masking of the main waterfall's toe in the fixed view and from above before sculpting. Any later production work follows the current design and authorization."),
+  comparison: [
+    image("retro-blue061-overview.webp", "v061 固定主视", "v061 fixed overview", "11 月 20 日原存 Blender 灰模，坐标级修形。", "Saved Blender clay render, November 20. Vertex adjustments.", 1280, 720),
+    image("retro-blue062-overview.webp", "v062 固定主视", "v062 fixed overview", "原存灰模；后续用作相对对照。", "Saved clay render, later retained as a relative comparison.", 1280, 720),
+    image("retro-blue063-overview.webp", "v063 固定主视", "v063 fixed overview", "独立海岬方案，用户否决。", "Separate headland study, rejected.", 1280, 720),
+    image("retro-blue064-overview.webp", "v064 固定主视", "v064 fixed overview", "连续岩床方案，用户认为不如 v062。", "Continuous bedrock study, judged worse than v062.", 1280, 720),
+  ],
+  gallery: [
+    image("retro-blue062-occlusion.webp", "试摆 B · 同机位", "Trial B · fixed camera", "原存试摆实拍。塔身剪影更清楚；前湖与右瀑仍未验收。", "Saved trial render. Clearer tower silhouette; forelake and right falls remain unresolved.", 1280, 720),
+    image("retro-blue062-setback.webp", "试摆 A · 同机位", "Trial A · fixed camera", "过度后撤，黄域底缘暴露。", "Excessive setback exposed the yellow plateau's underside.", 1280, 720),
+    image("retro-blue062-occlusion-top.webp", "试摆 B · 全局俯视", "Trial B · global top view", "同模型确认真实空间间隔。", "Same saved model, showing the actual separation.", 1280, 720),
+  ],
+});
+
 export const devlogAsset = (file: string): string => `/content-assets/projects/psykeidos/${file}`;
 export const psykeidosProjectUrl = (lang: SiteLanguage = "zh-cn"): string => `${lang === "en" ? "/en" : ""}/projects/psykeidos/`;
 export const psykeidosDevlogUrl = (lang: SiteLanguage = "zh-cn", id = ""): string => `${psykeidosProjectUrl(lang)}devlog/${id ? `${id}/` : ""}`;
