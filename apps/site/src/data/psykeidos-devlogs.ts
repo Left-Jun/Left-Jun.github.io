@@ -399,6 +399,65 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     "comparison": []
   },
   {
+    id: "camera-horizon-layered-background-20260902",
+    date: "2026-09-02",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-08-31",
+      developmentEnd: "2026-09-02",
+      archivedAt: "2026-12-03",
+      relatedIds: ["modeling-look-emotion-background-20260826", "gameplay-workspace-audit-cleanup-20261115"]
+    },
+    title: text("超宽三情绪背景：从白底分层到地平线与横向接缝", "Three ultrawide emotion backdrops: from white mattes to horizons and seams"),
+    summary: text(
+      "三套背景要在同一个横版取景里成立，却各有不同的远近层。八月底至九月初的试作保留原画、用既有视差接入 4/6/4 层，并在实机反馈后按旧中景高度重新计算平铺。校准通过定向测试，正式关卡视觉验收未完成。",
+      "Three backdrops needed to work in the same side-scrolling frame, each with its own depth layers. The late-August and early-September prototype preserved the original canvases, integrated 4/6/4 layers through the existing parallax system, and recalculated the repeat after in-game feedback. Targeted calibration tests passed. Official-level visual acceptance remained open."
+    ),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text(
+        "原始委托同时包含角色换帧与背景替换，要求先核实真实素材、实际使用的 Animator 状态及生成器引用。实施范围后来收敛到背景：继续用未裁切的超宽原画，允许三态层数不同，同一组合必须保持同位同速。角色换帧、动作节奏和碰撞仍沿用基线。",
+        "The original brief covered character frames and backdrops, starting with a check of real source art, active Animator states and generator references. Implementation narrowed to the backdrops: keep the uncropped panoramas, permit different layer counts, and keep paired artwork registered at the same speed. Character frames, timing and collision stayed on the baseline."
+      ),
+      text(
+        "白底 PNG 阻断了第一次导入方案。像素虽有 Alpha 通道，却已和白底合成。先搁置接入等透明图，随后确认可对副本做离线透明化。算法从四边四连通漫水，仅入队最低 RGB 分量 ≥245、通道最大差 ≤20 的近白像素，置零 Alpha，并局部衰减毗邻近白像素。原图和 Base 保留，示意稿与切换效果图排除。封闭的白色细节因此通常保留，接通边缘的白色细节仍需人工辨认。",
+        "White-matted PNGs blocked the initial import. An alpha channel was present, but the art had already been flattened against white. Integration first waited for transparent exports, then proceeded with offline processing of copies. Four-connected flood fill seeded all edges, admitting near-white pixels with minimum RGB ≥245 and channel spread ≤20. It cleared their alpha and locally reduced neighbouring near-white alpha. Originals and Base images were preserved, while layout and transition mockups were excluded. Enclosed white details generally survive, while edge-connected whites still need manual inspection."
+      ),
+      text(
+        "4/6/4 层按远中近三组配置。平静是 Base .12、远后景 .18、后景 .24、中景 .32。高兴是 Base .12、后景 .24、中后景 .26、风车骨架与扇叶各 .32、前景 .52。愤怒是 Base .12、两层中景各 .32、前景 .52。风车两层需要共享画布、位置、缩放和速度；这轮没有给扇叶增加独立动画。",
+        "The 4/6/4 layers were assigned to the existing back, middle and front groups. Calm uses Base .12, far back .18, back .24 and middle .32. Joy uses Base .12, back .24, intermediate .26, both windmill parts .32 and front .52. Anger uses Base .12, both middle layers .32 and front .52. The windmill parts share canvas, position, scale and speed. No separate blade animation was added."
+      ),
+      text(
+        "9 月 1 日 ed72a85 记录了第一次接入。EmotionMaskFeatureSetup 生成五个 Community 背景 prefab，沿用 InfiniteParallaxBackground 的三组数组及滚动遮罩。以 Single Sprite、中心 Pivot、PPU 100、Bilinear、Repeat 和 16384 纹理上限保留像素几何。官方与工坊路径共用三态配置。",
+        "The first integration is recorded in ed72a85 on September 1. EmotionMaskFeatureSetup generated five Community backdrop prefabs using the existing InfiniteParallaxBackground arrays and scrolling masks. Single sprites, centered pivots, 100 pixels per unit, bilinear filtering, repeat wrapping and a 16384 texture limit preserved pixel geometry. Official and Workshop paths shared the three-state configuration."
+      ),
+      text(
+        "实机反馈是背景太高、左右衔接距离不对。旧中景 1536×512 用过非等比缩放，将旧比率直接套到新 1714 px 高画布会改变画面尺度。校准用旧世界高度除以 17.14，平静/高兴/愤怒统一缩放分别为 .988725/.811340/.867470，世界高度约 16.9467/13.9064/14.8684，完整画布横向周期约 89.8257/43.2444/57.6347。愤怒的实算值略高于计划表的估值 57.6297。",
+        "In-game feedback identified excess height and the wrong horizontal joining distance. The previous 1536×512 midgrounds used non-uniform scaling. Reusing it on canvases 1714 pixels high changed the framing. Dividing the old world height by 17.14 yielded uniform Calm/Joy/Anger scales of .988725/.811340/.867470, heights of 16.9467/13.9064/14.8684 and full-canvas repeats of 89.8257/43.2444/57.6347. The calculated Anger width is slightly above the planning estimate of 57.6297."
+      ),
+      text(
+        "9 月 2 日试作按实际渲染 bounds 宽度排列非 Base 克隆，沿用世界 Y=0 地平线及旧的少量地面重叠；Base 仍用 SpriteDrawMode.Tiled。几何接缝贴合和图案左右边缘无缝是两个不同的验收项目。试作停在未提交工作树，后续只回收 11 张去重候选层，旧 prefab、校准和镜头参数均未随之采用。",
+        "The September 2 prototype spaced the non-Base copies by actual renderer bounds, preserving the Y=0 horizon with the existing small overlap. Base kept SpriteDrawMode.Tiled. Geometric continuity and matching painted edges are separate acceptance checks. Calibration remained uncommitted in the working tree. A later recovery retained eleven deduplicated candidate layers without adopting the old prefabs, calibration or camera settings."
+      )
+    ],
+    checks: [
+      { title: text("研发时间依据", "Development chronology"), detail: text("8 月 31 日导入日志为最早可查时间，9 月 1 日提交与 9 月 2 日凌晨最后测试形成其余时间锚。早期委托的准确日期缺失。", "August 31 import logs are the earliest recoverable date, followed by the September 1 commit and early September 2 test logs. The exact date of the initial brief is unavailable.") },
+      { title: text("从无图形设备切回 D3D11", "Switching from headless graphics to D3D11"), detail: text("无图形设备的 4096 限制触发 dummy texture。改用 D3D11 重建成功，日志未再出现该警告。校准 EditMode 7/7、PlayMode 1/1；后者用移动相机检查高度、拼接及风车配准。", "A headless graphics limit of 4096 triggered dummy textures. A D3D11 regeneration completed without that warning. Calibration passed 7/7 EditMode and 1/1 PlayMode cases, including moving-camera checks of height, tile joins and windmill registration.") },
+      { title: text("历史门禁结果", "Historical validation results"), detail: text("Runtime menu contracts 通过。Feature Validator 在接入和校准两轮均报 001/002 平静地平线及 003 边界组件问题。早期 Community PlayMode 过滤得到 0 项。", "Runtime menu contracts passed. Feature Validator reported the same Calm horizon issues in 001/002 and the boundary component issue in 003 in both rounds. The earlier Community PlayMode filter selected zero tests.") }
+    ],
+    limitations: [
+      text("原实机反馈截图未恢复。下方是历史资产的网页缩图，未重新渲染游戏。没有三档分辨率的官方与工坊实机验收证据，也没有确认长距离移动时 Base 的持续覆盖。", "The original in-game feedback screenshot could not be recovered. Images below are web-sized copies of historical art. No verified three-resolution official and Workshop capture set or long-distance Base coverage check was recovered."),
+      text("当前保留的是候选素材与研发经验；具体场景采用状态待核实。本篇不定义当前镜头、情绪波或关卡美术标准。", "The retained record consists of candidate art and lessons from the prototype. Adoption in individual scenes remains unverified. Current camera, emotion-wave and level-art standards are governed separately.")
+    ],
+    nextStep: text("若重新立项，先按现行镜头与边界核对完整画布、Alpha 和远中近层配准，再在官方与工坊实机检查重复接缝、三态切换和多宽高比取景。", "If the work resumes, check full canvases, alpha and layer registration against current cameras and boundaries, then verify repeats, state switching and multiple aspect ratios in real official and Workshop levels."),
+    comparison: [
+      image("layered-background-20260902-windmill-frame-original.webp", "高兴 · 风车骨架原始白底", "Joy · original white-matted windmill frame", "ed72a85 保存的导入前素材，完整画幅缩图。", "Full-canvas web preview of the pre-import source preserved in ed72a85.", 1200, 386),
+      image("layered-background-20260902-windmill-frame-processed.webp", "高兴 · 风车骨架透明派生", "Joy · processed transparent windmill frame", "ed72a85 的离线去底结果，保持原画布位置，网页预览保留透明通道。", "Offline matte removal from ed72a85, with the original canvas registration and transparency preserved in the web preview.", 1200, 386)
+    ],
+    gallery: []
+  },
+  {
     id: "gameplay-workshop-in-game-loop-20261203",
     date: "2026-12-03",
     archive: {
