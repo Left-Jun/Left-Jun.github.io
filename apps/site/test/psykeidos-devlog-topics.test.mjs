@@ -27,6 +27,7 @@ test("eight topic pages share one localized taxonomy and historic entries have a
 test("key historical studies and future studies stay in their intended specialties", () => {
   for (const [id, topic, specialty] of [
     ["paper-ui-20261203", "ui", "paper"],
+    ["ui-branding-steam-assets-20260713", "ui", "branding"],
     ["v062", "ui", "glass"],
     ["v072-map-and-recovery", "ui", "glass"],
     ["emotion-wave-v001", "emotion-vfx", "transition"],
