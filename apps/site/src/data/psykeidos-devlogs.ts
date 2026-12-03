@@ -41,6 +41,130 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+{
+  "id": "ui-general-input-routing-20260910",
+  "date": "2026-09-10",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-09-09",
+    "developmentEnd": "2026-09-10",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "ui-general-global-back-20260917",
+      "ui-general-keyboard-settings-20260921"
+    ]
+  },
+  "title": {
+    "zh-cn": "手柄与键盘输入审查：地图、返回与设备归属",
+    "en": "Controller and keyboard input audit: maps, Back, and device ownership"
+  },
+  "summary": {
+    "zh-cn": "9 月开始梳理键盘与手柄绑定时，单人和本地多人共享一张绑定表，但开启同一个个人地图后，席位能收到的动作并不相同。这次审查沿着按键、上下文和界面的消费链定位差异，留下后续核验的入口。",
+    "en": "In September, single player and local multiplayer shared a binding table, yet a seat could receive a different set of actions when opening the same personal map. This audit followed the chain from physical controls through input contexts to UI consumers, identifying where those paths diverged."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "9 月 9 日建立手柄与键盘绑定专项，9 月 10 日在相关脚本继续编辑期间完成只读审查。8 月底已将 Steam 语义输入桥移除，使用 Unity 原生 Gamepad 与平台通用手柄布局。后续检查从这个基础展开。",
+      "en": "The controller and keyboard workstream was opened on September 9. A read-only audit followed on September 10 while related scripts were still being edited. By late August, the game had removed its Steam semantic input bridge and moved to native Unity Gamepad input with the platform's generic layout."
+    },
+    {
+      "zh-cn": "同一物理键依场景改变职责。A 在玩法中跳跃，在菜单中确认；B 从冲刺变成返回。GameInputActions 定义默认动作与稳定标识，GameInputService 控制单人上下文和 UI 动作，双人模式为每个席位建立配对设备及独立 PlayerInputChannel。共享默认键位无法保证共享上下文语义。",
+      "en": "The same control changes responsibility by context: A jumps during play and confirms in menus; B changes from dash to Back. GameInputActions defines default actions and stable IDs, GameInputService handles single-player contexts and UI actions, and each local multiplayer seat pairs devices with its own PlayerInputChannel. Sharing defaults does not guarantee identical context behavior."
+    },
+    {
+      "zh-cn": "9 月的多人 Map 分支只启用 Map 与 System。地图适配器却读取 Cancel 和 OpenMap 来关闭地图，结果 B、View、M/Tab 的关闭路径没有对应的已启用动作。Escape 同时存在于 Cancel 和 Pause，它仍可能触发系统暂停。单人地图关闭优先的规则不能直接套到席位路径。",
+      "en": "September's multiplayer Map branch enabled only Map and System. The map adapter expected Cancel or OpenMap to close the overlay, leaving B, View and M/Tab without an enabled close action. Escape was both Cancel and Pause, so it could still reach system pause. The single-player rule that closing the map takes priority did not automatically carry over to local seats."
+    },
+    {
+      "zh-cn": "审查还发现，席位会无条件启用 System，允许输入暴露到应隔离的上下文。地图适配器的一个重载收到服务之后仍回到全局输入，实际控制器走的是另一重载。编辑器画布遇到更高层界面时隐藏光标并恢复常规 UI，画布及按住状态仍由其他路径负责清理。这两处没有运行复现。",
+      "en": "The audit also found unconditional System action enablement in the seat channel, exposing pause input in contexts that should isolate it. One map adapter overload accepted a service but resolved the global source; the actual controller used the other overload. When a higher overlay interrupted the editor canvas, the code hid the cursor and restored normal UI while leaving canvas and held-action cleanup to other paths. Neither of these last two observations had a runtime reproduction."
+    },
+    {
+      "zh-cn": "后续 10 月有独立的虚拟手柄流程验证，覆盖个人地图之上的共享暂停。11 月的输入改动为席位地图显式打开 Cancel、Pause、OpenMap 等动作，移除了无条件 System 启用。两处历史缺口因此已有代码层的后续实现，长期仍需关注同帧返回和覆盖层切换。",
+      "en": "Separate October checks used virtual controllers to validate shared pause over a personal map. In November the seat's map context explicitly enabled Cancel, Pause and OpenMap among other actions, and unconditional System enablement was removed. Those two gaps have subsequent implementation evidence; same-frame Back and overlay handoff remain important to verify."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "源码与测试覆盖",
+        "en": "Source and test coverage"
+      },
+      "detail": {
+        "zh-cn": "9 月检查了实际调用链。已有单人地图测试覆盖 Escape/B 关闭和 I/Menu 叠暂停；同期多人测试直接调用 CloseMap，因此不足以证明物理关闭键可达。9 月审查没有重跑 Unity。",
+        "en": "The September audit traced actual callers. Existing single-player tests exercised Escape/B to close and I/Menu to layer pause; the multiplayer test called CloseMap directly, leaving physical close controls unproven. Unity was not rerun during the September audit."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "真实历史画面",
+        "en": "Genuine historical captures"
+      },
+      "detail": {
+        "zh-cn": "画廊展示前置版本在 Xbox、DualSense 和重绑设置中的真实运行画面。重绑逻辑当时保留 10 秒超时，Menu 长按约 1 秒取消，B 可以成为绑定。图片不用于证明地图漏洞或当前交互。",
+        "en": "The gallery shows genuine footage from the preceding build's Xbox, DualSense and rebinding screens. The contemporary rebind flow used a ten-second timeout, roughly one second of Menu hold to cancel, and allowed B as a binding. These images do not establish the map issue or current behavior."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "资料日期只能核实到日。现存线程没有 9 月专项构建、实机复现图、用户验收、被否决的改动方案或本线程实现提交。前置画面和后续验证均独立标注。",
+      "en": "The surviving dates are precise to the day. The thread contains no September build, reproduction capture, user acceptance, rejected implementation proposal, or implementation commit of its own. Baseline captures and later checks are dated separately."
+    },
+    {
+      "zh-cn": "当前画布中断行为和未使用重载的影响仍待核实。此次归档没有更新现行交互规则。",
+      "en": "Current canvas interruption behavior and the practical impact of the unused overload remain unverified. This archive does not change active interaction rules."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "后续回归按现行规范验证席位上的真实按键和同帧返回规则，并通过画布画笔与顶部覆盖层切换核实旧状态能否残留。",
+    "en": "Future regression checks should verify real seat controls, same-frame Back rules, and whether an interrupted canvas stroke can survive a top-level overlay under the current interaction contract."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "input-routing-20260829-xbox.png",
+      "title": {
+        "zh-cn": "Xbox 控制图",
+        "en": "Xbox control diagram"
+      },
+      "caption": {
+        "zh-cn": "2026-08-29 NativeGamepadFresh Windows Development 构建实机帧（436e157 原生输入基线相关）。用于说明 9 月审查的前置界面，不是 9 月漏洞复现、实体设备验证或当前页面。",
+        "en": "Historical NativeGamepadFresh Windows Development frame, 2026-08-29 (associated with the 436e157 native-input baseline). It illustrates the UI preceding the September audit. It does not reproduce the September issues or verify physical controllers or the current UI."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "input-routing-20260829-ds5.png",
+      "title": {
+        "zh-cn": "DualSense 控制图",
+        "en": "DualSense control diagram"
+      },
+      "caption": {
+        "zh-cn": "2026-08-29 NativeGamepadFresh Windows Development 构建实机帧（436e157 原生输入基线相关）。用于说明 9 月审查的前置界面，不是 9 月漏洞复现、实体设备验证或当前页面。",
+        "en": "Historical NativeGamepadFresh Windows Development frame, 2026-08-29 (associated with the 436e157 native-input baseline). It illustrates the UI preceding the September audit. It does not reproduce the September issues or verify physical controllers or the current UI."
+      },
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "input-routing-20260829-rebinding.png",
+      "title": {
+        "zh-cn": "控制器重绑页",
+        "en": "Controller rebinding page"
+      },
+      "caption": {
+        "zh-cn": "2026-08-29 NativeGamepadFresh Windows Development 构建实机帧（436e157 原生输入基线相关）。用于说明 9 月审查的前置界面，不是 9 月漏洞复现、实体设备验证或当前页面。",
+        "en": "Historical NativeGamepadFresh Windows Development frame, 2026-08-29 (associated with the 436e157 native-input baseline). It illustrates the UI preceding the September audit. It does not reproduce the September issues or verify physical controllers or the current UI."
+      },
+      "width": 1280,
+      "height": 720
+    }
+  ]
+},
   {
     id: "modeling-overview-unity-terrain-volume-20261030",
     date: "2026-10-30",
