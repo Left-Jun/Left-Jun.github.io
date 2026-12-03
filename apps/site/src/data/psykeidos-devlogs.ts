@@ -41,6 +41,206 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "ui-general-creator-secondary-interaction-20261203",
+    date: "2026-12-03",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-12-03",
+      developmentEnd: "2026-12-03",
+      archivedAt: "2026-12-03T18:07:00+08:00",
+      relatedIds: [
+        "ui-general-global-back-20260917",
+        "ui-general-browser-preview-20260914",
+        "ui-general-paper-glass-language-20261025",
+        "gameplay-local-coop-shared-focus-20261203"
+      ]
+    },
+    title: text("创建关卡二级菜单与 SoftUi 角色系统：从参数堆叠到共享交互语义", "Creator secondary menus and SoftUi roles: from parameter clutter to shared interaction semantics"),
+    summary: text(
+      "历史补录｜2026年12月3日围绕 W04 默认外观、创建新关卡设置框、状态基线、搜索与手柄输入、卡片焦点/确认拆分展开的一轮 UI 收敛。多次否决过度复杂或过度统一的方案，最终以控件角色决定圆角外框、基线和按压反馈；定向运行检查通过，但完整 PlayMode 回归在归档前尚未完成。",
+      "Retrospective | A Dec 3, 2026 UI convergence pass around the W04 default look, the new-level settings modal, state baselines, search and controller text entry, and the separation of card focus from confirmation. Several over-complex or over-generalised solutions were rejected; control roles now determine outlines, baselines and press feedback. Targeted runtime checks passed, while the final PlayMode regression had not completed when this archive was requested."
+    ),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("W04 字体外观｜用户首先指出 W04 小字号出现绿色荧光边缘，要求改默认材质而不是逐文本覆盖。当前只读材质检查显示 OutlineWidth=0；序列化 GlowColor 仍为绿色但没有 GLOW_ON keyword；UNDERLAY_ON 存在但 offset/dilate/softness 均为0。用户随后确认字体已无问题。由于 TMP atlas 和动态字形同文件变化，无法可靠重建旧材质每个数值。", "W04 font look | The developer first reported a fluorescent green ring around small W04 text and asked for a default-material fix rather than per-label overrides. A read-only check of the current material shows OutlineWidth=0; the serialized GlowColor is still green but GLOW_ON is absent; UNDERLAY_ON remains with zero offset, dilate and softness. The developer then confirmed the font looked correct. Because TMP atlas and dynamic glyph data changed in the same asset, the old material values cannot be reconstructed reliably."),
+      text("创建关卡设置框｜新建关卡不再直接进入空编辑器，而先打开半透明圆角 Modal，填写标题、简介、难度、地图范围并保留后续情绪标签扩展空间。用户明确不要把后续“允许哪些情绪”预想提前做成限制，本轮仍保持自由切换。", "New-level settings modal | Creating a level first opens a translucent rounded modal for title, description, difficulty and map size, with room for future emotion metadata, instead of jumping straight into an empty editor. The developer explicitly kept the future allowed-emotion idea out of this pass; emotion switching remains unrestricted here."),
+      text("地图范围纠错｜初版误做成 Left/Right/Up/Down 四向边距并和出生点绑定，被用户否决。最终只保留小40×24、默认64×36、大96×54、自定义 X/Y；自定义才展开输入框。Package 直接写 width/height，出生点保持(2,2)、minY=-2。曾用50×28草稿读回验证并删除测试草稿。", "Map-size correction | The first custom-size version incorrectly exposed Left/Right/Up/Down margins around the spawn point and was rejected. The final presets are Small 40×24, Default 64×36, Large 96×54 and Custom X/Y, with fields shown only for Custom. Package creation writes width/height directly while spawn stays at (2,2) and minY=-2. A 50×28 QA draft was read back successfully and then deleted."),
+      text("动效取舍｜创建 Modal 的持续呼吸缩放被用户否决，因为透明边缘会产生像素抖动。只保留一次性进入；同一原则后来用于确认弹层：约0.16秒 fade 与0.985→1 settle，结束后固定scale=1，不做 idle breathing。", "Motion trade-off | Continuous breathing on the creation modal was rejected because translucent edges visibly shimmered. Only a one-shot entrance remains. The same rule later informed confirmation surfaces: roughly 0.16 s fade plus a 0.985→1 settle, then a pixel-stable scale of 1 with no idle breathing."),
+      text("基线动效｜状态下划线从“瞬间出现”先改成单边描线，再被纠正为从中心向左右展开，并放慢到可感知节奏。当前 SoftUiInteraction 使用中心 pivot，chosen 展开约0.22秒；Reduced Motion 立即完成。普通按钮按下约0.988，卡片/主动作约0.982，卡片 chosen 可轻微抬升。", "Baseline motion | The state underline moved from instant appearance to a one-sided draw, then was corrected to expand symmetrically from the centre at a slower readable pace. SoftUiInteraction now uses a centred pivot, about 0.22 s for chosen reveal, and completes instantly under Reduced Motion. Ordinary press scale is about 0.988, large/card actions about 0.982, with a subtle chosen lift for cards."),
+      text("角色化而非全覆盖｜一次通用化曾让几乎所有透明按钮都生成下划线，用户再次否决。最终只有 segmented 状态控件（Tab、筛选、Grid/List、难度、情绪等）使用基线；普通透明功能按钮只在 hover/focus 时出现圆角外框；小分类 chosen 留线和轻底色，不常驻整圈框。卡片和主动作保留更强状态语言。", "Role-driven instead of universal | One generalisation accidentally gave nearly every translucent button an underline and was rejected. Baselines now belong only to segmented state controls such as tabs, filters, Grid/List, difficulty and emotion choices. Ordinary utility buttons use rounded outlines only on hover/focus; small chosen categories retain the baseline and a restrained fill, not a persistent full outline. Cards and primary actions keep stronger state treatment."),
+      text("动态按钮初始化缺线｜部分运行时按钮在 AddComponent 后才赋 segmented/card 等角色，Awake 已提前按旧值初始化，造成有些按钮缺线或半径不一致。修正为动态 role signature 与 ApplyRoleConfiguration，Refresh/LateUpdate 重新确认角色，旧 SelectionUnderline 可复用。", "Dynamic-button initialisation | Some runtime buttons received segmented/card flags only after AddComponent had already triggered Awake, so they missed underlines or used the wrong radius. A dynamic role signature and ApplyRoleConfiguration now re-apply the role during refresh/update and reuse existing SelectionUnderline objects where possible."),
+      text("搜索框两阶段输入｜TMP_InputField 默认 OnSelect 会立即 ActivateInputField，手柄一移动到搜索框就开始编辑。DeferredGamepadInputField 改为 focus 只亮圆角边缘，A/Submit 后才编辑；Steam 优先 Floating Gamepad Keyboard，不可用时使用 GamepadTextKeyboardOverlay。Creator、本地、在线搜索及房间码/密码均接入同一规则。", "Two-step text entry | TMP_InputField normally activates editing on selection, so controller navigation entered text mode too early. DeferredGamepadInputField makes focus highlight the rounded edge only; A/Submit starts editing. Steam's floating gamepad keyboard is preferred, with GamepadTextKeyboardOverlay as fallback. Creator, local and online search plus room-code/password fields share the rule."),
+      text("焦点不等于确认｜Creator 卡片曾把 Focused 直接连到 SelectItem，摇杆移动一次就改变业务选中。现在移动只改变 EventSystem focus；A 才确认当前卡片并把焦点送到右侧主动作。这个区分也成为本地/在线浏览器共享焦点模型的基础。", "Focus is not confirmation | Creator cards once wired Focused directly to SelectItem, so every stick move changed the business selection. Navigation now changes EventSystem focus only; A confirms the card and transfers focus to the detail primary action. The same distinction underpins the shared focus model in local/online browsers."),
+      text("圆角与确认层｜创建卡片补齐 SoftUiSurface/Mask/SoftOutline；结算、重开、显示设置和退出确认也逐步进入圆角透明语言。确认按钮是大动作，取消/回滚是次动作，均不使用小分类基线；确认层上下导航不会穿到背景。", "Rounded surfaces and confirmations | The create card gained SoftUiSurface/Mask/SoftOutline, while results, restart, display confirmation and exit confirmation were brought into the same rounded translucent language. Confirm is a large action, cancel/revert a secondary action, neither uses a small-category baseline, and modal navigation is constrained so it cannot escape into the background."),
+      text("旧状态所有权收口｜HubChoiceVisual 过去仍会切 IntegratedFancyButton/SelectionEdge，即便 SoftUi 已接管显示。现代 SoftUi 控件改由 CreatorControlVisual.chosen 作为唯一 chosen 来源；旧 Fancy/SelectionEdge 仅给尚未迁移控件 fallback，减少两套状态互相打架。", "Single visual owner | HubChoiceVisual still toggled IntegratedFancyButton/SelectionEdge even after SoftUi took over rendering. Modern SoftUi controls now use CreatorControlVisual.chosen as the single chosen source, leaving the old Fancy/SelectionEdge path only as fallback for un-migrated controls."),
+      text("运行时角色审计｜归档前定向扫描 CreatorHub 29、OnlineHub 15、LocalCoopBrowser 17、LevelComplete 5 个活动按钮，检查状态控件缺线、普通控件误带线、小按钮无 hover/focus 时留框、卡片漏圆角，四组均为0 anomaly。", "Runtime role audit | Before archiving, targeted scans covered 29 active CreatorHub buttons, 15 OnlineHub, 17 LocalCoopBrowser and 5 LevelComplete controls, checking missing state baselines, extra baselines, stuck small-control outlines and unrounded cards. All four scans reported zero anomalies.")
+    ],
+    checks: [
+      { title: text("真实 UI 证据", "Real UI evidence"), detail: text("11月30日 global-glass-qa/create-modal.png 作为前置玻璃基线；12月3日补录时重新从 Unity 抓取 current-create-modal.png，只标为 archive-time recapture，不冒充中间迭代验收图。", "Nov 30 global-glass-qa/create-modal.png is retained as the pre-pass glass baseline. On Dec 3 the current modal was re-captured from Unity as current-create-modal.png and is labelled as an archive-time recapture, not an intermediate acceptance image.") },
+      { title: text("定向交互验证", "Targeted interaction checks"), detail: text("自定义50×28写入、搜索 focus→A→键盘→Query、卡片 focus 与 Select 分离、小分类 chosen 留线不留框、创建卡片 radius24/Mask/Outline，以及四页角色扫描均有运行时读取证据。", "Runtime evidence covers 50×28 package creation, search focus→A→keyboard→Query, card focus/select separation, chosen category baseline without persistent outline, radius-24 masked create card, and the four-page role audit.") },
+      { title: text("自动化状态", "Automation status"), detail: text("最终既有 PlayMode 回归组尚未来得及运行；本条因此保持 technicalStatus=pending，不把定向检查写成完整回归通过。", "The final existing PlayMode regression group had not been run before the archive request. technicalStatus therefore stays pending; targeted checks are not presented as a full regression pass.") }
+    ],
+    limitations: [
+      text("本会话有多段上下文被截断，精确开始分钟与部分早期逐轮截图无法恢复；实际研发日期可核实为12月3日。", "Several chat segments are truncated, so the exact start minute and some early iteration captures cannot be recovered; the development date itself is verifiably Dec 3."),
+      text("W04 旧材质的每个数值无法从包含巨大 atlas/glyph 变化的序列化 diff 中可靠恢复；只记录当前有效材质状态和用户最终视觉确认。", "The old W04 material's exact values cannot be recovered reliably from a serialized diff dominated by atlas/glyph changes; only the current effective material state and the developer's final visual confirmation are recorded."),
+      text("用户在本轮末尾仍要求继续全面精修按钮 UI/逻辑，因此本记录不是现行 UI 冻结，也不表示所有页面已最终验收。", "The developer was still requesting broad button/UI refinement at the end of the pass, so this record is not a UI freeze and does not claim final acceptance across all pages.")
+    ],
+    nextStep: text("先补完 MenuAndSettings / LocalMultiplayer 等被归档指令打断的自动回归，再继续页面级精修；重点验证设备切换、文本输入、Modal focus scope、Reduced Motion、2560×1440之外的缩放，以及 Creator 新建后进入编辑器的真实闭环。", "Finish the interrupted MenuAndSettings / LocalMultiplayer regressions before more page-level polish, then verify device switching, text entry, modal focus scope, Reduced Motion, scaling beyond the 2560×1440 baseline and the full create-to-editor flow."),
+    comparison: [
+      image("ui-creator-secondary-20261130-baseline.png", "创建关卡 Modal：前置玻璃基线", "New-level modal: pre-pass glass baseline", "2026-11-30 真实 QA 图。它说明本轮之前的玻璃/圆角基线，不代表12月3日最终状态。", "Actual QA capture from Nov 30, documenting the pre-pass glass/rounded baseline rather than the final Dec 3 state.", 1107, 623),
+      image("ui-creator-secondary-20261203-recapture.png", "创建关卡 Modal：补录时当前状态", "New-level modal: archive-time current state", "2026-12-03 补录时从当前 Unity 工作树重新抓取；用于证明当前状态，不倒填为中间版本验收。", "Re-captured from the current Unity worktree during the Dec 3 archive. It documents current state, not an intermediate acceptance image.", 844, 475)
+    ],
+    gallery: [
+      image("ui-creator-secondary-20261203-recapture.png", "创建关卡设置框", "New-level settings modal", "补录时当前实机状态：标题、简介、难度与地图范围使用统一圆角透明语言。", "Archive-time runtime state: title, description, difficulty and map-size controls share the rounded translucent language.", 844, 475)
+    ]
+  },
+  {
+    id: "gameplay-local-coop-shared-focus-20261203",
+    date: "2026-12-03",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-12-03",
+      developmentEnd: "2026-12-03",
+      archivedAt: "2026-12-03T18:07:00+08:00",
+      relatedIds: [
+        "gameplay-creator-multiplayer-20260914",
+        "gameplay-multiplayer-flow-20260913",
+        "ui-general-global-back-20260917",
+        "ui-general-creator-secondary-interaction-20261203"
+      ]
+    },
+    title: text("本地双人共享菜单：从双确认到任意玩家单次确认", "Local co-op shared menus: from dual approval to one confirmation by either player"),
+    summary: text(
+      "历史补录｜2026年12月3日把本地双人菜单从“两个玩家各自 Ready/确认”收敛为“两个席位、一个共享焦点和一次确认”。同时明确 Gameplay B 继续作为玩家动作，只有 UI 层才作为 Back；结算、返回主菜单与退出桌面也改成共享单焦点确认流程。定向虚拟手柄验证通过，实体双手柄和全量 PlayMode 仍待补验。",
+      "Retrospective | On Dec 3, 2026 the local co-op menu model converged from per-player Ready/approval to two seats with one shared focus and one confirmation by either player. Gamepad B remains a gameplay action outside UI contexts, while results, return-to-menu and desktop exit use shared single-focus confirmation. Targeted virtual-controller checks passed; physical-controller and full PlayMode regression remain pending."
+    ),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("核心语义｜玩家个体状态只保留“谁已入座”；关卡浏览、结算和系统确认只有一套共享菜单状态。两名设备都入座后，任意一个玩家确认当前共享选择即可，不再等待P1✓+P2✓。", "Core semantics | Per-player state is limited to who is seated; level browsing, results and system confirmations have one shared menu state. Once both devices are seated, either player may confirm the shared selection without waiting for P1✓ + P2✓."),
+      text("清理 Ready 死状态｜LocalMultiplayerJoinController 旧 ready 列表与 READY/CANCEL 文案被移除。已入座卡只显示设备与退席绑定，启动提示收敛为 STARTING...。这不是允许单人启动双人局；两席位仍需都在场。", "Removing stale Ready state | The old ready list and READY/CANCEL seat copy were removed from LocalMultiplayerJoinController. A seated card now shows the device and leave binding, with STARTING... as the launch message. This does not allow a one-player co-op launch; both seats must still be occupied."),
+      text("共享确认｜LocalCoopSelectionController 的 StartConfirmed 成为单一启动状态；兼容 BothConfirmed 只映射它。P1 单独确认和重新载入后的 P2 单独确认都得到 StartConfirmed=true，证明不再等待另一席位第二次批准。", "Shared confirmation | StartConfirmed is the single launch state in LocalCoopSelectionController, with compatibility BothConfirmed mapping to it. P1 alone and, after a fresh scene, P2 alone both produced StartConfirmed=true, confirming that a second approval is no longer required."),
+      text("共享导航节流｜两只手柄若各自发 Move 会一帧跳两格。NavigateSeats 只取首个超过阈值的方向，并以 nextSharedNavigation≈0.22秒节流。两只虚拟 Gamepad 同帧 DPadRight 时，焦点只从 LevelRow0 移到 LevelRow1。", "Shared navigation throttle | If both controllers emitted Move, focus could advance twice in one frame. NavigateSeats now uses the first direction above threshold and throttles with nextSharedNavigation≈0.22 s. With two virtual gamepads pressing DPadRight in the same frame, focus moved only from LevelRow0 to LevelRow1."),
+      text("Gameplay B 与菜单 Back 分层｜用户明确 B 在菜单是强返回，在玩家操作层仍是原动作（当前默认冲刺）。Raw Back 现在只有 Actions.UI.enabled 时才把 Gamepad B 当 Back；Gameplay 实测 Dash enabled、B bound、dashPressed=true、rawBack=false、pausedAfter=false。", "Gameplay B vs menu Back | The developer explicitly required B to mean Back in menus but keep its original player action in gameplay (Dash by default). Raw Back now treats Gamepad B as Back only while Actions.UI is enabled. Runtime injection showed Dash enabled and bound to B, dashPressed=true, rawBack=false and pausedAfter=false."),
+      text("结算共享焦点｜LevelCompleteMenu 只有一套 Restart/Next/MainMenu EventSystem 焦点，有下一关优先 Next，否则 Restart；不存在 P1/P2 各自结算选择。Personal/Global 是排行榜 Tab，不是玩家确认状态。", "Shared result focus | LevelCompleteMenu exposes one Restart/Next/MainMenu EventSystem focus, preferring Next when available or Restart otherwise. P1/P2 do not own separate result selections. Personal/Global are leaderboard tabs, not player confirmations."),
+      text("危险动作统一确认｜StartMenu 退出桌面、游戏内返回主菜单/退出、重开与显示设置确认收敛到共享确认语言。Confirm 是主动作，Cancel/Revert 是次动作；显式导航被限制在两项之间，上下不会穿透背景；B/ESC 只关闭当前确认层并恢复来源。", "Unified destructive confirmation | Desktop exit, in-game return/quit, restart and display confirmation now share a confirmation language. Confirm is primary, Cancel/Revert secondary; explicit navigation is confined to the pair so it cannot leak into the background, and B/Esc closes only the current confirmation layer and restores its source."),
+      text("入座页视觉｜LocalJoinSurface、PlayerOneCard、PlayerTwoCard、LocalJoinGuide 从旧直边 Image 迁到圆角透明层，补录时读取 radius 36/24/24/18。LocalStart 是大主动作，Back 是普通次动作，不再用个人 READY 高亮。", "Seating-page look | LocalJoinSurface, PlayerOneCard, PlayerTwoCard and LocalJoinGuide moved from straight-edged images to rounded translucent surfaces. Archive-time reads reported radii 36/24/24/18. LocalStart is the large primary action and Back a secondary action, with no per-player Ready highlight."),
+      text("结算视觉与流程分开归类｜本轮把结果面板、SummaryRow、EntriesPanel 做成圆角透明 UI，Personal/Global 使用状态基线、Restart/MainMenu 无小基线、Next 为主动作。这里记录的是共享流程与结算 UI；通关共振/颜色抽离 VFX 仍属于 emotion-vfx/victory，不混入本篇。", "Result UI is not victory VFX | The result window, SummaryRow and EntriesPanel use rounded translucent surfaces; Personal/Global use state baselines, Restart/MainMenu have no small baseline and Next is primary. This record covers shared flow and result UI; victory resonance/colour-peeling VFX remain under emotion-vfx/victory."),
+      text("确认层入场稳定性｜SoftUiModalMotion 只做一次约0.16秒 fade + 0.985→1 settle。一次实现中组件存在但 CanvasGroup 缓存为空，实际 fade 未播放；改为每次 Play/OnEnable EnsureGroup 后，打开当帧读到alpha=0/scale=.985，随后稳定为1/1。", "Stable modal entrance | SoftUiModalMotion performs only a one-shot ≈0.16 s fade plus 0.985→1 settle. One implementation had the component present but a null cached CanvasGroup, so the fade did not actually play; ensuring the group on every Play/OnEnable produced alpha=0/scale=.985 on open and a stable 1/1 afterwards."),
+      text("运行时审计｜本地浏览17个、在线浏览15个、结算5个活动按钮的角色扫描均为0 anomaly；确认层 Back 恢复来源焦点，本地席位主要面板圆角读取通过。", "Runtime audit | Role scans reported zero anomalies across 17 local-browser, 15 online-browser and 5 result-menu active buttons. Confirmation Back restored source focus, and the main local-seat rounded-surface checks passed.")
+    ],
+    checks: [
+      { title: text("共享确认", "Shared confirmation"), detail: text("两个虚拟 Gamepad 恢复入座后，P1 单独确认与新场景中的 P2 单独确认均令 StartConfirmed=true；两设备同帧向右只移动一个 LevelRow。", "After restoring two virtual gamepads, P1 alone and P2 alone in a fresh scene each produced StartConfirmed=true; simultaneous right input moved only one LevelRow.") },
+      { title: text("输入分层", "Input layering"), detail: text("Gameplay 注入 B 时 Dash Action 仍启用且收到 pressed，Raw Back 为 false，暂停未打开；验证菜单 Back 不再抢玩家冲刺。", "Injecting B during Gameplay left Dash enabled and pressed while Raw Back stayed false and pause remained closed, verifying that menu Back no longer steals the player dash action.") },
+      { title: text("自动化状态", "Automation status"), detail: text("最终 MenuAndSettings / LocalMultiplayer PlayMode 回归正准备运行时被归档指令打断，因此仍记 pending；虚拟设备定向测试不能替代实体双手柄和全量回归。", "The archive request interrupted the final MenuAndSettings / LocalMultiplayer PlayMode regression setup, so status remains pending. Targeted virtual-device checks do not replace physical-controller or full-suite regression.") }
+    ],
+    limitations: [
+      text("本篇只适用于本地双人共享系统菜单。在线房间 Ready、Lock、Leave 属于网络会话状态，不能机械套用“任意一人确认”规则。", "This record applies only to local co-op shared system menus. Online room Ready, Lock and Leave are network-session state and must not inherit the either-player confirmation rule mechanically."),
+      text("历史聊天早段有截断，无法恢复每一次双确认中间版的精确时间和截图；本篇以当前源码与本轮定向运行记录补证。", "Early chat sections are truncated, so exact timestamps and captures for every dual-confirmation intermediate cannot be recovered. Current source and targeted runtime observations provide the evidence used here."),
+      text("用户在本轮末尾仍要求继续精修双人、退出和按钮 UI；本篇不宣称视觉最终验收，也不解除暂停/UI冻结规则。", "The developer was still asking for further co-op, exit and button UI polish at the end of the pass. This archive does not claim final visual acceptance or lift any pause/UI freeze rules.")
+    ],
+    nextStep: text("先补完 LocalMultiplayerPlayModeTests 与 MenuAndSettingsPlayModeTests，覆盖入座/退席、设备断开重连、共享启动、结算 A/B/方向、确认层 focus scope 和 Gameplay 自定义绑定，再用实体双手柄复查。", "Finish LocalMultiplayerPlayModeTests and MenuAndSettingsPlayModeTests for seating/leaving, disconnect/reconnect, shared launch, result A/B/direction, confirmation focus scope and gameplay custom bindings, then repeat with two physical controllers."),
+    comparison: [
+      image("gameplay-local-coop-20261130-baseline.png", "本地双人大厅：前置玻璃基线", "Local co-op lobby: pre-pass glass baseline", "2026-11-30 真实 QA 图；当时仍是后续共享确认重构之前的大厅状态。", "Actual Nov 30 QA capture, predating the later shared-confirmation convergence.", 1107, 623),
+      image("gameplay-local-coop-20261203-recapture.png", "本地双人大厅：补录时当前状态", "Local co-op lobby: archive-time current state", "2026-12-03 补录时以两个虚拟 Gamepad 恢复席位后从 Unity 重新抓取；只证明当前工作树状态。", "Re-captured from Unity on Dec 3 after restoring two virtual gamepads. It documents the current worktree state only.", 844, 475)
+    ],
+    gallery: [
+      image("gameplay-local-coop-20261203-recapture.png", "共享入座界面", "Shared seating interface", "补录时当前实机状态：两个席位共享一个系统菜单流程，不再展示个人 READY。", "Archive-time runtime state: two seats share one system-menu flow without per-player Ready state.", 844, 475)
+    ]
+  },
+{
+  "id": "ui-general-flagship-visibility-20261202",
+  "date": "2026-12-02T19:48:00+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-02T18:43:00+08:00",
+    "developmentEnd": "2026-12-02T19:48:00+08:00",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "v072-adventure-design",
+      "worldmap-v066-landmarkstudy03"
+    ]
+  },
+  "designOnly": true,
+  "title": {
+    "zh-cn": "从研发档案到招牌作品：Psykeidos 展示入口与信息架构审计",
+    "en": "From development archive to flagship project: auditing Psykeidos discoverability"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜12 月 2 日盘点 95 篇双语开发日志后，发现持续研发的代表作仍藏在轮播、项目详情和次级链接之后。记录真实源码审计与信息分层、产品门户的讨论；未执行首页改版。",
+    "en": "Retrospective | An inventory of 95 bilingual development records on December 2 exposed a mismatch: the flagship project was still reached through a carousel, project details and secondary links. This records the source audit and discussion of information hierarchy and a product portal, not an implemented homepage redesign."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "档案盘点｜当时 95 条独立双语日志，11 月 30 日至 12 月 2 日新增 72 条。按条目历史状态计，技术检查通过 32、待验证 63；美术已验收 3、待验收 47、需修改 45。这些是各轮状态而非游戏完成率。地貌、玻璃/纸片 UI、横版镜头、对白与情绪传播等研究已积累丰富材料。",
+      "en": "Archive inventory | At the time there were 95 independent bilingual records, 72 dated November 30–December 2. Recorded technical states were 32 passed and 63 pending; art states were 3 accepted, 47 pending and 45 requiring revision. These are individual historical review states, not completion percentages for the game. Terrain, glass/paper UI, side-view cameras, dialogue and emotion propagation already had substantial documentation."
+    },
+    {
+      "zh-cn": "问题发现｜开发者指出，作为招牌作品，Psykeidos 却需要寻找很久。首页轮播按 homeHeroWeight 排序：亚舍拉挽歌 10，Psykeidos 15，Emotion Mask 20，之后为 UE5 等项目。固定代表项目列表则仍选 Emotion Mask、亚舍拉挽歌、UE5 训练场，没有 Psykeidos。首页主要展示个人研发与 AI 工作流身份，未固定突出当前游戏。",
+      "en": "Problem | The developer observed that the flagship was hard to find. The homepage carousel sorts homeHeroWeight: Ashe Lament 10, Psykeidos 15, Emotion Mask 20, then UE5 and other projects. Its fixed featured-project list still selected Emotion Mask, Ashe Lament and a UE5 training range, excluding Psykeidos. The homepage foregrounded the developer's identity and AI workflow rather than consistently foregrounding the current game."
+    },
+    {
+      "zh-cn": "入口层级｜项目页 projectLinks 依次为最新开发路线、英文路线、开发日志、英文日志及旧阶段记录等；ProjectLayout 将首项视为主要入口，开发日志处于次级链接。正文已明确 Emotion Mask 与 Psykeidos 是同一游戏的两个阶段，但首页仍将两者平级展示。问题属于信息架构与产品定位，不是日志内容不足。",
+      "en": "Entry hierarchy | The project page's projectLinks led with the roadmap and its English version, then the devlog, its English version and older records. ProjectLayout treated the first link as primary, leaving the devlog secondary. The article already explained that Emotion Mask and Psykeidos were stages of the same game, while the homepage still presented them as peers. This is an information-architecture and positioning issue rather than a lack of content."
+    },
+    {
+      "zh-cn": "专题分层｜当时独立情绪动效章之外的 94 篇记录基本混排。提出顶层游戏设计（核心体验、定位、世界与路线）、系统专题、逐轮证据三层阅读路径，保留所有失败试验及验收状态。冒险设计 v072 与情绪波专题已经提供两个范例。",
+      "en": "Topic hierarchy | Apart from the dedicated emotion-transition chapter, 94 records were largely grouped together. The discussion proposed three reading levels: overall game design (experience, direction, world and roadmap), system topics, and individual iteration evidence, retaining rejected studies and review states. The v072 adventure design and the emotion-wave chapter provided two existing examples."
+    },
+    {
+      "zh-cn": "方案比较｜较小改动可为 Psykeidos 设置固定的代表作位置，并提高日志链接优先级；更完整的入口方案将游戏介绍、开发日志、路线并列，突出近期研发动态，同时保留其他作品。进一步讨论相对独立的产品门户：个人网站表达开发者身份，游戏入口面向玩家、合作者、发行方，两者相互引流。尚未决定独立域名、实际页面结构或实施计划。",
+      "en": "Options | A limited revision could give Psykeidos a fixed featured position and promote the devlog link. A fuller entry could provide game introduction, development records and roadmap side by side, surface recent work and retain other portfolio projects. A relatively independent product portal was also discussed: the personal site presents the developer, while the game entry addresses players, collaborators and publishers, with links between them. No separate domain, final layout or implementation plan was decided."
+    },
+    {
+      "zh-cn": "权限边界｜用户明确要求先看而不是修改。此次审计没有写入首页、游戏逻辑或网站布局，没有实机验收。门户方案、示意布局和具体入口均为讨论，不能视为已经批准。后续主题分类也不构成对这些改版方案的认可。",
+      "en": "Scope | The developer explicitly requested inspection rather than modification. This audit did not change the homepage, game logic or website layout and did not perform runtime acceptance. The portal, conceptual arrangement and individual entry proposals remained discussion, not approval. Later topic classification does not imply acceptance of those redesign ideas."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "当时源码与公开页面核查",
+        "en": "Historical source and public-page checks"
+      },
+      "detail": {
+        "zh-cn": "网站提交 56c2f70（12 月 2 日 17:15）为审计基线。读取首页、Psykeidos 项目元数据、项目布局与日志索引；v072 冒险设计和 LandmarkStudy03 详情页返回 HTTP 200、标题匹配。索引页曾返回 200，但一次正文读取未完成，未验证全部 95 篇公网页面。",
+        "en": "Website commit 56c2f70 (December 2, 17:15) was the audit baseline. The homepage, Psykeidos metadata, project layout and devlog index were inspected. The v072 adventure design and LandmarkStudy03 detail pages returned HTTP 200 with matching titles. The index returned 200 but one body retrieval was incomplete; all 95 public pages were not individually verified."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "后续有效性核对",
+        "en": "Later status check"
+      },
+      "detail": {
+        "zh-cn": "12 月 3 日补录时源码 652cab6 已包含八主题日志目录、近期更新、全部记录与统一历史补录元数据。旧的混排现象已部分解决，属历史状态；首页代表项目数组、轮播权重、首个项目链接仍与审计快照一致。后续并行变化仍需单独核实。",
+        "en": "At the December 3 archive review, source snapshot 652cab6 already included the eight-topic index, recent updates, all records and shared retrospective metadata. The former ungrouped list was partly superseded and is historical; the homepage featured list, carousel weight and first project link still matched the audit snapshot. Further concurrent changes require separate verification."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "本对话没有生成历史网页截图或游戏实机证据；原布局示意不是实际页面，不能作为改版前后对照。没有用户访问时长、转化统计、A/B 测试或新视觉验收。95 条是 12 月 2 日历史快照，不代表当前档案总量。",
+      "en": "No historical website captures or game runtime evidence were produced in this conversation. The conceptual layout was not an actual page and cannot serve as a before-and-after comparison. There were no visit-duration or conversion metrics, A/B tests or new visual acceptance. The 95 records describe the December 2 snapshot, not the current archive total."
+    },
+    {
+      "zh-cn": "本记录归通用 UI 与交互，仅因其研究外部展示界面的信息层级；并非新增游戏内 UI 或玩法系统，也不覆盖现行冻结规范。",
+      "en": "This record belongs to general UI and interaction because it concerns hierarchy in an external presentation interface. It is not an addition to in-game UI or gameplay and does not supersede frozen design contracts."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "在获得明确改版授权后再确定招牌入口及个人站与游戏门户的职责，比较现有和候选访问路径，使用真实同尺寸截图验证桌面/移动端、双语及稳定旧链接。保留历史日志和真实时间线；此次仅作档案补录。",
+    "en": "Only after explicit authorization, decide the flagship entry and the responsibilities of the personal site and possible game portal. Compare existing and candidate access paths using genuine matched screenshots and verify desktop/mobile, both languages and stable legacy links. Preserve historical records and their actual timeline; this entry is an archive only."
+  },
+  "comparison": [],
+  "gallery": []
+},
+
+
 {
   "id": "ui-general-custom-stamp-20261203",
   "date": "2026-12-03T18:11:00+08:00",
