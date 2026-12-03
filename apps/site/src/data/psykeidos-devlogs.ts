@@ -32,6 +32,41 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "v075-victory-color-peeling",
+    chapter: "victory-resonance",
+    date: "2026-12-03T09:07:00+08:00",
+    title: text("通关演出 · 情绪逐层抽离与玻璃余波 M/N", "Victory sequence · Sequential colour extraction and glass wake M/N"),
+    summary: text("在 L 版三情绪归一演出的基础上，强化释放时的玻璃折射和留存余波，并让本体的三层情绪色彩随切片依次抽离、同步回收。三片全部分离后，本体才成为中性灰色。", "Building on the L sequence, M extends glass refraction and the optical wake, while N ties each remaining character pigment to the corresponding separated pose. The core becomes neutral gray only after all three emotions have separated."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("M 版强化共振释放的透射空间与折射，波长峰值倍率为 1.95，折射峰值倍率为 2.10；光学增益贯穿传播和恢复阶段。外星、中圆、内方的独立历史轮廓分别保留约 380、340、300 ms，保留 L 版镜头与几何传播时序。", "M strengthens the transmitting band and refraction, with peak wavelength and refraction multipliers of 1.95 and 2.10. Optical gain persists through propagation and recovery; historical contours retain approximately 380, 340 and 300 ms for star, circle and square respectively. L's camera and geometric timing remain intact."),
+      text("N 版按最近使用的不同情绪顺序抽离。每片透明度与本体对应颜色剩余权重互补，切片渐显、本体残色消退及场景偏移同步变化；三片同时回收时，原始色彩连续恢复。", "N extracts emotions in recent-distinct-use order. Each pose opacity complements the matching core pigment weight, synchronizing fade-in, residual colour and scene displacement. Original colour returns continuously as the three poses reunite."),
+      text("本体采用八种色彩状态：完整贴图、三种双色残色、三种单色残色与中性灰。按三个连续权重插值，在中间亮度区域表现残色，保留暗部轮廓与高光。避免提前整体灰化，分离、停顿、回收与共振释放的原有节奏保持不变。", "Eight colour states cover the original sprite, three two-pigment states, three single-pigment states and neutral gray. Three continuous weights interpolate the palette, with pigment focused in midtones to preserve outlines and highlights. Separation, hold, convergence and release timing are unchanged.")
+    ],
+    checks: [
+      { title: text("Unity 定向回归", "Targeted Unity regression"), detail: text("本轮 2 项 PlayMode 测试通过，覆盖颜色互补权重、全分离灰化、同步回收、波长与折射增益、错峰光学余波及镜头恢复。重新采集实际运行帧。", "Both targeted PlayMode tests passed, covering complementary colour weights, full-separation grayscale, return, wavelength and refraction gain, staggered optical recovery and camera restoration. Runtime frames were captured again.") },
+      { title: text("冻结检查与版本", "Freeze checks and version"), detail: text("38 项检查，零硬保护失败；31 项人工复核提示涉及现有及并行改动。本次四个文件的定向变更单独提交，游戏提交 f9a1dad。", "The freeze audit reported 38 checks, zero hard failures and 31 manual-review items involving existing and parallel changes. The four targeted files were committed separately as game commit f9a1dad.") }
+    ],
+    limitations: [
+      text("残色预设由本轮美术试调确定，具体色相与浓度仍待人工体验确认；截图来自正式关卡的受控演出测试，不是完整录像。", "Residual pigments are art-tuning candidates; their hue and intensity still await hands-on review. Images are sampled from a controlled sequence in an official level, not complete footage."),
+      text("本轮未执行全量回归或发行设备测试，未处理其他工作树改动及既有场景缺失脚本警告。", "Full-suite and release-device validation were not run; unrelated working-tree changes and the existing missing-script scene warning remain outside this revision.")
+    ],
+    nextStep: text("在实际关卡核对不同情绪使用顺序下的残色辨识度、回收连续性与玻璃余波，再决定最终冻结。", "Review residual-colour legibility across emotion orders, continuous return and the glass wake in actual levels before freezing the effect."),
+    comparison: [
+      image("victory-n-initial.webp", "01 · 完整本体", "01 · Initial core", "抽离初期的实际采样。", "Actual capture near the start of extraction.", 1440, 810),
+      image("victory-n-first.webp", "02 · 第一片渐显", "02 · First pose fades in", "本体保留尚未抽离的色彩，背景同步偏移。", "The core retains remaining pigments while the world shifts.", 1440, 810),
+      image("victory-n-second.webp", "03 · 错峰抽离", "03 · Staggered extraction", "后续切片接续展开，本体色彩随进度改变。", "Later poses unfold as the core colour changes with their progress.", 1440, 810),
+      image("victory-n-split.webp", "04 · 完全分离", "04 · Full separation", "三片停稳时本体为中性灰。", "The core is neutral gray when all three poses settle.", 1440, 810),
+      image("victory-n-merged.webp", "05 · 归一", "05 · Unity", "三片回收，恢复角色原色。", "The poses reunite and restore the original sprite colour.", 1440, 810)
+    ],
+    gallery: [
+      image("victory-n-burst.webp", "共振释放", "Resonance release", "近白金色玻璃轮廓的实机采样。", "Runtime capture of the near-white-gold glass contours.", 1440, 810),
+      image("victory-n-wave.webp", "玻璃波传播", "Glass propagation", "三形共振释放期间的实时场景折射。", "Live scene refraction during the three-contour release.", 1440, 810),
+      image("victory-n-wake.webp", "光学恢复余波", "Optical recovery wake", "释放后段采样，用于检查余波和画面恢复。", "Late sampled frame for reviewing optical persistence and restoration.", 1440, 810)
+    ]
+  },
+  {
     id: "v074-victory-resonance",
     chapter: "victory-resonance",
     date: "2026-12-03T08:07:00+08:00",
