@@ -5774,7 +5774,550 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
         "v072-adventure-design"
       ]
     }
+  },
+{
+  "technicalStatus": "pending",
+  "artStatus": "revision-needed",
+  "id": "worldmap-v008-origins",
+  "date": "2026-10-31T13:30:00+08:00",
+  "title": {
+    "zh-cn": "从 Unity 切片到 Blender 山川：三域世界的早期构图",
+    "en": "From Unity slices to Blender landforms: the origins of the three-region world"
+  },
+  "summary": {
+    "zh-cn": "10月下旬至10月31日的历史补录：原母图、蓝金厚涂参考、三域独立空间与16:9构图，以及从程序地形转向真实可编辑地貌的 v003–v008 研究。阶段性认可不等于最终美术通过。",
+    "en": "Retrospective for late October through October 31: the original composition, blue-gold painterly references, independent regions and 16:9 framing, and the transition from procedural terrain to editable landforms in v003–v008. Provisional progress was not final art approval."
+  },
+  "changes": [
+    {
+      "zh-cn": "设计动机｜将原本独立的横版关卡入口组织为有真实空间的世界。营地在右下悬崖，角色面对左近低蓝域、中央较远黄域、右侧高耸红域。三域各自独立、各有高度基准；蓝黄只需视觉交错，不能强行连成一块陆地，海水只归蓝域。",
+      "en": "Motivation | Give the standalone level entrances a spatial world: a camp on the lower-right cliff facing the near, low blue region, distant central yellow plateau and towering red region. Each has its own elevation datum; blue and yellow overlap visually without physically joining. The sea belongs to blue."
+    },
+    {
+      "zh-cn": "视觉母图｜原图上方1536×520宽幅全景确定山川轮廓、留白、建筑群与前后关系；实际游戏16:9应重新组织真实空间。早期生成图越迭代越繁复、添加无用装饰而被否决。蓝域面积大可接受，不要求三域平均分配画面。",
+      "en": "Composition | The original 1536×520 panorama defines silhouettes, negative space, landmark groups and depth. The game's 16:9 image requires spatial recomposition. Earlier generated concepts were rejected for increasing ornament and losing style. Blue may occupy substantial screen area; equal coverage is unnecessary."
+    },
+    {
+      "zh-cn": "参考分工｜Hyper Light Breaker 的造型概括与地形制作、三维国画山水的虚实、Illine 的地形组织、王国之泪的起伏与少量浮空、八方旅人的2D/3D结合、中国奇谭的晕染。蓝金厚涂悬崖参考提供大面积暗色、破碎金色受光、方向性笔触和小型船/建筑的尺度对比。外部参考不替代母图。",
+      "en": "Reference roles | Hyper Light Breaker for simplified shapes and terrain workflow; 3D Chinese painting for depth and negative space; Illine for terrain organization; Tears of the Kingdom for relief and sparse floating land; Octopath Traveler for 2D/3D integration; Yao-Chinese Folktales for ink washes. Blue-gold cliff paintings inform broad shadow masses, broken golden light, directional brushwork and tiny scale cues. None overrides the original composition."
+    },
+    {
+      "zh-cn": "Unity 阶段｜放大并拉远三域仍出现摆件感；蓝岸切片、黄狭长板、红背景墙与规则棉花云破坏尺度。把视觉连续理解成几何相连又变成整坨灰地形，失去独立空间。放弃继续修补，从零转入 Blender，保留 Unity 交互和代码。",
+      "en": "Unity phase | Scaling and distancing regions still produced miniature-like props, thin blue cliffs, a narrow yellow slab, a red backdrop and regular cotton-like clouds. Interpreting visual continuity as a continuous land mesh also failed. Start again in Blender while retaining Unity interactions and code."
+    },
+    {
+      "zh-cn": "10月30日阶段0–1｜建立可编辑源、六组FBX、共同原点与参考相机。26个网格、28872三角，最大包围盒误差0.000427246m；测试重新导出2→2.5m校准体，核对Unity资产引用。坐标映射(X,Z,Y)，1m单位。隔离评审场景不是正式游戏整合。",
+      "en": "October 30, stages 0–1 | Editable source, six FBX groups, shared origin and reference cameras. 26 meshes, 28,872 triangles, maximum bounding-box error 0.000427246 m; re-export a 2-to-2.5 m calibration shape to verify Unity asset references. Map axes (X,Z,Y), one-metre units. An isolated review scene is not production integration."
+    },
+    {
+      "zh-cn": "v003–005｜v003输出14张真实16:9图，取消中央统一水面，仍有厚前墙、长坡和水平云带。v004探索物理/深度压缩变体；v005补岸臂承托裸露水片、标注实际高度，却将黄域做成巨型倾斜板，空间构图遭驳回。精确高程不自动产生宏大感。",
+      "en": "v003–005 | v003 provided 14 native 16:9 renders and removed the shared central water sheet, but retained heavy frontal walls, long slopes and horizontal cloud bands. v004 explored physical and depth-compressed variants. v005 supported an exposed water edge and measured elevations, yet its tilted yellow slab failed composition review. Exact elevations do not create scale by themselves."
+    },
+    {
+      "zh-cn": "v006–007｜粗布局获相对认可；在原网格直接塑形，区域水平约增12–20%，拉开纵深，不放大地标。黄高原、红山脊、蓝岛链各自有体积。建筑未来要参与地形剪影，但本阶段只为选关拉近预留结构。",
+      "en": "v006–007 | Provisional approval for the blockout; sculpt the existing meshes, expand region footprints by about 12–20% and increase depth without enlarging landmarks. Yellow plateau, red ridges and blue islands gained volume. Buildings should eventually shape silhouettes; this pass only reserved space for regional selection."
+    },
+    {
+      "zh-cn": "v008｜保七个蓝域主要岛岸，真实石桥拱孔；黄谷、四组风车与三浮体；红断桥和城堡群占位。营地514活动点、11功能锚、5坡湖几何保持，三片低密度简雾可关闭。用户认可整体进步，仍指出灯塔与后陆割裂，转入蓝域专项。",
+      "en": "v008 | Preserve seven principal blue landforms and add a real arch opening; refine yellow valleys, four windmills and three floating forms; place red broken bridges and castle masses. Preserve 514 camp points, 11 anchors and five path/lake elements; three optional low-density fog proxies. The developer acknowledged progress but identified the lighthouse–hinterland disconnection, initiating the blue study."
+    },
+    {
+      "zh-cn": "形成方法｜大、中、小结构先后建立，岩壁要有真实厚度且平面切削有组织；地标不是最后随意摆放的小道具。后期再做顶部浓向下淡的染色、空气透视和云海，避免用材质遮盖结构。后续正式地图已由V066替代。",
+      "en": "Method | Establish large, medium and small structures in sequence, with real cliff volume and organized planar cuts. Landmarks contribute to the silhouette instead of becoming props. Later add top-to-bottom wash, atmospheric perspective and clouds without masking structural issues. V066 subsequently replaced this early map."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "历史来源",
+        "en": "Historical sources"
+      },
+      "detail": {
+        "zh-cn": "阶段交付文档、v003/005视觉观察、v006交接与v007/008比较报告、保存源及原生渲染交叉核对。本次未重新运行模型或Unity。",
+        "en": "Cross-checked stage delivery documents, v003/v005 art observations, v006 handoff, v007/v008 comparison reports, saved scenes and native renders. No new model or Unity run was performed."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "技术与美术分离",
+        "en": "Technical and visual status"
+      },
+      "detail": {
+        "zh-cn": "校准测试与个别版本的结构检查为历史证据。不能把它们提升为整张地图的正式视觉或运行验收。",
+        "en": "Calibration and individual geometry checks are historical evidence, not final visual or runtime approval of the entire map."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "早期聊天有截断，部分原始参考编号、Unity中间版本及视频未完整恢复；开发起始日按现存10月25日文档估计。",
+      "en": "Early chat history is incomplete; some reference indices, intermediate Unity revisions and videos could not be recovered. The starting date is estimated from the October 25 document."
+    },
+    {
+      "zh-cn": "本篇不新公开第三方绘画或生成的概念图；图片均为留存的实际模型/评审场景。",
+      "en": "No new third-party paintings or generated concepts are published here; images are retained model or review-scene captures."
+    },
+    {
+      "zh-cn": "全部早期方案已非正式资产；不能借补录恢复旧逻辑或冻结过时参数。",
+      "en": "These early models are no longer production assets; the archive cannot restore old logic or freeze obsolete parameters."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "历史衔接：阅读蓝域河湖与双瀑专项以及HD-2D取景档案；后续建模以实际正式基底与最新授权为准。",
+    "en": "Historical continuation: see the blue river-and-lake study and HD-2D framing archive; future work follows the actual production baseline and current authorization."
+  },
+  "comparison": [
+    {
+      "file": "archive-origin-stage01-unity.webp",
+      "title": {
+        "zh-cn": "阶段0–1 Unity 隔离评审",
+        "en": "Stage 0–1 Unity review"
+      },
+      "caption": {
+        "zh-cn": "10月30日保存的Unity隔离评审图，非正式场景实机验收。",
+        "en": "October 30 isolated Unity review capture, not production runtime acceptance."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-origin-v005.webp",
+      "title": {
+        "zh-cn": "v005 · 被驳回的布局",
+        "en": "v005 · rejected layout"
+      },
+      "caption": {
+        "zh-cn": "真实保存灰/淡彩评审，位置与高差仍不成立。",
+        "en": "Actual retained review; spatial arrangement and elevation remained unsatisfactory."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-origin-v006.webp",
+      "title": {
+        "zh-cn": "v006 · 粗布局",
+        "en": "v006 · blockout"
+      },
+      "caption": {
+        "zh-cn": "开始形成独立有体积的三域，阶段性认可继续调整。",
+        "en": "Independent volumetric regions begin to emerge; provisional continuation only."
+      },
+      "width": 1440,
+      "height": 810
+    }
+  ],
+  "gallery": [
+    {
+      "file": "archive-origin-v008.webp",
+      "title": {
+        "zh-cn": "v008 · 无云主视",
+        "en": "v008 · cloud-free overview"
+      },
+      "caption": {
+        "zh-cn": "10月31日真实Blender主镜头，历史阶段结果。",
+        "en": "Native Blender overview from October 31, a historical stage."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-origin-v007.webp",
+      "title": {
+        "zh-cn": "v007 · 彩色布局",
+        "en": "v007 · color layout"
+      },
+      "caption": {
+        "zh-cn": "大尺度与独立体块研究，非最终美术。",
+        "en": "Scale and independent massing study, not final art."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-origin-v008-top.webp",
+      "title": {
+        "zh-cn": "v008 · 整体俯视",
+        "en": "v008 · world top view"
+      },
+      "caption": {
+        "zh-cn": "实际三域占地与错位，非概念地图。",
+        "en": "Actual footprints and staggered placement, not a concept map."
+      },
+      "width": 1440,
+      "height": 810
+    }
+  ],
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-10-25T00:00:00+08:00",
+    "developmentEnd": "2026-10-31T13:30:00+08:00",
+    "archivedAt": "2026-12-03T15:50:00+08:00",
+    "relatedIds": [
+      "worldmap-v019-bluestudy-retrospective",
+      "worldmap-v007-focus-retrospective",
+      "v019"
+    ]
   }
+},
+{
+  "technicalStatus": "pending",
+  "artStatus": "revision-needed",
+  "id": "worldmap-v019-bluestudy-retrospective",
+  "date": "2026-11-06T07:56:00+08:00",
+  "title": {
+    "zh-cn": "蓝域河湖与双瀑：从小岛拼装到大陆级高差的失败与纠偏",
+    "en": "Blue region river, lake and twin waterfalls: failures and corrections at continental scale"
+  },
+  "summary": {
+    "zh-cn": "补录v009–v019及被否决的v020候选：地貌高度、水系拓扑、桥塔承托和湖盆前伸方向反复修正。真实模型技术通过并不代表母图关系正确。",
+    "en": "Archive v009–v019 and the rejected v020 candidate: repeated revisions to landform levels, water connectivity, bridge support and the direction of lake projection. Passing geometry tests did not establish visual fidelity."
+  },
+  "changes": [
+    {
+      "zh-cn": "v009（10月31日）｜保七岛岸，后陆向塔山伸出宽根海岬，复用四个桥体改接主陆与灯塔岛，保27台旧相机并增3台评审相机。问题从区域间距转为蓝域内部组织。",
+      "en": "v009 (October 31) | Keep seven landforms, extend a wide-rooted headland toward the lighthouse, reuse four bridge pieces to span the mainland and lighthouse island; preserve 27 cameras and add three review cameras. The problem shifts from regional spacing to internal geography."
+    },
+    {
+      "zh-cn": "v010（11月3日）｜三级水位−245/−280/−320m，用旧崖台承接两段落水，100个闭体、18×49承托样本、30台相机。用户指出将大陆级上下高差误做成串联小水池。",
+      "en": "v010 (November 3) | Three water levels −245/−280/−320 m with two drops through a reused terrace; 100 solids, 18×49 support samples and 30 cameras. The developer rejected this misinterpretation of continental relief as small serial pools."
+    },
+    {
+      "zh-cn": "v011–012（11月3日）｜改为上层水陆与低海两级，−225/−320m；v011水面约1.12km²且大部画外、右臂遮黄。v012收右臂、左置湖约0.74km²，黄前崖露出，但仍像外挂围边湖盆。",
+      "en": "v011–012 (November 3) | Two levels, −225/−320 m. v011's roughly 1.12 km² lake mostly lay outside the frame and its right arm blocked yellow. v012 retracts that arm and shifts the 0.74 km² lake left, exposing yellow's cliff, but still reads as an attached basin."
+    },
+    {
+      "zh-cn": "v013–014（11月4日）｜上下两大片水陆重整，下层岸线也修形；旧桥面仅高湖24–30m、拱底约8m，故v014补天然岩岸、低鞍瀑口并整体抬升桥塔及承托。技术结构通过，后方仍被错误处理为大湖。",
+      "en": "v013–014 (November 4) | Reorganize upper and lower land and water, including the lower shore. The bridge deck was just 24–30 m above the lake and the arch underside about 8 m; v014 restores rocky banks, a low spillway and elevated supported bridge/lighthouse assemblies. Geometry passed, but the hinterland was still an oversized lake."
+    },
+    {
+      "zh-cn": "v015–016（11月4日）｜后湖床恢复为山与陆地，左侧局部湖约45018m²；海0、湖+95、塔基+181.1、桥面+184.8m。用户否决变丑的前景。v016恢复v014前岸与塔岩，保v015后陆和局部床，10个旧顶点用于瀑下湿柱，深水底盖重新三角化。",
+      "en": "v015–016 (November 4) | Restore dry hinterland, local left lake about 45,018 m²; sea 0, lake +95, lighthouse footing +181.1 and deck +184.8 m. The developer rejected the degraded foreground. v016 restores v014 banks and lighthouse rock while retaining v015's hinterland and bed, lowers ten original vertices at the spillway and retriangulates the submerged cap."
+    },
+    {
+      "zh-cn": "v017（11月5日）｜局部降低Back 371、Far_West 43个原顶点，保持平面位置与拓扑；湖33440→62120m²，固定320×180首击水面样本78→171。早期草稿因相机远裁剪遗漏而误显桥头悬空，弃用。面积增加未消除主视遮挡。",
+      "en": "v017 (November 5) | Lower 371 Back and 43 Far_West vertices, retaining XY and topology; lake 33,440→62,120 m², fixed 320×180 first-hit water samples 78→171. A draft with a missing far clip incorrectly showed an unsupported bridge and was discarded. Increased area did not resolve overview occlusion."
+    },
+    {
+      "zh-cn": "v018（11月5日）｜恢复右侧连通水湾及右瀑，左前原瀑保持；上湖统一−225m，低海−320m。三个近侧岩体高湖11/12/12m，塔岩高87.5m。局部焊接与自折修整后保存真实双瀑。",
+      "en": "v018 (November 5) | Restore a connected right bay and waterfall while retaining the front-left cascade. Common upper water −225 m, sea −320 m. Three nearby rocks rise 11/12/12 m above the lake, the lighthouse hill 87.5 m. Local welding and folded-geometry repair preserve both real falls."
+    },
+    {
+      "zh-cn": "v019（11月5日）｜前湖局部扩大、恢复低岩岸与前瀑，右湾、右瀑和后陆保留，54台相机不动，9张真实渲染。首次公开该轮报告。但用户指出左前湖仍位置错误、前下方多余平板、左侧缺陆、塔山遭压缩。",
+      "en": "v019 (November 5) | Locally expand the front lake, restore low banks and the front fall, retain right bay, right fall and hinterland; all 54 cameras unchanged, nine native renders. First public report of this round. Feedback still identified wrong lake placement, an extraneous lower slab, missing left bank and a compressed lighthouse hill."
+    },
+    {
+      "zh-cn": "失败候选与真正方向（11月6日）｜后续一版把前缘切掉、湖向大陆内部挖，明确驳回。用户强调：桥的垂线为方向参照；塔山左侧先是河道，向靠镜头方向越过塔山，外伸近半圆湖盆，左岸有足够陆地；前缘主瀑与塔山右瀑都保留。不能让湖盆侵占大山体。",
+      "en": "Rejected candidate and corrected intent (November 6) | A later candidate cut away the front edge and dug into the hinterland; explicitly rejected. Use the perpendicular to the bridge as the directional reference: a river passes left of the intact lighthouse hill, then extends beyond it toward the camera into an approximately semicircular projecting basin. Preserve the left bank and both front and right waterfalls. The basin must not consume the hill."
+    },
+    {
+      "zh-cn": "方法纠偏｜先读取固定相机的实际方向，在正交俯视标出前后与保护区、桥垂线、河道和外伸湖轮廓，再修改真实几何。辅助示意曾重复犯错，不作为模型证据。11月12日另存正式v020是后续独立成果（不是本次失败候选），既有公开v022记录其29032床探针等检查。",
+      "en": "Workflow correction | Read the fixed camera direction and mark front/back, protected masses, bridge perpendicular, river and projecting outline in orthographic plan before editing geometry. Illustrative sketches repeatedly made the same mistake and are not model evidence. The separately saved v020 on November 12 is a later result, not this rejected candidate; existing public v022 documents its 29,032 bed probes and other checks."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "真实历史模型",
+        "en": "Actual historical models"
+      },
+      "detail": {
+        "zh-cn": "逐版核查比较报告与保存源记录，图片为同机位原生渲染或已发表对照；不把当前补录当作新的几何测试。",
+        "en": "Checked per-version reports and saved-source records. Images are native fixed-camera renders or previously published comparisons, not fresh geometry tests."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "水网技术边界",
+        "en": "Water-network limitations"
+      },
+      "detail": {
+        "zh-cn": "历史几何检查关注闭体、法线、自交、水床、岸边、瀑口、桥塔承托及相机保护。无水流模拟；水位仅为模型参数，不是对母图测绘。",
+        "en": "Historical audits cover closed solids, normals, intersections, beds, banks, spillways, bridge support and camera protection. No fluid simulation; levels are model parameters, not measurements of the concept."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "已明确否决的v020候选未作为正式保存源；未确定其可公开真实渲染文件，因此不把生成示意或其他版本假充证据。",
+      "en": "The rejected v020 candidate was not the final saved source. Its publishable native render was not identified, so no generated diagram or other version is presented as evidence of it."
+    },
+    {
+      "zh-cn": "早期模型已被后续V066正式资产替代，当前具体水系与参数须按现行文件核实。",
+      "en": "V066 superseded these early models; current water geometry and parameters require verification against the current assets."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "历史衔接：对照已公开的v019及后续正式v020（网站v022），再阅读后期研究。优先保持灯塔山与双瀑完整、准确识别前伸湖盆，不重新采用已否决候选。",
+    "en": "Historical continuation: compare published v019 and the later saved v020 (website v022), followed by later studies. Preserve the lighthouse hill and both falls and identify the projecting basin correctly; do not revive rejected candidates."
+  },
+  "comparison": [
+    {
+      "file": "archive-blue-v010.webp",
+      "title": {
+        "zh-cn": "v010 · 三级小水系",
+        "en": "v010 · three-level water trial"
+      },
+      "caption": {
+        "zh-cn": "历史真实水系近景；大陆级高差理解错误。",
+        "en": "Actual historical water close-up; continental relief was misinterpreted."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-blue-v011.webp",
+      "title": {
+        "zh-cn": "v011 · 巨大上湖",
+        "en": "v011 · oversized upper lake"
+      },
+      "caption": {
+        "zh-cn": "历史真实俯视，水面过大。",
+        "en": "Actual historical top view, oversized water footprint."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-blue-v014.webp",
+      "title": {
+        "zh-cn": "v014 · 原前景",
+        "en": "v014 · earlier foreground"
+      },
+      "caption": {
+        "zh-cn": "真实主视，后陆水面化未解决。",
+        "en": "Actual overview before the hinterland correction."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-blue-v015.webp",
+      "title": {
+        "zh-cn": "v015 · 后陆恢复",
+        "en": "v015 · restored hinterland"
+      },
+      "caption": {
+        "zh-cn": "真实主视，前景形体退步。",
+        "en": "Actual overview; foreground shape regressed."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-blue-v016.webp",
+      "title": {
+        "zh-cn": "v016 · 局部回退",
+        "en": "v016 · local rollback"
+      },
+      "caption": {
+        "zh-cn": "真实主视，恢复较好的前岸形体。",
+        "en": "Actual overview restoring earlier bank geometry."
+      },
+      "width": 1440,
+      "height": 810
+    }
+  ],
+  "gallery": [
+    {
+      "file": "archive-blue-v019-close.webp",
+      "title": {
+        "zh-cn": "v019 · 桥塔与左湖",
+        "en": "v019 · bridge, hill and lake"
+      },
+      "caption": {
+        "zh-cn": "历史保存模型近景，仍有前后位置问题。",
+        "en": "Retained historical model close-up; depth placement remained wrong."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-blue-v018-top.webp",
+      "title": {
+        "zh-cn": "v018 · 左右水域",
+        "en": "v018 · left/right water"
+      },
+      "caption": {
+        "zh-cn": "真实俯视，检查双瀑对应的水路。",
+        "en": "Actual plan view to inspect both water routes."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-blue-v019-top.webp",
+      "title": {
+        "zh-cn": "v019 · 俯视水陆",
+        "en": "v019 · top view"
+      },
+      "caption": {
+        "zh-cn": "真实俯视，用于核对河湖、山体和外缘；非最终形态。",
+        "en": "Native top view of river, lake, hill and perimeter; not final geometry."
+      },
+      "width": 1440,
+      "height": 810
+    }
+  ],
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-10-31T00:00:00+08:00",
+    "developmentEnd": "2026-11-06T07:56:00+08:00",
+    "archivedAt": "2026-12-03T15:50:00+08:00",
+    "relatedIds": [
+      "worldmap-v008-origins",
+      "worldmap-v007-focus-retrospective",
+      "v019",
+      "v022"
+    ]
+  }
+},
+{
+  "technicalStatus": "pending",
+  "artStatus": "revision-needed",
+  "id": "worldmap-v007-focus-retrospective",
+  "date": "2026-11-06T00:30:00+08:00",
+  "title": {
+    "zh-cn": "HD-2D 眺望与区域聚焦：从超宽母图到实际16:9",
+    "en": "HD-2D vista and region focus: translating a panoramic reference to 16:9"
+  },
+  "summary": {
+    "zh-cn": "独立归档营地近景、悬崖眺望、区域拉近和节点预览的历史设计，以及 Blender 与 Unity 镜头校准和真实多视角验收边界。非2D关卡摄像机专题。",
+    "en": "A separate archive of camp framing, lookout, regional focus and node previews, along with Blender–Unity calibration and the limits of multi-view review. Not the 2D level-camera track."
+  },
+  "changes": [
+    {
+      "zh-cn": "体验路径｜营地固定2.5D视角，2D纸片角色/NPC正面随相机，左右朝向即可。走向左前尖角后镜头拉远，选择区域再拉近并展示节点与地图预览。与NPC对话拉近；下坡时转向崖壁，通向下层湖畔。该阶段已有镜头和选关功能，建模适配而非重写。",
+      "en": "Experience | Fixed 2.5D camp view, camera-facing 2D characters/NPCs with left/right orientation. Approach the left-forward lookout, pull back, then push toward a selected region and reveal nodes/previews. Dialogue zooms in; descending turns toward the cliff and lower lake. These camera and selection functions predated the modeling pass."
+    },
+    {
+      "zh-cn": "构图｜超宽母图不等于真实16:9。主角右下，营地尖角指向三域；蓝近低、黄远中、红右高。通过实际空间重新组织横纵占幅，不简单裁切或不断扩大FOV。场景远景须足够大，选区近景仍看得出三维结构。",
+      "en": "Framing | The panoramic reference is not the actual 16:9 view. Lower-right avatar and lookout point toward near-low blue, central-distant yellow and tall red. Recompose in space instead of cropping or repeatedly widening the FOV. Distant terrain must retain coherent geometry when the regional camera approaches."
+    },
+    {
+      "zh-cn": "阶段0–1｜单位1m，Unity→Blender坐标(X,Z,Y)，用方向向量重建相机。正式代码机位历史夹具位置(-12,25,-43.2)、目标(-22,-12,284.8)、垂直FOV50°。通过隔离校准，不等于正式运行态。",
+      "en": "Stages 0–1 | One-metre units, Unity-to-Blender mapping (X,Z,Y), reconstruct the camera using direction vectors. Historical code-reference fixture: position (-12,25,-43.2), target (-22,-12,284.8), vertical FOV 50°. Isolated calibration, not production runtime approval."
+    },
+    {
+      "zh-cn": "v007–008｜v007新主视16:9、垂直50°、裁剪0.1–4000m；1.54m角色画高9.42%→6.87%为取景变化。v008维持冻结机位，分域评审机位采用18°俯角、50°FOV及1.12余量；18个PLAN仅预留。对照新模型旧机位不等同旧模型。",
+      "en": "v007–008 | New v007 overview: 16:9, vertical 50°, clip 0.1–4000 m. The 1.54 m avatar's frame height changes from 9.42% to 6.87% through framing alone. v008 retains the frozen overview; review focus cameras use an 18° pitch, 50° FOV and 1.12 framing margin. The 18 PLAN markers are reservations only. A new scene using an old camera is not an old scene."
+    },
+    {
+      "zh-cn": "后续微调建议｜用户提出右下尖角面积略小、主镜头增加约3–5°俯视，以便读出地形落差；明确待蓝域结构验收后才试。v014–019保主机位，不能把建议写成实施参数。",
+      "en": "Later proposal | The developer suggested a slightly smaller lower-right promontory and roughly 3–5° more downward pitch for relief readability, deferred until blue geometry review. v014–019 preserve the overview; the proposed values are not implemented parameters."
+    },
+    {
+      "zh-cn": "验收方法｜原生16:9有/无云、灰模、分域近景、俯侧后视及营地路线；同模型、同机位对照注明状态，不能用生成图或概念板代替。四段约10秒镜头运动曾作为交付要求，静帧不能代替运行中的遮挡检查。",
+      "en": "Review | Native 16:9 cloud/no-cloud views, gray models, focus views, orthographic views and camp route. Identify model and camera states; generated concepts cannot replace native evidence. Four roughly ten-second camera sequences were requested; still images cannot verify moving occlusion."
+    },
+    {
+      "zh-cn": "后续关系｜11月30日V066实际接入后重新适配三域镜头与节点，早期机位和计划槽不再是当前权威。该后续记录的专项测试不能回溯当成本篇实现。",
+      "en": "Later context | V066 production integration on November 30 required revised focus cameras and nodes. Early camera fixtures and planning slots are no longer authoritative. Later targeted tests are not retroactively attributed to this archive."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "证据范围",
+        "en": "Evidence scope"
+      },
+      "detail": {
+        "zh-cn": "核对Stage01、v007/v008的实际相机记录及历史图。v017被截裁的近景草稿弃用，正式对照保持完整投影参数。",
+        "en": "Checked actual Stage01, v007/v008 camera records and historical views. The clipped v017 draft was discarded; final comparisons retain the full projection parameters."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "原四段视频及最早对话的全部机位细节未恢复；本篇未重跑Unity，也不将Blender评审相机标记为游戏运行态。",
+      "en": "The original four videos and all early camera details could not be recovered. No Unity rerun; Blender review cameras are not labelled runtime cameras."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "以后仍需以实际16:9眺望和分域运行镜头验证地形；当前镜头实现以正式工程为准。",
+    "en": "Continue validating terrain through actual 16:9 overview and regional runtime cameras; production code remains authoritative."
+  },
+  "comparison": [
+    {
+      "file": "archive-focus-v007-old.webp",
+      "title": {
+        "zh-cn": "v007 · 沿用v006机位",
+        "en": "v007 · former v006 camera"
+      },
+      "caption": {
+        "zh-cn": "同一v007模型换用旧机位，不是v006模型。",
+        "en": "Same v007 model using the former v006 camera, not the v006 model."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-origin-v007.webp",
+      "title": {
+        "zh-cn": "v007 · 新主机位",
+        "en": "v007 · new overview"
+      },
+      "caption": {
+        "zh-cn": "同模型新机位实际Blender渲染。",
+        "en": "Actual Blender render of the same model with the new camera."
+      },
+      "width": 1440,
+      "height": 810
+    }
+  ],
+  "gallery": [
+    {
+      "file": "archive-origin-v008.webp",
+      "title": {
+        "zh-cn": "v008 · 固定16:9",
+        "en": "v008 · fixed 16:9"
+      },
+      "caption": {
+        "zh-cn": "历史主镜头，无云，非运行态。",
+        "en": "Historical cloud-free overview, not runtime."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-focus-camp.webp",
+      "title": {
+        "zh-cn": "阶段0–1 · 营地",
+        "en": "Stage 0–1 · camp"
+      },
+      "caption": {
+        "zh-cn": "历史Unity隔离评审视角。",
+        "en": "Historical Unity isolated review view."
+      },
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "archive-focus-path.webp",
+      "title": {
+        "zh-cn": "阶段0–1 · 下坡与湖",
+        "en": "Stage 0–1 · path and lake"
+      },
+      "caption": {
+        "zh-cn": "历史Unity隔离评审视角，非正式流程测试。",
+        "en": "Historical Unity isolated review view, not a production flow test."
+      },
+      "width": 1440,
+      "height": 810
+    }
+  ],
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-10-25T00:00:00+08:00",
+    "developmentEnd": "2026-11-06T00:30:00+08:00",
+    "archivedAt": "2026-12-03T15:50:00+08:00",
+    "relatedIds": [
+      "worldmap-v008-origins",
+      "worldmap-v019-bluestudy-retrospective",
+      "v019"
+    ]
+  }
+}
 ];
 
 // Title-theme research has no recoverable audio or runtime imagery. Keep it a textual archive.
