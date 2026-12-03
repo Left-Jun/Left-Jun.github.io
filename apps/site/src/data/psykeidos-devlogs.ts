@@ -42,6 +42,29 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "victory-gather-brake-comparison-20261204",
+    chapter: "victory-resonance",
+    date: "2026-12-04T00:47:00+08:00",
+    title: text("通关演出 · 末段减速与回收时长对照", "Victory sequence · Terminal braking and duration comparison"),
+    summary: text("保留三层错峰追赶，在共同收束阶段加强末段减速。实录 1.24s 与等比例缩短的 1.18s 版本，供正常速度及慢放对照。工程恢复保留 1.24s 版。", "Retain staggered catch-up and strengthen terminal braking during shared convergence. Compare actual recordings of the 1.24 s and proportionally shortened 1.18 s variants at normal and quarter speed. The project retains the restored 1.24 s version."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("末段运动｜保持原有共同收束入口的位置与速度，通过连续速度积分重新分配剩余位移，强化小尺寸轮廓的最后减速，透明度函数和光学材质保持不变。", "Terminal motion | Preserve position and velocity at the common convergence entry, redistribute remaining travel using continuous velocity integration, and strengthen the final braking of small contours without modifying opacity or optical material."),
+      text("对照控制｜1.24s 版启动为 0/200/400ms，960ms 汇合；1.18s 版将回收时钟等比例缩短，启动约 0/190/381ms，约 914ms 汇合。保留相同的归一化追赶和减速曲线；角色翻转、材质及释放段相对时序不变。", "Comparison control | The 1.24 s version starts at 0/200/400 ms and joins at 960 ms. The 1.18 s version proportionally scales the gather clock, starting at about 0/190/381 ms and joining at about 914 ms. The normalized catch-up and braking curves are identical; character spin, material and release-relative choreography are unchanged."),
+      text("工程保留｜双版本录制后恢复 1.24s 减速版，运行时源码 SHA-256 与录制前一致。此前未增强末段减速的录像单独保留。", "Retained source | Restore the 1.24 s braking version after recording both variants; runtime source SHA-256 matches the pre-recording backup. Earlier footage without the enhanced terminal brake is retained separately.")
+    ],
+    checks: [
+      { title: text("两次实机录像", "Two runtime recordings"), detail: text("两次独立的 Unity 录制测试均通过，分别实际采集 129 帧及 128 帧，Game View 均为 798×449。视频按时间戳最近帧重采样为 60fps，保持真实时间节奏。", "Both dedicated Unity capture tests passed, recording 129 and 128 actual frames respectively, both at 798×449 Game View resolution. MP4 uses nearest captured frames at 60 fps based on timestamps, retaining real-time pacing.") },
+      { title: text("恢复校验", "Restoration verification"), detail: text("1.24s 原始运行时文件已逐字节恢复，重新刷新 Unity。末段运动专项测试曾完成第一项，后续测试任务停滞，尚未取得完整回归结果。", "The original 1.24 s runtime file was restored byte for byte and Unity refreshed. The first terminal-motion targeted test completed, but the subsequent test task stalled; a complete regression result is not yet available.") }
+    ],
+    limitations: [text("录像无声，不包含正式结算界面。实际采集帧率低于 60fps，两次实录的帧调度存在微小差异，不能当作逐帧同步的确定性比较。", "Silent footage without the production results screen. Actual capture rates are below 60 fps, and the two recordings have minor frame-scheduling differences, so they are not a deterministic frame-locked comparison.")],
+    nextStep: text("对照两版正常速度与四分之一速度，重点验收末段小轮廓的收束节奏。", "Compare normal and quarter-speed playback, focusing on the final contraction of the small contours."),
+    comparison: [],
+    gallery: []
+  },
+
+  {
     id: "victory-gather-124-20261204",
     chapter: "victory-resonance",
     date: "2026-12-04T00:23:00+08:00",

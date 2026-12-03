@@ -1,0 +1,32 @@
+---
+import { devlogAsset } from "../data/psykeidos-devlogs";
+import type { SiteLanguage } from "../lib/seo";
+interface Props { lang: SiteLanguage }
+const { lang } = Astro.props;
+const en = lang === "en";
+const variants = [
+  { id: "124", title: en ? "1.24 s · retained" : "1.24s · 工程保留版", caption: en ? "129 captured frames. Starts 0/200/400 ms; common convergence from 960 ms." : "实采129帧。0/200/400ms启动，960ms进入共同收束。" },
+  { id: "118", title: en ? "1.18 s · comparison" : "1.18s · 时长对照版", caption: en ? "128 captured frames. Same normalized trajectory, compressed to 1.18 s." : "实采128帧。相同归一化运动曲线，压缩至1.18s。" },
+];
+const groups = [
+  { id: "full", title: en ? "Full sequence · normal speed" : "完整演出 · 正常速度" },
+  { id: "slow", title: en ? "Convergence · quarter speed" : "回收阶段 · 0.25倍速" },
+];
+---
+<section id="victory-review" class="brake-review" aria-labelledby="brake-title">
+  <header><h2 id="brake-title">{en ? "Unity runtime comparison" : "Unity 实机动态对照"}</h2><p>{en ? "The two clips in each group are independent recordings from level 001. MP4 is encoded at 60 fps using actual frame timestamps, without interpolated motion. Silent footage; the results screen is not included." : "每组两段为001关卡独立实机录像，按实采时间戳重采样为60fps MP4，不插帧生成运动。无声录像，不含正式结算界面。"}</p></header>
+  {groups.map(group => <section class="clip-group"><h3>{group.title}</h3><div class="clips">{variants.map(variant => <figure>
+    <figcaption><strong>{variant.title}</strong><p>{variant.caption}</p></figcaption>
+    <video src={devlogAsset(`victory-gather-${variant.id}-brake-${group.id}.mp4`)} poster={devlogAsset(`victory-gather-${variant.id}-brake-poster.webp`)} controls playsinline muted loop preload="metadata" aria-label={`${group.title} · ${variant.title}`}></video>
+    <a href={devlogAsset(`victory-gather-${variant.id}-brake-${group.id}.mp4`)} target="_blank" rel="noopener noreferrer">{en ? "Open MP4" : "打开 MP4"}</a>
+  </figure>)}</div></section>)}
+</section>
+<style>
+  .brake-review{padding:clamp(20px,4vw,40px);border-top:1px solid var(--card-separator-color);scroll-margin-top:32px}
+  h2{font-size:clamp(23px,2.4vw,30px);margin:0 0 12px}h3{font-size:17px;margin:0 0 14px}
+  header p,figcaption p{font-size:14px;line-height:1.8;color:var(--card-text-color-secondary)}
+  .clip-group{margin-top:24px;border-top:1px solid var(--card-separator-color);padding-top:20px}
+  .clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  figure{margin:0;min-width:0}figcaption p{margin:6px 0 12px}video{display:block;width:100%;background:#15171a;object-fit:contain;border-radius:6px}figure>a{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--leftjun-primary)}
+  @media(max-width:760px){.clips{grid-template-columns:1fr}}
+</style>
