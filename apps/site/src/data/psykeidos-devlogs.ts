@@ -9331,7 +9331,8 @@ export const psykeidosProjectUrl = (lang: SiteLanguage = "zh-cn"): string => `${
 export const psykeidosDevlogUrl = (lang: SiteLanguage = "zh-cn", id = ""): string => `${psykeidosProjectUrl(lang)}devlog/${id ? `${id}/` : ""}`;
 export const orderedPsykeidosDevlogs = (): PsykeidosDevlog[] => [...psykeidosDevlogs].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 export const devlogDate = (date: string, lang: SiteLanguage = "zh-cn"): string => new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "long", day: "numeric" }).format(new Date(date));
-export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): string => entry.designOnly || entry.chapter === "adventure-design" ? text("设计方向 · 待验证", "Design direction · pending validation")[lang] : ({
+export const isRegressionArchive = (entry: PsykeidosDevlog): boolean => entry.archive?.type === "retrospective" && /-regression-\d{8}$/.test(entry.id);
+export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): string => isRegressionArchive(entry) ? text("历史回归 · 非美术验收", "Historical regression · not art acceptance")[lang] : entry.designOnly || entry.chapter === "adventure-design" ? text("设计方向 · 待验证", "Design direction · pending validation")[lang] : ({
   pending: text("美术待验收", "Art review pending"),
   accepted: text("美术验收通过", "Art review accepted"),
   "revision-needed": text("需要继续修改", "Revision requested")
@@ -9367,7 +9368,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
-    const tags = entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
@@ -9379,3 +9380,858 @@ export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
     };
   });
 }
+
+// Historical full regression archive — gameplay-regression-20261203
+psykeidosDevlogs.push({
+  "id": "gameplay-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "modeling-overview-regression-20261203",
+      "hd-2d-world-focus-regression-20261203",
+      "emotion-vfx-transition-regression-20261203",
+      "emotion-vfx-victory-regression-20261203",
+      "3c-dash-regression-20261203",
+      "camera-general-regression-20261203",
+      "ui-general-regression-20261203",
+      "dialogue-regression-20261203",
+      "v072-adventure-design"
+    ]
+  },
+  "title": {
+    "zh-cn": "全量回归：从测试通过率到可追溯的现行标准",
+    "en": "Full regression: from pass counts to traceable current contracts"
+  },
+  "summary": {
+    "zh-cn": "12 月 3 日跨系统全量测试及标准审计。原始 1,227 项、39 项失败、1 项显式跳过；区分旧断言、真实缺陷、环境问题及覆盖缺口，保留纯手柄验证边界。",
+    "en": "A cross-system regression and contract audit on 3 December: 1,227 discovered cases, 39 failures and one explicit skip. Separates stale assertions, defects, harness issues and coverage gaps while preserving the limits of gamepad verification."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "起因｜用户要求全量测试，包括纯手柄输入。开发工作树有并行改动；以当时实际 Unity 2022.3.62f3c1 工作树为基线，无过滤先跑 EditMode，再跑 PlayMode。只读核对冻结索引与最新设计，未重建场景、未修改代码或断言。",
+      "en": "Premise | The developer requested full regression including controller-only input. The active Unity 2022.3.62f3c1 working tree contained concurrent changes. Run all EditMode then PlayMode tests without filters; read current freeze and design contracts without rebuilding scenes or changing code or assertions."
+    },
+    {
+      "zh-cn": "原始结果｜EditMode 846 项全部完成，2 项失败（77 秒，进度接口没有保留完整通过/跳过明细）；PlayMode 381 项：343 通过、37 失败、1 显式跳过（1051.87 秒）。失败共 39，不能把 37 项当作 37 个产品缺陷。跳过项是会重新生成官方预览资产的 CaptureOfficialScenes。",
+      "en": "Raw results | EditMode completed all 846 discovered cases with two reported failures in 77 seconds; the full pass/skip breakdown was not retained. PlayMode: 381 cases, 343 passed, 37 failed, one explicit skip (1051.87 seconds). The 39 failures do not imply 39 product defects. The explicit capture test regenerates official preview assets."
+    },
+    {
+      "zh-cn": "过程｜摄像机双画幅连续轨迹用例长期占用一个进度位，曾被误判疑似卡住；日志仍逐路线输出，最终通过。PlayMode 中前段玩法、摄像机与输入总体稳定，后段集中出现对话输入上下文、世界地图与旧几何断言。失败任务接口只列有限明细，经只读反射读取完整 TestRunResult，保存原始 381 项 JSON。",
+      "en": "Process | A dual-aspect camera trajectory case occupied one progress slot long enough to trigger a suspected-stall flag; the trace log continued and the case passed. Early gameplay, camera and input cases were largely stable. Later failures clustered in dialogue context, world navigation and legacy geometry. The failed-job API capped details, so read-only reflection recovered the full TestRunResult and the original 381-case JSON."
+    },
+    {
+      "zh-cn": "明确反馈｜用户确认最新结算时长 3.775 秒正确，要求先完整跑完，再核对最近几期修改；通过项也可能仍检验旧标准。保留 2.86 秒断言的原始失败，不通过降低阈值伪造绿色门禁。采用五类审计：过期标准、真实回归候选、环境/夹具问题、覆盖不足、尚未定稿的设计。",
+      "en": "Developer feedback | The new 3.775-second victory duration is correct. Finish the unmodified suite first, then compare recent changes, including passing cases that still assert old contracts. Preserve the original 2.86-second failure rather than lowering thresholds to manufacture a green gate. Five categories distinguish obsolete expectations, regression candidates, harness/environment problems, coverage gaps and unfinalized design."
+    },
+    {
+      "zh-cn": "系统数据｜2D 摄像机 50/50、角色物理 38/38、地图 17/17、基础手柄 3/3、输入流程 15/15、战术输入 7/7、本地多人 9/9、关卡持久化 16/16、创作与社区叙事 14/14。基础对话 5/17，世界地图 33/57，菜单设置 106/107（唯一失败是波纹截图）。其他分组见各专项与原始记录。",
+      "en": "System results | 2D camera 50/50, player physics 38/38, gameplay map 17/17, basic gamepad 3/3, input flow 15/15, tactical input 7/7, local multiplayer 9/9, persistence 16/16, creator and community narrative 14/14. Dialogue foundation 5/17, world map 33/57, menus/settings 106/107 (wave screenshot failure). Companion records distinguish the other groups."
+    },
+    {
+      "zh-cn": "隔离复测｜四项重跑：世界镜头跟随通过；V066 节点可见性失败（投影坐标 -0.1634）；手柄、键盘对话选择均出现 InputActionReference 初始化异常。4 项独立复测不并入原始 1227 项分母；没有据此修复运行逻辑。",
+      "en": "Isolation | Four targeted cases were rerun: world-camera follow passed; V066 node visibility failed at normalized projection -0.1634; both controller and keyboard dialogue choice cases encountered an InputActionReference initialization exception. The four reruns are separate from the 1,227-case denominator. No production fix was made."
+    },
+    {
+      "zh-cn": "工程意义｜原 10 月 23 日基线有 814 项，当前规模增至 1227；数量变化反映系统扩张，不等同质量提升。未来应按实际业务、现行实现、冻结标准、正常输入路径和视觉证据共同判定。即使单个套件通过，也不代表 Steam、真实双端、所有语言或所有设备验收。",
+      "en": "Engineering significance | The October 23 baseline had 814 discovered cases; this run had 1,227. Growth reflects expansion, not proof of quality. Future gates should combine current behaviour, implementation, freeze rules, genuine input routes and visual evidence. Passing a suite does not establish Steam, real peer-to-peer, all-locale or all-device readiness."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "原始结果与复测",
+        "en": "Original run and isolation"
+      },
+      "detail": {
+        "zh-cn": "两套无过滤运行结束；原始失败及复测保留。未重跑为补录日期新成果。",
+        "en": "Both unfiltered runs finished; original failures and targeted reruns are retained. This archive is not a new test run."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "纯手柄端到端并未完成。虚拟 Gamepad 事件与直接设置焦点/调用组件混合存在；Windows 识别到 Xbox 控制器不等于人工实体操作或最终包测试。",
+      "en": "Controller-only end-to-end validation remained unfinished. Virtual Gamepad events coexist with direct focus selection and component calls; Windows device recognition is not a physical-device or shipping-build test."
+    },
+    {
+      "zh-cn": "历史工作树含未提交改动，无法仅靠提交哈希重建当时所有字节。会话约 10:00 起，实际执行 10:59:53 至 11:21:27（UTC+8）；随后只读审计准确结束时刻未记录。完整原始 EditMode 明细未恢复，PlayMode 有原始 JSON。补录 17:51，不改变当时的失败结论。",
+      "en": "The historical working tree contained uncommitted work, so a commit alone cannot recreate every byte. Conversation began around 10:00; recorded test jobs ran 10:59:53–11:21:27 (UTC+8). Exact end of the subsequent read-only audit is unknown. Full EditMode detail was unavailable; the PlayMode JSON survives. Archived at 17:51, without changing the original failing verdict."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "先审定过期标准，再隔离重测真实问题；建立标题→存档→世界→关卡→菜单→返回的无键鼠端到端测试及真实设备验收。发布门禁保持未通过。",
+    "en": "Review stale contracts first, isolate real problems, then add controller-only title→save→world→level→menus→return testing and real-device validation. The release gate remains failed."
+  },
+  "comparison": [],
+  "gallery": []
+});
+
+// Historical full regression archive — modeling-overview-regression-20261203
+psykeidosDevlogs.push({
+  "id": "modeling-overview-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "worldmap-v066-unity"
+    ]
+  },
+  "title": {
+    "zh-cn": "V066 地貌回归：从旧程序地形断言迁移到真实承托面",
+    "en": "V066 terrain regression: from procedural assertions to authored support surfaces"
+  },
+  "summary": {
+    "zh-cn": "正式 V066 地图更换后，旧地貌对象、统一海平面和固定深度尺度仍出现在回归中；本轮辨认过期判据及一个误通过的历史测试。",
+    "en": "After the V066 integration, regression still asserted legacy object paths, a common sea level and fixed depth scales. This review identifies obsolete criteria and a passing legacy case that does not validate the authored terrain."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "背景｜11 月 30 日采用 v066 染色原版：102 个可见网格、六组承托面、18 个节点；保留营地与已有流程，适配实际 MeshCollider 和章节节点配置。此前程序地貌被替换，旧几何标准不能自动继承。",
+      "en": "Context | The Nov 30 integration adopted the colored V066 source: 102 visible meshes, six support-surface groups and 18 nodes. Camp and flow were retained while actual MeshColliders and chapter node data were aligned. The replaced procedural terrain cannot remain the default geometric contract."
+    },
+    {
+      "zh-cn": "对象依赖｜旧 ThreeDimensionalEmotionRegions / ContinuousMainland、CalmCoast/LanternRoof、JoyHighlands/MillRoof、CloudPalaceRoof、WorldCampWindmill 已不适合直接查找。现有 AuthoredEmotionRegions_V066、WorldVistaLayout 和 Surface_ 承托面才是新地图验证入口。旧风车转动与地标可读性意图保留，具体旧层级断言需要改写。",
+      "en": "Object dependencies | ThreeDimensionalEmotionRegions / ContinuousMainland, old roof paths and WorldCampWindmill are no longer valid direct lookup targets. AuthoredEmotionRegions_V066, WorldVistaLayout and Surface_ support meshes are the new test basis. Landmark readability and windmill-motion intent may survive; old hierarchy assumptions require rewriting."
+    },
+    {
+      "zh-cn": "量化冲突｜浮空节点离承托面原预期 0.5±0.05m，实测 1.5m；安装器与现行专项文档给出 1.5±0.15m。旧海平面阈值 -48.5，节点实际 -134.07；蓝红深度差原限 50、实际 664.996。这些旧绝对坐标与统一水面不再适用。",
+      "en": "Measured conflicts | A floating node was expected 0.5±0.05m above its surface but measured 1.5m; the installer and V066 record specify 1.5±0.15m. Old sea-level threshold -48.5 met an actual -134.07; old blue/red depth separation <50 met 664.996. Those absolute coordinates and common water plane are not current contracts."
+    },
+    {
+      "zh-cn": "假绿色｜CampPromontoryOverlooksOpenWaterAndRoutesStayOnDryLand 通过，却仍用旧 VistaLocalHeight/VistaHeight、旧统一海平面及固定每域六节点测试路线。它不能证明正式 V066 网格连接正确。应动态读取区域节点数量、surface ID、RouteGroup、实际射线与节点投影；保留营地断崖等仍有效意图。",
+      "en": "False green | CampPromontoryOverlooksOpenWaterAndRoutesStayOnDryLand passed while still using legacy height functions, common sea level and six nodes per region. It does not prove authored mesh connectivity. Validate dynamic node counts, surface IDs, RouteGroup, real raycasts and projections, preserving meaningful cliff/camp checks."
+    },
+    {
+      "zh-cn": "取舍｜不为通过旧测试重建原大陆、补造旧雾气物体或强行改回 0.5m。旧几何视觉设计记录留档，后续未确认地貌方案不能覆盖现行 V066。地图模型的验证与 HD-2D 节点可见性和交互失败分开。",
+      "en": "Decision | Do not rebuild old mainland, recreate fog objects or restore 0.5m merely to pass outdated tests. Preserve old visual research; unapproved terrain studies cannot override V066. Geometry verification is separate from HD-2D node visibility and interaction failures."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "证据",
+        "en": "Evidence"
+      },
+      "detail": {
+        "zh-cn": "原始世界地图组 33/57；具体旧路径空引用、数值失败和通过的旧测试均从源码与原始结果核对。无新的模型修改。",
+        "en": "World map suite 33/57. Old-path null references, numeric failures and the passing legacy case were checked against source and original results. No new model edits."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "该记录只审计旧标准，不确认所有 V066 节点或地标当前可见。旧 LakeMist 数量断言也需以真实场景美术职责替代，而不是把光照测试整体删除。",
+      "en": "This audit does not confirm all V066 nodes or landmarks are visible. Replace the obsolete LakeMist count with actual scene-art intent without discarding lighting validation."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "将旧几何测试拆为新版承托面、相对构图、路径连续与真实网格检查，保留旧模型专属测试为历史或独立候选。",
+    "en": "Split legacy geometry checks into authored support, relative composition, route continuity and mesh checks; keep obsolete model tests as historical or isolated candidates."
+  },
+  "comparison": [],
+  "gallery": []
+});
+
+// Historical full regression archive — hd-2d-world-focus-regression-20261203
+psykeidosDevlogs.push({
+  "id": "hd-2d-world-focus-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "worldmap-v066-focus07",
+      "worldmap-v066-unity",
+      "modeling-overview-regression-20261203"
+    ]
+  },
+  "title": {
+    "zh-cn": "HD-2D 眺望与分域聚焦：节点越界和输入隔离复测",
+    "en": "HD-2D outlook and regional focus: off-screen nodes and input isolation"
+  },
+  "summary": {
+    "zh-cn": "全量世界地图组 33/57。复测证实一次镜头跟随失败可恢复，但 V066 节点投影仍出现越界；保留真实运行截图而非宣称镜头修复。",
+    "en": "The world-map suite passed 33 of 57. Isolation recovered one camera-follow failure, but V066 node projection remained out of bounds. Genuine runtime captures preserve the state before any repair."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "原始失败｜多项 TryEnterLocation(\"lookout\") 返回 false，涉及眺望、分域漂移、预览、取消飞行与设备切换；NPC 对话入口也有相似失败。CanRoam 要求未加载、未暂停、有活动世界、CharacterMenu 输入上下文及镜头稳定，故需区分状态污染、站位和实际交互回归。",
+      "en": "Raw failures | Several TryEnterLocation(\"lookout\") calls returned false, affecting outlook, drift, preview, flight cancel and device switching; NPC entry showed a similar symptom. CanRoam requires no loading or pause, active world, CharacterMenu context and settled camera. Separate state leakage, positioning and actual interaction regressions."
+    },
+    {
+      "zh-cn": "复测｜CameraFollowsAndInspectionFreezesMovementUntilCancelled 最初相机 X=-6 未越过 -5，隔离运行通过。原失败不能单独证明镜头逻辑退化。V066 支持所有节点的测试再次失败，实际归一化视口坐标 -0.163402617、要求 0.02–0.98；失败发生在新版布局实际节点与相机投影检查。",
+      "en": "Isolation | CameraFollowsAndInspectionFreezesMovementUntilCancelled initially measured X=-6 rather than >-5; it passed in isolation. The original alone does not establish a camera regression. The V066 node navigation case failed again: normalized viewport coordinate -0.163402617 outside the required 0.02–0.98 range, at actual layout-node camera projection."
+    },
+    {
+      "zh-cn": "工程边界｜WorldMapController 负责营地、交互及状态；WorldVistaLayout 持有 V066 节点、RegionOffset、聚焦机位；WorldExpeditionPanel 负责节点浏览与卡片；不要将大地图专属镜头纳入 2D 摄像机系统。选中节点前后相机旋转精确 Quaternion 比较差约 0.00001，应审查浮点容差与视觉稳定性，而不是接受任意镜头移动。",
+      "en": "Engineering boundary | WorldMapController owns camp interaction and state; WorldVistaLayout holds nodes, RegionOffset and framing; WorldExpeditionPanel owns node browsing and cards. This belongs to HD-2D, not the side-view camera system. A camera-rotation equality check differed by roughly 0.00001; review numeric tolerance while retaining the actual no-motion requirement."
+    },
+    {
+      "zh-cn": "真实证据｜隔离复测的总览、区域 0 与区域 1 截图在 11:21:13–11:21:19 留档；测试中断后无该轮红域完成截图，不能据此确认三域全部节点可见。模型旧断言另归 3D 建模专题。",
+      "en": "Actual evidence | Overview, region 0 and region 1 captures were saved at 11:21:13–11:21:19 during the isolated run. No completed region 2 capture from this run survives; the images do not certify all three regions. Legacy geometry belongs to the modeling companion."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "隔离复测结论",
+        "en": "Isolated rerun"
+      },
+      "detail": {
+        "zh-cn": "世界镜头跟随通过；节点可见性失败。保持实际屏幕范围约束，具体失败节点/轴未由该条断言文本确认。",
+        "en": "World follow passed; node visibility failed. Retain viewport bounds; the assertion text alone does not identify the exact node or axis."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "未修复机位、节点、交互或摄像机代码；不能由截图判断完整输入路径。拍摄是失败前的实机留档，不是美术验收。",
+      "en": "No camera, node or interaction fix was made. Screenshots are genuine pre-failure evidence, not visual acceptance or a complete input-path proof."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "独立记录失败节点、轴、画幅、实际机位与 RegionOffset，先定位相机构图/节点承托问题，再重测全域、返回与输入设备切换。",
+    "en": "Record failing node, axis, aspect, camera pose and RegionOffset; isolate framing versus placement before rerunning all regions, Back and device switching."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "retro-regression-20261203-world-overview.png",
+      "title": {
+        "zh-cn": "V066 眺望总览",
+        "en": "V066 outlook overview"
+      },
+      "caption": {
+        "zh-cn": "12 月 3 日 11:21:13，隔离复测实际 Unity 截图；非修复后验收。",
+        "en": "3 Dec 11:21:13, actual Unity isolated rerun capture, not post-fix acceptance."
+      },
+      "width": 2076,
+      "height": 1168
+    },
+    {
+      "file": "retro-regression-20261203-world-region-0.png",
+      "title": {
+        "zh-cn": "区域 0",
+        "en": "Region 0"
+      },
+      "caption": {
+        "zh-cn": "11:21:15，实际分域聚焦测试；失败前留档。",
+        "en": "11:21:15, actual regional-focus test, pre-failure capture."
+      },
+      "width": 2076,
+      "height": 1168
+    },
+    {
+      "file": "retro-regression-20261203-world-region-1.png",
+      "title": {
+        "zh-cn": "区域 1",
+        "en": "Region 1"
+      },
+      "caption": {
+        "zh-cn": "11:21:19，实际分域聚焦测试；不代表本轮所有节点通过。",
+        "en": "11:21:19, actual regional-focus test; not proof that every node passed."
+      },
+      "width": 2076,
+      "height": 1168
+    }
+  ]
+});
+
+// Historical full regression archive — emotion-vfx-transition-regression-20261203
+psykeidosDevlogs.push({
+  "id": "emotion-vfx-transition-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "emotion-wave-v001"
+    ]
+  },
+  "title": {
+    "zh-cn": "三情绪波纹回归：冻结造型、减弱动效与截图时序",
+    "en": "Emotion-wave regression: frozen shapes, reduced motion and capture timing"
+  },
+  "summary": {
+    "zh-cn": "12 月 2 日冻结波纹后的全量回归：减弱动效、快速交接与曲面折射相关用例通过；一项官方关卡逐阶段截图因采集时机失败。",
+    "en": "Full regression after the Dec 2 wave freeze: reduced motion, fast handoff and curved refraction cases passed; one official-level staged capture failed at screenshot acquisition."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "现行契约｜69feb90、cd15f86；怒圆、平方、乐五角星，从角色内部出生；主次实体波、背景提交后的辅助波传播、曲面双瓣折射与 0.12s 恢复余波保留。快乐旋转 60°，平静 15°，愤怒不旋转；减弱动效保留三形与光学，仅抑制镜头、慢动作及相关粒子。",
+      "en": "Current contract | 69feb90 and cd15f86: anger circle, calm square, joy star born inside the character; primary/secondary waves, auxiliary propagation after background commit, curved two-lobe refraction and 0.12s recovery. Joy rotates 60°, calm 15°, anger remains unrotated. Reduced motion keeps shapes and optics while suppressing camera, slow-motion and related particles."
+    },
+    {
+      "zh-cn": "通过项｜NormalMotionKeepsFeedbackAndHalfSineSlowdown、ReducedMotionRetainsShapedGlassWavesAndRevealsCalmTilemap、QuickSwitchKeepsTwoIndependentRadialReveals、AuxiliaryWaveExitsEveryViewportEdgeAfterHandoff、RefractionTracksOffCenterWorldWaveAndRestoresPixels、局部余晖和波峰轮廓均未报告失败。",
+      "en": "Passing coverage | Normal motion/half-sine slowdown, reduced-motion shaped glass, independent rapid-switch reveals, auxiliary exit beyond viewport edges, off-center refraction/pixel restoration, local afterglow and crest profiles passed."
+    },
+    {
+      "zh-cn": "失败｜EmotionTransition_VisualBirthAndWaveStagesInOfficialLevel 在 MenuAndSettingsPlayModeTests:4149 调用 CaptureScreenshotAsTexture 报未到 end-of-frame；源码已经 yield WaitForEndOfFrame，因此须查 GameView 渲染/采集时机，不能仅补一个等待或屏蔽异常。测试未完成其余采样，不能宣布冻结动效完整验收。",
+      "en": "Failure | EmotionTransition_VisualBirthAndWaveStagesInOfficialLevel called CaptureScreenshotAsTexture at MenuAndSettingsPlayModeTests:4149 and reported an end-of-frame error. The source already yields WaitForEndOfFrame: investigate GameView rendering/capture timing rather than blindly add a delay or suppress errors. Later samples were not executed."
+    },
+    {
+      "zh-cn": "另一个判据｜视差克隆继承相位测试比较了含禁用瓦片的对象池总量，7 对 6。InfiniteParallaxBackground 的 EnsureTileCount 只扩容、UpdateLayers 禁用多余对象；池容量不等于活跃相位。应比较活动瓦片实际坐标、连续覆盖及滚动相位，仍需运行复测。",
+      "en": "Another criterion | Parallax phase inheritance compared pooled tile counts including inactive tiles, 7 versus 6. InfiniteParallaxBackground grows its pool and disables surplus tiles; capacity is not active phase. Compare active positions, coverage and phase, then rerun."
+    },
+    {
+      "zh-cn": "截图｜CrestProfiles 的真实 Unity 隔离测试在 11:10:17 输出三态轮廓；它们不是失败的官方场景截图，也不是新的用户美术确认。",
+      "en": "Captures | Real Unity isolated crest-profile captures were produced at 11:10:17. They are not the failed official-level screenshots or new user art approval."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "实际回归",
+        "en": "Actual regression"
+      },
+      "detail": {
+        "zh-cn": "相关波纹功能测试通过，官方关卡截图用例失败，视差相位 EditMode 断言失败。冻结标准保持原样。",
+        "en": "Wave functional cases passed; official-level capture and parallax phase EditMode assertion failed. Frozen contract remains intact."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "未对截图采集、视差池或 Shader 实施修复；三情绪全部实机逐帧与多设备最终验收仍未完成。",
+      "en": "No capture, parallax-pool or shader fix was implemented; complete real-level frame sampling and device acceptance remain open."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "在稳定渲染条件下重跑采集，保留所有冻结形态、时序与光学断言；用活动瓦片验证视差相位。",
+    "en": "Rerun capture under stable rendering; preserve all frozen shape, timing and optical assertions, and validate active parallax tiles."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "retro-regression-20261203-wave-angry.png",
+      "title": {
+        "zh-cn": "怒 · 波峰",
+        "en": "Anger crest"
+      },
+      "caption": {
+        "zh-cn": "11:10:17，隔离轮廓采样，55% 相位；非官方关卡采集失败帧。",
+        "en": "11:10:17, isolated crest sample at 55% phase; not the failed official-level frame."
+      },
+      "width": 768,
+      "height": 768
+    },
+    {
+      "file": "retro-regression-20261203-wave-calm.png",
+      "title": {
+        "zh-cn": "平 · 波峰",
+        "en": "Calm crest"
+      },
+      "caption": {
+        "zh-cn": "同批次真实 Unity 隔离采样，非最终美术验收。",
+        "en": "Same-run genuine isolated Unity sample, not final art acceptance."
+      },
+      "width": 768,
+      "height": 768
+    },
+    {
+      "file": "retro-regression-20261203-wave-joy.png",
+      "title": {
+        "zh-cn": "乐 · 波峰",
+        "en": "Joy crest"
+      },
+      "caption": {
+        "zh-cn": "同批次真实 Unity 隔离采样，非最终美术验收。",
+        "en": "Same-run genuine isolated Unity sample, not final art acceptance."
+      },
+      "width": 768,
+      "height": 768
+    }
+  ]
+});
+
+// Historical full regression archive — emotion-vfx-victory-regression-20261203
+psykeidosDevlogs.push({
+  "id": "emotion-vfx-victory-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "v074-victory-resonance",
+      "v075-victory-color-peeling",
+      "v112-victory-tail-extension"
+    ]
+  },
+  "title": {
+    "zh-cn": "通关共振回归：3.775 秒取代 2.86 秒旧断言",
+    "en": "Victory resonance regression: replacing the obsolete 2.86-second expectation"
+  },
+  "summary": {
+    "zh-cn": "用户明确确认 3.775 秒为现行通关演出时长；保留旧断言失败，核对三情绪共振时间轴与七项新版 PlayMode 证据。",
+    "en": "The developer explicitly confirmed 3.775 seconds as the current victory duration. Preserve the obsolete assertion failure and review the three-emotion timeline against seven passing PlayMode cases."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "起因｜全量 EditMode 发现 VictorySequence_CompletionCharacterSpinsRisesAndRestoresOriginalRenderer 期望 2.86、实际 3.775。用户确认 3.775 正确，并要求先完成测试，再审计最近几期修改。不能把已认可的时长回退到旧值。",
+      "en": "Premise | EditMode found VictorySequence_CompletionCharacterSpinsRisesAndRestoresOriginalRenderer expecting 2.86 but measuring 3.775. The developer confirmed the new value and requested completion before auditing recent changes. Do not revert the approved duration."
+    },
+    {
+      "zh-cn": "历史关系｜ecc976b 实现三情绪共振、镜头反馈；f9a1dad 精修玻璃残留和颜色逐层抽离。12 月 3 日专项文档给出 1.18s 前奏、结果回调约 3.555s、总时长约 3.775s。三形收束、逐层抽离和错峰释放的逻辑替代旧直接快乐揭示；纸片结算布局独立，不因角色快乐状态改主题。",
+      "en": "History | ecc976b introduced three-emotion resonance and camera feedback; f9a1dad refined glass persistence and sequential color extraction. The Dec 3 design record specifies a 1.18s prelude, result callback near 3.555s and total near 3.775s. Convergence, color withdrawal and staggered release replace the old direct joy reveal. Result-paper layout remains a separate UI concern."
+    },
+    {
+      "zh-cn": "源码检查｜ReleasePolishEditModeTests:1357 的旧总时长断言在后续角色恢复检查前失败；LevelCompleteSequenceController.Duration 由分阶段时长构成。旧测试角色旋转、升起、原 Renderer 恢复的意图仍应保留，不能仅更新总时长就宣布所有后续检查通过。VictoryResonancePresentation、VictoryResonanceFeature 与 VictoryResonance.shader 承担具体演出和光学。",
+      "en": "Source review | ReleasePolishEditModeTests:1357 fails at total duration before later renderer-restoration checks. LevelCompleteSequenceController.Duration is assembled from stage durations. Preserve the old rotation/rise/restoration intent; changing a single constant does not certify later assertions. VictoryResonancePresentation, VictoryResonanceFeature and VictoryResonance.shader provide presentation and optics."
+    },
+    {
+      "zh-cn": "七项 PlayMode｜ClosesPauseAndSignalsTimelineAfterPreparation、ResonanceFocusCapturesLiveWorldAndRestores、FullFrameSplitUsesSharedTriangleOffsets、ConvergesIntoActorAndReleasesWithGlass、SamplesActualWithdrawalAndReleaseMotion、WithdrawalKeepsStartingEmotionInnermost、PlaysCharacterPreludeBeforeHappyRevealAndResult 全通过。",
+      "en": "Seven PlayMode cases | Preparation and timeline signal, live-world focus/restoration, triangle offsets, convergence and glass release, actual withdrawal/release samples, starting emotion innermost, and character prelude before joy/result all passed."
+    },
+    {
+      "zh-cn": "实机样本｜11:12:31–32 留档的 Victory-0.25、1.27、2.45、3.72 是测试指定时间点，不是连续录像；当时残色及整段演出未最终美术冻结，后来余波延长等修改属其他专项。",
+      "en": "Runtime samples | Victory-0.25, 1.27, 2.45 and 3.72 were captured at test-defined time points at 11:12:31–32, not continuous footage. Residual color and the sequence were not finally art-frozen at the time; later tail extension belongs to a separate record."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "判定",
+        "en": "Verdict"
+      },
+      "detail": {
+        "zh-cn": "原始 EditMode 失败保留；3.775 秒确认有效，七项新版 PlayMode 通过。归档未更新任何断言。",
+        "en": "Original EditMode failure retained; 3.775 seconds confirmed, seven new PlayMode cases passed. No assertion was changed during this archive."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "图像为历史测试采样，非后续余波延长版本的当前验收；不能从旧测试失败推断其余 Renderer 检查通过。",
+      "en": "Images are historical test samples, not acceptance of later tail-extension work; the old failing assertion prevents conclusions about later renderer checks."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "在获得测试维护授权后，按最新确认时间轴改断言，独立重跑剩余角色和材质恢复、结果回调、输入锁定；保持结算 UI 与演出职责分离。",
+    "en": "With test-maintenance authorization, revise expectations against the confirmed current timeline, rerun character/material restoration, result callback and input lock; preserve UI/VFX separation."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "retro-regression-20261203-victory-025.png",
+      "title": {
+        "zh-cn": "0.25s 采样",
+        "en": "0.25s sample"
+      },
+      "caption": {
+        "zh-cn": "11:12:31，本轮实际 Unity 时间点采样，历史演出状态。",
+        "en": "11:12:31, actual Unity timeline sample from this run, historical sequence."
+      },
+      "width": 2076,
+      "height": 1168
+    },
+    {
+      "file": "retro-regression-20261203-victory-127.png",
+      "title": {
+        "zh-cn": "1.27s 采样",
+        "en": "1.27s sample"
+      },
+      "caption": {
+        "zh-cn": "11:12:31，非等间隔视频帧。",
+        "en": "11:12:31, not an evenly sampled video frame."
+      },
+      "width": 2076,
+      "height": 1168
+    },
+    {
+      "file": "retro-regression-20261203-victory-245.png",
+      "title": {
+        "zh-cn": "2.45s 采样",
+        "en": "2.45s sample"
+      },
+      "caption": {
+        "zh-cn": "11:12:31，本轮通关共振实际测试。",
+        "en": "11:12:31, actual victory regression sample."
+      },
+      "width": 2076,
+      "height": 1168
+    },
+    {
+      "file": "retro-regression-20261203-victory-372.png",
+      "title": {
+        "zh-cn": "3.72s 采样",
+        "en": "3.72s sample"
+      },
+      "caption": {
+        "zh-cn": "11:12:32，历史尾段；不代表后续余波改版。",
+        "en": "11:12:32, historical tail; not the later extension."
+      },
+      "width": 2076,
+      "height": 1168
+    }
+  ]
+});
+
+// Historical full regression archive — 3c-dash-regression-20261203
+psykeidosDevlogs.push({
+  "id": "3c-dash-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "v073-dash-v7"
+    ]
+  },
+  "title": {
+    "zh-cn": "V7 冲刺与 3C 回归：通过的物理测试与正常输入缺口",
+    "en": "V7 dash and 3C regression: passing physics tests and normal-input gaps"
+  },
+  "summary": {
+    "zh-cn": "38 项角色物理、1 项跳跃调参、V7 光学和拖尾测试通过；旧 ForceDash 仍走匀速路径，不能替代实际输入驱动的手感验收。",
+    "en": "All 38 player-physics cases, one jump-tuning case and V7 optics/trail cases passed. Legacy ForceDash still uses its constant-speed path and cannot substitute for normal input-driven game-feel validation."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "版本基线｜8ff4362 是 V7 接入：短顿与压缩，释放即高速，主冲刺后制动；约 55ms 预备与约 190ms 主冲原型、八残影四环、两影一环、双向衰减、起点波与镜头反馈。已阶段认可手感，未正式冻结全部三态与设备。ForceDash 保留旧时长与匀速路径。",
+      "en": "Version baseline | 8ff4362 integrated V7: brief anticipation/compression, high-speed release and braking; roughly 55ms anticipation and 190ms prototype travel, eight afterimages/four rings, two images per ring, bidirectional attenuation, origin wave and camera feedback. Feel was provisionally accepted; full emotion/device acceptance was not frozen. ForceDash retains the old duration and constant-speed path."
+    },
+    {
+      "zh-cn": "实际通过｜PlayerPhysicsPlayModeTests 38/38，GameplayJumpTuning 1/1；高速薄墙防穿、愤怒破墙、非愤怒不破、近障碍保护、禁用清理、Tilemap 路径、短顿与起点固定等用例均通过。Dash_OriginGlassRefractsOnlyAtTheFixedOriginForAllThreeShapes 与 Dash_KeepsOriginalAfterImagesAndUsesEmotionShapeTrailInsteadOfParticles 通过。",
+      "en": "Actual passes | PlayerPhysicsPlayModeTests 38/38 and GameplayJumpTuning 1/1. High-speed thin-wall checks, anger-only breakage, nearest-obstacle protection, disable cleanup, Tilemap path, startup pause and fixed origin passed, along with the three-shape origin optics and emotion-shape trail tests."
+    },
+    {
+      "zh-cn": "过期与缺口区别｜多个旧物理用例直接 Invoke ForceDash，仍适合验证脚本强制移动及碰撞，但不能证明正常 B/冲刺键走 V7 速度曲线。PlayerDash_PlayerStartupHoldsOriginThenMovesAndClearsBurst 已覆盖部分新路径；仍应补全三态实际输入、持续按住、情绪切换/跳跃组合、碰撞中断与减少动态。",
+      "en": "Stale versus missing | Several old physics cases invoke ForceDash directly. They remain useful for forced movement and collision, not for proving the normal B/dash action follows the V7 velocity profile. PlayerDash_PlayerStartupHoldsOriginThenMovesAndClearsBurst covers part of the new path; add actual input for all three emotions, holds, switch/jump combinations, interruption and reduced motion."
+    },
+    {
+      "zh-cn": "文件与测试职责｜PlayerDash、PlayerJump0、DashEmotionVisual、DashCameraFeedback、PlayerAfterimageEmitter、DashEmotionOptics.shader，及 PlayerPhysicsPlayModeTests、MenuAndSettingsPlayModeTests。测试没有修改位移、跳跃数值或角色美术；用户此前认为跳跃高、飘，属后续专项，不提前写成断言。",
+      "en": "Implementation and tests | PlayerDash, PlayerJump0, DashEmotionVisual, DashCameraFeedback, PlayerAfterimageEmitter, DashEmotionOptics.shader, PlayerPhysicsPlayModeTests and MenuAndSettingsPlayModeTests. This regression altered no movement, jump values or character art; prior feedback that jumps were high and floaty belongs to later tuning, not a new assertion here."
+    },
+    {
+      "zh-cn": "证据｜11:09:41–42 实际隔离网格输出，目录历史名 V2 但本轮运行的是当时 V7 现行代码；图证仅用于局部光学变化，不证明全部位移曲线或实体手感。",
+      "en": "Evidence | Actual isolated grid output at 11:09:41–42. The reused directory is historically named V2, but the run used the then-current V7 code. These images establish local optics, not full displacement curves or physical-device feel."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "实测结论",
+        "en": "Observed result"
+      },
+      "detail": {
+        "zh-cn": "38/38 角色物理，1/1 跳跃调参，新增 V7 光学及拖尾通过；纯手柄通关没有完成。",
+        "en": "38/38 player physics, 1/1 jump tuning, new V7 optics and trails passed; controller-only completion was not verified."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "尚无全情绪真实输入速度轨迹、真实手柄或发布包验收；不是新跳跃调参成果。",
+      "en": "No complete per-emotion normal-input trajectories, physical controller or release-build validation; this is not a new jump-tuning implementation."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "补充真实输入事件驱动的三态 V7 回归，同时保留 ForceDash 旧合同；在用户确认跳跃目标后另行记录长短跳、顶点与下落测试。",
+    "en": "Add normal input-driven V7 cases for all three emotions while keeping ForceDash contracts; record short/long jump, apex and descent tests only after tuning targets are confirmed."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "retro-regression-20261203-dash-grid.png",
+      "title": {
+        "zh-cn": "隔离网格基准",
+        "en": "Isolated grid baseline"
+      },
+      "caption": {
+        "zh-cn": "11:09:41，实际 Unity 测试基准图。",
+        "en": "11:09:41, actual Unity test baseline."
+      },
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "retro-regression-20261203-dash-anger.png",
+      "title": {
+        "zh-cn": "愤怒起点光学",
+        "en": "Anger origin optics"
+      },
+      "caption": {
+        "zh-cn": "11:09:41，V7 隔离网格实际采样。",
+        "en": "11:09:41, V7 isolated grid sample."
+      },
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "retro-regression-20261203-dash-calm.png",
+      "title": {
+        "zh-cn": "平静起点光学",
+        "en": "Calm origin optics"
+      },
+      "caption": {
+        "zh-cn": "11:09:42，V7 隔离网格实际采样。",
+        "en": "11:09:42, V7 isolated grid sample."
+      },
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "retro-regression-20261203-dash-joy.png",
+      "title": {
+        "zh-cn": "快乐起点光学",
+        "en": "Joy origin optics"
+      },
+      "caption": {
+        "zh-cn": "11:09:42，V7 隔离网格实际采样。",
+        "en": "11:09:42, V7 isolated grid sample."
+      },
+      "width": 960,
+      "height": 540
+    }
+  ]
+});
+
+// Historical full regression archive — camera-general-regression-20261203
+psykeidosDevlogs.push({
+  "id": "camera-general-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "camera-transitions-gris-20261125"
+    ]
+  },
+  "title": {
+    "zh-cn": "2D 摄像机全量回归：50 项与双画幅连续轨迹",
+    "en": "2D camera full regression: 50 cases and dual-aspect continuity"
+  },
+  "summary": {
+    "zh-cn": "11 月 28 日几何驱动镜头基线的 50 项 PlayMode 全部通过，其中一项 131.3 秒真实渲染轨迹覆盖 16:9 和 4:3；明确区别世界地图镜头。",
+    "en": "All 50 PlayMode cases for the Nov 28 geometry-driven side-view camera baseline passed, including a 131.3-second rendered trajectory case at 16:9 and 4:3. This excludes world-map cameras."
+  },
+  "technicalStatus": "passed",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "对象｜24c8aa1、ba4e1b1、1ae2ca2 的横版地平线、单向镜头墙、Camera Zone、构图连续性与直接跟随。世界眺望/分域机位属于 HD-2D，不能把本组通过扩展为世界镜头通过。",
+      "en": "Scope | Side-view horizons, one-way camera walls, Camera Zones, continuous framing and direct follow in 24c8aa1, ba4e1b1 and 1ae2ca2. Outlook and regional framing belong to HD-2D; this pass does not validate world-map cameras."
+    },
+    {
+      "zh-cn": "长测试｜Continuity_RenderedBarrierAndZoneTrajectories 在真实 Cinemachine Brain 与输出相机上，以 60fps 目标遍历 16:9、4:3。路线包括 tower、drop、parallel_free/control、late_overlap/control、horizontal_reverse、corridor_enter/exit、zone_interrupt、triple、corner、retreat、cross_zone；每个画幅14条。实际耗时 131.3037961 秒。",
+      "en": "Long case | Continuity_RenderedBarrierAndZoneTrajectories traversed 16:9 and 4:3 at a target 60fps using actual Cinemachine Brain/output cameras. Fourteen routes per aspect covered tower, drop, free/control parallel motion, late overlap/control, horizontal reversal, corridor entry/exit, interrupted zone, triple junction, corner, retreat and cross-zone. Actual case duration 131.3037961s."
+    },
+    {
+      "zh-cn": "过程纠偏｜进度停在 25/381，工具曾提示 suspected stuck；将 Unity 切回前台并查 Editor.log 后确认仍输出 AUDIT 帧数，最终通过。不是死锁修复，没有中断或缩短长测试。",
+      "en": "Process correction | Progress paused at 25/381 and the bridge suspected a stall. Bringing Unity forward and reading Editor.log showed ongoing AUDIT frame counts; the case eventually passed. No deadlock fix or truncation was made."
+    },
+    {
+      "zh-cn": "其余覆盖｜普通跟随、地平线、墙端点预览、窄区域构图、Zone 固定/偏移、跨墙/跨区域、玩家可见性、移动平台 RiderSensor 和镜头观察释放。Crossing_DynamicFitMeasuresExitAndSettlement 输出 4/8/30 单位速度下的入/出区数据；全部 50 项通过。关卡边界另 3/3，地图 17/17。",
+      "en": "Other coverage | Ordinary follow, horizon, barrier endpoints, narrow framing, fixed/offset zones, crossings, player visibility, moving-platform RiderSensor and look-release. Crossing_DynamicFitMeasuresExitAndSettlement recorded entry/exit data at speeds 4/8/30; all 50 cases passed. Level boundaries separately passed 3/3 and gameplay map 17/17."
+    },
+    {
+      "zh-cn": "维护｜GameplayCameraPlayModeTests、Gameplay_Camera_Developer_Guide、脚本指引与冻结索引；不改当前几何基线。日志中的 RiderSensor 引用警告和 HazardAir OnValidate 警告需要另查，自动修复提示不能当作所有场景无问题。",
+      "en": "Maintenance | GameplayCameraPlayModeTests, Gameplay Camera Developer Guide, script guide and freeze registry. Keep the geometric baseline unchanged. RiderSensor reference and HazardAir OnValidate warnings merit separate investigation; passing camera tests do not establish all scenes warning-free."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "实际结果",
+        "en": "Actual result"
+      },
+      "detail": {
+        "zh-cn": "50/50，双画幅真实输出轨迹测试通过；非人工全关卡镜头验收。",
+        "en": "50/50 including actual rendered trajectories at two aspects; not a manual all-level camera acceptance."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "未保存该次轨迹专用图片（保留 JSON 中实际 AUDIT 帧数及动态拟合测量）。不借世界地图或早期教程图冒充本次截图。",
+      "en": "No dedicated trajectory images for this run were recovered; actual AUDIT frame counts and fit metrics remain in JSON. Do not substitute world-map or old guide imagery."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "保持现行几何测试，后续针对实际关卡和正常玩家输入增加跨区域实机轨迹与视觉检查；不修改冻结镜头规则。",
+    "en": "Preserve current geometry tests and add actual-level trajectories using normal player input and visual checks; do not change protected camera rules."
+  },
+  "comparison": [],
+  "gallery": []
+});
+
+// Historical full regression archive — ui-general-regression-20261203
+psykeidosDevlogs.push({
+  "id": "ui-general-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "paper-ui-20261203",
+      "v072-map-and-recovery"
+    ]
+  },
+  "title": {
+    "zh-cn": "UI 与手柄回归：逐层 Back、暂停契约与纯手柄测试边界",
+    "en": "UI and controller regression: layered Back, pause contracts and controller-only limits"
+  },
+  "summary": {
+    "zh-cn": "菜单与设置 106/107，基础 Gamepad 3/3、输入流程 15/15；营地暂停旧三项断言应更新为四项。当前仍缺完整无键鼠流程及真实设备验收。",
+    "en": "Menus/settings 106/107, basic gamepad 3/3 and input flow 15/15. An obsolete three-action camp pause assertion should reflect four current actions. Complete controller-only flow and physical-device acceptance remain open."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "背景｜PAUSE 12 月 2 日完全冻结，GLASS v062 与纸片职责保持。设置、弹窗、地图、创作及多人需要验证焦点、逐层 Back、遮挡、重绑与设备切换，不能用新美术覆盖已有交互。",
+      "en": "Context | PAUSE was fully frozen on Dec 2, GLASS v062 and paper roles retained. Settings, modals, maps, creator and multiplayer require focus, layered Back, occlusion, rebinding and device-switch checks; art changes must not overwrite existing interactions."
+    },
+    {
+      "zh-cn": "旧断言冲突｜CampPromptFollowsTheNpcAndReturnsAfterDialogueOrPause 先等待四个按钮可见，却随后断言 Resume/Settings/Return 三项。实际四项多出 ExitToDesktop；OfficialPauseReturnsToCampAndOnlyCampOffersTitleAndDesktop 通过并证实营地可退出桌面、官方关内返回营地而不提供桌面快捷入口。应改旧测试的选项集合，不动冻结暂停。",
+      "en": "Stale assertion | CampPromptFollowsTheNpcAndReturnsAfterDialogueOrPause waits for four visible buttons then asserts only Resume/Settings/Return. Actual fourth action is ExitToDesktop. OfficialPauseReturnsToCampAndOnlyCampOffersTitleAndDesktop passed and confirms desktop exit in camp, not as a shortcut in official levels. Update the old expectation, not the frozen pause UI."
+    },
+    {
+      "zh-cn": "近期 UI｜纸片 B 组章节蓝 #2475ED、黄 #FFD000、红 #FA4D56，蓝红白字、黄深字；ExpeditionChapterPaperUsesClearChapterPalette 通过。该配色是当时接入试验，蓝色仍待进一步评审。玻璃冻结保护光学与既有页面，不强制所有局部色值相同。大小地图 17/17，视觉小地图、真实分屏和最终配色验收仍需区分。",
+      "en": "Recent UI | Trial chapter palette B: blue #2475ED, yellow #FFD000, red #FA4D56; blue/red white text and yellow dark text. ExpeditionChapterPaperUsesClearChapterPalette passed. Blue remained under review and the palette was provisional. Glass freezes optics and existing pages, not identical tint everywhere. Gameplay map 17/17; distinguish visual minimap, split-screen and final palette acceptance."
+    },
+    {
+      "zh-cn": "输入证据｜GamepadRelease 3/3、InputFlowRegression 15/15、TacticalInput 7/7、LocalMultiplayer 9/9、MultiplayerThreeState 4/4、MapBrowserVisual 3/3。覆盖 A/B、LB/RB、X/Y、摇杆、轮盘、地图取消不泄漏为冲刺、焦点恢复、筛选返回、虚拟键盘、两个手柄席位及断连弹窗。部分测试先用 Select、反射或鼠标/键盘建立前置状态，因此不构成全程只用手柄。",
+      "en": "Input evidence | GamepadRelease 3/3, InputFlowRegression 15/15, TacticalInput 7/7, LocalMultiplayer 9/9, MultiplayerThreeState 4/4, MapBrowserVisual 3/3. Coverage includes A/B, LB/RB, X/Y, sticks, wheel, map cancel without dash leakage, focus recovery, filter Back, on-screen keyboard, two seats and disconnect modal. Some use Select, reflection or keyboard/mouse for setup and are not controller-only end-to-end."
+    },
+    {
+      "zh-cn": "实际范围｜Xbox Wireless Controller 被 Windows 识别，不能代替实体按键、摇杆或震动测试。必须从标题焦点开始，经存档、世界、3C、地图、暂停、设置（下拉/重绑）、对话、创作、多人与结算，以原生输入事件走完整路径并校验焦点、按键穿透、返回及断连重连。",
+      "en": "Actual scope | Windows recognized Xbox Wireless Controller; that is not physical button, stick or rumble verification. Exercise title focus, slots, world, 3C, map, pause, settings including dropdown/rebind, dialogue, creator, multiplayer and results through native input events, checking focus, leakage, Back and reconnect."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "实际结果",
+        "en": "Actual result"
+      },
+      "detail": {
+        "zh-cn": "菜单设置 106/107（唯一失败为情绪波截图）；菜单排版 3/3、UI 遮挡 3/3。营地四项暂停断言冲突属于 WorldMap 组，不重复计入菜单失败。",
+        "en": "Menus/settings 106/107 (the sole failure is a wave screenshot); menu typography 3/3 and UI occlusion 3/3. The camp pause conflict belongs to WorldMap and is not counted again."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "没有完成纯手柄端到端或物理设备实测。没有本轮可明确关联的独立 UI 截图；使用原始测试结果和既有专项记录，不混用历史截图。",
+      "en": "No controller-only end-to-end or physical-device test was completed. No uniquely attributable UI screenshot was recovered for this run; use original results and related records rather than substitute historical images."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "保持冻结交互和光学，更新明确过期断言，新增无键鼠/无直接 Select 或组件调用的端到端用例，并另行验证真实 Xbox/DS5。",
+    "en": "Keep frozen interaction and optics, revise confirmed stale tests, add end-to-end cases without mouse/keyboard or direct Select/component calls, then verify real Xbox/DS5 devices."
+  },
+  "comparison": [],
+  "gallery": []
+});
+
+// Historical full regression archive — dialogue-regression-20261203
+psykeidosDevlogs.push({
+  "id": "dialogue-regression-20261203",
+  "date": "2026-12-03T11:21:27+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03T10:00:00+08:00",
+    "developmentEnd": "2026-12-03T11:21:27+08:00",
+    "archivedAt": "2026-12-03T17:51:00+08:00",
+    "relatedIds": [
+      "gameplay-regression-20261203",
+      "dialogue-layout-20261120",
+      "hd-2d-world-focus-regression-20261203"
+    ]
+  },
+  "title": {
+    "zh-cn": "对话输入回归：虚拟设备断开污染与 EventSystem 初始化异常",
+    "en": "Dialogue input regression: virtual-device disconnect leakage and EventSystem initialization"
+  },
+  "summary": {
+    "zh-cn": "基础对话组 5/17，12 项 SetUp 被 ControllerDisconnected 阻塞；隔离键盘与手柄选择测试暴露 InputActionReference 初始化异常，需区分夹具与运行时路径。",
+    "en": "Dialogue foundation passed 5/17; 12 setups were blocked by ControllerDisconnected. Isolated keyboard and gamepad choice tests exposed an InputActionReference initialization exception; separate fixture and runtime paths."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "原始结果｜TextDialogueFoundationPlayModeTests 17 项，5 通过、12 失败；12 项均在 SetUp:43 期待 Gameplay、实际 ControllerDisconnected 时终止，不能据此认为 12 个对白机制均损坏。条件对话 4/4，社区叙事 9/9。",
+      "en": "Original result | TextDialogueFoundationPlayModeTests: 5/17 passed, 12 failed; all twelve stopped in SetUp:43 expecting Gameplay but seeing ControllerDisconnected. That does not establish twelve broken dialogue mechanisms. Conditional dialogue 4/4 and community narrative 9/9 passed."
+    },
+    {
+      "zh-cn": "链路核对｜GamepadChoiceConfirmsOnlyOnReleaseAndCanBeCancelledByNavigation 创建虚拟设备，finally 移除；GameInputService 在活动设备断开时发 ControllerDisconnected 事件。ControllerDisconnectPauseHost 依条件延迟打开弹窗并持有时间暂停与输入上下文句柄，重连后仍需确认继续。对话夹具仅释放时间，未明确释放断连模态或恢复输入上下文。污染是强线索，不是已经定位到唯一根因。",
+      "en": "Chain review | The gamepad choice case creates a virtual device and removes it in finally. GameInputService emits ControllerDisconnected for the active device; ControllerDisconnectPauseHost conditionally opens a delayed modal holding time and input handles, with explicit continue even after reconnection. The fixture releases time but does not explicitly clear the modal/context. This is a strong leakage hypothesis, not a proven unique cause."
+    },
+    {
+      "zh-cn": "独立复测｜GamepadChoiceConfirmsOnlyOnReleaseAndCanBeCancelledByNavigation 与 KeyboardChoiceConfirmsOnlyOnReleaseAndCanBeCancelledByNavigation 均失败，异常：UI/Cancel action 必须属于 InputActionAsset 才能创建 InputActionReference。堆栈经过 InputSystemUIInputModule.AssignDefaultActions/OnEnable、DialoguePlaybackRunner.Begin:224 创建 EventSystem，再进入 DialoguePlayback.Start。",
+      "en": "Isolation | Both gamepad and keyboard choice cases failed: the UI/Cancel action must belong to an InputActionAsset to create an InputActionReference. Stack passes InputSystemUIInputModule.AssignDefaultActions/OnEnable, DialoguePlaybackRunner.Begin:224 EventSystem creation and DialoguePlayback.Start."
+    },
+    {
+      "zh-cn": "设计意图｜对话选择仍应按住显示反馈、移动焦点取消原按压、松键才执行，Back 与更高层模态优先。不能为让测试变绿删除输入上下文约束、把错误设为预期或改成按下立即确认。该异常是否出现在正式场景已有 EventSystem 的流程仍待实机确认。",
+      "en": "Design intent | Hold displays feedback, moving focus cancels the press, release commits; Back and higher-priority modals retain ownership. Do not weaken input contexts, mark exceptions expected or switch to immediate press-confirm merely to pass tests. Whether the exception affects production scenes with an existing EventSystem remains unverified."
+    },
+    {
+      "zh-cn": "后续隔离｜测试夹具应清除其创建的虚拟设备、输入句柄与模态，保留断开弹窗自身的业务测试；单测无 EventSystem 与有 EventSystem 两条路径，核对 ActionAsset 归属、恢复 Gameplay、时间恢复、双设备及连续对话。",
+      "en": "Next isolation | Fixtures should release virtual devices, input handles and modals they create while preserving the disconnect modal's own behaviour tests. Exercise both with/without an EventSystem, verify action-asset ownership, Gameplay/time restoration, dual devices and successive conversations."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "复测与归因",
+        "en": "Rerun and attribution"
+      },
+      "detail": {
+        "zh-cn": "两项隔离输入测试复现另一初始化异常。原始 12 项 SetUp 失败与初始化异常分别记录；本轮未修复对话或全局输入代码。",
+        "en": "Two isolated input cases reproduced another initialization exception. Preserve the 12 original setup failures separately from the initialization exception; no dialogue or global input fix was made."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "没有独立恢复的对话实机图；完整故障堆栈、测试名称保留内部。真实发布包及正常场景是否复现待核实。",
+      "en": "No attributable dialogue capture was recovered; full stack traces and names are retained internally. Reproduction in production scenes and shipping builds remains to be checked."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "先独立建立可复现的测试夹具，定位 EventSystem 初始化与断连泄漏；保留松键确认、暂停和输入所有权规则，然后再重跑完整对话与世界地图组。",
+    "en": "First isolate a reproducible fixture and identify EventSystem initialization and disconnect leakage; preserve release-confirm, pause and input ownership, then rerun dialogue and world-map groups."
+  },
+  "comparison": [],
+  "gallery": []
+});
