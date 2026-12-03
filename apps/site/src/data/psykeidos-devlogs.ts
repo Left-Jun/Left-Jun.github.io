@@ -42,6 +42,363 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    "id": "dialogue-production-20261128",
+    "date": "2026-11-28",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-12",
+      "developmentEnd": "2026-11-28",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "v020",
+        "v021",
+        "v034",
+        "v035",
+        "dialogue-layout-20261120",
+        "ui-paper-pause-focus-20261120",
+        "hd-2d-cinematics-dialogue-20261126"
+      ]
+    },
+    "title": {
+      "zh-cn": "从框选写稿到真实演出：对白生产的十一月迭代",
+      "en": "From authoring a trigger to playing the scene: November dialogue production"
+    },
+    "summary": {
+      "zh-cn": "回顾文字总控、继承、条件分流和逐轮纸片演出。补全 v020、v021、v034 和 v035 之间的决策过程。",
+      "en": "Reconstructing the decisions behind the text studio, inheritance, conditional routing and successive paper layouts, alongside v020, v021, v034 and v035."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "编辑目标是画范围后就能写和播。触发范围、头顶提示与正文区域分开，Unity Studio 直接编辑所绑定对白资源，创作地图另有自己的运行时编辑和试玩入口。添加下一段扩展同一资产。技术上共享默认、资源默认、段落覆盖与段内标签按字段解析，预览用临时草稿，明确应用才写入。",
+        "en": "The aim was to draw a trigger, write and play it. The range, overhead hint and text region are independent. Unity Studio edits the bound dialogue asset, while creator maps have their own in-game authoring and playtest loop. Adding a line extends the same asset. Shared defaults, conversation defaults, line overrides and inline tags resolve field by field. Preview uses a draft; applying is a separate save operation."
+      },
+      {
+        "zh-cn": "逐字 Alpha 叠加作者、播放和容器透明度，TMP 重建后恢复。同一资源可并行拥有独立游标，第一次确认补全文字，下一次推进。语言切换撤销旧计时并重播当前行；预览分支能导航，业务事件不执行。拒绝繁忙的底部视图请求时，不消费一次性触发。",
+        "en": "Character alpha combines author, playback and container opacity and survives a TMP mesh rebuild. Conversations keep independent cursors even on the same asset. Confirm first reveals the line and then advances; switching language replaces the timing and replays the line. Preview navigates branches without firing gameplay events. A busy dialogue view can reject a request without consuming a one-shot trigger."
+      },
+      {
+        "zh-cn": "《亚舍拉挽歌》自有参考给出框外姓名和框后立绘的比例。半透明呼吸方向与纸片 D 竞争，最终用略不规则的白纸和节制的焦点底色。去掉过大的头像、双人物拥挤、按钮预留箭头位和右下确认说明。姓名单行随翻译长度生长，颜色可表达身份。",
+        "en": "The developer’s own Ashe Lament reference supplied the scale of a portrait behind the box and the name outside it. A translucent, breathing treatment was explored alongside paper version D. D used subtly irregular white paper and restrained focus accents. Oversized avatars, crowded dual portraits, reserved arrow space and a confirmation legend were removed. Single-line nameplates grow with translation length and can use identity colours."
+      },
+      {
+        "zh-cn": "选项从下方逐个淡入并放大，选中时让箭头出现且文字右移。确认时未选项先淡出，选中项原透明度停留后再退；按住时纸面轻移，移开可复位。确认放大一度手感松散，做了收敛。11 月 26 日改为固定 NPC 左、玩家和选项右，独白左。",
+        "en": "Choices rise in with a staggered fade and scale. Focus introduces the arrow and indents the text. On confirmation, unchosen rows fade first and the chosen row holds at full opacity before leaving. A slight press offset resets when a pointer leaves. An extra confirmation pop had felt loose and was reduced. On November 26, the layout fixed NPCs on the left, the player and choices on the right, and monologues on the left."
+      },
+      {
+        "zh-cn": "条件由物品、通关或阶段决定，按优先顺序匹配并保留兜底。头顶提示可交棒给对白、短字幕、拾取动作或进门。已有结局样板可按进度选择 Timeline、对白和音乐再结算，正式多结局内容仍需制作。创作地图 v5 把区域文字、独白和 NPC 数据写入关卡包，并由真实运行路径试玩。",
+        "en": "Items, progress and completion can route the same interaction through ordered rules with a fallback. An overhead hint can give way to dialogue, a short caption, item pickup or a doorway. An ending prototype can select a Timeline, dialogue and music before results, with authored multiple endings still outstanding. Creator map v5 saved area text, monologues and NPC data in the level package and playtested through the real runtime."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史测试",
+          "en": "Historical checks"
+        },
+        "detail": {
+          "zh-cn": "11 月 20 日整合 62 EditMode、25 PlayMode；后续创作叙事 193 EditMode、35 PlayMode、开发构建及中英日韩 12 张实渲染。",
+          "en": "The November 20 integration passed 62 EditMode and 25 PlayMode tests. Creator narrative later recorded 193 EditMode and 35 PlayMode passes, a development build and 12 renders across Chinese, English, Japanese and Korean."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "D 版截图是 Unity Studio 历史实渲染，背景和立绘为预览用途。后续布局和地图样板见 v035。未将全部正式立绘、线上工坊或硬件验收计入本轮。",
+        "en": "The D image is a historical Unity Studio render with preview background and portrait material. Later layout and map fixtures are in v035. Final portraits, online Workshop publishing and full hardware acceptance were outside these checks."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "以当前对话和输入规范维护编辑、试玩与发布链。",
+      "en": "Maintain authoring, playtest and publishing against the current dialogue and input contracts."
+    },
+    "gallery": [
+      {
+        "file": "retro-20261120-dialogue-paper-d.png",
+        "title": {
+          "zh-cn": "D 版正文与选项",
+          "en": "Version D text and choices"
+        },
+        "caption": {
+          "zh-cn": "11 月 20 日 Studio 720p 实渲染，固定右选项之前的试作。",
+          "en": "November 20 Studio render at 720p, before choices were fixed to the right."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "v035-dialogue.webp",
+        "title": {
+          "zh-cn": "创作地图试玩",
+          "en": "Creator-map playtest"
+        },
+        "caption": {
+          "zh-cn": "v035 实际社区样板，右侧选项。",
+          "en": "Actual v035 community fixture with right-hand choices."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "comparison": []
+  },
+  {
+    "id": "ui-paper-pause-focus-20261120",
+    "date": "2026-11-20",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-20",
+      "developmentEnd": "2026-11-20",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "v034",
+        "ui-paper-pause-fan-20260917",
+        "dialogue-production-20261128"
+      ]
+    },
+    "title": {
+      "zh-cn": "暂停大卡的灰白衬纸与确认分支",
+      "en": "A translucent backing for pause focus and confirmation"
+    },
+    "summary": {
+      "zh-cn": "对白纸片成熟后，同一天在暂停菜单里重新比较三色、淡衬纸和展开状态。",
+      "en": "As the paper dialogue cards took shape, the pause menu was revisited through colour stacks, pale backing paper and expanded confirmations."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "原暂停卡已有扇形抽出和焦点放大。对白的三层错位纸直接套上去显得太整齐、层次太重，背景已有强烈三色笔刷。进一步试过小卡同尺寸和叠片，用户要求恢复不同尺寸和原有反馈。",
+        "en": "Pause cards already fanned out and enlarged on focus. Transplanting the dialogue stack looked too orderly and heavy against the three-colour brush backdrop. Equal sizes and extra layers on child cards were also tried, then the developer asked to restore their different dimensions and feedback."
+      },
+      {
+        "zh-cn": "单张灰白半透明衬纸补足焦点。原试样只露底边或单独一角，修成完整矩形的右下错位，让右边和下边一同露出。分支展开时父卡降低纸层显眼度，保留连贯；两个子卡按各自的姿态和尺寸出现。",
+        "en": "A single translucent grey-white sheet added focus depth. A bottom strip or one protruding corner gave way to a complete offset rectangle showing an edge on the right and bottom. The parent backing receded when confirmation opened, while child cards kept their own poses and sizes."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "阶段证据",
+          "en": "Stage evidence"
+        },
+        "detail": {
+          "zh-cn": "0acf3b9 与 11 月 20 日两种分支焦点实图；当日整合回归含取消、确认与设置入口。",
+          "en": "Commit 0acf3b9 and actual November 20 branch focus captures; the integration checks included cancel, confirm and the settings entry."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "暂停自 12 月 2 日完全冻结。这里保留试作顺序，无现行样式变更。",
+        "en": "Pause has been fully frozen since December 2. This chronology documents the earlier experiments."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "作为纸片取舍的历史索引保存。",
+      "en": "Keep this as the historical index of the paper-layer decisions."
+    },
+    "gallery": [
+      {
+        "file": "retro-20261120-pause-cancel-focus.png",
+        "title": {
+          "zh-cn": "取消焦点状态",
+          "en": "Cancel focused"
+        },
+        "caption": {
+          "zh-cn": "11 月 20 日暂停分支样板实渲染。",
+          "en": "Actual November 20 render of the confirmation branch."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "v034-pause-branch.png",
+        "title": {
+          "zh-cn": "v034 确认分支",
+          "en": "v034 confirmation branch"
+        },
+        "caption": {
+          "zh-cn": "v034 已公开历史图。",
+          "en": "Previously published historical v034 frame."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "comparison": []
+  },
+  {
+    "id": "hd-2d-cinematics-dialogue-20261126",
+    "date": "2026-11-26",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-20",
+      "developmentEnd": "2026-11-26",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "v034",
+        "dialogue-production-20261128",
+        "camera-horizon-approach-20261128"
+      ]
+    },
+    "title": {
+      "zh-cn": "让世界地图的人物留在对白框上方",
+      "en": "Keeping world-map characters above the dialogue box"
+    },
+    "summary": {
+      "zh-cn": "山崖营地从常驻提示转向空间交互，同时重新取景，让场景人物先被看到。",
+      "en": "Cliff camp moved from permanent instructions to spatial interaction while reframing dialogue so the cast remained visible."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "绘图员对话的纸框挡住了场景中的人物。调整世界地图的机位和瞄点，让角色上移到框上，保留横向构图与原来的进退流程。实际场景角色能承担多少演出，是讨论是否每次都需要正式立绘的起点。",
+        "en": "The dialogue box covered both characters in the cartographer scene. The world-map camera and aim shifted down so the characters appeared above the box, retaining horizontal staging and the original entry and exit flow. Seeing how much the in-world characters could convey prompted the question of when illustrated portraits were needed."
+      },
+      {
+        "zh-cn": "删去步行场景里的常驻操作说明和返回按钮，把提示迁到人、门和地标。近处文字随物渐显，触发后交给对白、原位短句或直接动作。小屋闭门提示保留走动；Esc 回到已建立的暂停路径，打开的对白或远征先接自己的返回。",
+        "en": "Permanent walking instructions and the return button were removed from the scene. Hints moved to people, doors and landmarks. Nearby text fades in at the object, then yields to dialogue, a short anchored message or an action. Closed-room feedback allows walking to continue; Escape uses the existing pause path after the active conversation or expedition has handled its own back action."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "11 月实测",
+          "en": "November runtime checks"
+        },
+        "detail": {
+          "zh-cn": "绘图员复测 7 项通过，包含分支、镜头归位和普通跟随；步行界面修正旧面板断言后定向 8 项及实渲染 1 项通过。",
+          "en": "The cartographer retest passed seven cases for branching, return and ordinary follow. After updating the obsolete panel assertion, the walking UI passed eight focused cases and one actual render check."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "图片是当时营地而非后来的 v066。横版正交画面的放大另见 2D 镜头专题。",
+        "en": "These frames show the camp at the time, before v066. The side-scrolling orthographic close-up is documented in the 2D camera archive."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "保留取景与对白的接口证据，后续以当前世界版本核对。",
+      "en": "Keep the framing and dialogue-interface evidence for checks against the current world version."
+    },
+    "gallery": [],
+    "comparison": [
+      {
+        "file": "v034-world-dialogue-before.png",
+        "title": {
+          "zh-cn": "调整前",
+          "en": "Before reframing"
+        },
+        "caption": {
+          "zh-cn": "历史提供的原画面，框遮住角色。",
+          "en": "The original historical capture, with characters partly obscured."
+        },
+        "width": 2267,
+        "height": 1246
+      },
+      {
+        "file": "v034-world-dialogue.png",
+        "title": {
+          "zh-cn": "调整后",
+          "en": "After reframing"
+        },
+        "caption": {
+          "zh-cn": "11 月 20 日世界地图实渲染，两位场景角色露在纸框上方。",
+          "en": "November 20 world-map render, with both in-world characters above the paper."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "camera-horizon-approach-20261128",
+    "date": "2026-11-28",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-26",
+      "developmentEnd": "2026-11-28",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "v036",
+        "v037",
+        "v038",
+        "hd-2d-cinematics-dialogue-20261126"
+      ],
+      "supersededBy": "v038"
+    },
+    "title": {
+      "zh-cn": "高台是基础视图：从过渡叠加回到几何约束",
+      "en": "High platforms as the base view: from stacked transitions to geometry"
+    },
+    "summary": {
+      "zh-cn": "记录横版对白近景、墙顶释放、地平线和落地回位反例，保留被撤回的参数与失败试作。",
+      "en": "A retrospective on dialogue close-ups, wall-top release, the horizon and a landing counterexample, including rejected settings and a failed probe."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "近景从 0.88 倍正交尺寸和 16% 纵移起步。0.42 秒匀速改成 0.28 秒先快后慢。贴边微移后，按脚底与纸框上沿核对真实构图。底边锚定和先缩放再平移的试版产生遮挡或二次运动，最后转为一次求机位与倍率。",
+        "en": "The close-up began at 0.88× orthographic half-height and a 16% vertical offset. The 0.42s linear entry became a 0.28s ease-out. Edge nudges and foot-to-box clearance were checked in rendered scenes. Bottom anchoring and zoom-then-pan caused occlusion or a second movement; the implementation converged on one position-and-lens target."
+      },
+      {
+        "zh-cn": "墙从禁视体改为一格厚的单轴画面边缘，跨过边缘和缺口时缓冲，窄区才缩镜。越过竖墙顶部时，角色还在原侧只部分松开，之后跨过墙才完全释放。Fixed Zone 保有作者机位。游戏参考是《空洞骑士》的隐藏空间和《GRIS》的纵向取景手感观察。",
+        "en": "The forbidden volume became a one-unit, single-axis view edge. Gaps and crossings are buffered; narrowing the lens is reserved for tight spaces. A vertical wall opens partly above its roof while the player is still on the original side, then releases after crossing. Fixed Zones retain their authored framing. Hollow Knight’s hidden spaces and observed vertical camera feel in GRIS were experiential references."
+      },
+      {
+        "zh-cn": "用 3.5 和 7 格发布两态留白。高台试过 10% 轻跟随，接入曲线从 2 格拉长至 4 格，重测中段移动更慢。平地误用高台逻辑抬升约 1.96 格，恢复当时的原生缓冲后同样板为零。不过一次平地大跳上 7.15 格高台，落稳脚下留白 10.19 格，同点直接站立为 7.00。",
+        "en": "The released clearances were 3.5 and 7 units. A high-platform experiment followed the first part of a jump at 10%, extending the blend from two to four units to ease early lift. Applying that path on flat ground lifted the shot by about 1.96 units; restoring the then-native buffer returned the fixture to zero lift. But a flat-ground jump onto a 7.15-unit ledge left a 10.19-unit clearance, versus 7.00 when starting on the same platform."
+      },
+      {
+        "zh-cn": "最终要求是高台始终是基础视图，地平线只在下沿有交叠时参与。复用墙的距离曲线，不新增落地计时。试作的 002 回位测试 18/19，旧短跳回位超过 0.05 格容差。当天后续正式收敛采用几何约束、直接跟随和过渡末端制动，详见 v038。",
+        "en": "The final request treats high-platform framing as the ordinary view. The horizon intervenes only near its lower edge, reusing the wall’s spatial curve without starting a landing timer. The probe passed 18 of 19 tests; one 002 return exceeded the old 0.05-unit tolerance. Later that day the mainline converged on geometry, direct follow and end-of-transition braking, documented in v038."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "阶段验证",
+          "en": "Stage-specific verification"
+        },
+        "detail": {
+          "zh-cn": "早期缓冲修订的 327 PlayMode、808 EditMode 和 Steam 开发门禁通过。肩部曲线试作有单项失败。后期正式阻尼专项 10/10，不能互作替代验证。",
+          "en": "The earlier buffer refinement passed 327 PlayMode tests, 808 EditMode tests and the Steam development gate. The later shoulder probe retained a failure. The final damping pass was 10/10 in its focused tests; these checks describe different revisions."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "对照中角色由脚本走实际关卡，图是历史高台曲线版本。部分手动路线、独立 Player 与后续地图验证不由该图证明。",
+        "en": "A script drove the character through the real level for this historical high-platform comparison. It does not cover every manual route, standalone player or later map revision."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "现行工程以 v038 对应提交和后续相机规范为准。",
+      "en": "Use the v038 implementation and subsequent camera contract as the maintained baseline."
+    },
+    "gallery": [
+      {
+        "file": "retro-20261128-horizon-upper-comparison.png",
+        "title": {
+          "zh-cn": "002 署名砖台 · 高跳缓动",
+          "en": "002 brick shelf · high-jump easing"
+        },
+        "caption": {
+          "zh-cn": "11 月 28 日隔离运行逐帧原图，左旧右新。两帧均早于最终直接跟随。",
+          "en": "Actual November 28 frame pair from an isolated run, before on the left and after on the right. Both predate the final direct-follow system."
+        },
+        "width": 960,
+        "height": 296
+      }
+    ],
+    "comparison": []
+  },
+  {
     id: "gameplay-workshop-in-game-loop-20261203",
     date: "2026-12-03",
     archive: {
