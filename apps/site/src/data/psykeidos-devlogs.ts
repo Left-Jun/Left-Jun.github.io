@@ -579,10 +579,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     "type": "retrospective",
     "developmentStart": "2026-08-04",
     "developmentEnd": "2026-08-07",
-    "archivedAt": "2026-12-03",
-    "relatedIds": [
-      "gameplay-steam-store-stage-20260806"
-    ]
+    "archivedAt": "2026-12-03"
   },
   "designOnly": true,
   "title": {
@@ -11310,3 +11307,305 @@ psykeidosDevlogs.push({
     image("paper-ui-20261203-audio.webp", "12月音频页上下文", "December audio context", "真实运行图，展示审计所保护的纸片视觉体系；技术验收以测试、反射与 Validator 结果为主。", "Real runtime capture showing the paper visual system preserved by the audit; technical acceptance comes from tests, runtime probes and validator results.", 894, 503)
   ]
 });
+
+// Final archival reconciliation: source-matched historical records.
+psykeidosDevlogs.push(...[
+  {
+    "id": "camera-general-workshop-shared-rig-20260916",
+    "date": "2026-09-16",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-15",
+      "developmentEnd": "2026-09-16",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "camera-general-foundation-20260910",
+        "gameplay-creator-multiplayer-20260914",
+        "camera-general-regression-20261203"
+      ],
+      "supersededBy": "camera-general-regression-20261203"
+    },
+    "title": {
+      "zh-cn": "Workshop 试玩与官方关卡：共享横版摄像机合同",
+      "en": "Workshop playtest and official levels: one side-view camera contract"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜创作关卡试玩与官方关卡镜头表现不一致。九月通过共享 GameplayCameraTuning 与场景同步器收束镜头配置；后续纵向跟随与边界规则已演进，历史参数不作为现行标准。",
+      "en": "Retrospective | Creator playtests and official levels used inconsistent cameras. A shared tuning asset and scene synchronizer aligned their camera contracts in September; later follow and boundary changes supersede the historical values."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "问题与方向｜不同正交尺寸、阻尼、死区让相同地形与动作产生不同可读性。用户要求直接核查并修正试玩场景。共享配置优于复制序列化参数；GameplayCameraProfile/GameCameraSettings 仅为讨论名称，实际复用 GameplayCameraTuning。",
+        "en": "Problem and decision | Differences in orthographic size, damping and dead zones changed the readability of identical terrain and actions. The developer requested a scene-level fix. Sharing a configuration avoids copied serialized settings; GameplayCameraProfile/GameCameraSettings were proposed names, while the implementation reused GameplayCameraTuning."
+      },
+      {
+        "zh-cn": "实现｜f37465d（9 月 21 日综合提交）收录 GameplayCameraRigSynchronizer（9 月 15 日文件时间）。DefaultExecutionOrder(-900)、DisallowMultipleComponent、RequireComponent(CinemachineVirtualCamera)；Awake 读取 Resources 中的共享 tuning，获取虚拟相机和 Camera.main（必要时查找 Camera），调用 ApplyToRig；Start 调用本地 GameplayCameraDirector.ApplyTo。缺配置或相机时返回。桥接位于 default assembly，避免 Community.Runtime 对 Gameplay 的直接引用。",
+        "en": "Implementation | The September 21 integration commit f37465d contains GameplayCameraRigSynchronizer (file timestamp September 15). DefaultExecutionOrder(-900), DisallowMultipleComponent and RequireComponent(CinemachineVirtualCamera); Awake loads shared tuning from Resources, resolves the virtual camera and Camera.main (or finds a Camera), then applies the rig. Start applies tuning to the local GameplayCameraDirector. Missing configuration or camera exits early. A default-assembly bridge avoids a direct Community.Runtime → Gameplay reference."
+      },
+      {
+        "zh-cn": "历史取值｜默认/近/远正交半尺寸 9.5/8/12，底边留量 4；FOV 60、near/far .3/1000；lookahead .108、smoothing 7、忽略 Y；X/Y damping 1/.20；ScreenX .5、ScreenY=1−bottomMargin/(2×size)，默认约 .78947；dead zone .07/.01、soft zone .8/.8；上升阈值 8、安全高度差 2.5、blend 1.25s、安全 blend 1s；tracked offset 与 bias 为零。",
+        "en": "Historical settings | Default/near/far orthographic half-sizes 9.5/8/12, bottom margin 4; FOV 60, near/far .3/1000; lookahead .108, smoothing 7, ignore Y; X/Y damping 1/.20; ScreenX .5, ScreenY=1−bottomMargin/(2×size), about .78947 by default; dead zone .07/.01, soft zone .8/.8; upward threshold 8, safe delta 2.5, blend 1.25s, safe blend 1s; zero tracked offset and bias."
+      },
+      {
+        "zh-cn": "后续｜11 月 27–28 日的 19ec503、142ffcf、1ae2ca2、ba4e1b1、24c8aa1 继续演进跟随、地平线、墙和区域镜头。补录时现有测试的 X/Y damping 为 .75/.40；Director 启用时 ScreenY 补半个 dead-zone 高度，停用后恢复 baseScreenY。保留共享合同，不回退九月参数。",
+        "en": "Later work | November 27–28 commits 19ec503, 142ffcf, 1ae2ca2, ba4e1b1 and 24c8aa1 evolved follow, horizons, walls and zones. The tests at archive time expect X/Y damping .75/.40; an enabled director adds half the dead-zone height to ScreenY and restores baseScreenY when disabled. Preserve the shared contract rather than restoring September values."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史合同测试",
+          "en": "Historical contract test"
+        },
+        "detail": {
+          "zh-cn": "WorkshopPlaytest_UsesSharedOfficialCameraRigContract 加载 WorkshopLevelShell，检查 tuning、director、输出及虚拟相机 size/FOV/lookahead/damping/ScreenY/dead/soft zone，容差 .001。原对话报告与浏览器焦点合计 2/2 通过；本轮没有重新运行 Unity。",
+          "en": "WorkshopPlaytest_UsesSharedOfficialCameraRigContract loads WorkshopLevelShell and checks tuning, director, output, virtual-camera size/FOV/lookahead/damping/ScreenY/dead/soft zones at .001 tolerance. The historical conversation reports 2/2 passes including browser focus; Unity was not rerun for this archive."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "证据来源",
+          "en": "Evidence"
+        },
+        "detail": {
+          "zh-cn": "内部 Docs/Psykeidos_September_Workshop_Camera_Retrospective_2026-12-03.md，GameplayCameraRigSynchronizer.cs、GameplayCameraTuning.cs 和共享配置。",
+          "en": "Internal Docs/Psykeidos_September_Workshop_Camera_Retrospective_2026-12-03.md, GameplayCameraRigSynchronizer.cs, GameplayCameraTuning.cs and the shared asset."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "该轮专属测试 XML 和相机截图未恢复，精确开始时刻及部分工具结果缺失。不能以多人大厅图替代摄像机效果，也不能据此证明所有本地/在线视口均完成统一。",
+        "en": "The original test XML and camera-specific captures were not recovered; exact start time and some tool results are missing. Multiplayer lobby images cannot stand in for camera evidence, and this does not prove every local or online viewport was unified."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "继续以现行 2D 摄像机指南、源码和定向回归验证官方与 Workshop 的共享合同；不恢复历史镜头参数。",
+      "en": "Use the current 2D camera guide, code and targeted regressions to verify the shared official/Workshop contract; do not restore historical settings."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "ui-glass-reachability-optics-20261130",
+    "date": "2026-11-30",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-11-30",
+      "developmentEnd": "2026-11-30",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "v062",
+        "ui-general-paper-glass-language-20261025",
+        "ui-general-regression-20261203"
+      ]
+    },
+    "title": {
+      "zh-cn": "旧入口可达性清理与玻璃边缘光学：从单向高光到主次补光",
+      "en": "Legacy UI reachability and glass-edge optics: from one-sided highlights to key and fill"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜按正常玩家路径清理 StartMenu 旧入口，并研究玻璃边缘反光与薄控件的方向性。清理在当时工作树完成专项验证；光学研究是后续冻结方案的前置分析，而非重新设计现行 Shader。",
+      "en": "Retrospective | Clean up obsolete StartMenu routes against the normal player flow and investigate directional glass-edge highlights. The cleanup had focused checks in the historical working tree; the optics study preceded the later freeze rather than redesigning today's shader."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "可达性边界｜四个主命令→世界存档→世界地图→关卡详情/排行榜或公共岛→创作/多人。删除旧选关、旧排行榜、启动确认、旧多人入座、不可用提示及旧隐藏快捷按钮；保留现行 CreatorHub/MultiplayerHub、LeaderboardDisplay、LocalMultiplayerJoinController、云存档冲突和虚拟键盘；QA 直接入口不算玩家入口。",
+        "en": "Reachability boundary | Four main commands → world save → world map → level details/leaderboards or public island → creator/multiplayer. Remove obsolete level selection, leaderboard, launch confirmation, join fallback, unavailable prompts and hidden shortcuts; retain current hubs, LeaderboardDisplay, LocalMultiplayerJoinController, cloud-save conflict and virtual keyboard. QA-only entry points are not player routes."
+      },
+      {
+        "zh-cn": "技术清理｜移除 StartModeDrawerController、StartGameHubController、OfficialLeaderboardPanelController、LevelLaunchDialogController、SceneLoadButton 与对应 meta；清理前后检查场景、Prefab、asset 的 GUID 引用。同步 FeatureSetup、Validator、RuntimeBatchHarness、MenuAndSettingsPlayModeTests 与 VisualQA；旧排行榜截图改从世界地图详情取得。停止旧 Competition Build Setup 入口，避免四场景旧配置覆盖现行构建列表。",
+        "en": "Technical cleanup | Remove StartModeDrawerController, StartGameHubController, OfficialLeaderboardPanelController, LevelLaunchDialogController and SceneLoadButton with their meta files; check scene, prefab and asset GUID references. Align FeatureSetup, Validator, RuntimeBatchHarness, menu/settings tests and VisualQA, taking leaderboard captures via world-map details. Disable the obsolete competition build entry so its four-scene list cannot overwrite the current build list."
+      },
+      {
+        "zh-cn": "历史 Shader 审计｜EditorFrostedChrome.shader 当时第 64–157 行使用圆角矩形 SDF 与边缘法线，7 参考像素折射带、.85×pow(1−t,1.65) 斜率、1.46 折射率，保留背景混合、衰减及着色。单一左上光源结合 Blinn–Phong、Fresnel 与约 .8 边缘窄带；inner/reverseLight 当时算出但未使用。薄控件仅使用正向 topLight，下缘缺相反方向反光。",
+        "en": "Historical shader audit | Lines 64–157 of EditorFrostedChrome.shader then used rounded-rectangle SDF and edge normals, a 7-reference-pixel refraction band, .85×pow(1−t,1.65) slope and 1.46 index of refraction, retaining background mix, attenuation and tint. One upper-left light combined Blinn–Phong, Fresnel and a roughly .8 narrow edge band; inner/reverseLight were calculated but unused. Thin controls only used positive topLight and lacked the opposite edge highlight."
+      },
+      {
+        "zh-cn": "研究取舍｜参考 Apple WWDC25 Meet Liquid Glass 的方向性高光说明，以及公开的 AndroidLiquidGlass/Backdrop、ybouane/liquidglass 多光源 GLSL 和 AmirHossein Aghajari 的 SDF/折射说明；第三方实现不等于 Apple 源码。提出只改 lighting 的可回退 A/B：独立主光与弱反向补光、SDF 窄带与像素抗锯齿；大小面板共享方向规律、不同强度。保留折射、模糊、透明度、着色和圆角，不引入彩虹边或全局亮度变化。",
+        "en": "Research trade-off | Refer to Apple WWDC25 Meet Liquid Glass for directional highlights and public AndroidLiquidGlass/Backdrop, ybouane/liquidglass multi-light GLSL and AmirHossein Aghajari's SDF/refraction explanation; third-party implementations are not Apple source code. Proposed a reversible lighting-only A/B: independent key and weak opposing fill, SDF edge band and pixel antialiasing; shared direction with different strengths for large/thin panels. Preserve refraction, blur, opacity, tint and corners, without rainbow outlines or global brightness changes."
+      },
+      {
+        "zh-cn": "后续状态｜主光与反向补光、连续圆角随后进入共享方案，v062 建立玻璃角色和浏览比例冻结基线。历史清理范围不授权回退已保护页面；不同角色可按明确授权采用 authored tint，不能由本研究覆盖现行共享光学。",
+        "en": "Later state | Key/opposing fill and continuous corners subsequently entered the shared design, with v062 freezing glass roles and browser proportions. This archive does not authorize reverting protected pages; expressly authorized role-specific authored tint does not override the frozen shared optics."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史清理验证",
+          "en": "Historical cleanup verification"
+        },
+        "detail": {
+          "zh-cn": "原始内部记录：Unity 编译成功，11/11 专项 PlayMode、2/2 EditMode 通过；StartMenu 缺失脚本 0。001 既有缺失脚本未修，本轮未做发行级回归。",
+          "en": "Original internal record: Unity compiled, 11/11 focused PlayMode and 2/2 EditMode tests passed; StartMenu reported zero missing scripts. An existing scene 001 warning was not fixed, and release-wide regression was not run."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "历史来源",
+          "en": "Historical source"
+        },
+        "detail": {
+          "zh-cn": "Docs/Psykeidos_UI_Reachability_Cleanup_and_Glass_Research_2026-11-30.md 与后续 Glass_UI_Freeze_v062_2026-11-30.md；本轮归档不再运行游戏。",
+          "en": "Docs/Psykeidos_UI_Reachability_Cleanup_and_Glass_Research_2026-11-30.md and subsequent Glass_UI_Freeze_v062_2026-11-30.md; the game was not rerun during archival."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "当时清理尚未独立提交，光学 A/B 尚未在该历史记录内实施；没有已确认的专属实机截图，不借用其他版本作为本轮验收。后续 v062 真实截图见关联记录。",
+        "en": "The cleanup had not yet been independently committed at that time, and the optics A/B was a proposal in the source record. No version-matched runtime capture was verified; other versions are not used as proof. See v062 for later authentic captures."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "维护可达性与共享光学时以最新冻结索引和角色合同为准；不恢复旧路由，不擅自修改已认可 Shader。",
+      "en": "Use the current freeze registry and role contract when maintaining reachability and shared optics; do not restore obsolete routes or modify accepted shaders without authorization."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
+    "id": "worldmap-v066-focus05",
+    "date": "2026-12-01T00:20:20+08:00",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-12-01",
+      "developmentEnd": "2026-12-01T00:20:20+08:00",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "worldmap-v066-focus04",
+        "worldmap-v066-focus06"
+      ],
+      "supersededBy": "worldmap-v066-focus06"
+    },
+    "title": {
+      "zh-cn": "世界地图：Focus05 中间取景与十二节点投影证据",
+      "en": "World map: Focus05 intermediate framing and twelve node projections"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜恢复 Focus04 与 Focus06 之间的五张真实 Unity 运行截图和节点投影记录，保留中间取景阶段，避免误把它当作后续独立镜头的验收。",
+      "en": "Retrospective | Recover five genuine Unity runtime captures and node projections between Focus04 and Focus06, preserving an intermediate framing stage without presenting it as acceptance of later independent cameras."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "证据范围｜2026 年 12 月 1 日 00:20:10–00:20:20 依次记录总览、蓝域、黄域、红域与公共岛；五张公开图均逐文件 SHA-256 对照原始 Logs/WorldMapV066Focus05 运行图一致，分辨率均为 1096×616。",
+        "en": "Evidence scope | Between 00:20:10 and 00:20:20 on December 1, 2026, the overview, Blue, Yellow, Red and public island were captured. All five published files match the original Logs/WorldMapV066Focus05 runtime captures by SHA-256, each at 1096×616."
+      },
+      {
+        "zh-cn": "节点投影｜原始 runtime-node-projections.txt 记录三域各四个节点：蓝域 x .35–.56、y .48–.66；黄域 x .22–.71、y .17–.65；红域 x .33–.44、y .18–.69。十二点投影均处于归一化视窗范围，深度均为正；只证明该批采样位置，不代表交互、遮挡和全部机位通过。",
+        "en": "Node projections | runtime-node-projections.txt records four nodes per region: Blue x .35–.56, y .48–.66; Yellow x .22–.71, y .17–.65; Red x .33–.44, y .18–.69. All twelve projections lie within the normalized viewport with positive depth; this only demonstrates sampled positions, not interaction, occlusion or all camera poses."
+      },
+      {
+        "zh-cn": "版本关系｜Focus04 记录四节点和远山方案；Focus06 记录九个试拍机位后采用独立聚焦与领域退场。Focus05 仅补齐两者之间已经留存的实机证据，不根据文件名倒推不存在的模型改动、摄像机参数或用户验收。",
+        "en": "Version relation | Focus04 documents four nodes and distant mountains; Focus06 documents independent regional cameras and domain retreat after nine candidate poses. Focus05 fills the intervening runtime evidence without inferring unrecorded model changes, camera parameters or developer acceptance from file names."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "图像溯源与尺寸",
+          "en": "Capture provenance and dimensions"
+        },
+        "detail": {
+          "zh-cn": "五张 PNG 与同名阶段的原始运行文件逐一匹配；PNG 头部验证 1096×616。",
+          "en": "Five PNGs match the corresponding original runtime files individually; PNG headers confirm 1096×616."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "十二节点数据",
+          "en": "Twelve node samples"
+        },
+        "detail": {
+          "zh-cn": "每域 4 点；最小/最大 x 为 .22/.71，y 为 .17/.69。证据来自该轮保存文本，不是本次重新运行 Unity 的结果。",
+          "en": "Four samples per region; min/max x .22/.71 and y .17/.69. The evidence is the preserved stage text, not a new Unity run."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "尚未恢复该轮完整相机参数、原始修改日志和专项测试结果；不声称 Focus05 是正式资产替换或最终取景。",
+        "en": "Complete stage camera parameters, change log and focused test results have not been recovered; Focus05 is not presented as a production asset replacement or final framing."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "以 Focus06 及更新的实际机位研究作为后续对照，保留 Focus05 供历史比较。",
+      "en": "Use Focus06 and newer actual camera studies for subsequent work while retaining Focus05 for historical comparison."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "worldmap-v066-focus05-overview.png",
+        "title": {
+          "zh-cn": "Focus05 · 总览",
+          "en": "Focus05 · overview"
+        },
+        "caption": {
+          "zh-cn": "历史运行截图，2026-12-01 00:20:10。",
+          "en": "Historical runtime capture, Dec 1, 2026 00:20:10."
+        },
+        "width": 1096,
+        "height": 616
+      },
+      {
+        "file": "worldmap-v066-focus05-blue.png",
+        "title": {
+          "zh-cn": "蓝域聚焦",
+          "en": "Blue focus"
+        },
+        "caption": {
+          "zh-cn": "历史运行截图，00:20:12。",
+          "en": "Historical runtime capture, 00:20:12."
+        },
+        "width": 1096,
+        "height": 616
+      },
+      {
+        "file": "worldmap-v066-focus05-yellow.png",
+        "title": {
+          "zh-cn": "黄域聚焦",
+          "en": "Yellow focus"
+        },
+        "caption": {
+          "zh-cn": "历史运行截图，00:20:14。",
+          "en": "Historical runtime capture, 00:20:14."
+        },
+        "width": 1096,
+        "height": 616
+      },
+      {
+        "file": "worldmap-v066-focus05-red.png",
+        "title": {
+          "zh-cn": "红域聚焦",
+          "en": "Red focus"
+        },
+        "caption": {
+          "zh-cn": "历史运行截图，00:20:17。",
+          "en": "Historical runtime capture, 00:20:17."
+        },
+        "width": 1096,
+        "height": 616
+      },
+      {
+        "file": "worldmap-v066-focus05-public.png",
+        "title": {
+          "zh-cn": "公共岛",
+          "en": "Public island"
+        },
+        "caption": {
+          "zh-cn": "历史运行截图，00:20:20。",
+          "en": "Historical runtime capture, 00:20:20."
+        },
+        "width": 1096,
+        "height": 616
+      }
+    ]
+  }
+]);
