@@ -41,6 +41,100 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+{
+  "id": "3c-general-character-identity-20261203",
+  "date": "2026-12-03",
+  "designOnly": true,
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03",
+    "developmentEnd": "2026-12-03",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "3c-general-character-pipeline-20261130",
+      "gameplay-content-first-20261130",
+      "hd-2d-cinematics-entry-20261201"
+    ]
+  },
+  "title": {
+    "zh-cn": "主角视觉身份：四种造型方向与三态动作表达",
+    "en": "Protagonist identity: four silhouettes and emotional motion"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜在 12 月 3 日凌晨的周度回顾之后，开始讨论主角应具有怎样的形象。四种候选、综合造型及三态动作均是设计提案，未选定、未制作或验收。",
+    "en": "Retrospective | After a weekly review early on December 3, the discussion turned to the protagonist’s appearance. Four directions, a hybrid design and three emotional motion languages remain proposals, not selected, produced or accepted assets."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "背景｜游戏从单关原型扩展到营地区域探索，平台动作、情绪技能与叙事需要共同的角色身份。周度回顾涉及 3C、关卡情绪动效、2D 镜头、编辑器、UI、三域建模、HD-2D 入口与音乐；这些各有独立记录，不代表本轮完成的新功能或 Git 完成量。",
+      "en": "Context | The single-level prototype is expanding toward camp-based regional exploration. Platforming, emotional abilities and narrative need a shared character identity. The weekly recap touched on 3C, level VFX, 2D cameras, the editor, UI, terrain modeling, HD-2D entry and music; each has separate records, rather than constituting new implementation or Git output in this discussion."
+    },
+    {
+      "zh-cn": "起点｜11 月 30 日已讨论角色重设计及 Dead Cells 式三渲二生产。12 月 3 日的开放问题转向造型本身：建议把原型白面具、黑发和耳机作为候选辨识元素，重新设计其关系。原素材未在本轮重新审阅，三项不是强制规范。",
+      "en": "Starting point | November 30 explored character redesign and a Dead Cells-style 3D-to-2D production pipeline. On December 3 the open question shifted to appearance itself: the white mask, dark hair and headphones were suggested as candidate identity anchors. The original assets were not re-reviewed in this exchange, so none is mandatory."
+    },
+    {
+      "zh-cn": "A 无名旅人（Journey）｜神秘、安静、弱化现实身份，便于玩家投射及宏大空间叙事，但有落入常见披风旅人造型的风险。B 情绪化身（GRIS）｜轮廓、服装与动作象征情绪，主题契合，但可能弱化独立人格。",
+      "en": "A, anonymous traveler (Journey) | Quiet, mysterious and less concretely identified, supporting player projection and large-scale environmental storytelling, but risking a generic cloaked silhouette. B, embodiment of emotion (GRIS) | Shape, clothing and motion symbolize emotion, strengthening the theme while potentially weakening individual identity."
+    },
+    {
+      "zh-cn": "C 流浪少年（Hyper Light Drifter）｜保留少年感、面具和头发，以服装及随身物品体现经历，敏捷又孤独，贴合快速动作与成长。D 非人类象征生灵（Hollow Knight）｜简化人体、物种及年龄，聚焦面具与剪影，利于小尺寸读辨，但离原型最远。",
+      "en": "C, wandering youth (Hyper Light Drifter) | Youthful proportions, mask and hair, with clothing and belongings suggesting a personal history; agile yet solitary, fitting fast motion and growth. D, symbolic nonhuman being (Hollow Knight) | Simplified anatomy and ambiguous species and age emphasize mask and silhouette, supporting small-scale readability but departing furthest from the prototype."
+    },
+    {
+      "zh-cn": "综合候选 C+B｜具有具体身份、又能表达抽象情绪的少年。现代耳机与水墨几何世界可以形成反差；白面具与黑发强对比，候选比例 4–5 头身；短外套、不对称衣摆或少量飘带突出运动方向；黑白恒定底色，蓝黄红表达状态；手绘感与少量几何切面协调世界。均为讨论建议。",
+      "en": "Hybrid C+B | A youth with a concrete identity who can express abstract emotions. Modern headphones may contrast with the ink-inspired geometric world. White mask and dark hair, a candidate four-to-five-head height, short jacket, asymmetric hem or limited trailing fabric reinforce motion; black and white anchor identity, while blue, yellow and red express state. Painterly rendering and selected facets connect the character to the world. All remain proposals."
+    },
+    {
+      "zh-cn": "三态动作｜平静舒展、重心稳定、动作内敛；快乐上扬、轻盈外放；愤怒紧绷、前倾、低重心与爆发。候选管线共用基础模型和骨骼，以差异化待机、跑步、跳跃、冲刺实现黑白条件下的情绪读辨。动画不得顺带改变现有运动参数、碰撞或情绪波几何规则。",
+      "en": "Emotional motion | Calm is stable, open and restrained; Joy is light, rising and outward; Anger is tense, forward-leaning, low and explosive. A candidate shared model and rig with differentiated idle, run, jump and dash could make emotional states readable even in grayscale. Animation must not incidentally change movement parameters, collision or the established emotion-wave geometry."
+    },
+    {
+      "zh-cn": "叙事未决｜面具是隐藏情绪、表达情绪、工具、身份还是认识世界的方式？是否有真实面孔，最终是否揭示？目标类比为 GRIS 的静态诗意、Celeste 的运动生命力、Hollow Knight 的剪影辨识，而非复制造型。",
+      "en": "Narrative questions | Does the mask conceal or express emotion, act as a tool, embody identity or mediate perception? Is there a face underneath, and will it ever be revealed? The proposed targets are GRIS-like stillness, Celeste-like vitality in motion and Hollow Knight-like silhouette clarity, not copying character designs."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "既有实现与新提案分离",
+        "en": "Existing implementation versus proposal"
+      },
+      "detail": {
+        "zh-cn": "10 月 26 日角色表现已有待机、跑步、上升、下落及落地记录，相关源文件与历史截图仍可查；本轮未制作新模型、动画、Shader 或运行测试，不将旧结果当作新造型验收。",
+        "en": "October 26 character presentation has historical idle, run, rise, fall and landing records; its source and historical captures remain available. This discussion produced no new model, animation, shader or runtime test, and does not reuse old results as new-character acceptance."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "历史状态核查",
+        "en": "Historical status"
+      },
+      "detail": {
+        "zh-cn": "本轮只见用户开放式提问与助手方案，没有用户选择、否决、实际迭代或冻结。前序三渲二档案仍独立有效为技术探索记录。",
+        "en": "The visible exchange contains an open question and assistant proposals, with no developer selection, rejection, practical iteration or freeze. The preceding 3D-to-2D archive remains a separate record of technical exploration."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "研发日期由会话日期确定，精确逐条时间未保存；第三方参考图原始文件和准确链接未恢复，聊天姿态示意不是实机。没有本轮实机截图，不以旧图代替。",
+      "en": "The conversation establishes the date, not exact per-message timestamps. Original third-party reference images and exact URLs were not recovered, and the chat’s pose diagram was not runtime imagery. No new runtime capture is available; old images are not substituted."
+    },
+    {
+      "zh-cn": "四案及综合候选均未验收；没有已否决方案或新角色代码提交。现行规范及资产保持不变。",
+      "en": "None of the four directions or the hybrid has been accepted; no rejected design or new-character code commit exists in this exchange. Existing specifications and assets remain unchanged."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "待确定角色身份和面具叙事后，在真实侧视与 HD-2D 游戏尺寸中比较候选剪影；再通过小规模概念与动画样本验证共骨骼、脚底与枢轴、黑白辨识和输入响应。",
+    "en": "After identity and mask narrative are decided, compare silhouettes at actual side-view and HD-2D gameplay sizes. Then validate the shared rig, grounding, pivots, grayscale readability and input response using a small set of concept and animation samples."
+  },
+  "comparison": [],
+  "gallery": []
+},
   {
     "id": "ui-paper-pause-fan-20260917",
     "date": "2026-09-17",
