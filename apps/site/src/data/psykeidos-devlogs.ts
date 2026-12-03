@@ -12783,4 +12783,4 @@ psykeidosDevlogs.push(...[
       }
     ]
   }
-] satisfies PsykeidosDevlog[]);
+] satisfies PsykeidosDevlog[] satisfies PsykeidosDevlog[]);
