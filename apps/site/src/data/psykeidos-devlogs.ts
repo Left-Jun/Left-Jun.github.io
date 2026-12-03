@@ -41,6 +41,96 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+{
+  "id": "ui-general-flagship-visibility-20261202",
+  "date": "2026-12-02T19:48:00+08:00",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-02T18:43:00+08:00",
+    "developmentEnd": "2026-12-02T19:48:00+08:00",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "v072-adventure-design",
+      "worldmap-v066-landmarkstudy03"
+    ]
+  },
+  "designOnly": true,
+  "title": {
+    "zh-cn": "从研发档案到招牌作品：Psykeidos 展示入口与信息架构审计",
+    "en": "From development archive to flagship project: auditing Psykeidos discoverability"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜12 月 2 日盘点 95 篇双语开发日志后，发现持续研发的代表作仍藏在轮播、项目详情和次级链接之后。记录真实源码审计与信息分层、产品门户的讨论；未执行首页改版。",
+    "en": "Retrospective | An inventory of 95 bilingual development records on December 2 exposed a mismatch: the flagship project was still reached through a carousel, project details and secondary links. This records the source audit and discussion of information hierarchy and a product portal, not an implemented homepage redesign."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "档案盘点｜当时 95 条独立双语日志，11 月 30 日至 12 月 2 日新增 72 条。按条目历史状态计，技术检查通过 32、待验证 63；美术已验收 3、待验收 47、需修改 45。这些是各轮状态而非游戏完成率。地貌、玻璃/纸片 UI、横版镜头、对白与情绪传播等研究已积累丰富材料。",
+      "en": "Archive inventory | At the time there were 95 independent bilingual records, 72 dated November 30–December 2. Recorded technical states were 32 passed and 63 pending; art states were 3 accepted, 47 pending and 45 requiring revision. These are individual historical review states, not completion percentages for the game. Terrain, glass/paper UI, side-view cameras, dialogue and emotion propagation already had substantial documentation."
+    },
+    {
+      "zh-cn": "问题发现｜开发者指出，作为招牌作品，Psykeidos 却需要寻找很久。首页轮播按 homeHeroWeight 排序：亚舍拉挽歌 10，Psykeidos 15，Emotion Mask 20，之后为 UE5 等项目。固定代表项目列表则仍选 Emotion Mask、亚舍拉挽歌、UE5 训练场，没有 Psykeidos。首页主要展示个人研发与 AI 工作流身份，未固定突出当前游戏。",
+      "en": "Problem | The developer observed that the flagship was hard to find. The homepage carousel sorts homeHeroWeight: Ashe Lament 10, Psykeidos 15, Emotion Mask 20, then UE5 and other projects. Its fixed featured-project list still selected Emotion Mask, Ashe Lament and a UE5 training range, excluding Psykeidos. The homepage foregrounded the developer's identity and AI workflow rather than consistently foregrounding the current game."
+    },
+    {
+      "zh-cn": "入口层级｜项目页 projectLinks 依次为最新开发路线、英文路线、开发日志、英文日志及旧阶段记录等；ProjectLayout 将首项视为主要入口，开发日志处于次级链接。正文已明确 Emotion Mask 与 Psykeidos 是同一游戏的两个阶段，但首页仍将两者平级展示。问题属于信息架构与产品定位，不是日志内容不足。",
+      "en": "Entry hierarchy | The project page's projectLinks led with the roadmap and its English version, then the devlog, its English version and older records. ProjectLayout treated the first link as primary, leaving the devlog secondary. The article already explained that Emotion Mask and Psykeidos were stages of the same game, while the homepage still presented them as peers. This is an information-architecture and positioning issue rather than a lack of content."
+    },
+    {
+      "zh-cn": "专题分层｜当时独立情绪动效章之外的 94 篇记录基本混排。提出顶层游戏设计（核心体验、定位、世界与路线）、系统专题、逐轮证据三层阅读路径，保留所有失败试验及验收状态。冒险设计 v072 与情绪波专题已经提供两个范例。",
+      "en": "Topic hierarchy | Apart from the dedicated emotion-transition chapter, 94 records were largely grouped together. The discussion proposed three reading levels: overall game design (experience, direction, world and roadmap), system topics, and individual iteration evidence, retaining rejected studies and review states. The v072 adventure design and the emotion-wave chapter provided two existing examples."
+    },
+    {
+      "zh-cn": "方案比较｜较小改动可为 Psykeidos 设置固定的代表作位置，并提高日志链接优先级；更完整的入口方案将游戏介绍、开发日志、路线并列，突出近期研发动态，同时保留其他作品。进一步讨论相对独立的产品门户：个人网站表达开发者身份，游戏入口面向玩家、合作者、发行方，两者相互引流。尚未决定独立域名、实际页面结构或实施计划。",
+      "en": "Options | A limited revision could give Psykeidos a fixed featured position and promote the devlog link. A fuller entry could provide game introduction, development records and roadmap side by side, surface recent work and retain other portfolio projects. A relatively independent product portal was also discussed: the personal site presents the developer, while the game entry addresses players, collaborators and publishers, with links between them. No separate domain, final layout or implementation plan was decided."
+    },
+    {
+      "zh-cn": "权限边界｜用户明确要求先看而不是修改。此次审计没有写入首页、游戏逻辑或网站布局，没有实机验收。门户方案、示意布局和具体入口均为讨论，不能视为已经批准。后续主题分类也不构成对这些改版方案的认可。",
+      "en": "Scope | The developer explicitly requested inspection rather than modification. This audit did not change the homepage, game logic or website layout and did not perform runtime acceptance. The portal, conceptual arrangement and individual entry proposals remained discussion, not approval. Later topic classification does not imply acceptance of those redesign ideas."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "当时源码与公开页面核查",
+        "en": "Historical source and public-page checks"
+      },
+      "detail": {
+        "zh-cn": "网站提交 56c2f70（12 月 2 日 17:15）为审计基线。读取首页、Psykeidos 项目元数据、项目布局与日志索引；v072 冒险设计和 LandmarkStudy03 详情页返回 HTTP 200、标题匹配。索引页曾返回 200，但一次正文读取未完成，未验证全部 95 篇公网页面。",
+        "en": "Website commit 56c2f70 (December 2, 17:15) was the audit baseline. The homepage, Psykeidos metadata, project layout and devlog index were inspected. The v072 adventure design and LandmarkStudy03 detail pages returned HTTP 200 with matching titles. The index returned 200 but one body retrieval was incomplete; all 95 public pages were not individually verified."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "后续有效性核对",
+        "en": "Later status check"
+      },
+      "detail": {
+        "zh-cn": "12 月 3 日补录时源码 652cab6 已包含八主题日志目录、近期更新、全部记录与统一历史补录元数据。旧的混排现象已部分解决，属历史状态；首页代表项目数组、轮播权重、首个项目链接仍与审计快照一致。后续并行变化仍需单独核实。",
+        "en": "At the December 3 archive review, source snapshot 652cab6 already included the eight-topic index, recent updates, all records and shared retrospective metadata. The former ungrouped list was partly superseded and is historical; the homepage featured list, carousel weight and first project link still matched the audit snapshot. Further concurrent changes require separate verification."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "本对话没有生成历史网页截图或游戏实机证据；原布局示意不是实际页面，不能作为改版前后对照。没有用户访问时长、转化统计、A/B 测试或新视觉验收。95 条是 12 月 2 日历史快照，不代表当前档案总量。",
+      "en": "No historical website captures or game runtime evidence were produced in this conversation. The conceptual layout was not an actual page and cannot serve as a before-and-after comparison. There were no visit-duration or conversion metrics, A/B tests or new visual acceptance. The 95 records describe the December 2 snapshot, not the current archive total."
+    },
+    {
+      "zh-cn": "本记录归通用 UI 与交互，仅因其研究外部展示界面的信息层级；并非新增游戏内 UI 或玩法系统，也不覆盖现行冻结规范。",
+      "en": "This record belongs to general UI and interaction because it concerns hierarchy in an external presentation interface. It is not an addition to in-game UI or gameplay and does not supersede frozen design contracts."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "在获得明确改版授权后再确定招牌入口及个人站与游戏门户的职责，比较现有和候选访问路径，使用真实同尺寸截图验证桌面/移动端、双语及稳定旧链接。保留历史日志和真实时间线；此次仅作档案补录。",
+    "en": "Only after explicit authorization, decide the flagship entry and the responsibilities of the personal site and possible game portal. Compare existing and candidate access paths using genuine matched screenshots and verify desktop/mobile, both languages and stable legacy links. Preserve historical records and their actual timeline; this entry is an archive only."
+  },
+  "comparison": [],
+  "gallery": []
+},
+
   {
     id: "gameplay-resumption-reflection-20261008",
     date: "2026-10-08",
