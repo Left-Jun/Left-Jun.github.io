@@ -42,6 +42,108 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
 {
+  "id": "ui-general-custom-stamp-20261203",
+  "date": "2026-12-03",
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-12-03",
+    "developmentEnd": "2026-12-03",
+    "archivedAt": "2026-12-03"
+  },
+  "designOnly": true,
+  "title": {
+    "zh-cn": "从三分面具到角色残影：定制印章的单色视觉探索",
+    "en": "From split mask to character echoes: a monochrome custom-stamp study"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜12 月 3 日围绕实体定制印章完成五阶段视觉探索：三分情绪面具被否决，中心识别改为现有角色；随后明确只用一种印泥颜色、只画半身，并以两层残影表达运动与情绪切换。圆章方向得到阶段性认可，横向长方形方案已生成概念稿但尚未验收。",
+    "en": "Retrospective | A December 3 physical-stamp study moved through five design stages. A split three-emotion mask was rejected in favour of the existing character, then reduced to one ink colour, a half-body crop and two trailing echoes for motion and emotion switching. The circular direction received provisional approval; the horizontal rectangular concept was generated but not yet reviewed."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "问题起点｜需求是制作一枚真正可盖印的定制章，而不是把现有完整 Logo 缩小。小尺寸雕刻、单色印泥和留白都要求重新提炼识别元素；因此最初把它视为品牌衍生视觉，而非普通图片缩放。本记录按现有八大主题归到 UI/general，但它不是游戏内 UI，也没有修改任何运行系统。",
+      "en": "Starting point | The goal was a physical stamp, not a reduced copy of the existing full logo. Small-scale engraving, one-colour ink and negative space required a new visual reduction, so the work was treated as derivative brand graphics rather than image resizing. It is filed under UI/general only to fit the current eight-topic taxonomy; it is not in-game UI and changed no runtime system."
+    },
+    {
+      "zh-cn": "首版三分面具｜第一轮提出不规则圆章、上方 EMOTION MASK、下方 LIMENAUTS 或三情绪文字，并让一张由三块结构拼合的面具同时暗示平静、快乐、愤怒。还讨论了 25–40 mm 尺寸与约 0.6–0.8 mm 线宽等制造友好建议，但这些没有经过厂家验证，只能视为候选参数。",
+      "en": "Split-mask first pass | The first round proposed an irregular circular seal with EMOTION MASK above, LIMENAUTS or emotion labels below, and a single mask split into three structures for calm, joy and anger. Manufacturing-friendly ideas such as 25–40 mm sizes and roughly 0.6–0.8 mm minimum strokes were also discussed, but no vendor validated them, so they remain provisional."
+    },
+    {
+      "zh-cn": "明确否决｜第一张概念展示图把三分面具放在中心。开发者直接认为中心图案不好看，并上传现有 512×512 角色宣传图，要求改成角色图形。由此三分面具不再是中心标志候选；圆形徽记和外围文字本身仍可继续使用。",
+      "en": "Explicit rejection | The first concept board placed the split mask in the centre. The developer disliked that central graphic and supplied the existing 512×512 character promo image as a replacement reference. The split mask therefore ceased to be a central-mark candidate, while the circular badge structure and surrounding type could still be reused."
+    },
+    {
+      "zh-cn": "角色替换但仍过重｜第二轮把朝右奔跑的角色完整塞进圆章，并保留弹簧、下半身与外圈文字。它提高了游戏角色识别，却仍像宣传图被缩进徽章：人物过满、细节过多，也不适合小尺寸雕刻。这个版本随后被更具体的约束替代。",
+      "en": "Character replacement, still too dense | The second round placed the full right-running character inside the circular seal, including the spring, lower body and surrounding type. Character recognition improved, but it still looked like a promo illustration forced into a badge: too crowded and too detailed for a small engraving. The next user constraint superseded this version."
+    },
+    {
+      "zh-cn": "最终有效约束｜开发者明确要求只有一种颜色、不用画全身、改画半身并在后面加入残影。这使设计从黑白插画转向真正的单色章稿：有墨与无墨两态承担全部层级，白色面具用纸张负形表现；不依赖灰色、渐变或彩色情绪区分，也不再保留腿部与弹簧。",
+      "en": "Lasting constraints | The developer explicitly required one colour only, a half-body crop rather than a full figure, and trailing afterimages. This shifted the work from monochrome illustration to actual stamp logic: every layer must read as ink versus paper, the white mask becomes negative space, and neither greyscale nor colour-coded emotions are allowed. Legs and the spring were removed."
+    },
+    {
+      "zh-cn": "残影语义｜主角置于右侧并保持前冲，左后方建议两层残影：近层保留头、耳机和肩部，远层只剩面具、眼睛和少量发型/速度信息。残影不能靠透明度变淡，而应逐层减少实体面积、断开轮廓并稀疏像素或网点。它们既承接原宣传图的三层运动感，也暗示情绪切换。",
+      "en": "Echo semantics | The main figure stays on the right in a forward-running pose, with two suggested echoes behind: the nearer keeps the head, earpiece and shoulder; the far echo collapses to mask, eyes and a few hair or speed cues. Fading cannot rely on transparency, so each echo loses solid area, breaks contour and uses sparser pixels or dots. This retains the source promo's layered motion while hinting at emotion switching."
+    },
+    {
+      "zh-cn": "圆章阶段性认可｜按单色、半身、两层残影重新生成圆形版本后，开发者回答“好的这是圆的了”，随即询问长方形印章。这个转向说明圆章已成为可继续深化的方向，但并不等于量产稿验收：字号、残影密度、线宽、实际盖印和厂家工艺仍未测试。",
+      "en": "Circular direction provisionally accepted | After a new circular pass applied the one-colour, half-body and two-echo rules, the developer acknowledged the circular version and moved on to ask about a rectangular stamp. That establishes the circle as a viable direction, not a production-ready approval: type size, echo density, stroke width, physical stamping and vendor constraints were never tested."
+    },
+    {
+      "zh-cn": "横向长方形｜为释放横向运动，候选改为约 3:1：左侧两行 EMOTION MASK 与较小 LIMENAUTS，中部由两层残影连接，右侧放大半身角色，外围使用轻微断开的粗矩形框；60×20 mm 或 70×25 mm 只是历史建议。最后一轮横向概念图已经生成，但在本次归档前没有收到用户评价，因此仍是“已生成、未验收”。",
+      "en": "Horizontal rectangle | To give the motion room to travel, the candidate became roughly 3:1: two-line EMOTION MASK and smaller LIMENAUTS at left, two echoes through the middle, a large half-body figure at right, and a slightly broken heavy rectangular border. Suggested 60×20 or 70×25 mm sizes were only historical estimates. The final horizontal concept was generated but received no feedback before this archive, so it remains unreviewed."
+    },
+    {
+      "zh-cn": "当前边界｜本轮没有 Unity、Blender、Shader、Prefab、组件、参数或代码修改，也没有真实印章打样。对话中的概念图是设计过程证据，不是实机或正式品牌资产。归档时没有重新调用生图/GIF；自动化接口无法直接导出这段会话里既有生成图原文件，因此网页不制造替代图片。",
+      "en": "Current boundary | This round made no Unity, Blender, shader, prefab, component, parameter or code change, and no physical stamp was produced. The chat concepts are process evidence, not runtime captures or final brand assets. Archiving did not invoke new image/GIF generation; the current automation could not export the already-generated originals from this chat, so the public entry does not fabricate replacement media."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "已确认的设计状态",
+        "en": "Confirmed design state"
+      },
+      "detail": {
+        "zh-cn": "三分面具中心方案已否决；完整全身/弹簧圆章被后续要求替代；单色、半身、后方残影是本轮最后明确的有效约束；圆章为阶段性认可；长方形最终概念图未验收。",
+        "en": "The split-mask centre is rejected; the full-body/spring circle is superseded; one colour, half-body framing and trailing echoes are the last explicit constraints; the circle is provisionally accepted; the final rectangle remains unreviewed."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "工程与素材核查",
+        "en": "Engineering and media check"
+      },
+      "detail": {
+        "zh-cn": "没有发现与本轮对应的运行时代码、场景、Shader 或测试提交。用户提供的角色宣传图和四轮概念图只存在于原会话语境；网站不把其他版本截图冒充本轮证据。",
+        "en": "No runtime code, scene, shader or test commit belongs to this design round. The supplied character promo and four concept passes exist in the original chat context; the site does not substitute unrelated screenshots as evidence."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "当前会话界面没有提供首条设计消息的精确分钟级导出，因此研发时间只可靠到 2026-12-03 当日；补录任务开始时间可核实为 18:11（UTC+8）。",
+      "en": "The current conversation view does not expose a minute-precise timestamp for the first design message, so the development date is reliable only to December 3, 2026; the archive task began at 18:11 UTC+8."
+    },
+    {
+      "zh-cn": "尺寸、线宽、负形间距和材料工艺从未经过印章厂家确认；它们不能作为正式生产规范。最终验收还必须包含 1:1 打印与实体盖印。",
+      "en": "Size, stroke width, negative-space clearance and material process were never confirmed with a stamp vendor. None are production specifications; final acceptance still requires 1:1 print and physical stamping tests."
+    },
+    {
+      "zh-cn": "角色本身仍可能由后续角色视觉重设计替代。本篇只记录如何把当时提供的角色宣传形象提炼成章面，不反向冻结未来角色设定或全局品牌锁定稿。",
+      "en": "The character may still be superseded by later character-art redesign. This entry records how the supplied promo character was reduced for a stamp; it does not freeze future character design or the global brand lockup."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "若继续制作，应先由开发者在圆章与长方形中选择主方向，再基于实际厂家最小线宽和目标尺寸重绘纯单色矢量稿，进行 1:1 打印与实体打样后调整负形、文字和残影密度。该步骤需要新的明确授权。",
+    "en": "If production continues, first choose either the circular or rectangular direction, then redraw a true one-colour vector against the vendor's minimum stroke and target size. Use 1:1 print and physical proofs to tune negative space, typography and echo density. That work requires new explicit authorization."
+  },
+  "comparison": [],
+  "gallery": []
+},
+
+{
   "id": "ui-general-flagship-visibility-20261202",
   "date": "2026-12-02T19:48:00+08:00",
   "archive": {
