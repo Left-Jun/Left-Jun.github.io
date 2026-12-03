@@ -41,6 +41,303 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+
+  {
+    "id": "gameplay-multiplayer-flow-20260913",
+    "date": "2026-09-13",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-11",
+      "developmentEnd": "2026-09-13",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "ui-general-multiplayer-backdrop-20260913"
+      ]
+    },
+    "title": {
+      "zh-cn": "多人组队与创作流程：从白模入口到本地选关闭环",
+      "en": "Multiplayer and creation flows: from wireframe entry to local level selection"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜九月多人、创作入口、房间生命周期及本地两设备流程的设计与实现。后续统一浏览器和单共享确认替代部分早期方案。",
+      "en": "Retrospective | September design and implementation of multiplayer and creator entrances, room lifecycle and two-device local play. Later shared browsers and single shared confirmation supersede parts of the original design."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "起点｜先完成可用白模，再替换正式美术，最后打磨动效。旧创作入口直接进编辑器、退出才进入库；多人三卡将寻找/创建与本地连接类型混在同级。改为在线、本地两卡；在线直达匹配/浏览/代码/创建共用的大厅，成功入房才显示具体 Lobby。9月11日 d370fad、12日 3faa54c 建立独立 MultiplayerHub、CreatorHub 与四页控制器，SceneTransitionService 负责场景切换。",
+        "en": "Starting point | Establish usable wireframes, then formal art, then motion. The old creator flow opened the editor before its library; three multiplayer cards mixed find/create operations with local connectivity. Replace them with Online and Local cards, with online browsing, matchmaking, code and creation leading to a concrete lobby only after admission. September 11 d370fad and September 12 3faa54c established separate MultiplayerHub and CreatorHub scenes, four controller pages and SceneTransitionService."
+      },
+      {
+        "zh-cn": "匹配与权限｜快速匹配和公开浏览共用房间池；任意模式/地图为默认，0–15/15–30/30秒后的软偏好扩展只是设计建议。公开/私人两类，朋友状态是房间属性。轻创建弹窗选权限、2–8人、初始模式/关卡；历史实现私人代码带四位ASCII密码，Fake 内保管，Steam 私密密码路径 fail closed，邀请仍可用。讨论中的好友直入规则不等于已实现。",
+        "en": "Matchmaking and admission | Quick match and browsing share the public pool; any mode/map is the default. Suggested soft expansion at 0–15, 15–30 and 30+ seconds was not verified. Public/private are the two categories; friend presence belongs to room data. A light create dialog chooses access, 2–8 players, initial mode/level. Historical private-code admission required a four-digit ASCII password held inside Fake; Steam private-password operations failed closed while invites remained supported. Proposed direct friend admission was not implementation evidence."
+      },
+      {
+        "zh-cn": "房间生命周期｜玩家角色站在场景中，一排最多4人，5–8人两排；房主、Ready、下载、重连、成员列表、聊天、邀请/转移房主等为设计构想，未逐项确认。9月12日 Create/Quick Match 更新 ContentDescriptor 与规则修订，Ready/Leave 限制在 Lobby，支持解锁，刷新补稳定模式ID；Null 后端故意离线。推荐人数不是必须满员；2–8协议容量不等同实际网络测试。",
+        "en": "Room lifecycle | A character stage, up to four per row and two rows for five to eight players, host/ready/download/reconnect indicators, chat and member/invite/host-transfer tools were design concepts, not individually verified features. September 12 creation and quick match applied ContentDescriptor and configuration revisions, restricted Ready/Leave to Lobby, supported unlock, and populated stable mode IDs on refresh. Null intentionally stays offline. Recommended population is not a full-room requirement, and protocol capacity does not prove networking."
+      },
+      {
+        "zh-cn": "三种玩法｜共享世界全程共享情绪；经典先共享后独立（90秒或检查点是历史讨论阈值，未在本次核实）；自由从开始独立。d02536b 的 LocalRaceAuthority 实现三种 phase，MatchLaunchRequest 携带 Source/GameplayModeId，WorkshopLevelShell 等待内容提交，Community 目标接竞速终点，rematch 保留选择。在线游戏同步当时尚未实现。",
+        "en": "Three modes | Shared World uses shared emotion throughout; Classic moves from shared to independent (90 seconds or checkpoint was a proposed threshold, not verified here); Free Emotion begins independently. In d02536b LocalRaceAuthority implements three phases, MatchLaunchRequest carries Source/GameplayModeId, WorkshopLevelShell waits for committed content, community goals feed race finish, and rematch preserves selection. Online gameplay synchronization was not yet implemented."
+      },
+      {
+        "zh-cn": "本地两页｜用户要求两设备先入座、未来换装/外观，再选关；模式是地图启动参数，不另设模式页。LocalCoopSelectionController 在两人入座后开放浏览，按 seat 顺序共享导航，双方各确认，3秒倒计时；改地图/模式、取消或失去设备清除审批。回选关恢复设备与模式；工坊安装显式，未就绪不可启动。最初工坊查询50条后本地分页。",
+        "en": "Local two-page flow | Two devices first join seats, with future appearance customization, then select a level. Mode is a launch parameter, not a separate page. LocalCoopSelectionController enables browsing after two seats, shares navigation in seat order, requires both approvals and uses a three-second countdown; map/mode changes, cancellation or lost devices clear approval. Return restores devices and mode. Workshop installation is explicit and unresolved content cannot launch; initial queries fetched 50 items for local pagination."
+      },
+      {
+        "zh-cn": "创作库｜我的关卡是用户库而非仅自制，订阅/下载/收藏/原作/衍生应分别记录。自己的作品游玩、编辑、发布；取得的外部作品在我的关卡中才出现基于此创作；测试游玩仅编辑器内。作者绑定 Steam 身份，发布区分更新和首次，低频操作折叠。二创独立快照，记录直接父、原始作者/ID、深度、许可，允许分叉且不依赖父图存在；谱系是设计构想。CreatorHubController 当时已支持官方/工坊/草稿、搜索、网格列表、canonical identity 去重和未安装内容拦截。",
+        "en": "Creator library | My Levels is a library, not just authored work; subscriptions, downloads, favorites, originals and derivatives are separate. Own levels offer play/edit/publish; acquired works expose remix only in the library; editor testing is distinct. Steam-bound authorship, first/update publish and secondary contextual actions were planned. Remixes are independent snapshots with parent/original identity, depth and permission, allowing branches without requiring the parent to survive; lineage remained a concept. CreatorHubController already supported official/workshop/drafts, search, grid/list, canonical deduplication and blocking uninstalled content."
+      },
+      {
+        "zh-cn": "后续替代｜9月14日95afbca/e6b5775/53fd101统一创作/本地/在线预览与浏览组件，9格分页及列表视图；11月10日7105499改成本地单共享确认、.35秒延迟，BothConfirmed仅兼容名。11月29日公共岛成为世界入口，独立大厅仍保留。11月30日玻璃布局冻结；旧流程不构成当前修改授权。",
+        "en": "Later supersession | September 14 commits 95afbca/e6b5775/53fd101 unified creator/local/online previews and browsers with nine-slot pagination and list views. November 10 7105499 changed local play to one shared confirmation and .35s delay; BothConfirmed is a compatibility name. November 29 moved access into the public island while retaining separate hubs. November 30 froze glass layouts; the historical flow is not current change authorization."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "历史测试文件",
+          "en": "Historical test files"
+        },
+        "detail": {
+          "zh-cn": "本次读取原XML：9月13日ThreeStateAllEdit 576/576、ThreeStateAllPlayFinal 168/168、ThreeStateModesFinal 8/8，均0失败。交接记录当时构建、Runtime Contracts、Development Gate通过；Feature Validator仍有QA timeScale和003边界两项既存失败。",
+          "en": "Original XML checked for this archive: September 13 ThreeStateAllEdit 576/576, ThreeStateAllPlayFinal 168/168 and ThreeStateModesFinal 8/8, all zero failures. The historical handoff records build, Runtime Contracts and Development Gate passes, with existing QA timeScale and 003 boundary validator failures."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "早期对话原文部分不可恢复；起点以Git和可见日期为依据。匹配扩展、换装、谱系及完整房主管理未逐项证实。历史注入设备测试和Fake房间不是物理双手柄或真实Steam在线验证。",
+        "en": "Some early conversation is unavailable; dates are anchored by Git and visible timestamps. Match expansion, customization, lineage and full host management were not individually verified. Injected-device and Fake room tests do not establish physical controllers or live Steam play."
+      },
+      {
+        "zh-cn": "本次仅归档，未重跑Unity全量；当前联网工作树处于后续开发，不能以此记录判断发行状态。",
+        "en": "Documentation only; Unity suites were not rerun. Later network development is ongoing; this archive does not establish release readiness."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "沿现行多人源码、冻结索引与公共岛流程核对未完成项；保留会话语义、真实内容与逐层返回，不恢复旧双确认。",
+      "en": "Check unfinished items against current multiplayer code, freeze registry and public-island flow; retain session semantics, real content and layered Back without restoring dual confirmation."
+    },
+    "comparison": [],
+    "gallery": [
+      {
+        "file": "sept13-multi-entry.png",
+        "title": {
+          "zh-cn": "多人方式入口",
+          "en": "Multiplayer mode entry"
+        },
+        "caption": {
+          "zh-cn": "9月13日 EntryArtFinal 历史实机QA，展示在线三人/本地双人入口插画。",
+          "en": "September 13 EntryArtFinal runtime QA: online three-player and local two-player entry art."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept13-local-bright.png",
+        "title": {
+          "zh-cn": "本地两设备到齐",
+          "en": "Two local devices seated"
+        },
+        "caption": {
+          "zh-cn": "9月13日 FloatingIslands QA，测试设备入座，不代表物理控制器验证。",
+          "en": "September 13 FloatingIslands QA with injected devices, not physical-controller validation."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept13-local-browser.png",
+        "title": {
+          "zh-cn": "本地选关",
+          "en": "Local level selection"
+        },
+        "caption": {
+          "zh-cn": "9月13日 EntryArtFinal 实机白模；非当前最终UI。",
+          "en": "September 13 EntryArtFinal runtime wireframe, not the current final UI."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "ui-general-multiplayer-backdrop-20260913",
+    "date": "2026-09-13",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-09-11",
+      "developmentEnd": "2026-09-13",
+      "archivedAt": "2026-12-03",
+      "relatedIds": [
+        "gameplay-multiplayer-flow-20260913",
+        "v062"
+      ]
+    },
+    "title": {
+      "zh-cn": "多人大厅 UI 与三态心象背景：从过度绘制到会话驱动渐变",
+      "en": "Multiplayer UI and three-state mindscape: from overpainting to session-driven fades"
+    },
+    "summary": {
+      "zh-cn": "历史补录｜在线大厅与本地3×3关卡浏览的布局演进，以及蓝黄红同构图三态的审美失败、状态机与落地证据。",
+      "en": "Retrospective | Online hub and local 3×3 browser layout evolution, aesthetic failures, state logic and implementation evidence for the blue/gold/red three-state backdrop."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "revision-needed",
+    "changes": [
+      {
+        "zh-cn": "视觉方向｜由旧像素菜单转为厚涂三情绪心象：左蓝海灯塔、中黄风车田野、右红断桥废墟。在线卡强调三人汇聚、本地卡强调同平台双人，用户要求本地插画更窄且不太复杂。主菜单单独中性背景。",
+        "en": "Visual direction | Move from the old pixel menu toward a painted emotional mindscape: blue lighthouse coast, golden windmill fields and red broken bridges/ruins. Online art depicts three-player convergence, local art two players on one platform; the user preferred narrower local art and restrained complexity. The title menu has its own neutral backdrop."
+      },
+      {
+        "zh-cn": "语义演进｜初始外亮内暗，后对调；用户提出本地从暗随设备加入渐亮，形成三态。Dark寻找、Mid相遇准备、Bright到齐/出发/完成。中间态绝非灰度；三色必须完整。Online匹配/创建/代码弹窗保持Dark，成功入房Mid，Ready/满员不升亮，真正出发Bright，关内独立背景，结算Bright、回房Mid、离房Dark。Local 0/1/2 seats分别Dark/Mid/Bright，断连反向，选关继承。",
+        "en": "Semantic evolution | Initially bright outside/dark inside, then reversed. The user proposed a dark local entry that brightens as devices join, establishing three states: Dark searching, Mid gathering/preparing, Bright assembled/departing/completed. Mid is not grayscale. Online matching/create/code dialogs stay Dark; admission yields Mid, ready/full does not brighten, actual departure yields Bright, gameplay uses its own art, results Bright, return Mid, leave Dark. Local 0/1/2 seats map to Dark/Mid/Bright and reverse on disconnect; browsing inherits the session."
+      },
+      {
+        "zh-cn": "原画审美｜原亮图的海仅属平静，中央雾、云、光、精神空间无法明确区分；近景对比强、远景弱，主风车仅略深于其他风车。前景低而干净，三色渗透且无唯一主角。浮空城和流星是快乐次级符号，必须小、远、淡、不规则、半隐；路灯保留近大远小，亮态熄灭。",
+        "en": "Original art | The favorite bright image confines sea to Calm, leaving the center ambiguous between fog, cloud, light and mental space. Near contrast is stronger than distant contrast; the main windmill is only slightly darker than the others. Foreground stays low and clean, three colors mingle without a dominant subject. Floating city and meteors are secondary Joy symbols: small, distant, faint, irregular and partly hidden. Lanterns retain perspective and switch off in Bright."
+      },
+      {
+        "zh-cn": "失败序列｜中间态被误做去色；日出比亮态更抢、人工灯仍全开；暗亮建筑与桥拱错位；礁石过多又删光；浮岛太规则、高、大甚至取代风车；灯塔和废墟微调变成重构；暗图浓且锐；单风车过淡同时改动全图；前景上移、碎草反光变脏；路灯过小；亮图高曝光白云、绿植与真实海湾重绘。用户多次否决并明确禁止未经请求生图。原图整体优于后续全幅重绘。",
+        "en": "Failure sequence | Mid was incorrectly desaturated; dramatic sunrise outshone Bright while lamps stayed on; architecture and bridge arches drifted; reefs were overfilled then erased; islands became regular, high, large or replaced the windmill; minor lighthouse/ruin changes turned into reconstruction; night became dense and sharp; windmill fading changed the entire image; foreground rose and became noisy with grass/reflections; lantern scale failed; bright versions became overexposed real bays with white clouds and green plants. The user repeatedly rejected these and prohibited unsolicited generation. Originals were stronger than full-frame redraws."
+      },
+      {
+        "zh-cn": "一致性与实际资产｜静态遮罩可弱化差异，却无法消除Crossfade双影。讨论过几何母图+光色母图与分层调色/发光/天空；后者是建议而非已实现Shader。9月13日实际三态PNG接入，局部浮岛复用mask，交接记录1672×941每图5092像素变化、mask外相对各自底图零变化，GUID保留；不证明三底图彼此逐像素一致。漂移的全幅候选未接入。",
+        "en": "Consistency and assets | Static overlays reduce visible discrepancies but not crossfade ghosting. Shared geometry plus lighting reference and layered grading/emission/sky were proposed, not implemented shaders. September 13 installed three PNG states and reused localized island masks; the handoff reports 5,092 changed pixels per 1672×941 image and zero outside each mask against its own base, preserving GUIDs. This does not prove identical geometry between bases. Drifting full-frame variants were not installed."
+      },
+      {
+        "zh-cn": "技术｜MultiplayerBackgroundView.Resolve 优先results/departing，其次local seat count，再online room。0.6秒unscaled SmoothStep权重插值从当前混合值出发，可中断；Dark alpha=1，Mid=y/(x+y)（分母极小为0），Bright=z，source-over避免额外压暗；三层不拦截输入，ReducedMotion立即切换。Binding LateUpdate读取会话，departureAccepted只能真实启动消费者触发，9月13日在线消费者尚缺；结算另有背景prefab。",
+        "en": "Implementation | MultiplayerBackgroundView.Resolve prioritizes results/departure, then local seats, then online room. A .6s unscaled SmoothStep weight interpolation starts from the current mixture and supports interruption. Dark alpha=1, Mid=y/(x+y) or zero for a tiny denominator, Bright=z; source-over avoids additional darkening. Layers ignore raycasts and ReducedMotion switches immediately. Binding reads the session in LateUpdate; departureAccepted requires a real launch consumer, absent online at this stage. Results use a separate background prefab."
+      },
+      {
+        "zh-cn": "Online白模｜拒绝大工具卡、均分筛选、芝麻字、Excel式面板。9月12日工具条58px级，宽300/170/180（1280），缩小padding而非字体；房间行建议72–84px、图110×60，详情约25–28%，信息按地图/模式/玩家/延迟/好友分组，空结果真实显示。最终用户要求快速匹配/代码/创建右上与标题同层，两行筛选上移，搜索刷新并入，给房间Y轴空间。黄色是按下反馈，长期选中需要独立语义；当时HubChoiceVisual仍有持久金色填充。",
+        "en": "Online wireframe | Reject large tool cards, equal stretched filters, tiny text and spreadsheet panels. September 12 compact toolbar was 58px class, widths 300/170/180 at 1280. Reduce padding rather than type; proposed room rows 72–84px and preview 110×60, detail 25–28%, grouped level/mode/player/ping/friend fields and honest empty results. Final user request moved match/code/create to upper right beside the title, raised filters and integrated search/refresh to increase room height. Gold is press feedback; persistent selection should be separate, though historical HubChoiceVisual still used persistent gold fill."
+      },
+      {
+        "zh-cn": "Local第二页｜用户澄清入座页已存在。亮背景被大深板覆盖，标题副标题与Tab占高；压缩头部，P1/P2小状态右上，左区放大。先宽2列后明确3×3，每卡不仅预览还显示实际名称、来源、人数及模式；右侧28.5%详情，模式Popover，底部轻分页。真实官方001/002由场景相机捕获，隐藏教学文字；MapPreviewView从Resources或工坊PreviewUrl加载，保持宽高比、超时和owned texture清理。没有九张真实官方地图，九格样例是fixture。",
+        "en": "Local second page | The user clarified that seating already existed. A large dark panel hid Bright; header/subtitle/tabs occupied height. Compact the header, move P1/P2 status upper right and enlarge the browser. Wide two-column cards evolved into explicit 3×3 with real names, source, players and mode, 28.5% details, mode popover and compact pagination. Official 001/002 were captured from the live camera with tutorial text hidden; MapPreviewView loads Resources or Workshop PreviewUrl with aspect preservation, timeout and owned-texture cleanup. Nine slots do not mean nine real official maps; filled samples are fixtures."
+      },
+      {
+        "zh-cn": "后续浏览统一｜9月14日BrowserCardLayout定义16:9封面、9格/页、本地列表5条、双行安全区；BrowserCardContent映射真实字段。在线20个内存测试房间分9/9/2页，grid不放加入按钮、详情主加入，list保留滚动快捷加入。Header动作/模式搜索/结果来源三级，RoomBrowser top .762→.799；外置结果控件试验撤回，恢复面板内，分页留底栏，卡间距24设计单位（1280为12px）。自然宽Tab和日语字形修复避免缩字。",
+        "en": "Later browser unification | September 14 BrowserCardLayout defined 16:9 covers, nine grid slots, five local list slots and two-line safety. BrowserCardContent maps real fields. Twenty in-memory rooms occupy 9/9/2 pages; grid has no join button, detail is primary, list retains scroll and quick join. Header actions/mode-search/result-source tiers raised RoomBrowser top from .762 to .799. External result toolbar trial was reverted into the panel; pager stays in footer; card gap 24 design units (12px at 1280). Natural-width tabs and Japanese glyph fixes avoid shrinking type."
+      },
+      {
+        "zh-cn": "后续规范｜11月30日d3ad1a3玻璃冻结（v062）替代九月深蓝板视觉；后续公共岛背景快照覆盖试验撤回，恢复原三态。三态仍可在HEAD源码中查到，但本记录不替代当前光学、色彩、布局或输入规则。",
+        "en": "Later standards | November 30 d3ad1a3 glass freeze (v062) supersedes September navy-panel styling; a later public-island snapshot override was reverted to authored three-state backgrounds. The three-state code remains in HEAD, but this archive does not override current optics, color, layout or input rules."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "原始测试与后续核对",
+          "en": "Original tests and later checks"
+        },
+        "detail": {
+          "zh-cn": "读取历史XML：MapUiAllEditMode 576/576；MapUiAllPlayMode 169通过、1跳过；9月14日BrowserRulesEditFinal 605/605、PlayFinal 170通过1跳过；OnlineInsetsTarget 2/2。交接记四语言1280/1920及早期1024×768、构建成功；既存validator两问题仍在。",
+          "en": "Historical XML verified: MapUiAllEditMode 576/576; MapUiAllPlayMode 169 passed, one skipped; September 14 BrowserRulesEditFinal 605/605, PlayFinal 170 passed and one skipped; OnlineInsetsTarget 2/2. Handoff records four locales at 1280/1920 and earlier 1024×768 plus successful builds, with two existing validator issues."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "未恢复所有早期生成文件，概念图不作为实机；局部mask像素计数来自原交接而非本次重算。现有三图间几何误差未测量，不能宣称完全同构图。",
+        "en": "Not all early generated files were recovered; concept art is not runtime evidence. Mask counts come from the original handoff, not a new recomputation. Inter-image geometric drift was not measured and exact registration is not claimed."
+      },
+      {
+        "zh-cn": "本次未重跑Unity，不证明当前版本验收。在线示例、测试手柄及关卡fixture不是实际在线玩家或正式地图数量。",
+        "en": "Unity was not rerun; this does not establish current acceptance. Online examples, injected devices and level fixtures do not represent live players or the count of released levels."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "保留低前景、三色交汇、状态驱动与真实数据原则；任何未来视觉修改服从现行冻结规范并单独授权。",
+      "en": "Retain low foreground, three-color convergence, session-driven states and real data. Future visual edits require separate authorization under current frozen contracts."
+    },
+    "comparison": [
+      {
+        "file": "sept12-online-compact.png",
+        "title": {
+          "zh-cn": "紧凑工具条",
+          "en": "Compact action bar"
+        },
+        "caption": {
+          "zh-cn": "9月12日OnlineHub29历史实机QA，仍是早期布局。",
+          "en": "September 12 OnlineHub29 runtime QA, early layout."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-online-insets.png",
+        "title": {
+          "zh-cn": "后续在线布局",
+          "en": "Later online insets"
+        },
+        "caption": {
+          "zh-cn": "9月14日OnlineInsets实机QA，后续布局，不是本对话当日验收。",
+          "en": "September 14 OnlineInsets runtime QA, later layout, not acceptance on the conversation date."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ],
+    "gallery": [
+      {
+        "file": "sept13-local-dark.png",
+        "title": {
+          "zh-cn": "暗态：0设备",
+          "en": "Dark: zero devices"
+        },
+        "caption": {
+          "zh-cn": "9月13日 FloatingIslands QA 实机历史画面。",
+          "en": "September 13 FloatingIslands historical runtime QA."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept13-local-mid.png",
+        "title": {
+          "zh-cn": "中间态：1设备",
+          "en": "Mid: one device"
+        },
+        "caption": {
+          "zh-cn": "9月13日 FloatingIslands QA 实机历史画面。",
+          "en": "September 13 FloatingIslands historical runtime QA."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept13-local-bright.png",
+        "title": {
+          "zh-cn": "亮态：2设备",
+          "en": "Bright: two devices"
+        },
+        "caption": {
+          "zh-cn": "同组历史QA，注入设备。",
+          "en": "Same historical QA series, injected devices."
+        },
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "sept14-local-grid.png",
+        "title": {
+          "zh-cn": "后续3×3浏览",
+          "en": "Later 3×3 browser"
+        },
+        "caption": {
+          "zh-cn": "9月14日OnlineInsets Local_PreviewGridFixture，测试填充关卡，不是九个已发行地图。",
+          "en": "September 14 OnlineInsets Local_PreviewGridFixture; populated test levels, not nine released maps."
+        },
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+
   {
   "id": "gameplay-prologue-entry-20260820",
   "chapter": "adventure-design",
