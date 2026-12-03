@@ -42,6 +42,71 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "camera-general-foundation-20260910",
+    date: "2026-09-10",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-08-13",
+      developmentEnd: "2026-09-10",
+      archivedAt: "2026-12-03",
+      relatedIds: ["gameplay-moving-platforms-20260908"],
+      supersededBy: "v036"
+    },
+    title: text("横版相机如何在区域、关卡边界与平台间交接", "How the side-view camera hands off between zones, level bounds and platforms"),
+    summary: text("从一个进区后几乎看不出偏移的问题出发，逐步分清局部构图、世界边界与普通跟随。最早可核实的 Zone 提交在 8 月 13 日，这段记录截止于 9 月 10 日的反滑修复。", "A zone whose offset barely showed led to three distinct responsibilities: local framing, level bounds and ordinary follow. The earliest verifiable zone commit is August 13. This archive ends with the September 10 reverse-slide fix."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("旧版 Offset Follow 把构图中心与激活中心的差值加到跟随目标。两框同心没有效果，调整触发范围却会改变镜头。我希望玩家从左走到右时仍能不断修正构图。只采样入区位置会丢失这种动态变化，全量补偿到构图中心则会把视图锁住。", "The old Offset Follow added the difference between composition and activation centers to the follow target. Concentric rectangles produced no effect, and editing the trigger also changed framing. I wanted composition to respond as the player moved from side to side. Sampling only at entry lost that response. Full correction to the center locked the view."),
+      text("最终让激活框只负责仲裁。Fixed 锁定构图中心，Offset Follow 按轴补偿中央 50% 软区外的距离，力度 50%，限幅为构图半尺寸，区内以 0.35 秒平滑。区域切换使用单独的 Blend Seconds。角色保护检查完整碰撞体和实际镜头尺寸，可对两种模式做最小构图修正。初版留白 0.25，试跑发现屏边看不到脚下地形，遂提升到 1.0。", "The activation rectangle only selects the winning zone. Fixed uses the composition center. Offset Follow corrects half the excess beyond the central 50 percent on each axis, caps the correction at the rectangle's half-size, and smooths within the zone over 0.35 seconds. A separate blend handles zone changes. Player protection checks the full collider and effective lens, applying the smallest useful correction in either mode. The margin rose from 0.25 to 1.0 world unit after testing showed too little ground beneath the player."),
+      text("四面空气墙、Cinemachine Confiner 和小地图/全地图共用一个关卡矩形。墙体向外延伸一单位，内部尺寸不缩小。官方关卡可编辑四边，Workshop 沿用画布宽高和向下扩展。镜头先保证世界边界，再尽力保住玩家留白。全局矩形独立于 Zone，也独立于后来出现的局部几何摄像机墙。", "Four solid walls, the Cinemachine Confiner and both map views share one level rectangle. Wall thickness extends one unit outward, leaving interior dimensions intact. Official levels author four edges, and Workshop derives them from the canvas, including downward expansion. World bounds take precedence if they conflict with player clearance. The level rectangle is separate from both zones and later local camera walls."),
+      text("相机总控把三档尺寸、跟随、观察、Zone 引导写进共享配置，场景仍可独立覆盖。早期窗口在重绘时逐个载入场景，打开就会卡死。改成缓存加显式扫描，Apply 只检查所选场景；后续修复同一会话多次 Preview，参数保留英文名，中文说明放悬停，便于对照脚本。跳跃调参和相机在同一 Git 工程整合，之后再合并多人主线。", "A tuning console gathered three lens profiles, follow, look and zone guidance in one shared asset while preserving scene overrides. The early window loaded scenes on repaint and could freeze when opened. Cached results and an explicit scan fixed the discovery path, and Apply checks only selected targets. A later fix addressed repeated Preview in one session. English parameter names match the scripts, with Chinese tooltips. Camera and jump tuning were integrated in one Git project before the multiplayer merge."),
+      text("换台中途离台、越阈值上跳提前落地都会打断原曲线。修复先求当帧目标，按原剩余时间重新接入脚底或承托平台。随后将阈值基准 H、普通镜头目标与实际落脚高度拆开。九月低台小于 2.5 不重置 H，2.5–8 用 1 秒安全过渡，空中越过 8 用 1.25 秒进入跟随。静态和移动平台采用同样的高度判定，移动平台自身的垂直位移可以带动镜头。", "Leaving a platform before its blend finished, or landing early after a high jump, could interrupt the original curve. The fix resolved the current target and used the remaining blend time to rejoin the feet or supporting platform. The September rules then separated threshold height H, ordinary camera target and actual contact height. A step below 2.5 kept H, a step from 2.5 to 8 used a one-second transition, and crossing 8 in the air entered follow over 1.25 seconds. Static and moving platforms used the same height rules, while a moving support could still carry the camera vertically."),
+      text("最后一个冲突出现在安全范围内跳入 Offset Follow：普通 Y 按规则保持，而上升的脚底让引导偏移减小，合成目标于是下滑。引导改读已经解析的普通目标，保持与基础纵向动作一致。Fixed 和世界边界仍由既有管线处理。开发者此前实测认可三块结构；最后一次反滑修复以自动回归为证。", "The final conflict appeared when a safe-range jump entered Offset Follow. Ordinary Y correctly held still while the rising feet reduced the guide offset, pulling the combined target down. Guidance now reads the resolved follow target and stays consistent with the base vertical motion. Fixed and world bounds stayed on the established path. The developer had approved the three-part structure in play, and the final reverse-slide fix has automated regression evidence.")
+    ],
+    checks: [
+      { title: text("历史提交", "Historical commits"), detail: text("7ab2312 的 Zone、8f5e6f3 的边界与总控、273f964 的延迟扫描、cc913de 与 248b03e 的接续、4bf4b24 的平台规则、f146f4d 的反滑修复。", "7ab2312 zones, 8f5e6f3 bounds and tuning, 273f964 deferred scans, cc913de and 248b03e blend handoffs, 4bf4b24 platform rules, and f146f4d reverse-slide fix.") },
+      { title: text("2026 年 9 月 10 日自动验证", "September 10, 2026 automated checks"), detail: text("反滑专项 1/1，Director EditMode 23/23，摄像机 PlayMode 28/28，Runtime Contracts 通过。更早几轮仍有屏幕保护时序及移动平台用例失败。", "Reverse-slide regression 1/1, Director EditMode 23/23, camera PlayMode 28/28, and Runtime Contracts passed. Earlier runs still recorded view-protection timing and moving-platform failures.") }
+    ],
+    limitations: [
+      text("早期原始聊天、精确起始时间及九月录屏未完整保存。该图来自 11 月 30 日的编辑器指南阶段，展示继承工具，无法作为九月实机结果。", "The earliest original conversation, exact start time and September recording are incomplete. The image is from the November 30 editor guide and shows inherited authoring tools at a later stage."),
+      text("九月高度区间、时间及 Y 阻尼属于历史配置。11 月几何驱动过渡与直接跟随已替代这套纵向状态规则，当前运行状态不由历史通过率推断。", "The September heights, timings and Y damping are historical. November's geometry-driven transitions and direct follow superseded that vertical state model. The historical results do not establish current runtime status.")
+    ],
+    nextStep: text("沿 v036 查看后续几何驱动版本。维护场景时分别复核构图、世界边界和实际输出轨迹。", "Follow v036 for the later geometry-driven version. When maintaining a scene, check framing, world bounds and rendered motion separately."),
+    comparison: [],
+    gallery: [image("retrospective-camera-authoring.webp", "后续创作编辑器的区域布置", "Zone authoring in the later creator editor", "2026-11-30 指南阶段的 Unity 编辑器画面。固定构图与偏移跟随延续了八月入口，图中地平线与墙为后续功能。", "Unity creator capture from the November 30 guide stage. Fixed and offset tools descend from the August work. Horizons and camera walls were added later.", 1107, 623)]
+  },
+  {
+    id: "gameplay-moving-platforms-20260908",
+    date: "2026-09-08",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-09-06",
+      developmentEnd: "2026-09-08",
+      archivedAt: "2026-12-03",
+      relatedIds: ["camera-general-foundation-20260910"]
+    },
+    title: text("官方关卡和创作模式共用移动平台", "One moving-platform system for official and creator levels"),
+    summary: text("场景 002 的旧平台和创作模式原本分开运行。这轮把路径、速度和停留交给同一套运行时，并逐步理清实体碰撞、角色承载与相机换台各自解决的问题。", "Scene 002's older platforms and creator platforms ran on different components. This iteration unified paths, speed and waits, then clarified the roles of solid contact, player carry and camera transitions."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("官方旧脚本只读两个 Transform 和全局速度，Community 已经使用网格路径。迁移保留原点位与节奏，停用兼容脚本，统一为最多八点的往返路径。全程一套速度，每点可独立等待，也可一键设为相同停留时间。出现在起点不额外等待，真正抵达后才计时。", "The official legacy script read two Transforms and one speed, while Community already used grid waypoints. Migration retained the old pacing and waypoints, disabled the compatibility script and used a shared ping-pong path of up to eight points. Speed is global, waits can differ by point or share one value, and initial spawn does not incur a stop."),
+      text("不同大小的平台直接在自身 Inspector 挂载和编辑，Collider 由对象自动识别。EmotionMask 菜单只做批量迁移和校验。创作模式同样提供逐点、统一等待，旧关卡缺等待数据时补零，保存和撤销走原来的属性命令。", "Different platform sizes are authored on their own objects, with the Inspector resolving the collider. The EmotionMask menu handles migration and checks. Creator levels also expose per-point and uniform waits, default older content to zero, and use the existing property and undo workflow."),
+      text("测试中发现旧根触发器仍和实体共存，角色也一度不跟随平台。最终由 Terrain 层上的一个实体承担阻挡，顶部薄 RiderSensor 只登记乘客。Groundcheck 排除触发器，角色还可从接地实体解析有效运动源。Kinematic Rigidbody2D 统一用 MovePosition，平台先更新速度，由乘客读取。标签不承担速度传递。", "Testing exposed a leftover trigger alongside the solid collider and a regression where the character did not ride along. One Terrain collider handles solid contact. A thin child RiderSensor only registers riders. Ground queries exclude triggers, and the character can resolve motion from the solid support when needed. The kinematic Rigidbody2D moves via MovePosition and publishes velocity before the rider reads it. The tag carries no velocity."),
+      text("站在移动台上与抓住升降台侧面是不同的接触条件。用户分别报告了侧边不随动、旧平台停转及水平落台的 Y 抽动。实体或传感器身份切换可以制造假高度，但角色随动修好仍不能保证镜头连续。后来相机独立处理低台锚点与实际平台位移，才保住小高度差时的稳定构图。", "Standing above a platform and clinging to the side of a lift are different contact cases. Playtesting separately reported missing side carry, legacy platforms stopping, and vertical camera jitter when landing on a horizontal platform. A collider identity swap can fake a height change, but correcting player carry alone does not ensure smooth framing. Separating the low-step camera anchor from support motion restored the intended behavior.")
+    ],
+    checks: [
+      { title: text("可追溯版本与失败证据", "Versions and failure evidence"), detail: text("3a3d545 记录相机承载连续性，4bf4b24 收录统一平台。相机平台专项一轮 2/2，传感器切换中间快照也有 0/1，后续完整摄像机专项 27/27。", "3a3d545 records camera continuity on moving support. 4bf4b24 contains the shared platform system. One camera-platform run passed 2/2, a sensor-swap snapshot failed 0/1, and the later full camera group passed 27/27.") }
+    ],
+    limitations: [
+      text("原始录屏未恢复。后续指南画面能证明创作工具的路径与控件，无法证明九月侧边随动。当前场景的完整承载组合仍待复测。", "The original recording could not be recovered. The later editor guide shows the path and controls, but cannot establish September side carry. Full support coverage in the current scenes remains unverified.")
+    ],
+    nextStep: text("继续维护时分别复验水平与竖直路径、顶部与侧边承载、过渡中的接触丢失。镜头演进见关联相机档案。", "Check horizontal and vertical paths, top and side carry, and interruptions in contact separately. The related camera archive tracks the framing changes."),
+    comparison: [],
+    gallery: [image("retrospective-platform-authoring.webp", "后续创作编辑器的三点路径", "Three waypoints in the later creator editor", "2026-11-30 指南阶段的实际编辑器画面。选中的三点路径和统一停留控件用于说明后续作者入口。", "Actual creator capture from the November 30 guide stage. The selected three-point path and uniform wait control show the later authoring workflow.", 1107, 623)]
+  },
+  {
   "id": "hd-2d-cinematics-scene-transitions-20260811",
   "date": "2026-08-11",
   "archive": {
