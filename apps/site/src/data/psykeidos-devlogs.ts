@@ -9540,7 +9540,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
-    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
@@ -10565,4 +10565,160 @@ psykeidosDevlogs.push({
       1600, 900
     )
   ]
+});
+
+// Retrospective archive — 2026-12-03 title-screen pixel-button design discussion.
+psykeidosDevlogs.push({
+  id: "ui-general-title-pixel-buttons-20261203",
+  date: "2026-12-03",
+  archive: {
+    type: "retrospective",
+    developmentStart: "2026-12-03",
+    developmentEnd: "2026-12-03",
+    archivedAt: "2026-12-03T18:11:00+08:00",
+    relatedIds: ["ui-general-paper-glass-language-20261025", "v041"]
+  },
+  designOnly: true,
+  title: text("主界面像素按钮：从占位矩形到独立铭牌", "Title-screen pixel buttons: from placeholder bars to independent plaques"),
+  summary: text(
+    "历史补录｜以现有蓝黄红像素主界面为起点，问题集中在中央四个按钮的对比度、厚度、选中态和字体。首轮概念中的按钮内面具与统一背板被明确否决，最终收敛为独立米白像素铭牌、深蓝粗边、硬投影、金黄选中态与左侧箭头；本轮只形成设计方向和 Codex 实现提示词，没有 Unity 实装或运行验收。",
+    "Retrospective | Starting from the existing blue-yellow-red pixel title screen, the review focused on the four central buttons: contrast, physical depth, selection state and typography. Mask icons inside the buttons and a shared backing panel were explicitly rejected. The direction converged on independent warm-cream pixel plaques, dark navy borders, hard shadows, a gold selected state and a left-side arrow. This conversation produced design guidance and a Codex implementation brief, not a Unity implementation or runtime acceptance."
+  ),
+  technicalStatus: "pending",
+  artStatus: "pending",
+  changes: [
+    text(
+      "起点｜用户认为主界面“有点单调”，但问题主要指按钮 UI 和按钮字；背景、Logo、角色、左右平台和三色构图没有被要求重做。现有浅橙按钮落在大面积黄色中心区，明度接近；标准矩形缺少与像素平台相呼应的厚度，选中态主要靠弱描边，长英文文字也偏细偏灰。",
+      "Starting point | The developer called the title screen somewhat plain, specifically pointing to button UI and labels rather than the background, logo, characters or tri-colour composition. Pale orange bars sat close in value to the large yellow center; generic rectangles lacked the physical weight of the pixel platform art, selection relied on a weak outline, and long English labels read thin and grey."
+    ),
+    text(
+      "首轮方案｜四个命令改成彼此独立的像素铭牌：暖米白 / 奶油底、深海军蓝粗边、细浅色内高光、右下硬边投影、切角或阶梯角，选中项变成金黄并配左侧像素箭头。首轮概念还加入按钮内面具和统一浅色 Panel，这两项随后成为主要否决点。",
+      "First proposal | Treat the four commands as independent pixel plaques: warm cream faces, a thick dark-navy outline, a thin inner highlight, a hard lower-right shadow and clipped or stepped corners; selection turns gold with a pixel arrow on the left. The first concept also inserted mask icons inside each button and a shared pale panel, which became the main rejected elements."
+    ),
+    text(
+      "用户反馈与收敛｜用户明确评价“边框和箭头倒还可以”，但按钮内再放面具“太丑”，背后的 Panel 也不要。于是交互辨识改由轮廓、厚度、箭头、颜色和位移承担；面具不再被强行重复进每个控件，四个按钮直接悬浮在黄色区域中。",
+      "Developer feedback and convergence | The border and arrow were accepted as useful, while masks inside the controls were called unattractive and the shared panel was removed. Interaction identity therefore shifted to silhouette, depth, arrow, colour and motion rather than repeating the game's mask motif inside every control. The four buttons remain visually independent over the yellow field."
+    ),
+    text(
+      "实现提示词｜给 Codex 的后续说明把候选参数写到可执行粒度：约3–4px深蓝外边、1–2px内高光、4–6px硬影；选中向右约4–6px，箭头只做极小幅移动；文字增大约10%–15%；切换约0.08–0.12s，按压位移约1–2px；Point Filter、整数像素和九宫格边角保护。它们是首版参数候选，不是已冻结数值。",
+      "Implementation brief | The Codex brief made the proposal concrete enough to prototype: roughly 3–4 px navy outline, 1–2 px inner highlight and 4–6 px hard shadow; selected shift around 4–6 px, tiny arrow motion, typography about 10–15% larger, switching around 0.08–0.12 s and a 1–2 px press displacement. It also called for point filtering, integer-pixel placement and protected nine-slice corners. These are prototype values, not frozen runtime constants."
+    ),
+    text(
+      "历史关系｜10月24日的实白纸卡方案有真实代码与测试，本轮发生得更晚但没有修改 Unity。因而新反馈可以作为后续外观实现时的更晚设计意图，却不能把旧文档改写成“已经被代码替换”。本轮也没有授权修改按钮功能、Back 语义、设置展开、退出确认或手柄焦点。",
+      "Historical relationship | The October 24 solid-paper title menu has actual implementation and test evidence. This discussion is later but made no Unity changes. Its visual preference should guide a later implementation, yet it cannot rewrite the older record as already replaced. Button actions, Back semantics, settings expansion, exit confirmation and gamepad focus were outside the authorized scope."
+    ),
+    text(
+      "素材边界｜原对话包含一张用户上传实机图和两张生成概念图。第一张生成稿保留了被否决的面具和背板；第二张更接近收敛方向。生成图均不作为实机证据。没有找到与原始上传一一对应、版本可确认的公开文件，因此网站不借其他 StartMenu 截图冒充本轮成果。",
+      "Evidence boundary | The chat contains one developer-supplied runtime image and two generated concept images. The first generated board includes the rejected masks and backing panel; the second more closely reflects the revised direction. Neither generated image is runtime evidence. No public file was verified as the exact original upload, so unrelated StartMenu captures are not substituted here."
+    )
+  ],
+  checks: [
+    {
+      title: text("工程核对", "Engineering cross-check"),
+      detail: text(
+        "对照现有主菜单纸卡文档与 UI 维护契约；当前共享工作树确有 StartMenu 并行修改，但本对话没有对应源码 diff、场景保存、构建或测试，故技术状态保持待核实。",
+        "Cross-checked the existing title-menu paper-card records and UI maintenance contract. The shared workspace currently contains concurrent StartMenu changes, but this conversation produced no attributable source diff, scene save, build or test, so engineering status remains pending."
+      )
+    },
+    {
+      title: text("审美结论", "Art conclusion"),
+      detail: text(
+        "明确保留边框和左侧箭头；明确删除按钮内面具与按钮组背板。其余颜色、像素尺寸和动画数值必须在真实 Unity 画面中再验收。",
+        "Keep the border and left-side arrow; remove mask icons inside buttons and the group backing panel. Remaining colours, pixel dimensions and animation values require validation in actual Unity output."
+      )
+    }
+  ],
+  limitations: [
+    text(
+      "逐条消息的精确分钟未保留，只能确定讨论发生于2026年12月3日；本轮没有可绑定的提交哈希、测试 XML、Shader 或 Prefab 版本。",
+      "Per-message minute timestamps were not retained; the discussion can only be placed on December 3, 2026. There is no attributable commit, test XML, shader or prefab version for this exchange."
+    ),
+    text(
+      "原始实机附件尚未定位到可公开工程路径，生成概念图按规则不发布为实机证据；当前实现状态必须以后续独立工程记录为准。",
+      "The original runtime attachment has not been mapped to a publishable project path, and generated concepts are not published as runtime evidence. Current implementation status must be established by a later engineering record."
+    )
+  ],
+  nextStep: text(
+    "若后续正式落地，以现有 StartMenu 交互契约为边界实现无面具、无背板的独立像素铭牌，并用真实 16:9 / 720p 截图检查默认、键盘/手柄焦点、按压、设置返回和退出确认；参数以实机调校结果为准。",
+    "If implemented, preserve existing StartMenu interaction contracts while prototyping independent pixel plaques with no internal masks and no shared panel. Validate default, keyboard/gamepad focus, press, settings return and exit confirmation in real 16:9/720p captures; tune numeric values from runtime output."
+  ),
+  comparison: [],
+  gallery: []
+});
+
+// Retrospective archive — 2026-12-03 Steam Playtest store review and naming discussion.
+psykeidosDevlogs.push({
+  id: "gameplay-steam-playtest-20261203",
+  date: "2026-12-03",
+  archive: {
+    type: "retrospective",
+    developmentStart: "2026-12-03",
+    developmentEnd: "2026-12-03",
+    archivedAt: "2026-12-03T18:11:00+08:00"
+  },
+  title: text("Steam Playtest：商店送审、后缀语义与日韩命名边界", "Steam Playtest: store review, suffix semantics and JP/KR naming boundaries"),
+  summary: text(
+    "历史补录｜先区分 Steam Playtest、Demo 与 Beta Branch，再为已准备送审的 Playtest 商店页整理英文审核留言。一次把对象误写成 Demo 的草稿被用户纠正；命名讨论最终倾向中文使用正式中文名 + Playtest，日/韩/英保留 Emotion Mask Playtest，以避免在尚无日韩官方游戏名时临时创造音译品牌。没有证据表明 Playtest 页面已通过 Valve 审核。",
+    "Retrospective | The discussion first separated Steam Playtest, Demo and beta branches, then prepared an English review note for a Playtest store page ready to enter review. An initial draft incorrectly called it a Demo and was corrected. Naming guidance ultimately favored the official Chinese title plus Playtest for Chinese locales and Emotion Mask Playtest for Japanese, Korean and English, avoiding ad-hoc localized brand names where none exist. There is no evidence in this chat that Valve approved the Playtest page."
+  ),
+  technicalStatus: "pending",
+  artStatus: "pending",
+  changes: [
+    text(
+      "概念边界｜Playtest 的目的被定义为受控或开放的玩家测试与反馈收集；Demo 更偏公开试玩和商店转化；Beta Branch 是同一 App 下的构建分支。三者不能在商店文案、测试流程或归档里混写。",
+      "Concept boundary | Playtest was framed as controlled or open player testing and feedback collection; a Demo is primarily a public trial and store-conversion surface; a beta branch is a build branch under the same app. These roles should not be conflated in store copy, test workflows or archives."
+    ),
+    text(
+      "送审语境｜用户说明正式版商店页面已经通过审核，并展示 Playtest 商店页“标为就绪待审”的 Steamworks 界面。页面提示审核通常需要2–3天，但本对话没有点击提交后的回读、客服工单或通过邮件，因此只能记录“准备送审”，不能写成“审核完成”。",
+      "Review context | The developer stated that the full game's store page had already passed review and showed the Playtest page's “mark as ready for review” Steamworks dialog. The UI mentioned a typical 2–3 day review, but the conversation includes no post-submit confirmation, support ticket or approval mail, so the archive records readiness for review rather than completed approval."
+    ),
+    text(
+      "文案纠错｜第一版英文留言误称 Demo，用户明确纠正为 Playtest。修正版说明正式版商店页已通过，本次提交是 Emotion Mask Playtest 商店页，并提到此前 Small Capsule 中产品名称被遮挡的问题已处理。该文字是给 Valve 的留言草稿，不是 Valve 回执。",
+      "Copy correction | The first English note mistakenly called the product a Demo; the developer explicitly corrected it to Playtest. The revised note says the full store page has passed review, this submission is for Emotion Mask Playtest, and the earlier Small Capsule title-obscuring issue has been addressed. It is a note prepared for Valve, not a Valve response."
+    ),
+    text(
+      "名称第一轮｜最初曾建议把日语和韩语的 Playtest 也本地化为片假名 / 韩文音译，同时简繁中文使用“情绪面具 / 情緒面具 Playtest”。用户随后追问后缀是否需要统一，说明产品本身目前只有中文和英文正式名称，这使“是否临时创造日韩品牌名”成为真正的问题。",
+      "First naming pass | The first proposal localized Playtest into Japanese and Korean phonetic forms while using the Chinese title plus Playtest for simplified/traditional Chinese. The developer then asked whether the suffix should be unified and clarified that the game itself currently has only official Chinese and English names, shifting the real issue to whether new JP/KR brand spellings should be invented."
+    ),
+    text(
+      "品牌收敛｜最终建议是简体“情绪面具 Playtest”、繁体“情緒面具 Playtest”，日/韩/英均为“Emotion Mask Playtest”。理由不是禁止本地化，而是在没有正式日韩产品名时保留既有英文品牌，避免 Playtest 子应用先行制造一个看似官方的新商标写法，同时保持 Playtest 与 Steam 功能身份直接对应。",
+      "Brand convergence | The final recommendation was 情绪面具 Playtest, 情緒面具 Playtest, and Emotion Mask Playtest for Japanese, Korean and English. This was not an anti-localization rule: it preserves the established English brand while no official JP/KR title exists, avoiding a test sub-app inventing a new-looking trademark and keeping the Playtest suffix directly tied to Steam's feature identity."
+    ),
+    text(
+      "工程关系｜本轮没有 AppID / Depot / Build ID、SteamPipe 上传、Steam Input 配置、Cloud、Workshop 或 Unity 构建操作。现有 Steam 发布与回滚文档继续作为工程门禁权威；本篇只补 Store / Playtest 身份、审核留言与命名决策，不解除任何发布阻塞。",
+      "Engineering relationship | This exchange made no AppID/depot/build-ID, SteamPipe, Steam Input, Cloud, Workshop or Unity-build changes. The existing Steam release/rollback document remains authoritative for engineering gates; this record only covers Store/Playtest identity, review copy and naming, and clears no release blocker."
+    )
+  ],
+  checks: [
+    {
+      title: text("事实分层", "State separation"),
+      detail: text(
+        "正式版商店页已通过审核是用户明确提供的事实；Playtest 页面处于准备送审界面可由截图支持；Playtest 是否已提交或通过、五语言名称是否最终保存均没有后台回读。",
+        "The full store page having passed review is a developer-provided fact. The screenshot supports a Playtest page ready for review. Actual submission/approval and the final saved five-locale names were not read back from Steamworks."
+      )
+    },
+    {
+      title: text("公开边界", "Publication boundary"),
+      detail: text(
+        "Steamworks 后台截图仅用于内部核对，不作为游戏实机图发布；网站不公开账号、工单、凭据、绝对路径或任何 Steam Guard 信息。",
+        "Steamworks backend screenshots are used only for internal verification, not presented as gameplay imagery. No account identifiers, tickets, credentials, absolute paths or Steam Guard information are published."
+      )
+    }
+  ],
+  limitations: [
+    text(
+      "本对话没有 Playtest AppID、Depot、Build ID、审核工单或 Valve 通过邮件；不能由“标为就绪待审”界面反推审核已经完成。",
+      "The conversation contains no Playtest AppID, depot, build ID, review ticket or Valve approval email. A ready-for-review dialog does not establish completed review."
+    ),
+    text(
+      "简繁日韩英名称是讨论后的推荐值，未看到全部语言保存后的后台截图；若后续品牌正式确定日文或韩文名称，应由新的商店本地化记录更新。",
+      "The five-locale names are the recommended values reached in discussion; no final saved-locale screenshot was shown. A future official Japanese or Korean brand name should be documented in a new store-localization record."
+    )
+  ],
+  nextStep: text(
+    "从 Steamworks 回读 Playtest 的实际送审 / 通过状态和最终本地化名称；若审核通过，单独记录日期与后台状态。继续以现有 Steam 发布门禁文档验证构建、Input、Cloud、Workshop 与分支，不把商店页审核等同于可发行构建。",
+    "Read back the Playtest's actual submission/approval state and final localized names from Steamworks. If approved, record the approval date separately. Continue using the existing Steam release gates for builds, Input, Cloud, Workshop and branches; store-page review is not equivalent to a releasable build."
+  ),
+  comparison: [],
+  gallery: []
 });
