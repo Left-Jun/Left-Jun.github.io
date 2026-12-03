@@ -17,7 +17,7 @@ const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
 const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
 const guideRecord = entry.id === "v043";
 const waveRecord = entry.chapter === "emotion-wave";
-const designRecord = entry.chapter === "adventure-design";
+const designRecord = entry.designOnly || entry.chapter === "adventure-design";
 const mapRecoveryRecord = entry.chapter === "map-recovery";
 const dashRecord = entry.chapter === "dash-motion";
 const victoryRecord = entry.chapter === "victory-resonance";
@@ -59,7 +59,7 @@ const sections = [
     <nav class="section-nav" aria-label={isEn ? "On this page" : "本页内容"}>{sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}</nav>
 
     <section class="text-section" id="changes" aria-labelledby="changes-title">
-      <p class="section-kicker">01 / {designRecord ? (isEn ? "Design" : "设计方向") : waveRecord ? (isEn ? "Design" : "完整设计") : (isEn ? "Revision" : "本轮修改")}</p><h2 id="changes-title">{mapRecoveryRecord ? (isEn ? "Recover, preserve, refine." : "回收成果，保护基线，精修地图。") : designRecord ? (isEn ? "One core, several ways to play." : "同一核心，多种体验。") : waveRecord ? (isEn ? "Design language, motion and implementation." : "设计语言、动态结构与技术实现。") : (isEn ? "What changed in this revision." : "这一轮完成了哪些修改。")}</h2>
+      <p class="section-kicker">01 / {designRecord ? (isEn ? "Design" : "设计方向") : waveRecord ? (isEn ? "Design" : "完整设计") : (isEn ? "Revision" : "本轮修改")}</p><h2 id="changes-title">{mapRecoveryRecord ? (isEn ? "Recover, preserve, refine." : "回收成果，保护基线，精修地图。") : designRecord ? (entry.designOnly ? (isEn ? "How the design evolved." : "设计构想与决策演变。") : (isEn ? "One core, several ways to play." : "同一核心，多种体验。")) : waveRecord ? (isEn ? "Design language, motion and implementation." : "设计语言、动态结构与技术实现。") : (isEn ? "What changed in this revision." : "这一轮完成了哪些修改。")}</h2>
       <ol class="change-list">{entry.changes.map((item) => { const parts = (waveRecord || designRecord || dashRecord || mapRecoveryRecord || paperRecord) ? item[lang].split("｜") : []; const enParts = (waveRecord || designRecord || dashRecord || mapRecoveryRecord || paperRecord) && isEn ? item[lang].split(" | ") : parts; return <li>{enParts.length === 2 ? <><strong class="design-label">{enParts[0]}</strong><span>{enParts[1]}</span></> : item[lang]}</li>; })}</ol>
     </section>
 
@@ -80,7 +80,7 @@ const sections = [
       <aside class="review-note" aria-labelledby="limits-title"><h3 id="limits-title">{isEn ? "Still unresolved" : "仍未解决"}</h3><ul>{entry.limitations.map((item) => <li>{item[lang]}</li>)}</ul></aside>
     </section>
 
-    <section class="text-section next-section" id="next" aria-labelledby="next-title"><p class="section-kicker">05 / {isEn ? "Next" : "下一轮"}</p><h2 id="next-title">{isEn ? "What to focus on next." : "下一轮关注什么。"}</h2><p>{entry.nextStep[lang]}</p>{(designRecord || mapRecoveryRecord) && <p><a class="project-link" href={psykeidosDevlogUrl(lang, designRecord ? "v072-map-and-recovery" : "v072-adventure-design")}>{designRecord ? (isEn ? "Companion record: recovery and map refinement" : "配套记录：工程回收与地图精修") : (isEn ? "Companion record: the adventure direction" : "配套记录：冒险玩法方向")}<Icon name="chevron-right" /></a></p>}<a class="project-link" href={psykeidosProjectUrl(lang)}>{isEn ? "About Psykeidos" : "了解 Psykeidos 项目"}<Icon name="chevron-right" /></a></section>
+    <section class="text-section next-section" id="next" aria-labelledby="next-title"><p class="section-kicker">05 / {isEn ? "Next" : "下一轮"}</p><h2 id="next-title">{isEn ? "What to focus on next." : "下一轮关注什么。"}</h2><p>{entry.nextStep[lang]}</p>{(!entry.designOnly && (designRecord || mapRecoveryRecord)) && <p><a class="project-link" href={psykeidosDevlogUrl(lang, designRecord ? "v072-map-and-recovery" : "v072-adventure-design")}>{designRecord ? (isEn ? "Companion record: recovery and map refinement" : "配套记录：工程回收与地图精修") : (isEn ? "Companion record: the adventure direction" : "配套记录：冒险玩法方向")}<Icon name="chevron-right" /></a></p>}<a class="project-link" href={psykeidosProjectUrl(lang)}>{isEn ? "About Psykeidos" : "了解 Psykeidos 项目"}<Icon name="chevron-right" /></a></section>
   </article>
   <Fragment slot="right-sidebar">
     <aside class="sidebar right-sidebar sticky log-sidebar">

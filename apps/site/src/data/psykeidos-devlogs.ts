@@ -22,6 +22,7 @@ export interface PsykeidosDevlog {
   id: string;
   chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance" | "paper-ui" | "map-recovery";
   date: string;
+  designOnly?: boolean;
   title: DevlogText;
   summary: DevlogText;
   technicalStatus: "passed" | "pending";
@@ -40,6 +41,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "dialogue-layout-20261120",
+    designOnly: true,
+    date: "2026-11-20T19:15:00+08:00",
+    archive: { type: "retrospective", developmentStart: "2026-11-20T19:15:00+08:00", developmentEnd: "2026-11-20T19:15:00+08:00", archivedAt: "2026-12-03", relatedIds: ["v021", "v034", "v035"] },
+    title: text("对白布局研究：角色站位与选项阅读动线", "Dialogue layout study: speaker sides and choice reading flow"),
+    summary: text("历史补录：从 11 月 20 日的行业布局讨论出发，追溯 v021 左侧玩家与左侧选项，到后续 NPC 左、玩家右、选项靠右且文字左对齐的固定布局。讨论本身未实施，后续源码和历史截图另行标注。", "Retrospective: the 20 November layout discussion, from v021's player and choices on the left to the later fixed NPC-left, player-right arrangement with right-hand, left-aligned choices. The discussion itself shipped no changes; later source and historical captures are identified separately."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("设计问题｜已存在横版及世界地图共享的对白系统，需要明确三个独立变量：立绘站位、选项容器所在侧、选项文字的对齐方式。固定角色身份和保持阅读起点是本轮讨论的目标。", "Design question | With shared dialogue already in place for side-view levels and the world map, distinguish three variables: portrait sides, choice container placement and choice text alignment. Stable identity and a stable reading origin motivate the study."),
+      text("参考研究｜当时讨论了《女神异闻录5》的可变肖像布局、《博德之门3》的电影式镜头和底部选项、《上古卷轴5》的右侧选项区、《极乐迪斯科》的纵向阅读区，以及视觉小说的可变立绘。它们提供不同空间组织思路；原始截图及逐款检索证据未保留，不能据此宣布行业统一标准。", "Reference study | The discussion considered Persona 5's flexible portraits, Baldur's Gate 3's cinematic framing and bottom choices, Skyrim's right-side choices, Disco Elysium's vertical reading area, and flexible visual-novel staging. These suggest different spatial models; original captures and per-game research evidence are unavailable, so no universal industry rule is claimed."),
+      text("三个方案｜A：选项组右置，文字左对齐；长短选项共用起笔位置，推荐优先原型。B：组选项右置且文字右对齐，外缘整齐但文字起点漂移。C：选项居中，适合少量短文本，但长分支比较可能更困难。B/C 为当时的非首选，并非用户明确否决。", "Three alternatives | A: right-hand group, left-aligned text, recommended for a prototype because short and long choices share a reading origin. B: right-hand group with right-aligned text, a tidy outer edge but varying line starts. C: centered options, suitable for a few short lines but less convenient for longer branches. B and C were alternatives, not explicit user rejections."),
+      text("原型建议｜NPC 左、玩家右，正文固定左对齐；让回应靠近玩家一侧。建议选项在底部框右上方独立展开而非替换 NPC 的最后一句，纵向排列并支持手柄导航。当时还提出框内姓名、双立绘明暗区分；这些均未在该次对话中实现或验收。", "Prototype proposal | NPC left, player right, and fixed left-aligned dialogue; place responses near the player. Prefer choices independently above the box rather than replacing the NPC's final line, with vertical navigation and controller support. In-box names and dimming inactive portraits were also proposed; none was implemented or approved in that conversation."),
+      text("时间线｜11 月 12 日 v021 实际记录玩家左、NPC 右、选项靠左（5083058、af1de7e、7e23787）。11 月 20 日 13:43 的 e29cc61 及 13:48 的 713efe2 已先行交付 v034 纸片对白；本次布局讨论发生于当日 19:15。不能把当日下午之前的功能归入本次成果。", "Timeline | v021 on 12 November actually recorded player left, NPC right and choices left (5083058, af1de7e, 7e23787). On 20 November, e29cc61 at 13:43 and 713efe2 at 13:48 had already delivered v034 paper dialogue. The layout study occurred at 19:15 that day and cannot claim earlier work."),
+      text("后续固定布局｜11 月 26 日 2fdc743 及后续文档确立 NPC 左、玩家右、独白发言者左、选项始终右；11 月 28 日公开 v035 社区关卡实机记录右侧选项。后续与建议一致的部分已落地，但无法从时间关联证明该对话直接促成提交。", "Later fixed layout | On 26 November, 2fdc743 and the updated rules established NPC left, player right, solo speaker left and choices always right. The 28 November v035 community-level capture shows right-side choices. Later implementation agrees with parts of the proposal, but timing alone cannot establish causation."),
+      text("实现核查｜DialogueBox.SetPresentationMode 在会话入口确定布局，ApplyPresentationLayout 按 NPC 对谈或独白设置身份侧，SetHorizontalSide 镜像水平 anchor、pivot 与 offset 而保留垂直位置。选项根节点固定右、TMP 文字 MidlineLeft；24/19.5/54 设计像素分别是左内边距、焦点偏移、右内边距。参数为当前源码读值，非本次试调。", "Implementation review | DialogueBox.SetPresentationMode fixes the layout at entry; ApplyPresentationLayout selects identity sides for conversations and monologues. SetHorizontalSide mirrors horizontal anchors, pivot and offsets while retaining vertical position. Choices root is right, TMP labels are MidlineLeft; 24/19.5/54 design pixels are left padding, focus shift and right padding. These are source readings, not newly tuned values."),
+      text("现行差异｜姓名签在纸框上沿之外，与可选立绘成组显示；不要求两人立绘始终出现。DialogueSpeakerProfile 保存角色身份与资料，EN_ShowDialogue 决定入口模式，分支和本地化沿用该模式。旧的框内姓名、双立绘明暗假设不得覆盖现行规范；世界地图常规对白是否使用立绘仍待评估。", "Current differences | Nameplates sit above the paper frame and appear with optional portraits; both portraits need not remain visible. DialogueSpeakerProfile stores speaker data, EN_ShowDialogue selects the entry mode, and branches and localization retain it. Old in-box name and two-portrait dimming proposals must not override current rules; everyday world-map portrait use remains under review.")
+    ],
+    checks: [
+      { title: text("历史版本核查", "Historical version review"), detail: text("v021 记录 13 项 EditMode、12 项文字 PlayMode 及三项世界地图定向测试通过；v034 实施记录整合定向 62 项 EditMode、25 项 PlayMode 通过。历史测试非本次重跑。", "v021 records 13 EditMode, 12 text PlayMode and three targeted world-map checks passing; v034's integration log records 62 EditMode and 25 PlayMode passes. These are historical reports, not new runs.") },
+      { title: text("源码与文档对照", "Source and documentation"), detail: text("现有布局方法、TMP 对齐、共享 Prefab 入口及 11 月 26 日更新的统一对白规范一致。", "The current layout methods, TMP alignment, shared prefab entry and unified dialogue rules updated on 26 November agree.") }
+    ],
+    limitations: [
+      text("本会话仅一轮调研问答，没有实现、实机截图、用户验收或实测参数变化；本次补录不执行 Unity 运行测试，也不改变任何游戏逻辑。", "This conversation contains one research exchange and no implementation, runtime capture, user acceptance or measured tuning. This archive runs no new Unity tests and changes no game logic."),
+      text("所附图来自此前已公开的真实开发样板，版本与分辨率不同，非同机位逐帧比较，也不代表当前实机验收。正式角色素材、多 NPC 演出及不同语言的最终视觉仍需按实际需求验证。", "Images are previously published real development fixtures with different versions and resolutions, not a frame-matched comparison or current runtime acceptance. Final character assets, multi-speaker staging and localized presentation still require validation as needed.")
+    ],
+    nextStep: text("继续维护以现行统一 NPC 对话规范、共享 DialogueBox 与已有输入行为为准。复核长译文、独白、无立绘、手柄和分支构图时使用真实关卡，不回退历史方案。", "Maintain the current unified NPC dialogue rules, shared DialogueBox and existing input behaviour. Review long translations, solo lines, missing portraits, controller use and branch framing in actual levels without reverting to historical layouts."),
+    comparison: [],
+    gallery: [
+      image("v021-choices-left.png", "v021 · 旧版左侧选项", "v021 · old left-hand choices", "11 月 12 日 Windows 开发版真实截图，旧布局，1600×900。", "Actual 12 November Windows development capture, old layout, 1600×900.", 1600, 900),
+      image("v035-dialogue.webp", "v035 · 后续右侧选项", "v035 · later right-hand choices", "11 月 28 日公开社区关卡样板，1280×720；不同场景和版本，不是同机位比较。", "Community-level fixture published 28 November, 1280×720; a different scene and version, not a matched shot.", 1280, 720),
+      image("v021-player-left.png", "v021 · 玩家在左", "v021 · player on the left", "11 月 12 日实机旧方案，测试角色素材。", "12 November runtime, old layout using test speaker assets.", 1600, 900),
+      image("v021-npc-right.png", "v021 · NPC 在右", "v021 · NPC on the right", "同一旧版开发构建，正文起点保持不变。", "Same historical development build; the text origin remains stable.", 1600, 900)
+    ]
+  },
 {
   "id": "yellowstudy14-terrain-skill-retrospective",
   "date": "2026-12-02T10:33:19+08:00",
@@ -5333,7 +5370,7 @@ export const psykeidosProjectUrl = (lang: SiteLanguage = "zh-cn"): string => `${
 export const psykeidosDevlogUrl = (lang: SiteLanguage = "zh-cn", id = ""): string => `${psykeidosProjectUrl(lang)}devlog/${id ? `${id}/` : ""}`;
 export const orderedPsykeidosDevlogs = (): PsykeidosDevlog[] => [...psykeidosDevlogs].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 export const devlogDate = (date: string, lang: SiteLanguage = "zh-cn"): string => new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "long", day: "numeric" }).format(new Date(date));
-export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): string => entry.chapter === "adventure-design" ? text("设计方向 · 待验证", "Design direction · pending validation")[lang] : ({
+export const devlogArtStatus = (entry: PsykeidosDevlog, lang: SiteLanguage): string => entry.designOnly || entry.chapter === "adventure-design" ? text("设计方向 · 待验证", "Design direction · pending validation")[lang] : ({
   pending: text("美术待验收", "Art review pending"),
   accepted: text("美术验收通过", "Art review accepted"),
   "revision-needed": text("需要继续修改", "Revision requested")
