@@ -11,7 +11,7 @@ export interface DevlogImage {
 }
 export interface PsykeidosDevlog {
   id: string;
-  chapter?: "emotion-wave" | "adventure-design" | "dash-motion";
+  chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance";
   date: string;
   title: DevlogText;
   summary: DevlogText;
@@ -31,6 +31,44 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 });
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
+  {
+    id: "v074-victory-resonance",
+    chapter: "victory-resonance",
+    date: "2026-12-03T08:07:00+08:00",
+    title: text("通关演出 · 三情绪归一与共振释放 L", "Victory sequence · Three-emotion resonance L"),
+    summary: text("通关演出从三形收束至角色，继而错峰分离真实场景与三种角色姿态，归一后以圆、方、星同心共振和镜头回弹释放。经可播放动效原型反复调整，当前 L 版已接入单人 Unity 关卡。", "Three contours converge on the character before the live scene and three character poses separate in staggered succession. They reunite and release a concentric circle, square and star with coordinated camera recoil. Iterated through an animated prototype, version L is now integrated into solo Unity levels."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("收束保留原三种几何轮廓，最近使用的不同情绪优先。三个完整实时相机画面各按三分之一权重叠加，沿固定等边三角形方向偏移；黄左上、蓝左下、红右侧。复用真实姿态素材，不提取场景物体或重建背景。", "Withdrawal retains the three original contours, ordered by recent distinct emotion states. Three complete live camera samples blend with equal one-third weights and fixed triangular directions: yellow upper-left, blue lower-left, red right. Actual pose assets are reused; no scenery extraction or background reconstruction."),
+      text("每种情绪展开 500 ms，错峰间隔 140 ms，颜色和姿态透明度随展开渐入；全部停稳后再保持一个 140 ms 间隔，再同步加速收回，归一后短顿 65 ms。", "Each emotion unfolds over 500 ms, staggered by 140 ms; colour and pose opacity fade in during travel. Once all three settle, hold for one more 140 ms interval, then accelerate inward together and pause for 65 ms at unity."),
+      text("释放采用 60° 尖角的外五角星、中圆与内正方形，圆半径为星外半径的 74%，方形外接圆半径为圆的 97%。三个形状共享原点、旋转和近白金色，沿用已有玻璃波光学采样。", "Release uses an outer star with 60° tips, a middle circle with 74% of the star's outer radius, and a square with circumradius 97% of the circle. All three share an origin, rotation and near-white-gold palette, using existing glass-wave optics."),
+      text("起爆前保持压缩镜头，前 42 ms 加速到峰值，112 ms 后进入缓慢扩散及镜头拉远阶段；660 ms 扩散结束，镜头以约 450 ms 回到正常视野，最大额外拉远约 5%。减少动态模式保留轮廓与流程但抑制镜头运动。", "Keep the camera compressed until impact. Accelerate to peak velocity in 42 ms, then enter the slower propagation and camera pullback after 112 ms. After the 660 ms wave, restore ordinary framing over about 450 ms, with roughly 5% additional pullback. Reduced motion retains the sequence and contours but suppresses camera movement.")
+    ],
+    checks: [
+      { title: text("Unity 定向回归", "Targeted Unity regression"), detail: text("7 项 PlayMode 与 1 项 EditMode 全部通过。覆盖三色错峰、等边三角形偏移、完整画面叠加、归一与三形释放、角色演出及结果时序、镜头中心与复位。", "All seven PlayMode tests and one EditMode test passed, covering staggered separation, triangular offsets, full-frame blending, convergence and three-shape release, completion timing, camera pivot and restoration.") },
+      { title: text("冻结与版本", "Freeze and version"), detail: text("冻结审计零硬保护失败，本轮变化均位于指定路径范围。游戏提交 ecc976b；保留 K 版作为本地对照。", "Freeze audit reported zero hard protection failures and all task-period changes within the specified paths. Game commit ecc976b; version K remains locally preserved for comparison.") }
+    ],
+    limitations: [
+      text("配图为正式关卡中定向测试触发的实际采样帧，不是完整录像或 SVG 原型，也不代表最终美术验收。", "Images are actual sampled frames from controlled official-level tests, not complete footage or SVG mockups, and do not constitute final art approval."),
+      text("当前仅接入单人演出；多人仍沿用既有流程。全量测试与发行设备体验尚未验收。测试时场景有一项缺失脚本引用警告，未在本轮跨范围修改。", "This implementation is solo-only; multiplayer retains its existing sequence. Full-suite and release-device validation remain open. A missing-script-reference warning appeared in the test scene and was left outside this task's scope.")
+    ],
+    nextStep: text("在实际关卡人工体验最终爆发力度、三形玻璃轮廓和镜头回归，再决定是否冻结。", "Review the final impact, three glass contours and camera restoration by playing actual levels before freezing the effect."),
+    comparison: [
+      image("victory-l-first.webp", "01 · 初始渐入", "01 · Initial fade", "实时采样：最先出现的情绪开始展开。", "Live capture: the first emotion begins to unfold.", 1440, 810),
+      image("victory-l-stagger.webp", "02 · 错峰分离", "02 · Staggered separation", "实时采样：后续情绪依次接续，背景同步分离。", "Live capture: later emotions join in succession while the world separates.", 1440, 810),
+      image("victory-l-split.webp", "03 · 全部停稳", "03 · All branches settled", "三种姿态与三个实时场景样本共享各自偏移。", "Each pose and corresponding live scene sample share their displacement.", 1440, 810),
+      image("victory-l-merged.webp", "04 · 归一", "04 · Unity", "实际合拢阶段的采样帧。", "An actual sampled frame of convergence.", 1440, 810)
+    ],
+    gallery: [
+      image("victory-l-split.webp", "三色情绪分离", "Three-emotion separation", "正式关卡受控测试的完整场景叠加。", "Complete scene blend in a controlled official-level test.", 1440, 810),
+      image("victory-l-burst.webp", "共振起爆", "Resonance burst", "起爆初期实机采样，三形玻璃波与光学反馈。", "Early burst capture showing three glass contours and optical feedback.", 1440, 810),
+      image("victory-l-wave.webp", "三形扩散", "Three-shape propagation", "同一演出中的外星、中圆、内方释放。", "Outer star, middle circle and inner square in the same sequence.", 1440, 810),
+      image("victory-l-restore.webp", "余波结束 · 镜头回归", "Aftermath · Camera restoration", "后段实机采样，视野逐渐回到正常状态。", "Late capture as ordinary framing returns.", 1440, 810)
+    ]
+  },
+
+
   {
     id: "v073-dash-v7",
     chapter: "dash-motion",
@@ -3503,7 +3541,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.title[lang]}`;
-    const tags = entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
