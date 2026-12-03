@@ -6,10 +6,10 @@ export interface DevlogSpecialty { id: string; title: DevlogText }
 export interface DevlogTopic { id: string; title: DevlogText; description: DevlogText; specialties: DevlogSpecialty[] }
 const specialty = (id: string, zh: string, en: string): DevlogSpecialty => ({ id, title: text(zh, en) });
 export const devlogTopics: DevlogTopic[] = [
-  { id: "modeling", title: text("3D 建模迭代", "3D modeling"), description: text("三域地貌、空间构图、地标建筑与 Unity 场景美术。", "Terrain, spatial composition, landmarks and Unity scene art."), specialties: [specialty("overview", "总体构图与地貌", "World composition and terrain"), specialty("blue", "蓝域地貌", "Blue region"), specialty("yellow", "黄域地貌", "Yellow region"), specialty("landmarks", "地标建筑", "Landmarks"), specialty("look", "场景着色、云与水", "Scene look, clouds and water")] },
+  { id: "modeling", title: text("3D 建模迭代", "3D modeling"), description: text("三域地貌、空间构图、地标建筑、Unity 场景美术与 HD-2D 世界地图取景。", "Terrain, spatial composition, landmarks, Unity scene art and HD-2D world-map framing."), specialties: [specialty("overview", "总体构图与地貌", "World composition and terrain"), specialty("blue", "蓝域地貌", "Blue region"), specialty("yellow", "黄域地貌", "Yellow region"), specialty("landmarks", "地标建筑", "Landmarks"), specialty("look", "场景着色、云与水", "Scene look, clouds and water"), specialty("world-focus", "HD-2D 世界地图取景与聚焦", "HD-2D world-map framing and focus")] },
   { id: "emotion-vfx", title: text("关卡情绪切换及结算演出动效迭代", "Emotion transitions and victory VFX"), description: text("情绪传播、折射、通关共振与演出节奏。", "Emotion propagation, refraction and victory choreography."), specialties: [specialty("transition", "情绪切换", "Emotion transitions"), specialty("victory", "结算演出", "Victory choreography")] },
   { id: "3c", title: text("3C 系统手感及表现迭代", "3C game feel and presentation"), description: text("角色操作、动作反馈与运动表现。", "Character control, action feedback and movement presentation."), specialties: [specialty("dash", "冲刺专项", "Dash"), specialty("jump", "跳跃专项", "Jump"), specialty("general", "通用 3C", "General 3C")] },
-  { id: "camera", title: text("摄像机系统迭代", "Camera systems"), description: text("横版跟随、地平线、镜头约束、区域镜头与世界地图聚焦。", "Side-view follow, horizon, camera constraints, zones and world-map focus."), specialties: [specialty("horizon", "地平线专项", "Horizon"), specialty("walls", "摄像机墙与约束专项", "Camera walls and constraints"), specialty("zones", "区域镜头与固定构图专项", "Camera zones and fixed framing"), specialty("transitions", "跟随与过渡专项", "Follow and transitions"), specialty("world-focus", "世界地图聚焦专项", "World-map focus"), specialty("general", "镜头系统综合记录", "General camera systems")] },
+  { id: "camera", title: text("2D 摄像机系统迭代", "2D camera systems"), description: text("专用于 2D 横版关卡的摄像机系统：跟随、地平线、镜头墙约束、Camera Zone 与构图过渡。", "Dedicated camera systems for 2D side-view levels: follow, horizon, camera walls, camera zones and framing transitions."), specialties: [specialty("horizon", "地平线专项", "Horizon"), specialty("walls", "摄像机墙与约束专项", "Camera walls and constraints"), specialty("zones", "Camera Zone 专项（区域镜头与固定构图）", "Camera zones and fixed framing"), specialty("transitions", "跟随与过渡专项", "Follow and transitions"), specialty("general", "2D 镜头系统综合记录", "General 2D camera systems")] },
   { id: "ui", title: text("UI 逻辑及审美迭代", "UI logic and aesthetics"), description: text("纸片、玻璃、交互一致性、信息层级与页面构成。", "Paper, glass, interaction consistency, hierarchy and composition."), specialties: [specialty("paper", "纸片 UI", "Paper UI"), specialty("glass", "玻璃 UI", "Glass UI"), specialty("general", "通用 UI 与交互", "General UI and interaction")] },
   { id: "gameplay", title: text("玩法及流程架构迭代", "Gameplay and flow architecture"), description: text("核心玩法、冒险结构、入口与关卡流程。", "Core gameplay, adventure structure, entry and level flow."), specialties: [] },
   { id: "dialogue", title: text("对话与文字系统迭代", "Dialogue and text systems"), description: text("对白、文字演出、角色立绘与本地化。", "Dialogue, text presentation, portraits and localization."), specialties: [] },
@@ -20,6 +20,8 @@ const c = (topic: string, specialty?: string): DevlogClassification => ({ topic,
 // Historic IDs are stable. Classify by chapter or explicit ID, not by article order.
 export function classifyDevlog(entry: Pick<PsykeidosDevlog, "id" | "chapter">): DevlogClassification {
   const id = entry.id;
+  // HD-2D world-map framing is scene composition, separate from 2D level cameras.
+  if (/^worldmap-(?:manual-views|v\d+-focus)|^camera-world-focus-/.test(id)) return c("modeling", "world-focus");
   // New studies can use <topic>-<specialty>-... for explicit classification.
   for (const topic of devlogTopics) {
     for (const specialty of topic.specialties) {
@@ -39,7 +41,6 @@ export function classifyDevlog(entry: Pick<PsykeidosDevlog, "id" | "chapter">): 
   if (id === "v036") return c("camera", "general");
   if (id === "v037") return c("camera", "horizon");
   if (id === "v038") return c("camera", "transitions");
-  if (/^worldmap-(?:manual-views|v\d+-focus)/.test(id)) return c("camera", "world-focus");
   if (/^yellowstudy|^worldmap-.*(?:yellowstudy|facetstudy)/.test(id)) return c("modeling", "yellow");
   if (/^worldmap-.*bluestudy|^v(?:019|02[4-8]|03[0-3])$/.test(id)) return c("modeling", "blue");
   if (/^worldmap-.*landmark/.test(id)) return c("modeling", "landmarks");

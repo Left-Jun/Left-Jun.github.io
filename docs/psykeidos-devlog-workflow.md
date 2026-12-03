@@ -16,15 +16,15 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 
 | 主题 ID | 主题 | 专项 ID |
 | --- | --- | --- |
-| modeling | 3D 建模迭代 | overview, blue, yellow, landmarks, look |
+| modeling | 3D 建模迭代 | overview, blue, yellow, landmarks, look, world-focus |
 | emotion-vfx | 关卡情绪切换及结算演出动效迭代 | transition, victory |
 | 3c | 3C 系统手感及表现迭代 | dash, jump, general |
-| camera | 摄像机系统迭代 | horizon, walls, zones, transitions, world-focus, general |
+| camera | 2D 摄像机系统迭代 | horizon, walls, zones, transitions, general |
 | ui | UI 逻辑及审美迭代 | paper, glass, general |
 | gameplay | 玩法及流程架构迭代 | — |
 | dialogue | 对话与文字系统迭代 | — |
 
-新增记录优先沿用既有 ID / chapter 规则，或使用 `<topic>-<specialty>-<identifier>`（无专项则 `<topic>-<identifier>`）。如采用其他 ID，更新分类函数及测试；未经分类的记录仍保留在全部记录和待归类入口。涉及多个领域的记录按主要设计对象归类，例如结算演出归情绪动效，结算纸片布局归 UI，冲刺反馈归 3C。世界地图聚焦机位归摄像机，而地形、地标、着色归建模。新增专项按实际研发范围增设，不为填满目录虚构内容。
+新增记录优先沿用既有 ID / chapter 规则，或使用 `<topic>-<specialty>-<identifier>`（无专项则 `<topic>-<identifier>`）。如采用其他 ID，更新分类函数及测试；未经分类的记录仍保留在全部记录和待归类入口。涉及多个领域的记录按主要设计对象归类，例如结算演出归情绪动效，结算纸片布局归 UI，冲刺反馈归 3C。摄像机系统专项仅指独立研发的 2D 横版关卡摄像机系统，包括地平线、摄像机墙、Camera Zone、跟随与过渡；HD-2D 世界地图的眺望机位、分域聚焦及取景属于 3D 场景构图，归建模主题的 world-focus 专项。两套摄像机不混归。新增专项按实际研发范围增设，不为填满目录虚构内容。
 
 ## 每轮发布
 
