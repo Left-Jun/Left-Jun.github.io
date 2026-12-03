@@ -42,6 +42,120 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+  "id": "gameplay-prologue-entry-20260820",
+  "chapter": "adventure-design",
+  "date": "2026-08-20",
+  "designOnly": true,
+  "archive": {
+    "type": "retrospective",
+    "developmentStart": "2026-08-20T18:57:28+08:00",
+    "developmentEnd": "2026-08-20",
+    "archivedAt": "2026-12-03",
+    "relatedIds": [
+      "gameplay-foundation-20260919",
+      "gameplay-world-direction-20261130",
+      "hd-2d-cinematics-entry-20261201",
+      "v072-adventure-design"
+    ]
+  },
+  "title": {
+    "zh-cn": "从无色序章到场景化入口：剧情连接与模式选择的早期设计",
+    "en": "From a colourless prologue to spatial entrances: early campaign and mode navigation"
+  },
+  "summary": {
+    "zh-cn": "历史补录｜8 月 20 日围绕白色房间、取得面具、三情绪快切以及可自由移动的 2.5D 章节地图的讨论。多人与创作入口可以场景化，但既有 UI、业务流程及主页直接入口仍可保留。",
+    "en": "Retrospective | August 20 discussions about a white room, acquiring the mask, rapid switching among three emotions, and a freely navigable 2.5D chapter map. Multiplayer and creation may gain spatial entrances while retaining their existing interfaces, workflows and direct title-menu access."
+  },
+  "technicalStatus": "pending",
+  "artStatus": "pending",
+  "changes": [
+    {
+      "zh-cn": "原始命题｜剧情开头拟单独显示「以我观物，则物皆着我之色彩」。玩家未戴面具，从无色白房出发，先接触三种主题情绪的房间，或同一房间的三种表现。继续前往漂浮面具的平台，戴上后解锁情绪快捷切换，第一章结束。",
+      "en": "Premise | The campaign would open with a single line: 'When I view things through myself, they all take on my colours.' The unmasked character starts in a colourless white room, encounters three emotional rooms or three versions of one room, then reaches a floating mask above a platform. Wearing it unlocks rapid emotion switching and concludes Chapter One."
+    },
+    {
+      "zh-cn": "机制与叙事｜先让玩家看到情绪改变世界，再主动调用，是让现有核心机制拥有剧情动机的尝试。三房或单房三态尚未二选一；未规定房间数量、按键、面具数目、角色造型、过场时长及具体机关。",
+      "en": "Mechanics and narrative | Showing emotional changes before granting control gives the established mechanic a narrative motivation. Three rooms versus three states of one room remains open, as do exact room count, controls, mask count, character design, sequence length and mechanisms."
+    },
+    {
+      "zh-cn": "开场候选｜助手建议黑屏题句、浅灰轮廓、自动展示平静的稳定结构、快乐的弹跳与愤怒的破坏，再恢复白色；戴面具时三色传播、首次主动切换，约十分钟的「无色」章以及出门揭示三域。均未获逐项确认，也没有实际演出。",
+      "en": "Opening proposals | Suggested details included a title line on black, pale outlines, automatic calm/stability, joy/bouncing and anger/destruction demonstrations, a return to white, colour propagation on wearing the mask, the first manual switch, a roughly ten-minute chapter titled 'Colourless', and a reveal of three regions on leaving. None received individual approval or an implemented cinematic."
+    },
+    {
+      "zh-cn": "章节地图｜用户参考《胡闹厨房》的选关页，将章与章、关与关的按钮连接改为单独的 2.5D 地图。玩家自由移动并进入地点，进入关卡后恢复二维平面视角。地图主要服务导航；NPC 留待后续，未规定具体机位、移动参数、拓扑、返回机制或地图进度变化。",
+      "en": "Chapter map | Inspired by Overcooked's level-selection map, the developer proposed replacing button-based connections between chapters and levels with a separate 2.5D space. Players move freely and enter locations, returning to a 2D side view inside levels. Navigation is its primary role; NPCs are deferred, with framing, movement values, topology, return behaviour and progression visuals unsettled."
+    },
+    {
+      "zh-cn": "多人入口｜参考《茶杯头》的场景式交互，用户提出在地图中用建筑进入原联机大厅 UI，只改变入口。随后补充创作模式同样应考虑；不需要为建筑另造功能面板、多人大厅或新的房间业务规则。",
+      "en": "Multiplayer entrance | Inspired by Cuphead's spatial interactions, the developer proposed using a building on the map to open the existing online lobby interface, changing only the entrance. Creation mode was then added to the discussion. A building does not require a new function panel, lobby or room-management workflow."
+    },
+    {
+      "zh-cn": "第一次纠正｜助手提出主菜单轻量快捷联机与地图入口并存；用户指出若保留主页入口，直接使用原多人模式按钮即可，额外快捷按钮只会重复。",
+      "en": "First correction | The assistant proposed a lightweight quick-online shortcut alongside the map entrance. The developer rejected redundant shortcuts: if title-menu access is available, the existing multiplayer button is sufficient."
+    },
+    {
+      "zh-cn": "第二次纠正｜助手进而误解为所有模式必须集中到总 Hub，并建议功能分区、工坊及独立集会所。用户明确否决这些额外设计：只是把按钮交互换个样子，主页也可以直接按钮进入。最终边界是主页按钮与地图内交互点可以共存并指向相同的原有功能；不强制玩家跑图，不增设总大厅。",
+      "en": "Second correction | The assistant then overinterpreted the idea as a mandatory central hub for all modes, suggesting functional districts, a workshop building and a separate gathering hall. The developer explicitly rejected these additions: only the form of button interaction changes, and direct title-menu buttons remain possible. Both kinds of entrance may point to the same existing functionality, without forced traversal or a new overarching lobby."
+    },
+    {
+      "zh-cn": "后续对照｜11 月 9 日路线保留白房及早期三情绪快切，并加入区域主导情绪、共鸣与逐步掌握主动技能。11 月 30 日正式面罩开场仍暂缓，12 月进一步讨论同一真实三维世界的入口、存档与连续区域探索。八月序章是否仍是正式第一章、逐关回地图及主页按钮具体布局，都需要按现行方案重新核实。",
+      "en": "Later context | The November 9 roadmap retained the white-room premise and early three-emotion switching, adding dominant regional emotions, resonance and gradually acquired active skills. By November 30 the formal visor opening was deferred; December discussions further explored a shared real 3D entry space, saves and connected regional exploration. The August prologue, mandatory returns between levels and exact title-menu layout therefore require verification against current plans."
+    }
+  ],
+  "checks": [
+    {
+      "title": {
+        "zh-cn": "后续工程对照",
+        "en": "Later engineering baseline"
+      },
+      "detail": {
+        "zh-cn": "9 月 12 日 3faa54c 已有多人大厅及在线 UX；10 月世界地图结构记录见 1835014；11 月 29 日公共岛由双纸卡进入 CreatorHub/MultiplayerHub，旧独立房间保留兼容，后续 WIP 提交为 75d3d02。现有 StartMenu 的 ShowMultiplayerHub/ShowCreatorHub 与 WorldMapController 的场景加载路径仍可在源码中核实，但方法存在不等于当前按钮已绑定或运行可达。",
+        "en": "September 12 commit 3faa54c records multiplayer hubs and online UX; October world-map structure is documented in 1835014. The November 29 public island later used two paper cards to enter CreatorHub or MultiplayerHub, retaining older room scenes for compatibility; the subsequent WIP is 75d3d02. StartMenu's ShowMultiplayerHub/ShowCreatorHub and scene-loading paths in WorldMapController are present in source, but do not establish current button bindings or runtime reachability."
+      }
+    },
+    {
+      "title": {
+        "zh-cn": "归档证据边界",
+        "en": "Archive evidence boundary"
+      },
+      "detail": {
+        "zh-cn": "本会话仅有设计讨论，没有新增代码、Shader、参数、实机验收或可归属的实现提交。下方 11 月 29 日 v040 真实 Unity 截图为后续工程对照，不是八月白房或建筑入口实机。",
+        "en": "This conversation contains design discussion only, with no new code, shaders, tuning, runtime acceptance or attributable implementation commit. The genuine November 29 v040 Unity capture below is later engineering context, not an August white-room or building-entrance prototype."
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "zh-cn": "原始时间由历史会话索引核对：8 月 20 日 18:57:28 开始，19:05:29 已讨论创作入口；最后纠正的精确时刻缺失，截止以当日计。另有后续重述，不将其混入八月研发。",
+      "en": "Historical conversation indexing places the start at 18:57:28 on August 20 (UTC+8), with creation entrances discussed by 19:05:29. The final correction has no exact surviving timestamp, so the end is recorded by date. Later restatements are not folded into the August development."
+    },
+    {
+      "zh-cn": "本篇只记录当时设计与否决依据，不覆盖后续公共岛、存档、区域探索或冻结 UI 的权威规范。早期概念图输出未能核实，不作为实机图片。",
+      "en": "This record preserves historical design decisions and rejected proposals without overriding later public-island, save, regional-exploration or frozen UI specifications. An early concept-image output could not be verified and is not used as runtime evidence."
+    }
+  ],
+  "nextStep": {
+    "zh-cn": "若继续相关原型，先核对当前剧情架构，再验证面具取得及快切解锁、二维关卡进入与返回、场景交互及主页入口对既有多人/创作 UI 的一致调用，包含键鼠和手柄。",
+    "en": "If prototyping resumes, first reconcile the current campaign architecture, then verify mask acquisition and switching unlocks, entering and returning from 2D levels, and consistent access to existing multiplayer/creation interfaces from spatial and title-menu entrances, using keyboard/mouse and controller."
+  },
+  "comparison": [],
+  "gallery": [
+    {
+      "file": "v040-overview.webp",
+      "title": {
+        "zh-cn": "后续工程对照 · 三域与公共岛",
+        "en": "Later engineering context · Three regions and public island"
+      },
+      "caption": {
+        "zh-cn": "2026-11-29 v040 真实 Unity 灰模总览，后续不同入口方案的工程背景；不是 8 月 20 日设计的实机或正式美术验收。",
+        "en": "Actual Unity blockout overview from November 29, v040: engineering context for a later entrance design, not an August 20 implementation or final art acceptance."
+      },
+      "width": 890,
+      "height": 500
+    }
+  ]
+},
+  {
   "id": "gameplay-naming-20260830",
   "date": "2026-08-30",
   "designOnly": true,
