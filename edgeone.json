@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build:site && node scripts/dedupe-edgeone-static.mjs",
+  "outputDirectory": "apps/site/dist",
   "redirects": [
     {
       "source": "$wwwhost",
