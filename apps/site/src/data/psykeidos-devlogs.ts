@@ -162,7 +162,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   },
 
   {
-    id: "victory-gather-continuous-20261204",
+    id: "emotion-vfx-victory-gather-continuous-20261204",
     chapter: "victory-resonance",
     date: "2026-12-04T01:10:00+08:00",
     title: text("通关演出 · 连续回收时钟与逐帧录像", "Victory sequence · Continuous gather clock and frame-by-frame review"),
@@ -183,11 +183,11 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     limitations: [text("逐帧渲染录像用于验收演出运动，不代表实时运行性能；录像无声，不含正式结算界面。完整专项回归尚未完成。", "Fixed-step rendered footage is for choreography review, not real-time performance measurement. Silent footage without the production results screen. Full targeted regression is not yet complete.")],
     nextStep: text("2026-12-04 阶段确认：保留当前 1.24s 连续时钟版，暂停继续试调；以后以完整演出衔接为依据，完整回归与发行验收另行完成。", "Stage decision, December 4: retain the current 1.24 s continuous-clock version and stop timing experiments. Future changes should be evaluated in the context of the full sequence; full regression and release acceptance remain separate."),
     comparison: [],
-    gallery: []
+    gallery: [image("victory-gather-124-continuous-poster.webp", "连续时钟版录像封面", "Continuous-clock recording poster", "对应 Unity 实际渲染录像的原有封面；动态证据见上方视频。", "Existing poster for the corresponding Unity rendered recording; see the video above for motion evidence.", 798, 448)]
   },
 
   {
-    id: "victory-gather-brake-comparison-20261204",
+    id: "emotion-vfx-victory-gather-brake-comparison-20261204",
     chapter: "victory-resonance",
     date: "2026-12-04T00:47:00+08:00",
     title: text("通关演出 · 末段减速与回收时长对照", "Victory sequence · Terminal braking and duration comparison"),
@@ -206,11 +206,11 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     limitations: [text("录像无声，不包含正式结算界面。实际采集帧率低于 60fps，两次实录的帧调度存在微小差异，不能当作逐帧同步的确定性比较。", "Silent footage without the production results screen. Actual capture rates are below 60 fps, and the two recordings have minor frame-scheduling differences, so they are not a deterministic frame-locked comparison.")],
     nextStep: text("对照两版正常速度与四分之一速度，重点验收末段小轮廓的收束节奏。", "Compare normal and quarter-speed playback, focusing on the final contraction of the small contours."),
     comparison: [],
-    gallery: []
+    gallery: [image("victory-gather-124-brake-poster.webp", "1.24s 末段减速版录像封面", "1.24 s terminal-braking recording poster", "对应 Unity 实际渲染录像的原有封面；动态证据见上方视频。", "Existing poster for the corresponding Unity rendered recording; see the video above for motion evidence.", 798, 448), image("victory-gather-118-brake-poster.webp", "1.18s 对照版录像封面", "1.18 s comparison recording poster", "对应 Unity 实际渲染录像的原有封面；动态证据见上方视频。", "Existing poster for the corresponding Unity rendered recording; see the video above for motion evidence.", 798, 448)]
   },
 
   {
-    id: "victory-gather-124-20261204",
+    id: "emotion-vfx-victory-gather-124-20261204",
     chapter: "victory-resonance",
     date: "2026-12-04T00:23:00+08:00",
     title: text("通关演出 · 三层回收时序精修", "Victory sequence · Staggered convergence"),
@@ -229,7 +229,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     limitations: [text("录像为 Unity Game View 画面采集，未采集音频；实际捕获帧率低于 60fps。录像使用通关演出测试入口，未触发正式结算界面。视觉节奏仍以实机验收为准。", "The Unity Game View capture has no audio. Native capture rate is below 60 fps. The dedicated sequence test does not trigger the production results screen. Visual rhythm remains subject to runtime approval.")],
     nextStep: text("查看正常速度演出与回收慢放，确认追赶、旋转和共同收束的观感。", "Review the full-speed sequence and slow convergence clip to assess catch-up, rotation and shared braking."),
     comparison: [],
-    gallery: []
+    gallery: [image("victory-gather-124-poster.webp", "1.24s 三层回收录像封面", "1.24 s staggered-convergence recording poster", "对应 Unity 实际渲染录像的原有封面；动态证据见上方视频。", "Existing poster for the corresponding Unity rendered recording; see the video above for motion evidence.", 798, 448)]
   },
 
 {
