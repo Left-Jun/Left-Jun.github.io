@@ -51,14 +51,17 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     artStatus: "pending",
     changes: [
       text("回收曲线恢复原有连续自然减速；0/200/400ms 启动、960ms 汇合、1240ms 完成，旋转联动与玻璃光学保持不变。", "Restore the original continuous natural braking curve. Starts remain 0/200/400 ms, join at 960 ms and completion at 1240 ms; rotation and glass optics are unchanged."),
-      text("单人共振演出使用同一回收时钟，角色翻转在 1s 完成后不再重启波纹时钟；多人及原备用演出逻辑不变。", "Solo resonance uses one continuous gather clock, without restarting the wave clock after the character spin finishes at 1 s. Multiplayer and fallback choreography are unchanged.")
+      text("单人共振演出使用同一回收时钟，角色翻转在 1s 完成后不再重启波纹时钟；多人及原备用演出逻辑不变。", "Solo resonance uses one continuous gather clock, without restarting the wave clock after the character spin finishes at 1 s. Multiplayer and fallback choreography are unchanged."),
+      text("阶段稳定基线｜三层按最近使用顺序分配，错峰追赶后共同收束；径向母曲线保留短加速（.085）与自然减速（.72），旋转继续跟随层级时钟。强化末段减速及1.18s压缩试验均作为历史对照，不再应用。", "Stable checkpoint | Rank follows emotion recency; the staggered fronts catch up and converge together. The radial curve retains its short attack (.085) and natural deceleration (.72), with rotation linked to the rank clock. Enhanced terminal braking and the compressed 1.18 s variant remain historical comparisons."),
+      text("完整节奏｜0–1.24s世界收束，1.24–2.02s角色情绪抽离，2.02–2.16s共存，2.16–2.44s同步归一，2.44–2.505s蓄力，2.505s爆发；3.695s结果回调，3.915s设计时间轴结束（不含准备与帧调度）。保留此前.81s释放、独立镜头时钟、光照渐退及HUD抑制。", "Full choreography | Gather 0–1.24 s; character emotion extraction 1.24–2.02 s; coexistence 2.02–2.16 s; reunification 2.16–2.44 s; anticipation 2.44–2.505 s; impact at 2.505 s. Results callback at 3.695 s and authored sequence end at 3.915 s, excluding preparation and scheduling. Retain the .81 s release, independent camera clock, light fade and HUD suppression."),
+      text("维护边界｜本轮已在本地专项文档第12节保存完整迭代、试验取舍、断帧原因和源码快照校验；日常情绪波冻结文件未改，结算UI及多人逻辑保持原样。当前为阶段稳定版本，不等同于最终发行验收。", "Maintenance boundary | Section 12 of the local development document archives the iterations, trade-offs, frame discontinuity diagnosis and source snapshot verification. Frozen everyday emotion-wave files, results UI and multiplayer behavior remain unchanged. This is a stable development checkpoint, not final release acceptance.")
     ],
     checks: [
       { title: text("实时衔接", "Real-time handoff"), detail: text("录制测试通过；1s 附近采样从 0.995575s 直接推进到 1.023326s，没有重复位置。实时采集约29fps，不能据此认定游戏达到60fps。", "The recording test passed. Around 1 s, the gather clock advances from 0.995575 s to 1.023326 s without repeating. Real-time capture remains around 29 fps, not evidence of 60 fps gameplay performance.") },
       { title: text("逐帧录像", "Frame-by-frame capture"), detail: text("编辑器专用固定步长录制测试通过，254张真实渲染帧，演出采样间隔16.67ms。完整录像4.23s；回收慢放取前81帧，以15fps播放，时长5.40s。无插帧或重复补帧。", "The editor-only fixed-step capture test passed, with 254 rendered frames at 16.67 ms sequence intervals. Full clip: 4.23 s. Slow clip: first 81 frames played at 15 fps for 5.40 s. No interpolation or duplicated padding frames.") }
     ],
     limitations: [text("逐帧渲染录像用于验收演出运动，不代表实时运行性能；录像无声，不含正式结算界面。完整专项回归尚未完成。", "Fixed-step rendered footage is for choreography review, not real-time performance measurement. Silent footage without the production results screen. Full targeted regression is not yet complete.")],
-    nextStep: text("观看连续时钟版本，确认回收节奏。", "Review the continuous-clock version to assess gather rhythm."),
+    nextStep: text("2026-12-04 阶段确认：保留当前 1.24s 连续时钟版，暂停继续试调；以后以完整演出衔接为依据，完整回归与发行验收另行完成。", "Stage decision, December 4: retain the current 1.24 s continuous-clock version and stop timing experiments. Future changes should be evaluated in the context of the full sequence; full regression and release acceptance remain separate."),
     comparison: [],
     gallery: []
   },
