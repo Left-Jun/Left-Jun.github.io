@@ -42,6 +42,126 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    "id": "3c-general-locomotion-v1-20261204",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-12-04T00:00:00+08:00",
+      "developmentEnd": "2026-12-04T01:20:49+08:00",
+      "archivedAt": "2026-12-04T09:35:00+08:00",
+      "relatedIds": ["v073-dash-v7", "3c-jump-presets-20261203"]
+    },
+    "date": "2026-12-04T01:20:49+08:00",
+    "title": {
+      "zh-cn": "3C 专章 · 连续运动 V1：冲刺接奔跑与动作衔接",
+      "en": "3C chapter · Locomotion V1: dash-to-sprint and action transitions"
+    },
+    "summary": {
+      "zh-cn": "参考《丝之歌》的连续动作思路，在保留冲刺 V7 与纵向跳跃模型的前提下，加入起步、制动、折返、长按冲刺接奔跑、跑跳与落地反馈。第一版已接入并通过定向测试，待手感与正式场景验收。",
+      "en": "Inspired by the continuous action flow of Silksong, add acceleration, braking, reversal, held-dash sprinting, running jumps and landing feedback while retaining dash V7 and the vertical jump model. Integrated as a first trial with targeted tests passed; hands-on and full scene review remain open."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "研发动机｜冲刺和跳跃已分别具备较细的曲线，普通水平移动却直接切换目标速度，冲刺结束的余速也被覆盖。用户提出冲刺长按接跑、普通起步与转身、跑跳与落地续跑，重点由单动作转为动作间的连续性。",
+        "en": "Motivation | Dash and jump have detailed curves, but ordinary horizontal movement switches speed immediately and overwrites residual dash velocity. The next goal is continuity: held-dash sprint, starts, turns, running jumps and running out of a landing."
+      },
+      {
+        "zh-cn": "当前角色边界｜主角仍为占位设计。用户希望最终角色尽量维持当前尺度，同时允许体型及碰撞轮廓发生变化。先建立独立于美术的控制逻辑，以可替换视觉节点叠加姿态；最终动画和碰撞箱适配留到角色设计确定后。",
+        "en": "Character boundary | The current hero is a placeholder. Keep the existing scale where practical while allowing the final shape and collision envelope to change. Establish motion independently from art and layer replaceable visual poses; defer final clips and collider adaptation until the character design is settled."
+      },
+      {
+        "zh-cn": "状态分层｜在 PlayerMove 中引入 Idle、Start、Move、Sprint、Brake、Turn 六种水平状态，与 PlayerJump 原纵向状态组合。PlayerDash 独占冲刺阶段，墙跳强制控制仍优先。跑跳不必另建一套纵向求解器，程序化姿态不掌管刚体。",
+        "en": "State layering | PlayerMove adds six horizontal states: Idle, Start, Move, Sprint, Brake and Turn. Combine them with the existing vertical states. PlayerDash owns the dash window and forced wall-jump control retains priority. Running jumps do not need a separate vertical solver; presentation does not own the rigidbody."
+      },
+      {
+        "zh-cn": "起步与制动｜采用固定物理步 MoveTowards 逼近目标主动速度，起步参数80ms、普通制动60ms、普通折返80ms（先制动再反向加速）、高速制动100ms。实际时长受初始速度、方向幅度及固定步影响。普通空中移动保留直接控制。",
+        "en": "Acceleration and braking | Fixed-step MoveTowards approaches the desired active velocity. Parameters: 80ms start, 60ms normal brake, 80ms ordinary reversal with braking before acceleration, 100ms high-speed braking. Actual timing depends on initial speed, input magnitude and the physics step. Ordinary airborne control remains direct."
+      },
+      {
+        "zh-cn": "冲刺接奔跑｜只有非脚本、未因碰撞中断的近水平冲刺正常结束时接地，同时保持冲刺键和同向输入，才授予持续奔跑资格。保留实际结束速度并趋近奔跑目标，不先硬切普通速度。脚本冲刺、碰撞中断及结束时仍在空中的冲刺不自动授予资格。",
+        "en": "Dash-to-sprint handoff | A successful, non-scripted, near-horizontal dash must finish grounded, with dash held and matching directional input. Preserve actual ending velocity and approach the sprint target rather than snapping to normal speed first. Scripted, collision-interrupted or airborne completions do not grant sprint."
+      },
+      {
+        "zh-cn": "三态速度｜基础普通移动速度平静5、快乐7.5、愤怒4；第一版统一奔跑倍率1.4，目标速度7、10.5、5.6世界单位/s。奔跑不是额外冲刺，不消耗额外次数，不重复触发玻璃波、顿帧或镜头反馈。独立三态曲线留作下一阶段。",
+        "en": "Three emotion speeds | Base speeds are 5, 7.5 and 4 for Calm, Joy and Anger. The initial shared 1.4 sprint multiplier gives targets of 7, 10.5 and 5.6 world units/s. Sprinting is not another dash and does not spend another charge or trigger the glass, hit-stop or camera pulse. Distinct emotion curves remain future work."
+      },
+      {
+        "zh-cn": "跑跳与落地｜保留水平奔跑动量和原纵向曲线；同向长按维持较快速度，空中反向、松开冲刺或方向键撤销奔跑资格并短时收束，空中收束参数80ms。重新按住不自动获得奔跑资格。二段跳不叠加速度倍率；落地根据输入继续跑或回到普通移动，无额外锁定。",
+        "en": "Running jumps and landing | Preserve sprint momentum horizontally and the existing vertical curve. Continued held input maintains speed; air reversal or release of dash/direction revokes authorization and briefly settles momentum, with an 80ms air-control parameter. Holding again does not reauthorize sprint. Double jump does not stack the multiplier; landing flows into the current movement target without a lock."
+      },
+      {
+        "zh-cn": "输入和边界｜统一 IPlayerInputSource 增加 IsDashPressed，单人及每位本地玩家仍使用各自绑定和输入上下文。冲刺、强制墙跳、墙滑、重置、非 Gameplay 上下文和设备断开清理连续运动资格；保留移动平台载运分量，主动速度与平台 X 分离。原朝向规则未重写。",
+        "en": "Input and ownership | Add IsDashPressed to the unified input source while keeping existing bindings and per-player channels. Dash, forced wall jumps, held wall slide, reset, non-gameplay contexts and device loss clear continuous-motion authorization. Track platform X velocity separately from active motion. Existing facing rules are retained."
+      },
+      {
+        "zh-cn": "姿态表现｜在 LateUpdate 叠加安全的视觉子节点形变。起步/奔跑前倾5°，制动后倾3°并压缩6%，折返后倾5°并压缩8.5%，跑跳前倾3°；落地依下落速度最多压缩11%。以 SpriteRenderer 底边中心作暂时脚底锚并补偿位移，平滑恢复。",
+        "en": "Pose layer | Apply safe visual-child deformation in LateUpdate. Start/sprint lean forward 5°, braking leans back 3° with 6% squash, reversal leans back 5° with 8.5% squash, and sprint jumps lean forward 3°. Landing squash scales with fall speed up to 11%. Approximate the foot anchor with the sprite bounds and compensate displacement, then recover smoothly."
+      },
+      {
+        "zh-cn": "保护 V7 与角色尺寸｜形变前检查视觉子树不含碰撞体或刚体，每帧还原上一层姿态；冲刺开始前还原，由 V7 独占其形变。减少动态设置下跳过新增姿态。未改冲刺距离、折射 Shader、镜头、正式跳跃资产、关卡或冻结系统。",
+        "en": "Preserve V7 and dimensions | Only visual subtrees without colliders or rigidbodies receive the pose; restore the previous layer before applying the next. Restore locomotion before V7 captures its base pose. Reduced Motion skips the new poses. No changes to dash distance, refraction shader, camera, production jump asset, scenes or frozen systems."
+      },
+      {
+        "zh-cn": "工程实现｜修改 PlayerMove、PlayerDash、PlayerJump0、IPlayerInputSource、GameInputService、PlayerInputChannel 与 PlayerPhysicsPlayModeTests 共七个文件。Locomotion Trial Inspector 提供倍率、加速/制动/折返/空中交接时长和姿态开关。仍复用现有动画，没有制作新的最终角色剪辑。",
+        "en": "Implementation | Seven files changed: PlayerMove, PlayerDash, PlayerJump0, IPlayerInputSource, GameInputService, PlayerInputChannel and PlayerPhysicsPlayModeTests. The Locomotion Trial Inspector exposes speed multiplier, acceleration/braking/reversal/air handoff timing and pose toggle. Existing animation is reused; final character clips have not been authored."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "定向运动与输入回归",
+          "en": "Targeted motion and input regression"
+        },
+        "detail": {
+          "zh-cn": "第一组7/7通过，包括三项新增用例：普通起步制动折返、跑跳动量及释放反向、独立虚拟键盘的冲刺接跑与碰撞拒绝；同时检查 V7 起势/距离/余波、薄墙碰撞、两项移动平台载运行为。",
+          "en": "First targeted group passed 7/7, including three new tests for starts/brakes/reversal, sprint momentum and release/reversal, and dash handoff/collision denial via an isolated virtual keyboard. Also checks V7 anticipation/distance/fade, thin-wall collision and two moving-platform carrier behaviors."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "V7 表现与手柄回归",
+          "en": "V7 presentation and gamepad regression"
+        },
+        "detail": {
+          "zh-cn": "末轮独立3/3通过：V7 八影四环及姿态恢复、三态起点玻璃折射、虚拟手柄公开绑定。两组定向测试合计10项通过，非全量通过。",
+          "en": "Final separate group passed 3/3: V7 eight silhouettes/four crests and pose recovery, isolated origin optics for three shapes, and virtual gamepad published bindings. Ten targeted tests passed across two groups, not a full-suite pass."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "正式场景回归与冻结审计",
+          "en": "Official-scene regression and freeze audit"
+        },
+        "detail": {
+          "zh-cn": "扩大回归的两个正式场景移动平台用例出现重复全局光源及场景卸载异常，复测仍失败，因果关系未确定。Unity 编译成功；冻结审计41项检查、七个任务期路径、零硬保护失败，另有31项已有复核提示。",
+          "en": "Two official-scene moving-platform tests reported duplicate global lights and a scene-unload error; the failures recurred on retry, with cause unresolved. Compilation succeeded. Freeze audit: 41 checks, seven task-scope paths, no hard protection failures, and 31 existing review notices."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "第一版是已接入的本地试验，尚未完成正式关卡人工手感、真实双人、墙跳组合及最终角色动画验收；实现当时尚未提交。",
+        "en": "This is an integrated local trial, pending hands-on official-level feel, real local-multiplayer testing, wall-jump combinations and final character animation acceptance. The implementation was not committed at this stage."
+      },
+      {
+        "zh-cn": "缺少本轮连续运动的真实录像或截图，因此不使用旧冲刺图或示意画面冒充新实现。参数和测试均来自当轮工程记录。 研发起始只能确认在12月4日凌晨，00:00 为日期范围下界而非实际开工时刻；01:20:49 为末次验证时间。凌晨记录因连接中断延至上午补录。",
+        "en": "No retained real footage or screenshots of this locomotion trial; earlier dash captures or illustrative poses are not presented as new runtime evidence. Parameters and checks come from the original engineering session. The start is known only as early 4 December; midnight is the date-range lower bound, not an observed start. The final verification ended at 01:20:49. Connection loss delayed publication until the morning."
+      },
+      {
+        "zh-cn": "目前脚底锚取 SpriteRenderer 底部中心，非最终骨骼锚点。当前参数为首轮候选，尚未增加独立奔跑总控或三态专属曲线。",
+        "en": "The current foot anchor approximates sprite bounds rather than a final rig anchor. These are initial trial parameters; a separate locomotion tuning console and emotion-specific curves are not yet implemented."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "进入同一关卡对比冲刺末端长按与松键、普通起停、折返、跑跳、落地续跑，并检查墙跳、平台、暂停、情绪切换与多人输入边界；记录真实速度及姿态录像后调整倍率和曲线。最终角色确定后适配动画及物理尺寸。",
+      "en": "Compare held/released dash handoff, starts/stops, reversal, running jumps and landing in one controlled level. Check walls, platforms, pause, emotion changes and multiplayer input. Record actual velocity and pose footage before further tuning, and adapt clips and collision dimensions after final character design."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+
+  {
     id: "victory-gather-continuous-20261204",
     chapter: "victory-resonance",
     date: "2026-12-04T01:10:00+08:00",
@@ -11451,7 +11571,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
-    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],

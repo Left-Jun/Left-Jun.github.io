@@ -168,3 +168,26 @@ test("dash and jump archive preserves chronology, reciprocal references and evid
   assert.match(jump.comparison[0].caption.en, /Not a gameplay capture/);
   assert.match(jump.changes.map(c => c.en).join(" "), /uncommitted local changes/);
 });
+
+test("Locomotion V1 preserves original verification date, pending acceptance and related 3C records", () => {
+  const e = psykeidosDevlogs.find(e => e.id === "3c-general-locomotion-v1-20261204");
+  assert.ok(e?.archive);
+  assert.equal(e.archive.type, "retrospective");
+  assert.equal(e.date, "2026-12-04T01:20:49+08:00");
+  assert.equal(e.date, e.archive.developmentEnd);
+  assert.ok(Date.parse(e.archive.developmentStart) <= Date.parse(e.date));
+  assert.ok(Date.parse(e.date) < Date.parse(e.archive.archivedAt));
+  assert.equal(e.technicalStatus, "pending");
+  assert.equal(e.artStatus, "pending");
+  assert.equal(e.comparison.length + e.gallery.length, 0);
+  assert.deepEqual(e.archive.relatedIds, ["v073-dash-v7", "3c-jump-presets-20261203"]);
+  assert.ok(e.archive.relatedIds.every(id => psykeidosDevlogs.some(r => r.id === id)));
+  for (const lang of ["zh-cn", "en"]) {
+    assert.ok(e.changes.length >= 11 && e.changes.every(item => item[lang]));
+    assert.ok(e.checks.every(item => item.title[lang] && item.detail[lang]));
+    assert.ok(e.limitations.every(item => item[lang]));
+    const search = getPsykeidosDevlogSearchEntries(lang).find(r => r.url === psykeidosDevlogUrl(lang, e.id));
+    assert.ok(search?.tags.includes("Unity"));
+    assert.ok(search.tags.includes("3C"));
+  }
+});
