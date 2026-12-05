@@ -42,6 +42,133 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    "id": "3c-general-locomotion-v2-20261205",
+    "archive": {
+      "type": "retrospective",
+      "developmentStart": "2026-12-04T11:39:46+08:00",
+      "developmentEnd": "2026-12-05T02:21:33+08:00",
+      "archivedAt": "2026-12-05T10:39:06+08:00",
+      "relatedIds": [
+        "3c-general-locomotion-v1-20261204",
+        "v073-dash-v7",
+        "3c-jump-presets-20261203"
+      ]
+    },
+    "date": "2026-12-05T02:21:33+08:00",
+    "title": {
+      "zh-cn": "3C 专章 · 连续运动 V2：三态奔跑反馈与动作衔接",
+      "en": "3C chapter · Locomotion V2: emotion-specific sprint feedback and action continuity"
+    },
+    "summary": {
+      "zh-cn": "在 V1 基础上细化动作语义、跑步步频和真实速度采样，加入三情绪奔跑玻璃波、愤怒步伐微震与破墙、半强度奔跑起跳。两次修正贴墙动画连续性；最后愤怒落地转换已静态修正，但后续报错待查，仍属试验阶段。",
+      "en": "Refine action semantics, run cadence and measured velocity on top of V1. Add emotion-shaped sprint waves, anger footstep feedback and wall breaking, and half-strength sprint-jump feedback. Preserve the wall-hold animation loop after two revisions. A final angry landing transition was corrected statically, but a subsequent reported error remains unresolved."
+    },
+    "technicalStatus": "pending",
+    "artStatus": "pending",
+    "changes": [
+      {
+        "zh-cn": "角色与尺度｜参考罗小黑的人形少年感与横版游戏的画面占比；更修长的角色与关卡视野存在取舍。最终造型及动画另行制作，本轮专注动作控制与可替换视觉接口，保留碰撞与镜头基础尺度。",
+        "en": "Character and scale | Explore a youthful human silhouette and the trade-off between a slender character and level visibility. Final art and clips are separate work; retain collision and camera scale while refining motion and replaceable presentation interfaces."
+      },
+      {
+        "zh-cn": "步频｜四套 Animator Controller 的跑步状态增加 RunPlaybackMultiplier，普通1倍、奔跑最大1.4倍，制动随速度恢复；不改变全局动画速率或空中剪辑。",
+        "en": "Cadence | Four Animator Controllers use a run-only multiplier: 1× normally, up to 1.4× during sprinting, returning with braking. Global playback and airborne clips remain unchanged."
+      },
+      {
+        "zh-cn": "状态细化｜地面起步、加速、稳定跑、奔跑加速、普通/高速制动和折返、反向恢复分别判定；分离奔跑授权和实际高速，取消折返时清理旧标记。视觉朝向在地面折返制动完成时反转。",
+        "en": "Action semantics | Distinguish starts, acceleration, steady movement, sprint acceleration, normal/high-speed braking, reversal and recovery. Separate sprint authorization from real speed, clear cancelled turns, and keep facing through ground braking until reversal."
+      },
+      {
+        "zh-cn": "起跳与落地｜增加纵向动作阶段、起跳来源和一次性起跳/落地序号；过顶使用有效跳跃弧与±0.2速度表现带，落地强度暂按最大下落速度归一，不修改重力曲线。",
+        "en": "Jump and landing | Expose vertical phases, jump origins, and one-shot jump/landing sequences. An active jump arc and ±0.2 velocity band identify the apex for presentation; landing intensity uses peak fall speed, without changing gravity."
+      },
+      {
+        "zh-cn": "连续波纹｜保留 V7 短冲的八影四环；持续高速奔跑仅释放世界空间玻璃波，怒圆、平正方、乐五角星，不截取角色帧。间距0.85、寿命0.36s、半径0.85–1.45，平乐强度0.38、怒0.48。",
+        "en": "Continuous waves | Keep V7 short-dash afterimages and four trail rings. Sprinting emits only world-space glass waves: anger circle, calm square, joy star. Spacing 0.85, lifetime 0.36s, radius 0.85–1.45 world units; strength 0.38 for calm/joy and 0.48 for anger."
+      },
+      {
+        "zh-cn": "愤怒脚步｜依据实际位移产生规律的85ms微震，幅度0.016，仅跟随玩家的摄像机生效；停跑、离地、阻塞或切换情绪停止新增反馈，遵循减少动态设置。",
+        "en": "Anger footsteps | Actual travel drives rhythmic 85ms impulses with amplitude 0.016. Target the player's following camera; stop new impulses when sprinting stops, the player leaves the ground, is blocked, or changes emotion. Respect reduced motion."
+      },
+      {
+        "zh-cn": "愤怒破墙｜仅有效地面高速奔跑、同向正面撞击与可破坏墙体符合时触发。目标速度90%为候选阈值（怒约5.04单位/s）；普通墙保护后方墙体，破坏成功续跑，Tilemap 不允许整图销毁兜底。",
+        "en": "Anger wall breaking | Require valid grounded sprinting, forward impact and a designated breakable wall. The trial threshold is 90% of sprint target (about 5.04 units/s for anger); nearer solid walls protect obstacles behind them. Preserve motion after a successful break and prohibit whole-tilemap fallback destruction."
+      },
+      {
+        "zh-cn": "真实速度与监视器｜分离指令和测量速度，扣除平台载运，避免静止时继续产生高速反馈。新增只读 Locomotion Monitor，约25Hz观察动作、方向、速度、奔跑资格及事件，保留32条变化记录。",
+        "en": "Measured motion and monitor | Separate commanded and measured velocity, accounting for platform motion, so stopped players do not generate sprint effects. A read-only monitor samples action, direction, speed, authorization and events at about 25Hz with 32 recent changes."
+      },
+      {
+        "zh-cn": "贴墙第一次修复｜实际接触与碰撞保护间隙造成起步/待机反复切换。引入 GroundBlocked 锁存，真实前进恢复、墙体消失、反向或离地时解除；第一版强制待机被用户否决。",
+        "en": "First wall-hold revision | Intermittent contact and collision safety separation restarted run/idle transitions. Latch GroundBlocked until forward travel resumes, the wall disappears, input reverses or the player leaves the ground. The first forced-idle presentation was rejected."
+      },
+      {
+        "zh-cn": "贴墙最终规则｜物理阻塞与动画独立。按住移动仍连续播放原跑步动画及原进度，降回普通步频，停止高速波纹和震动；松键待机、反向离墙自然衔接。",
+        "en": "Final wall-hold rule | Separate collision obstruction from animation. Held movement preserves the authored run loop and normalized time at normal cadence, while sprint waves and shake stop. Release or reverse input to transition naturally."
+      },
+      {
+        "zh-cn": "奔跑起跳｜稳定高速奔跑的一段起跳留一次固定情绪波，折射0.5，半径约0.95–1.25。X扩张8.5%、Y压缩14.5%，0.12s恢复；镜头0.9875倍、震动0.0225、0.16s。保留水平动量，无顿帧或起跳延迟。",
+        "en": "Sprint jump | A first jump from stable ground sprint leaves one stationary emotion wave: refraction 0.5, radius 0.95–1.25. X expands 8.5%, Y compresses 14.5%, recovering in 0.12s; camera multiplier 0.9875, shake 0.0225 for 0.16s. Preserve momentum with no hit-stop or jump delay."
+      },
+      {
+        "zh-cn": "愤怒落地故障｜找到怒态下落→跑步的转换条件错写为 States=0，改为1；下落→待机仍为0。新增真实 Controller 回归，静态检查及编译已完成，但 PlayMode 未实际执行；随后报错内容未查明。",
+        "en": "Angry landing fault | Correct the fall-to-run condition from States=0 to 1; fall-to-idle stays 0. A real-controller regression was added and compiled, but PlayMode was not executed. The subsequent reported error has not been identified."
+      }
+    ],
+    "checks": [
+      {
+        "title": {
+          "zh-cn": "阶段定向回归（历史结果）",
+          "en": "Historical targeted regressions"
+        },
+        "detail": {
+          "zh-cn": "步频4/4、状态细化13/13、V2 15/15、阻塞8/8、贴墙动画连续8/8、奔跑起跳11/11。不同轮次覆盖重叠，不是本次重跑或全量测试。",
+          "en": "Cadence 4/4; phase refinement 13/13; V2 15/15; obstruction 8/8; wall-hold continuity 8/8; sprint jump 11/11. Overlapping historical runs, not a new or full-suite result."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "末轮静态与编译检查",
+          "en": "Final static and compilation checks"
+        },
+        "detail": {
+          "zh-cn": "怒态转换条件通过静态核查，12-05 02:21:33测试程序集已重新编译；任务冻结审计36项、0硬保护失败。新增怒态 PlayMode 未运行。",
+          "en": "Angry transitions passed static inspection; the test assembly was rebuilt at 02:21:33 on December 5. Scope audit: 36 checks, zero hard failures. The new angry PlayMode test was not run."
+        }
+      },
+      {
+        "title": {
+          "zh-cn": "时间与证据边界",
+          "en": "Chronology and evidence"
+        },
+        "detail": {
+          "zh-cn": "研发范围取12-04步频任务快照至12-05最后可核实编译，并非精确会话起止；记录日期为末次编译。无当前实机媒体，采用历史补录。",
+          "en": "The range spans the December 4 cadence snapshot to the last verified compilation on December 5, not exact conversation bounds. The date records that compilation. No current gameplay media is available; this is a retrospective."
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "zh-cn": "最新用户报错尚无具体错误文本，不能认定与末轮 Animator 修正存在因果关系；技术状态保留待验证。",
+        "en": "The latest reported error has no captured message; its relation to the Animator change is unconfirmed. Technical status stays pending."
+      },
+      {
+        "zh-cn": "三态波形、步频、镜头强度和起跳反馈需要人工手感/视觉验收；正式落脚帧同步、最终角色动画及全量关卡回归未完成。",
+        "en": "Wave shapes, cadence, camera intensity and takeoff feedback need hands-on review. Authored footfall synchronization, final animation and full level regression remain open."
+      },
+      {
+        "zh-cn": "没有可核实的本轮实机截图或录像，保留文字与测试证据；旧 V1、V7 和跳跃预设各自仍为独立阶段记录。",
+        "en": "No verified gameplay captures from this round; retain text and test evidence only. V1, V7 and jump presets remain separate historical records."
+      }
+    ],
+    "nextStep": {
+      "zh-cn": "先定位 Unity Console 最新报错并复测愤怒落地与三态转换，再完善接地、真实速度、动作控制权及松键重按逻辑；继续组合动作精修与正式动画适配。",
+      "en": "Identify the latest Unity Console error and retest angry landing and all three emotion transitions. Then refine grounding, measured motion, action ownership, jump re-press handling and continuous motion before final animation integration."
+    },
+    "comparison": [],
+    "gallery": []
+  },
+  {
     "id": "3c-general-locomotion-v1-20261204",
     "archive": {
       "type": "retrospective",

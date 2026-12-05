@@ -35,6 +35,7 @@ test("key historical studies and future studies stay in their intended specialti
     ["v073-dash-v7", "3c", "dash"],
     ["3c-jump-v1", "3c", "jump"],
     ["3c-general-locomotion-v1-20261204", "3c", "general"],
+    ["3c-general-locomotion-v2-20261205", "3c", "general"],
     ["v037", "camera", "horizon"],
     ["worldmap-v066-focus07", "hd-2d", "world-focus"],
     ["worldmap-v066-focus04", "hd-2d", "world-focus"],

@@ -191,3 +191,28 @@ test("Locomotion V1 preserves original verification date, pending acceptance and
     assert.ok(search.tags.includes("3C"));
   }
 });
+
+
+test("Locomotion V2 archives continuous feedback and unresolved final landing error without claiming acceptance", () => {
+  const e = psykeidosDevlogs.find(e => e.id === "3c-general-locomotion-v2-20261205");
+  assert.ok(e?.archive);
+  assert.equal(e.archive.type, "retrospective");
+  assert.equal(e.date, e.archive.developmentEnd);
+  assert.ok(Date.parse(e.archive.developmentStart) <= Date.parse(e.date));
+  assert.ok(Date.parse(e.date) < Date.parse(e.archive.archivedAt));
+  assert.equal(e.technicalStatus, "pending");
+  assert.equal(e.artStatus, "pending");
+  assert.equal(e.gallery.length + e.comparison.length, 0);
+  assert.ok(e.archive.relatedIds.includes("3c-general-locomotion-v1-20261204"));
+  assert.ok(e.archive.relatedIds.every(id => psykeidosDevlogs.some(r => r.id === id)));
+  assert.match(e.changes.map(c => c.en).join(" "), /normalized time/);
+  assert.match(e.checks.map(c => c.detail.en).join(" "), /not run/);
+  assert.match(e.limitations.map(c => c.en).join(" "), /unconfirmed/);
+  for (const lang of ["zh-cn", "en"]) {
+    assert.ok(e.changes.length >= 12 && e.changes.every(c => c[lang]));
+    assert.ok(e.checks.every(c => c.title[lang] && c.detail[lang]));
+    const search = getPsykeidosDevlogSearchEntries(lang).find(r => r.url === psykeidosDevlogUrl(lang, e.id));
+    assert.ok(search?.tags.includes("Unity"));
+    assert.ok(search.tags.includes("3C"));
+  }
+});
