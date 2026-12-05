@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import siteConfig from "../data/site-config.json";
 import sections from "../data/sections.json";
-import mediaManifest from "../data/media-manifest.json";
+import { mediaManifestForContent } from "./media";
 import {
   assetUrl,
   baseEntryId,
@@ -59,7 +59,7 @@ export function toSiteEntry(section, entry) {
     ref: entryRef(section, entry.id),
     url: entryUrl(section, modelEntry, lang),
     asset: (value) => assetUrl(section, entry.id, value),
-    html: markdownToHtml(entry.body || "", { section, id: entry.id, mediaManifest }),
+    html: markdownToHtml(entry.body || "", { section, id: entry.id, mediaManifest: mediaManifestForContent }),
     toc: buildToc(entry.body || ""),
     readingMinutes: readTimeMinutes(entry.body || ""),
     formattedDate: formatDate(data.date, lang)

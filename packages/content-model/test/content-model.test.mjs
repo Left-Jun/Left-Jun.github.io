@@ -623,6 +623,7 @@ test("content images use responsive picture sources when a media manifest entry 
   assert.match(html, /<picture class="content-responsive-image">/);
   assert.match(html, /type="image\/avif"/);
   assert.match(html, /srcset="\/cover-960\.webp 960w"/);
+  assert.match(html, /<img[^>]*src="\/cover-960\.webp"/);
   assert.match(html, /width="1600"/);
   assert.match(html, /height="900"/);
 });

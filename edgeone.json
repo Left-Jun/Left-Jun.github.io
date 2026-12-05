@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build:site && node scripts/dedupe-edgeone-static.mjs",
+  "buildCommand": "npm run build:site && node scripts/prune-r2-media.mjs && npm run check:links && node scripts/dedupe-edgeone-static.mjs",
   "outputDirectory": "apps/site/dist",
   "redirects": [
     {

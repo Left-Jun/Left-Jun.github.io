@@ -11656,7 +11656,10 @@ psykeidosDevlogs.push({
   ],
 });
 
-export const devlogAsset = (file: string): string => `/content-assets/projects/psykeidos/${file}`;
+const psykeidosMediaBase = "https://assets.leftjun.com/projects/psykeidos";
+export const devlogAsset = (file: string): string => import.meta.env?.PROD === true
+  ? `${psykeidosMediaBase}/${file.replace(/^\/+/, "")}`
+  : `/content-assets/projects/psykeidos/${file.replace(/^\/+/, "")}`;
 export const psykeidosProjectUrl = (lang: SiteLanguage = "zh-cn"): string => `${lang === "en" ? "/en" : ""}/projects/psykeidos/`;
 export const psykeidosDevlogUrl = (lang: SiteLanguage = "zh-cn", id = ""): string => `${psykeidosProjectUrl(lang)}devlog/${id ? `${id}/` : ""}`;
 export const orderedPsykeidosDevlogs = (): PsykeidosDevlog[] => [...psykeidosDevlogs].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));

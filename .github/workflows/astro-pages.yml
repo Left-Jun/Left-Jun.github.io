@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - apps/site/public/content-assets/projects/psykeidos/**
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -49,8 +53,44 @@ jobs:
       - name: Check Astro site
         run: npm run check:site
 
+      - name: Upload changed Psykeidos media to R2 before site build
+        if: github.event_name == 'push'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          media_dir="apps/site/public/content-assets/projects/psykeidos/"
+          aws s3api list-objects-v2 --bucket leftjun-assets --prefix projects/psykeidos/ --max-keys 1 \
+            --endpoint-url "https://e88e5995aa46ec4bd263303197c4193a.r2.cloudflarestorage.com" \
+            --query KeyCount --output text > /dev/null
+          if [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            aws s3 sync "$media_dir" "s3://leftjun-assets/projects/psykeidos/" \
+              --endpoint-url "https://e88e5995aa46ec4bd263303197c4193a.r2.cloudflarestorage.com" \
+              --cache-control "public, max-age=86400, s-maxage=604800" \
+              --no-progress \
+              --only-show-errors
+            exit 0
+          fi
+
+          while IFS= read -r -d '' file; do
+            [[ -f "$file" ]] || continue
+            relative_path="${file#${media_dir}}"
+            aws s3 cp "$file" "s3://leftjun-assets/projects/psykeidos/${relative_path}" \
+              --endpoint-url "https://e88e5995aa46ec4bd263303197c4193a.r2.cloudflarestorage.com" \
+              --cache-control "public, max-age=86400, s-maxage=604800" \
+              --only-show-errors
+          done < <(git diff --name-only -z "$PUSH_BEFORE" "$PUSH_SHA" -- "$media_dir")
+
       - name: Build Astro site
         run: npm run build:site
+
+      - name: Exclude R2 media from the Pages artifact
+        run: node scripts/prune-r2-media.mjs
 
       - name: Check generated links
         run: npm run check:links

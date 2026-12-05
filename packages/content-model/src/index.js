@@ -410,6 +410,8 @@ function applyResponsiveMedia(html, mediaManifest = {}) {
     const media = mediaManifest?.[src];
     if (!media?.avif?.length || !media?.webp?.length) return imageTag;
     let fallback = imageTag;
+    const fallbackSrc = media.poster || media.webp[0]?.src;
+    if (fallbackSrc) fallback = fallback.replace(/\bsrc=(["'])[^"']*\1/i, `src="${fallbackSrc}"`);
     if (!/\bwidth=/i.test(fallback) && media.width) fallback = fallback.replace(/<img\b/i, `<img width="${media.width}"`);
     if (!/\bheight=/i.test(fallback) && media.height) fallback = fallback.replace(/<img\b/i, `<img height="${media.height}"`);
     if (!/\bdecoding=/i.test(fallback)) fallback = fallback.replace(/<img\b/i, '<img decoding="async"');

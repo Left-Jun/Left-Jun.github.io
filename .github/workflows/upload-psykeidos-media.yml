@@ -1,0 +1,75 @@
+name: Upload Psykeidos media to R2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - apps/site/public/content-assets/projects/psykeidos/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psykeidos-r2-media
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Upload changed Psykeidos media to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          SELECTED_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          media_dir="apps/site/public/content-assets/projects/psykeidos/"
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            if [[ "$SELECTED_REF" != "refs/heads/main" ]]; then
+              echo "Full R2 sync must be dispatched from main."
+              exit 1
+            fi
+            aws s3 sync "$media_dir" "s3://leftjun-assets/projects/psykeidos/" \
+              --endpoint-url "https://e88e5995aa46ec4bd263303197c4193a.r2.cloudflarestorage.com" \
+              --cache-control "public, max-age=86400, s-maxage=604800" \
+              --no-progress \
+              --only-show-errors
+            exit 0
+          fi
+
+          if [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            aws s3 sync "$media_dir" "s3://leftjun-assets/projects/psykeidos/" \
+              --endpoint-url "https://e88e5995aa46ec4bd263303197c4193a.r2.cloudflarestorage.com" \
+              --cache-control "public, max-age=86400, s-maxage=604800" \
+              --no-progress \
+              --only-show-errors
+            exit 0
+          fi
+
+          if git diff --name-only "$PUSH_BEFORE" "$PUSH_SHA" | grep -qv '^apps/site/public/content-assets/projects/psykeidos/'; then
+            echo "Mixed site/media push; the Astro deployment workflow uploads changed media before building."
+            exit 0
+          fi
+
+          while IFS= read -r -d '' file; do
+            [[ -f "$file" ]] || continue
+            relative_path="${file#${media_dir}}"
+            aws s3 cp "$file" "s3://leftjun-assets/projects/psykeidos/${relative_path}" \
+              --endpoint-url "https://e88e5995aa46ec4bd263303197c4193a.r2.cloudflarestorage.com" \
+              --cache-control "public, max-age=86400, s-maxage=604800" \
+              --only-show-errors
+          done < <(git diff --name-only -z "$PUSH_BEFORE" "$PUSH_SHA" -- "$media_dir")
