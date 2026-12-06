@@ -1,4 +1,4 @@
-import type { SiteLanguage } from "../lib/seo";
+﻿import type { SiteLanguage } from "../lib/seo";
 import type { SiteEntry } from "../lib/content.js";
 
 export type DevlogText = Record<SiteLanguage, string>;
@@ -11701,7 +11701,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
-    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.id === "gameplay-ai-observatory-20261202" ? ["Psykeidos", "AI Observatory", "Development tooling", "Research", lang === "en" ? "Retrospective" : "历史补录"] : isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
@@ -13274,3 +13274,61 @@ psykeidosDevlogs.push(...[
     ]
   }
 ] satisfies PsykeidosDevlog[]);
+
+// Cross-cutting local development tooling; gameplay is a navigation fallback only,
+// not a claim that this observability tool is an in-game feature.
+psykeidosDevlogs.push({
+  id: "gameplay-ai-observatory-20261202",
+  date: "2026-12-02T21:28:08+08:00",
+  archive: {
+    type: "retrospective",
+    developmentStart: "2026-12-02T20:48:02+08:00",
+    developmentEnd: "2026-12-02T21:28:08+08:00",
+    archivedAt: "2026-12-06T15:10:00+08:00"
+  },
+  title: text(
+    "AI 研发观察站：从用量可见到研发效能研究",
+    "AI Development Observatory: from usage visibility to engineering-effectiveness research"
+  ),
+  summary: text(
+    "历史补录｜2026 年 12 月 2 日，围绕本地 AI 开发日志建立观察站，并由 v0.1 活动采集逐步扩展为 v0.5 研发效能研究：加入项目归因、任务生命周期、自动归组、Git 成果候选与人工干预对照。核心原则是把可观测活动、人工确认事实和研究假设分开；它是跨项目研发支撑工具，不是游戏内功能或 AI 质量评分器。",
+    "Retrospective | On 2 December 2026, a local observability tool grew from v0.1 activity collection into v0.5 engineering-effectiveness research. The iterations added project attribution, task lifecycles, suggested grouping, Git artifact candidates and human-intervention comparisons. Its central rule is to separate observable activity, human-confirmed facts and research hypotheses. This is cross-project development tooling, not an in-game feature or an AI quality score."
+  ),
+  technicalStatus: "passed",
+  artStatus: "pending",
+  changes: [
+    text("问题起点｜AI 工具已参与 Unity、网站和其他工程工作，但调用次数与 Token 数无法说明请求经历了多少修改和验证，也不能说明最终成果是否被接受。需要把分散的本地证据整理为可复盘的研发过程，而不是生成一个笼统效率分数。", "Starting point | AI tools were already involved in Unity, web and other engineering work, but call and token counts could not show how many revisions or validations a request involved, or whether its result was accepted. The goal was a reviewable development record, not a single productivity score."),
+    text("v0.1｜Node.js 本地服务汇总 COS 最近 30 天 events.jsonl、Codex 最近 7 天 rollout token_count 差分及插件 usage-cache 历史估算。按 callId 去重，以 requestId 首次出现日归属；所有日期采用 UTC+8。插件 assumed 值单独标记，情景估算不冒充真实账单。", "v0.1 | A local Node.js service aggregated 30 days of COS events.jsonl, seven days of Codex rollout token_count deltas and historical plugin usage-cache estimates. Calls were deduplicated by callId and requests assigned to their first requestId date in UTC+8. Assumed plugin values remained labelled; scenarios were not presented as bills."),
+    text("缓存与隐私边界｜.cache.json 只保存文件时间、调用/请求 ID、时间、工具名及聚合元数据，不保存原始参数、完整返回或聊天正文。服务默认只监听回环接口；数据范围取决于本机可访问日志，不代表账户全量。", "Cache and privacy boundary | .cache.json stores file timestamps, call/request IDs, times, tool names and aggregate metadata—not raw arguments, full results or conversation bodies. The service listens on loopback by default; coverage depends on locally accessible logs and is not account-wide."),
+    text("v0.2｜加入项目归因与工程活动指标。显式工作目录、命令路径和补丁变更路径优先；唯一项目证据才自动归因，多项目或未知请求保留原状。Codex 使用 session_meta.cwd。调用、补丁、验证、重复编辑、变更行数、失败调用与 Unity job 状态均作为活动指标，不等于质量。", "v0.2 | Project attribution and engineering activity metrics were added. Explicit working directories, command paths and patch paths take priority; only unique project evidence permits attribution, while mixed or unknown requests remain so. Codex uses session_meta.cwd. Calls, patches, validation, repeated edits, changed lines, failures and Unity job states are activity indicators, not quality measures."),
+    text("Git 证据边界｜只读当前 HEAD 可达提交，以提交者时间统计；不检查未合并分支，不判断 AI 作者。Revert 标题只是显式回滚信号。测试作业按 job ID 去重并取最后可见状态，不能据此声称测试用例通过率。", "Git evidence boundary | Only commits reachable from the current HEAD are read, using committer time. Unmerged branches and AI authorship are not inferred. A Revert title is only an explicit rollback signal. Test jobs are deduplicated by job ID and use the last visible state; this is not a test-case pass rate."),
+    text("v0.3｜新增任务生命周期页。任务记录目标、验收条件、项目、状态和阶段；请求可按路径信号、请求 ID 或日期关联。每个请求只归属一个任务，跨项目须确认；验收、返工、废弃必须填写依据。", "v0.3 | A task lifecycle view records goals, acceptance criteria, project, status and phase. Requests can be linked by path signals, request ID or date. Each request belongs to one task; cross-project links require confirmation, and acceptance, rework or discard requires a rationale."),
+    text("任务持久化｜版本化 tasks.local.json 原子替换保存任务、请求快照、人工标签和操作历史；离开活动窗口的请求保留已关联快照，较少的新扫描不覆盖更完整历史。该数据库属于本地状态，不能作为公开站点数据或 Git 提交内容。", "Task persistence | A versioned tasks.local.json atomically stores tasks, request snapshots, human labels and operation history. Linked requests retain snapshots after leaving the live window, and smaller scans do not overwrite fuller history. This is local state, not public-site content or a Git artifact."),
+    text("v0.4｜新增自动归组候选。规则结合主题路径、项目证据、36 小时主题窗口、同一已验证对话 ID 与 6 小时间隔，或同项目实际修改文件重合；歧义与缺证据请求保持未分配。用户可选择、重命名、并入旧任务或新建任务，系统不自动确认候选。", "v0.4 | Suggested grouping combines topic paths, project evidence, a 36-hour topic window, verified conversation IDs within six hours, or overlapping changed files in one project. Ambiguous and unsupported requests remain unassigned. Users select, rename, extend or create tasks; suggestions are never auto-confirmed."),
+    text("Git 成果候选｜项目修改路径须与 HEAD 可达提交路径精确重合，提交时间位于请求结束前 2 小时至后 48 小时，并由用户填写理由确认。提交关联不改变 Git，不证明作者身份或因果关系；每个提交在同项目内只关联一个任务。", "Git artifact candidates | Changed project paths must exactly overlap paths in a HEAD-reachable commit, with the commit between two hours before and 48 hours after the request ends; the user must confirm with a rationale. Linking does not change Git or prove authorship or causality. A commit links to only one task within a project."),
+    text("v0.5｜新增研究页，可按项目、5/7/14/30 天、确认任务或候选查看。请求按首次调用日筛选，跨日请求整体计入；任务研究包含完整生命周期快照。", "v0.5 | A research view supports project, 5/7/14/30-day, confirmed-task and candidate scopes. Requests are filtered by first-call date and cross-day requests are included in full; task studies include lifecycle snapshots."),
+    text("研究方法｜迭代活动按日期或每五条请求分桶；并发用首末调用区间的扫描线计算区间并集、重叠、峰值与平均并发；人工验收仅统计已标注样本；人工干预分钟与纯人工/AI 辅助对照按任务记录。实测、回忆和假设分开，不合并异质样本，也不从单样本推断因果。", "Research methods | Activity is bucketed by date or groups of five requests. A sweep-line calculation derives interval union, overlap, peak and mean concurrency from first/last call intervals. Human review covers labelled samples only; intervention minutes and manual-versus-AI-assisted comparisons are task-scoped. Measured, recalled and assumed values remain separate, with no causal claim from heterogeneous or single samples."),
+    text("关键否决与局限｜不将调用量视为质量、不将区间跨度视为工时、不将 Token 情景值视为真实计量、不将测试作业成功视为用例通过率、不将路径和时间重合视为因果。普通对话、隐藏推理、缺失日志、未合并分支及无对照样本均不能补猜。", "Rejected shortcuts and limits | Calls are not quality; interval spans are not labour time; token scenarios are not billing; successful test jobs are not case pass rates; path/time overlap is not causality. Ordinary conversations, hidden reasoning, missing logs, unmerged branches and absent comparison samples cannot be guessed."),
+    text("阶段结果｜v0.1–v0.5 形成“活动证据—人工任务确认—成果候选—效能研究”的本地原型。观察站目录没有独立 Git 元数据，因此无法将各阶段映射到可信提交哈希；阶段顺序由 README、源码、测试及文件时间戳交叉核实。", "Stage result | v0.1–v0.5 formed a local prototype linking activity evidence, human-confirmed tasks, artifact candidates and effectiveness research. The observatory directory has no independent Git metadata, so no trustworthy per-stage commit hashes can be assigned; the sequence is cross-checked against its README, source, tests and file timestamps.")
+  ],
+  checks: [
+    { title: text("任务存储测试", "Task-store tests"), detail: text("2026-12-06 复跑 node task-store.test.js，通过。", "Re-ran node task-store.test.js on 6 December 2026; passed.") },
+    { title: text("自动归组测试", "Suggestion tests"), detail: text("覆盖歧义、时间分段、排他分配、跨项目保护、精确 Git 路径、证据要求及持久化；通过。", "Covers ambiguity, time segmentation, exclusive assignment, cross-project guards, exact Git paths, evidence requirements and persistence; passed.") },
+    { title: text("研究统计测试", "Research tests"), detail: text("覆盖区间并集、重叠、端点、空样本、覆盖率、研究范围、对照与干预归档；通过。", "Covers interval union, overlap, endpoints, empty samples, coverage, scope, comparisons and intervention archiving; passed.") },
+    { title: text("页面证据", "Page evidence"), detail: text("留存 2026-12-03 本地 /research 页面截图 1440×900；为历史页面重开留档，不是 Unity 画面或新的功能验收。", "A 1440×900 capture of the local /research page was retained on 3 December 2026. It is a reopened historical page, not a Unity capture or new feature acceptance.") },
+    { title: text("Git 版本映射", "Git version mapping"), detail: text("观察站目录未发现独立 Git 仓库，阶段提交哈希无法恢复；没有用其他仓库哈希代替。", "No independent Git repository was found in the observatory directory, so stage commit hashes cannot be recovered. Hashes from unrelated repositories were not substituted.") }
+  ],
+  limitations: [
+    text("数据仅覆盖本机可见的 COS、Codex 与插件缓存；不代表账户全量或完整对话。", "Data covers only locally visible COS, Codex and plugin caches; it is not account-wide or a complete conversation record."),
+    text("活动、并发区间、调用量和验证数都不是人工工时、模型真实并行度或质量分数。", "Activity, concurrency intervals, call counts and validation counts are not labour time, actual model parallelism or quality scores."),
+    text("Git 仅读取当前 HEAD 可达提交；不覆盖未合并分支，路径重合不证明作者或因果。", "Git reads only commits reachable from current HEAD; unmerged branches are excluded, and path overlap proves neither authorship nor causality."),
+    text("缺少稳定人工工时基线和同范围对照样本，不能发布效率提升百分比。", "Without stable manual-time baselines and equivalent comparison samples, no productivity-gain percentage can be claimed."),
+    text("各版本的精确代码差异和提交顺序不可恢复；当前运行状态待核实。", "Exact per-version diffs and commit order cannot be recovered; current runtime status remains unverified.")
+  ],
+  nextStep: text("若继续维护，先为观察站恢复独立版本管理，再复核上游日志格式、任务数据库备份恢复、研究导出脱敏与真实数据下的页面可读性。此处仅记录后续建议，不代表本次已实现或授权改动。", "If maintained further, first restore independent version control, then recheck upstream log formats, task-database backup and recovery, research-export redaction and page readability with real data. These are recommendations only, not work performed or authorization granted in this archive."),
+  comparison: [],
+  gallery: [
+    image("observatory-v05-recapture-20261203.png", "v0.5 研发效能研究页 · 本地留档", "v0.5 engineering-effectiveness research · local capture", "2026-12-03 从本地服务重新打开 /research 页面后留存的 1440×900 截图。它用于证明当时研究页存在，不是 Unity 实机截图，也不是 12 月 6 日的当前运行验收。", "A 1440×900 capture retained after reopening the local /research page on 3 December 2026. It documents the historical research view, not Unity gameplay or a current runtime acceptance on 6 December.", 1440, 900)
+  ]
+});
+

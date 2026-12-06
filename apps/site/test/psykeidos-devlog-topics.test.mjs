@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
@@ -9,7 +9,7 @@ async function load(file) {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
 }
 const { classifyDevlog, devlogTopics, devlogTopicUrl } = await load("../src/data/psykeidos-devlog-topics.ts");
-const { psykeidosDevlogs } = await load("../src/data/psykeidos-devlogs.ts");
+const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, psykeidosDevlogUrl } = await load("../src/data/psykeidos-devlogs.ts");
 
 test("eight topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
   assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "hd-2d", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
@@ -66,3 +66,21 @@ test("November 30 gameplay retrospective preserves real chronology and links", (
   for(const id of e.archive.relatedIds) assert.ok(psykeidosDevlogs.some(x=>x.id===id));
   for(const v of [e.title,e.summary,e.nextStep,...e.changes,...e.limitations]) assert.ok(v["zh-cn"] && v.en);
 });
+test("AI observatory archive preserves its actual chronology, bilingual search and stable URLs", () => {
+  const entry = psykeidosDevlogs.find(e => e.id === "gameplay-ai-observatory-20261202");
+  assert.ok(entry);
+  assert.equal(entry.archive.type, "retrospective");
+  assert.equal(entry.archive.developmentStart, "2026-12-02T20:48:02+08:00");
+  assert.equal(entry.archive.developmentEnd, "2026-12-02T21:28:08+08:00");
+  assert.equal(entry.archive.archivedAt, "2026-12-06T15:10:00+08:00");
+  assert.equal(entry.date, entry.archive.developmentEnd);
+  assert.equal(entry.comparison.length, 0);
+  assert.equal(entry.gallery.length, 1);
+  for (const lang of ["zh-cn", "en"]) {
+    const search = getPsykeidosDevlogSearchEntries(lang).find(e => e.url === psykeidosDevlogUrl(lang, entry.id));
+    assert.ok(search);
+    assert.ok(search.title.includes(lang === "en" ? "Retrospective" : "历史补录"));
+    assert.ok(search.tags.includes("AI Observatory"));
+  }
+});
+
