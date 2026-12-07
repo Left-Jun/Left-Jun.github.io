@@ -1,7 +1,7 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-12-02T17:09:55+08:00
+updatedAt: 2026-12-07T22:36:00+08:00
 draft: false
 slug: "psykeidos"
 description: "Building on Emotion Mask's switching mechanic, exploring continuous regional puzzle platforming, camp networks and multiplayer racing while documenting actual world-map, gameplay and creator-tool development."
@@ -111,6 +111,8 @@ The lake still has limited visibility in the fixed overview. Long straight cliff
 The new Blender landforms remain a separate environment-art project. This iteration does not replace the production Unity map, and plans for region selection, node previews or gameplay integration are not described as completed deliverables.
 
 ## Latest development work
+
+[2D lighting V3.10: unified player light and geometric occlusion study](/en/projects/psykeidos/devlog/rendering-2d-lighting-v310-unified-20261207/) records collider-based occlusion, same-frame dash shadow comparisons and movement/emotion/breakable-terrain runtime checks in isolated candidate 015. Background-Halo visibility masking and art approval remain open.
 
 [v040: Public island and creator/multiplayer entrances](/en/projects/psykeidos/devlog/v040/) records the new world-map entry flow. The island remains an independent blockout outside the three emotional regions.
 

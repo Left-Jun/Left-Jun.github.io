@@ -42,6 +42,37 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v310-unified-20261207",
+    date: "2026-12-07T22:36:00+08:00",
+    title: text("2D 光照 V3.10：角色局部光与几何遮挡统一实验", "2D lighting V3.10: unified player light and geometric occlusion study"),
+    summary: text("在独立场景 015 中，将生产角色 Point Light2D、分层背景 Halo、真实 Collider 遮挡与既有局部 AO 放进同一验证流程。冲刺使用原有事件增强；同帧阴影对照通过，背景 Halo 的几何可见性仍待实现。", "Isolated scene 015 brings the production player Point Light2D, layered background Halo, collider-derived occluders and existing local AO into one validation flow. Dash retains its original event boost. Same-frame shadow comparisons passed; geometric visibility for the background Halo remains open."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("独立候选｜从 014 复制建立 015，不覆盖原有实验场景。共用生产角色 Point Light2D 的位置、颜色与事件强度；背景 Halo 读取同一光源状态，地形 AO 与接触阴影沿用 V2.9。", "Isolated candidate | Scene 015 is copied from 014 without overwriting earlier experiments. The production player Point Light2D remains the source for position, colour and event intensity; the background Halo reads the same light state, while terrain AO and contact shadows retain V2.9."),
+      text("真实几何｜从静态 CompositeCollider2D 提取 7 条路径，并从实际移动平台 BoxCollider2D 提取 1 条路径，生成 8 个 URP ShadowCaster2D。可破坏墙继续使用 V2.9 拓扑感知 AO 路径。", "Collider geometry | Seven paths are extracted from static CompositeCollider2D geometry and one from the actual moving-platform BoxCollider2D, producing eight URP ShadowCaster2D objects. Breakable walls remain on the V2.9 topology-aware AO path."),
+      text("事件约束｜空闲时直接光与 Halo 均为 0；冲刺时原有直接光增强至 .46，Halo 同步至 .45，结束后两者恢复为 0。没有通过缩小光源半径掩盖遮挡问题。", "Event boundary | Both direct light and Halo remain at zero while idle. During dash, the existing direct light rises to .46 and the Halo follows at .45; both return to zero afterward. The light radius was not reduced to hide occlusion problems."),
+      text("冻结边界｜不修改原始背景画稿、生产 Renderer、正式关卡、情绪波纹或暂停/通关冻结系统。", "Freeze boundary | Original background artwork, production Renderers, production levels, emotion waves and pause/victory freeze systems remain unchanged.")
+    ],
+    checks: [
+      { title: text("结构与工程隔离", "Structure and project isolation"), detail: text("015 结构验证通过：7 条静态路径、1 条移动路径，共 8 个有效 ShadowCaster2D。正式场景、Build Settings、生产 Renderer 与 EmotionLightingController 未接入或改写。", "Scene 015 passed structural validation with seven static paths, one moving path and eight valid ShadowCaster2D objects. No production scene, Build Settings, production Renderer or EmotionLightingController was modified or connected." ) },
+      { title: text("冲刺同帧阴影 A/B", "Same-frame dash shadow A/B"), detail: text("冲刺事件直接光 .46、Halo .45。阴影开启后，角色附近 ROI 平均亮度 0.33514→0.32799，地形 ROI 0.51157→0.41920；对应变化分别为 -0.00716 与 -0.09237。selfShadows 开/关对照产生相同的图像对，说明当前机位的可见差异集中在地形自身受光区域；不据此宣称背景 Halo 已获得遮挡。", "At dash intensity .46 for direct light and .45 for Halo, enabling shadows changes mean luma from 0.33514 to 0.32799 in the player-area ROI and from 0.51157 to 0.41920 in the terrain ROI (deltas -0.00716 and -0.09237). The selfShadows on/off pair produces the same image pair in this view, showing that the visible difference is concentrated in the terrain's own lit surface. This does not establish background-Halo occlusion." ) },
+      { title: text("动作与拓扑运行", "Movement and topology runtime"), detail: text("PlayMode 覆盖跑步、跳跃上升/顶点/下落/落地、冲刺起始/移动/尾段/结束、三种情绪切换及可破坏 Tilemap。删除 1 格后，V2.9 AO 局部重算 4,624 texels、读取 16 个 occupancy cells，拓扑更新通过。冲刺结束直接光与 Halo 均恢复为 0。", "PlayMode covered running, jump rise/apex/fall/landing, dash startup/travel/tail/end, all three emotion transitions and a breakable Tilemap. Removing one tile triggered a successful V2.9 local-AO update of 4,624 texels with 16 occupancy-cell reads. Direct light and Halo both returned to zero after dash." ) },
+      { title: text("恢复检查", "Recovery check"), detail: text("QA 结束后退出 PlayMode；ProjectSettings 的 productName 恢复为 EmotionMask，并确认文件字节级一致。", "PlayMode exited after QA. ProjectSettings productName was restored to EmotionMask and verified byte-identical." ) }
+    ],
+    limitations: [
+      text("当前背景 Halo 仍是分层屏幕空间响应，前景墙体对背景 Halo 的几何可见性 Mask 尚未实现；不能把地形 Point Light2D 阴影结果等同于背景穿墙遮挡。", "The background Halo is still a layered screen-space response. A geometric visibility mask for foreground walls has not been implemented, so terrain Point Light2D shadows must not be treated as proof of background occlusion."),
+      text("本轮没有完成 L01–L15 全矩阵、复杂凹角/孔洞、移动平台持续移动的阴影跟随、目标设备 GPU 帧耗、真实多人或正式美术验收。多人代理 Halo 仍沿用 V2.9 范围。", "The full L01–L15 matrix, complex concave/hole geometry, continuous moving-platform shadow tracking, target-device GPU timing, real multiplayer and final art approval remain open. Multiplayer proxy Halo remains within the existing V2.9 scope."),
+      text("本轮实验截图保留在本地 LightingLab 日志，未上传为公开媒体；015 仍是独立技术候选，不代表生产接入。", "Experiment captures remain in the local LightingLab log and were not uploaded as public media. Scene 015 remains an isolated technical candidate, not a production integration." )
+    ],
+    nextStep: text("下一步为背景 Halo 增加与前景 Collider 一致的局部可见性 Mask，优先验证单墙、墙角、平台上下和背景层级；随后复测动态几何更新与性能，再进行美术验收。", "Next, add a local visibility mask for the background Halo using the same foreground collider geometry. Start with a single wall, corners, above/below-platform views and layered backgrounds; then retest dynamic geometry and performance before art review."),
+    comparison: [
+      image("lighting-v310-dash-shadow-off.webp", "冲刺同帧 · URP 阴影关闭", "Dash frame · URP shadows off", "015 技术候选实机截图；角色 Point Light2D 保持冲刺强度 .46。仅关闭阴影作对照，非最终美术画面。", "Runtime capture from technical candidate 015; player Point Light2D remains at dash intensity .46. Shadows alone are disabled for comparison; this is not final art.", 960, 540),
+      image("lighting-v310-dash-shadow-on.webp", "冲刺同帧 · URP 阴影开启", "Dash frame · URP shadows on", "与左图同一冲刺帧、角色位置及光源参数；启用 ShadowCaster2D 几何遮挡。", "Same dash frame, player pose and light parameters as the left image, with ShadowCaster2D geometric occlusion enabled.", 960, 540)
+    ],
+    gallery: []
+  },
+  {
     id: "rendering-2d-lighting-v303-20261207",
     date: "2026-12-07T16:05:00+08:00",
     title: text("2D 光照 V3.03：角色光晕视觉中心回归修复", "2D lighting V3.03: restoring the perceptual center of the player halo"),

@@ -255,3 +255,27 @@ test("V2.9 lighting record preserves runtime evidence, provisional status and th
     assert.ok(search.tags.includes("Unity"));
   }
 });
+
+test("V3.10 lighting record keeps its same-frame dash A/B evidence and candidate limits", async () => {
+  const e = psykeidosDevlogs.find(e => e.id === "rendering-2d-lighting-v310-unified-20261207");
+  assert.ok(e);
+  assert.equal(e.technicalStatus, "passed");
+  assert.equal(e.artStatus, "pending");
+  assert.equal(e.comparison.length, 2);
+  assert.equal(e.gallery.length, 0);
+  assert.match(e.checks.map(c => c.detail["zh-cn"]).join(" "), /0\.09237/);
+  assert.match(e.limitations.map(c => c["zh-cn"]).join(" "), /背景 Halo.*尚未实现/);
+  for (const lang of ["zh-cn", "en"]) {
+    assert.ok(e.changes.every(c => c[lang]));
+    assert.ok(e.checks.every(c => c.title[lang] && c.detail[lang]));
+    assert.ok(e.limitations.every(c => c[lang]));
+    const search = getPsykeidosDevlogSearchEntries(lang).find(r => r.url === psykeidosDevlogUrl(lang, e.id));
+    assert.ok(search?.tags.includes(lang === "en" ? "2D lighting" : "2D 关卡光照"));
+    assert.ok(search.tags.includes("Unity"));
+  }
+
+  const component = await fs.readFile(path.join(siteRoot, "src/components/PsykeidosDevlogDetail.astro"), "utf8");
+  assert.match(component, /const lightingUnifiedRecord = entry\.id === "rendering-2d-lighting-v310-unified-20261207"/);
+  assert.match(component, /One dash frame, one light state, two shadow states\./);
+  assert.match(component, /同一冲刺帧、同一光源状态，只切换阴影。/);
+});

@@ -1,7 +1,7 @@
 ---
 title: "Psykeidos"
 date: 2026-10-30T10:00:00+08:00
-updatedAt: 2026-12-02T17:09:55+08:00
+updatedAt: 2026-12-07T22:36:00+08:00
 draft: false
 slug: "psykeidos"
 description: "承继 Emotion Mask 的情绪切换核心，探索三域连续平台解谜、营地网络与多人竞速的融合方向；记录三维世界地图、横版玩法和创作工具的实际迭代。"
@@ -111,6 +111,8 @@ v019 在原有网格上局部打开灯塔左前的高位湖面，修整连续低
 新的 Blender 地貌目前是独立场景美术工程；本轮没有替换 Unity 正式地图，也不将后续选区、节点预览或玩法接入计划写成已经交付的完成项。
 
 ## 最新开发进展
+
+[2D 光照 V3.10：角色局部光与几何遮挡统一实验](/projects/psykeidos/devlog/rendering-2d-lighting-v310-unified-20261207/)记录独立候选 015 的真实 Collider 遮挡、冲刺同帧阴影对照与动作/情绪/可破坏地形运行验证。背景 Halo 的几何可见性 Mask 与美术验收仍待完成。
 
 [v040：公共岛与创作、多人入口](/projects/psykeidos/devlog/v040/)记录世界地图的新入口流程，公共岛独立于三情绪域，目前仍为白模。
 
