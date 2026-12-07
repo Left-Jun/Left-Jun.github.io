@@ -42,6 +42,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v303-20261207",
+    date: "2026-12-07T16:05:00+08:00",
+    title: text("2D 光照 V3.03：角色光晕视觉中心回归修复", "2D lighting V3.03: restoring the perceptual center of the player halo"),
+    summary: text("新背景接入后，地形亮度增量压过角色后方背景，导致光晕视觉上沉向脚底。实机光场诊断确认原有角色中心锚定正确；仅调整背景暗部局部受光及地形响应。", "With the new artwork, terrain brightening dominated the backdrop and made the halo look foot-centered. Runtime field diagnostics confirmed that the existing player-center anchor was correct; only local dark-background lighting and terrain response were adjusted."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("保留中心｜角色根节点、可见 SpriteRenderer 中心和光场视口中心一致，约为 (.36,.23)。不移动中心、不调整半径 4.2 或强度 .45。", "Preserve the center | The player root, visible sprite bounds center and halo viewport center agree at approximately (.36,.23). Keep the center, radius 4.2 and intensity .45."),
+      text("局部受光修复｜014 地形 Halo 响应 .95→.25；背景新增仅随 Halo 生效的暗表面局部补光 .08，并抑制纯黑和亮部的额外补光。默认关闭该补光，旧实验不受此参数影响。", "Local response fix | In scene 014, terrain response changes from .95 to .25. Add a .08 dark-surface local fill gated by the halo, protecting black and bright surfaces. Fill is off by default in older experiments."),
+      text("冻结边界｜保持原画色彩、三态色光配置、局部 AO、接触阴影与冻结波纹。", "Freeze boundary | Preserve the authored palette, emotion light settings, local AO, contact shadows and frozen waves.")
+    ],
+    checks: [
+      { title: text("实际光场诊断", "Runtime field diagnostic"), detail: text("修复前调试图显示光场中心已经位于角色身体中心，非坐标错误。", "The pre-fix debug image shows a body-centered field rather than a coordinate error.") },
+      { title: text("局部亮度对照", "Local luminance comparison"), detail: text("同机位平静开关差值（8位亮度）：背景区域均值 1.65→8.21，地面 7.29→1.92，身体高度背景 1.33→10.33。三态稳定截图均已复拍。", "Calm on/off mean 8-bit luma deltas in the sampled regions: background 1.65→8.21, ground 7.29→1.92 and body-height backdrop 1.33→10.33. All three settled emotions were recaptured.") },
+      { title: text("范围审计", "Scope audit"), detail: text("37 项检查、0 硬失败；本轮三个工程变更路径全部在专项范围。", "37 checks, zero hard failures; all three engineering changes fall within the task scope.") }
+    ],
+    limitations: [
+      text("当前仅定点稳定单人验证，愤怒暗部受光仍较轻，尚未复测运动、真实多人或正式美术验收。", "Only stationary single-player states were sampled. Angry dark-surface light remains subtle; motion, actual multiplayer and final art approval remain open.")
+    ],
+    nextStep: text("保留这一轮中心定位和地形受光约束，后续按动作和不同背景检查视觉中心。", "Retain the center anchor and terrain-response constraint, then review the perceptual center during movement and with varied backgrounds."),
+    comparison: [
+      image("lighting-v303-before-off.webp", "修正前 · 关闭光晕", "Before · halo off", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-before-on.webp", "修正前 · 地面受光过重", "Before · terrain-dominated light", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-after-neutral-off.webp", "修正后 · 平静关闭", "After · Calm off", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-after-neutral-on.webp", "修正后 · 平静开启", "After · Calm on", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-after-happy-off.webp", "修正后 · 高兴关闭", "After · Happy off", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-after-happy-on.webp", "修正后 · 高兴开启", "After · Happy on", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-after-angry-off.webp", "修正后 · 愤怒关闭", "After · Angry off", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540),
+      image("lighting-v303-after-angry-on.webp", "修正后 · 愤怒开启", "After · Angry on", "014 实验关卡真实 PlayMode 截图。", "Actual PlayMode capture from lab scene 014.", 960, 540)
+    ],
+    gallery: [
+      image("lighting-v303-before-debug.webp", "修正前 · 光场诊断", "Before · field diagnostic", "诊断显示角色中心光场，非最终渲染。", "Diagnostic field centered on the player; not final rendering.", 960, 540),
+      image("lighting-v303-after-neutral-debug.webp", "修正后 · 光场诊断", "After · field diagnostic", "同一中心，保留既有衰减与半径。", "Same center, existing falloff and radius preserved.", 960, 540)
+    ]
+  },
+  {
     id: "rendering-2d-lighting-v302-20261207",
     date: "2026-12-07T15:46:00+08:00",
     title: text("2D 光照 V3.02：原画不改色，三态局部光照分离", "2D lighting V3.02: emotion-specific light over preserved artwork"),
