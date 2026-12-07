@@ -42,6 +42,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v304-dash-20261207",
+    date: "2026-12-07T17:10:00+08:00",
+    title: text("2D 光照 V3.04：冲刺期间收紧角色环境光晕", "2D lighting V3.04: localizing the player halo during dash"),
+    summary: text("冲刺时固定 4.2 世界单位的环境光晕仍覆盖脚下 Tilemap。新增仅限 014 实验关卡的动态半径：冲刺中平滑收至 1.806，结束后恢复 4.2；角色中心和静态光照保持。", "The fixed 4.2-unit ambient halo still reached the ground during dash. Scene 014 now smoothly contracts it to 1.806 units while dashing, then restores 4.2; the player center and settled lighting remain unchanged."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("冲刺半径收缩｜检测 PlayerDash.isDashing 后，将 014 的环境 Halo 半径从 4.2 平滑收至 1.806，转场时长 .07s。", "Dash-localized radius | When PlayerDash.isDashing is true, scene 014 smoothly contracts the ambient halo from 4.2 to 1.806 units over .07s."),
+      text("结束后恢复｜冲刺结束后同样平滑恢复 4.2；强度 .45、角色中心、三态 RGB 增益、地形响应与暗表面补光不变。", "Smooth recovery | The radius returns to 4.2 after dash. Intensity .45, player center, emotion RGB gains, terrain response and dark-surface fill remain unchanged."),
+      text("光效分层｜只调整 LightingLab 环境 Halo；生产 EmotionLightingController 的 Point Light2D 与 DashEmotionVisual 玻璃残影/拖尾保持原样。", "Separate effects | Only the LightingLab ambient halo changes. The production EmotionLightingController Point Light2D and DashEmotionVisual glass afterimages/trail remain untouched.")
+    ],
+    checks: [
+      { title: text("同帧半径 A/B", "Same-frame radius A/B"), detail: text("同一冲刺帧、同一角色位置下比较半径 4.2 与 1.8。8 位亮度均值：4.2 相对 1.8 在脚下 Tilemap 条带高 3.799、角色下方土层高 2.044、角色邻域高 4.728。", "Compared radii 4.2 and 1.8 at the same dash frame and player position. Mean 8-bit luminance with radius 4.2 was higher by 3.799 on the foot-level Tilemap strip, 2.044 on the soil below the player and 4.728 around the player.") },
+      { title: text("动态时序", "Runtime transition"), detail: text("真实 PlayMode：冲刺第 3 帧半径 2.254，第 6 帧 1.806；结束后第 9 帧 2.069、第 12 帧 3.864、第 18 帧恢复 4.2。光场中心持续跟随角色，第 6 帧 viewport 横向偏差约 .012。", "Actual PlayMode: radius 2.254 on dash frame 3 and 1.806 on frame 6; after dash it returns through 2.069 on frame 9 and 3.864 on frame 12, reaching 4.2 on frame 18. The field continues to follow the player, with about .012 viewport horizontal offset on frame 6.") },
+      { title: text("独立光源核对", "Separate light-source check"), detail: text("Point Light2D 仍为常态 .28、冲刺 .46、半径 3.2；DashEmotionVisual 拖尾未改。它们与本轮环境 Halo 是不同光效。", "The Point Light2D remains at .28 normally and .46 during dash, with radius 3.2; DashEmotionVisual trails are unchanged. Both are separate from the ambient halo adjusted here.") }
+    ],
+    limitations: [
+      text("本轮只在 014 单人地面水平冲刺中验证；空中/斜向冲刺、真实多人及正式关卡仍待回归。冲刺玻璃残影/拖尾属于独立表现，本轮没有修改。", "Only single-player horizontal ground dash was checked in scene 014. Air/diagonal dash, real multiplayer and production levels remain untested. The glass afterimage/trail is a separate effect and was not changed.")
+    ],
+    nextStep: text("保留站立/跑跳半径 4.2 与冲刺局部化逻辑；下一轮复测空中、斜向冲刺及不同地形。", "Keep the 4.2 radius for settled movement and the localized dash behavior; next verify airborne/diagonal dash and varied terrain."),
+    comparison: [
+      image("lighting-v304-dash-radius-4p2.webp", "冲刺中 · 原半径 4.2", "Dash · original radius 4.2", "同一冲刺帧的原始环境光晕半径。", "Original ambient halo radius at the same dash frame.", 960, 540),
+      image("lighting-v304-dash-radius-1p8.webp", "冲刺中 · 收紧至 1.8", "Dash · contracted to 1.8", "同一帧、同一位置，仅改变环境 Halo 半径。", "Same frame and position; only the ambient halo radius changes.", 960, 540),
+      image("lighting-v304-dash-runtime.webp", "动态冲刺 · 实际运行", "Dynamic dash · actual runtime", "冲刺第 6 帧，动态半径约 1.806。", "Dash frame 6, dynamic radius approximately 1.806.", 960, 540)
+    ],
+    gallery: [
+      image("lighting-v304-standing.webp", "站立 · 原半径保持", "Standing · original radius retained", "站立时半径仍为 4.2。", "The standing radius remains 4.2.", 960, 540),
+      image("lighting-v304-dash-field-debug.webp", "冲刺 · 环境光场诊断", "Dash · ambient field diagnostic", "仅显示环境 Halo 场，确认没有沿冲刺路径累积中心。", "Ambient halo field only; confirms no historical centers accumulate along the dash path.", 960, 540),
+      image("lighting-v304-dash-restored.webp", "冲刺结束 · 半径恢复", "After dash · radius restored", "冲刺结束后 18 帧恢复至 4.2。", "Radius returns to 4.2 eighteen frames after dash.", 960, 540)
+    ]
+  },
+  {
     id: "rendering-2d-lighting-v303-20261207",
     date: "2026-12-07T16:05:00+08:00",
     title: text("2D 光照 V3.03：角色光晕视觉中心回归修复", "2D lighting V3.03: restoring the perceptual center of the player halo"),
