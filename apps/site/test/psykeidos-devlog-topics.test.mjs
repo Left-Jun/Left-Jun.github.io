@@ -11,8 +11,8 @@ async function load(file) {
 const { classifyDevlog, devlogTopics, devlogTopicUrl } = await load("../src/data/psykeidos-devlog-topics.ts");
 const { psykeidosDevlogs } = await load("../src/data/psykeidos-devlogs.ts");
 
-test("eight topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
-  assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "hd-2d", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
+test("nine topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
+  assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "rendering", "hd-2d", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
   for (const e of psykeidosDevlogs) {
     const { topic, specialty } = classifyDevlog(e);
     const t = devlogTopics.find(t => t.id === topic);
@@ -27,6 +27,7 @@ test("eight topic pages share one localized taxonomy and historic entries have a
 test("key historical studies and future studies stay in their intended specialties", () => {
   for (const [id, topic, specialty] of [
     ["paper-ui-20261203", "ui", "paper"],
+    ["rendering-2d-lighting-v290-20261207", "rendering", "2d-lighting"],
     ["ui-branding-steam-assets-20260713", "ui", "branding"],
     ["v062", "ui", "glass"],
     ["v072-map-and-recovery", "ui", "glass"],

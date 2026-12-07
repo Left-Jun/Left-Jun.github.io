@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext }
 }).outputText;
 const { psykeidosDevlogs, getPsykeidosDevlogSearchEntries, getPsykeidosDevlogTimelineEntries, psykeidosDevlogUrl, devlogAsset } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
-const devlogIdPattern = /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-(?:general|paper|glass|branding)|3c-(?:general|dash|jump)|hd-2d-(?:cinematics|world-focus|general)|modeling-(?:look|overview|blue|yellow|landmarks)|emotion-vfx-(?:victory|transition)|camera-(?:general|transitions|horizon|walls|zones))-[a-z0-9]+)(?:-[a-z0-9]+)*$/;
+const devlogIdPattern = /^(?:(?:worldmap-)?v\d{3}|yellowstudy\d{2,}|worldmap-manual-views\d{2,}|emotion-wave-v\d{3}|paper-ui-\d{8}|dialogue-[a-z0-9-]+|(?:gameplay|ui-(?:general|paper|glass|branding)|3c-(?:general|dash|jump)|hd-2d-(?:cinematics|world-focus|general)|modeling-(?:look|overview|blue|yellow|landmarks)|rendering-2d-lighting|emotion-vfx-(?:victory|transition)|camera-(?:general|transitions|horizon|walls|zones))-[a-z0-9]+)(?:-[a-z0-9]+)*$/;
 
 test("published rounds have stable distinct URLs and complete localized review data", () => {
   const ids = new Set();
@@ -214,5 +214,27 @@ test("Locomotion V2 archives continuous feedback and unresolved final landing er
     const search = getPsykeidosDevlogSearchEntries(lang).find(r => r.url === psykeidosDevlogUrl(lang, e.id));
     assert.ok(search?.tags.includes("Unity"));
     assert.ok(search.tags.includes("3C"));
+  }
+});
+
+test("V2.9 lighting record preserves runtime evidence, provisional status and the project-wide build blocker", () => {
+  const e = psykeidosDevlogs.find(e => e.id === "rendering-2d-lighting-v290-20261207");
+  assert.ok(e);
+  assert.equal(e.date.slice(0, 10), "2026-12-07");
+  assert.equal(e.technicalStatus, "pending");
+  assert.equal(e.artStatus, "pending");
+  assert.equal(e.comparison.length, 4);
+  assert.equal(e.gallery.length, 6);
+  assert.match(e.changes.map(c => c["zh-cn"]).join(" "), /半径 6、权重 0.65/);
+  assert.match(e.checks.map(c => c.detail["zh-cn"]).join(" "), /CS0136/);
+  assert.match(e.limitations.map(c => c.en).join(" "), /position proxies/);
+  for (const lang of ["zh-cn", "en"]) {
+    assert.ok(e.title[lang] && e.summary[lang] && e.nextStep[lang]);
+    assert.ok(e.changes.every(c => c[lang]));
+    assert.ok(e.checks.every(c => c.title[lang] && c.detail[lang]));
+    assert.ok(e.limitations.every(c => c[lang]));
+    const search = getPsykeidosDevlogSearchEntries(lang).find(r => r.url === psykeidosDevlogUrl(lang, e.id));
+    assert.ok(search?.tags.includes(lang === "en" ? "2D lighting" : "2D 关卡光照"));
+    assert.ok(search.tags.includes("Unity"));
   }
 });

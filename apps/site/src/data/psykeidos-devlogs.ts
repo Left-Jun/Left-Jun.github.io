@@ -42,6 +42,142 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v290-20261207",
+    date: "2026-12-07T13:27:44+08:00",
+    title: text(
+      "2D 关卡光照 V2.9：局部遮蔽、接触阴影与角色环境光晕",
+      "2D level lighting V2.9: local occlusion, contact shadows and ambient halo"
+    ),
+    summary: text(
+      "在前一轮环境光晕实验后重新收敛方向：关闭实验中的长距离方向遮挡与移动平台定向投影，保留局部 AO、凹角／接触阴影及强度 0.45 的角色周围中性光晕。Unity PlayMode 已覆盖真实输入跑动、跳跃、冲刺，三情绪转场、2／4／8 人光晕位置代理和可破坏地形局部更新；另完成八组 AO 参数、三个地形视角的扫描。当前方案仍停留在 013 独立实验场景，未接入正式关卡。",
+      "After the ambient-halo study, the lighting direction is narrowed: long-range directional occlusion and moving-platform projection are disabled, while local AO, corner/contact shadows and a neutral player halo at 0.45 remain. Unity PlayMode captures cover real-input running, jumping and dashing, all three emotion transitions, 2/4/8-player halo position proxies and breakable-terrain updates. Eight AO parameter sets were scanned across three terrain views. The work remains isolated in LightingLab scene 013 and is not integrated into production levels."
+    ),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text(
+        "方向光减法｜局部模式不再执行长距离方向遮挡射线，方向面响应置零；移动平台定向投影不再生成。旧方向模式保留在实验代码中，便于对照和特殊场景复用。",
+        "Directional-light reduction | The local mode skips long-range directional occlusion rays and zeros directional-face response; moving-platform directional projections are no longer generated. The previous mode remains available for comparison and special cases."
+      ),
+      text(
+        "局部地形场｜保留 G 通道局部 AO、B 通道凹角／接触阴影与 A 通道表面遮罩；多面采样不再受主光方向影响。脏区更新改为对称的局部依赖范围，不再沿方向与切线扩张。",
+        "Local terrain field | Preserve G-channel ambient occlusion, B-channel corner/contact shadows and the A-channel surface mask. Multi-face sampling no longer depends on the key-light direction; dirty regions use symmetric local dependencies instead of directional and tangential expansion."
+      ),
+      text(
+        "角色环境光晕｜保留半径 4.2 世界单位、单人强度 0.45 的中性光晕；远／中／地形响应沿用 0.55／0.80／0.95。Halo 与接触阴影独立叠加，角色离地时接触阴影衰减并软化。",
+        "Player ambient halo | Keep a neutral halo with a 4.2-world-unit radius and 0.45 single-player intensity; far/mid/terrain responses remain 0.55/0.80/0.95. The halo and contact shadow remain independent, with the latter weakening and softening as the player rises."
+      ),
+      text(
+        "真实动作输入｜通过临时虚拟键盘设备向真实 PlayerMove、PlayerJump、PlayerDash 输入路径发送移动、跳跃和冲刺输入。跑动实测速度 5.00；跳跃完成起跳与落地；冲刺正常触发并结束。未修改生产 3C 控制器。",
+        "Real locomotion input | A temporary virtual keyboard drives the actual PlayerMove, PlayerJump and PlayerDash input paths. Running measured 5.00 units/s; jumping completed take-off and landing; dash started and ended normally. Production 3C controllers were not changed."
+      ),
+      text(
+        "接触阴影高度响应｜站立时高度 0.006、强度 0.840、半径 (.650, .340)；跳跃顶点高度 2.882 时强度降至 0.688、半径扩大至 (.837, .392)；落地后恢复。",
+        "Height-responsive contact shadow | At rest, height is 0.006, strength 0.840 and radii (.650, .340). At the jump apex (height 2.882), strength falls to 0.688 and radii expand to (.837, .392); landing restores the grounded values."
+      ),
+      text(
+        "三情绪转场｜通过 MaskControl 的真实 PlayerInput 请求 Happy、Angry、Neutral，并观察 EmotionTransitionController 的转场状态。分别保留 5／4／5 个波纹采样帧及后段余辉；没有修改已冻结的情绪波实现。",
+        "Three emotion transitions | Real PlayerInput requests through MaskControl trigger Happy, Angry and Neutral, observed through EmotionTransitionController. The captures retain 5/4/5 sampled wave frames and their later afterglow; the frozen emotion-wave implementation was not changed."
+      ),
+      text(
+        "多人光晕代理｜使用 Maximum 合成对照 2、4、8 个角色位置代理；八人代理强度为 0.288。相较八人 Additive 诊断，Maximum 的全屏亮度增量低约 34.9%，角色局部增量低约 35.4%。这些是位置代理，不是实际多人联机验收。",
+        "Multiplayer halo proxies | Maximum compositing was compared with 2, 4 and 8 player-position proxies; the eight-proxy intensity is 0.288. Against the eight-proxy additive diagnostic, Maximum reduces the full-frame luminance delta by about 34.9% and the local player-region delta by about 35.4%. These are position proxies, not real multiplayer acceptance."
+      ),
+      text(
+        "可破坏地形｜在 BreakableWalls 移除一个地块，数量 19→18；局部烘焙使用稀疏读取与部分重算，仅变更 1 个格、重算 4,624 texel、读取 16 个 occupancy cell。实验相机取景修正后，前后截图均能显示实际缺口。",
+        "Breakable terrain | Removing one tile from BreakableWalls changes the count from 19 to 18. Sparse reads and partial recomputation update one changed cell, 4,624 texels and 16 occupancy cells. After correcting the experiment camera, both captures show the actual gap."
+      ),
+      text(
+        "AO 参数扫描｜比较半径 0／4／6／8 与权重 0／0.45／0.65／0.80 的八组组合，在三个地形视角采样。半径 6、权重 0.65 的表面平均遮蔽为 4.74%；8／0.80 增至 9.03%，局部暗部更重，因此暂保留 6／0.65 作为实验基线。",
+        "AO parameter sweep | Eight radius/weight combinations were sampled across three terrain views. Radius 6 with weight 0.65 produces 4.74% mean surface occlusion; 8/0.80 rises to 9.03% and produces heavier local darkening, so 6/0.65 remains the provisional experiment baseline."
+      )
+    ],
+    checks: [
+      {
+        title: text("Unity PlayMode 动作验证", "Unity PlayMode locomotion checks"),
+        detail: text(
+          "真实输入路径完成跑动、跳跃、冲刺；跑动水平速度 5.00，跳跃序号 0→1 且正常落地，冲刺结束后 isDashing=false。Halo 开／关同帧对照的角色局部亮度增量约 0.0232–0.0260，暗像素比例未增加。",
+          "The real input path completed running, jumping and dashing. Running measured 5.00 units/s; jump sequence advanced 0→1 and landed; dash ended with isDashing=false. Same-frame halo on/off comparisons show a local player-region luminance delta of about 0.0232–0.0260, with no increase in dark-pixel ratio."
+        )
+      },
+      {
+        title: text("三情绪转场捕获", "Three emotion-transition captures"),
+        detail: text(
+          "Happy、Angry、Neutral 均由 MaskControl 发起真实 PlayerInput 请求，并观察到 IsTransitioning。Happy／Angry／Neutral 分别捕获 5／4／5 帧，另等待 10／8／10 帧观察余辉与稳定态。",
+          "Happy, Angry and Neutral were requested through MaskControl's real PlayerInput path and observed in IsTransitioning. The captures retain 5/4/5 frames respectively, followed by 10/8/10 wait frames for afterglow and settled-state checks."
+        )
+      },
+      {
+        title: text("AO 字段与参数对照", "AO field and parameter comparison"),
+        detail: text(
+          "AO 扫描直接读取烘焙纹理字段：半径 6／权重 0.65 时 G 通道非零像素 4,746，最大值 105，表面平均遮蔽 4.74%；接触阴影 B 通道独立保留（1,854 个非零像素，最大值 241）。三个视角中第三处对 AO 变化较不敏感。",
+          "The baked texture fields were read directly. At radius 6/weight 0.65, the G channel has 4,746 non-zero pixels, a maximum of 105 and 4.74% mean surface occlusion. The contact-shadow B channel remains independent (1,854 non-zero pixels, maximum 241). The third view is less sensitive to AO changes."
+        )
+      },
+      {
+        title: text("可破坏地形局部更新", "Breakable-terrain local update"),
+        detail: text(
+          "单格破坏后 tile 数量 19→18；LastBakeWasPartial 与 LastReadWasSparse 均为 true，ChangedCells=1、RecomputedTexels=4,624、OccupancyCellsRead=16，烘焙约 2.632 ms。拓扑局部更新通过。",
+          "After one tile was removed, the tile count changed 19→18. LastBakeWasPartial and LastReadWasSparse were true; ChangedCells=1, RecomputedTexels=4,624 and OccupancyCellsRead=16, with a 2.632 ms bake. The topology update passed."
+        )
+      },
+      {
+        title: text("同轮烘焙 CPU 对照", "Same-round CPU bake comparison"),
+        detail: text(
+          "最终扩展扫描轮次的四个视角中，方向模式烘焙均值为 22.5722 ms，局部遮蔽模式为 15.1055 ms，约降低 33.08%；移动平台投影计数 1→0。较早一轮的 21.9455→14.7128 ms 不作为本篇最终报告值。以上仅是实验场景的烘焙 CPU 时间，不代表 GPU 帧耗或目标设备表现。",
+          "In the final expanded-sweep run, mean directional-mode bake time across four views was 22.5722 ms and local-occlusion bake time was 15.1055 ms, about 33.08% lower; projected-platform count changed 1→0. The earlier 21.9455→14.7128 ms run is not used as the final reported value. These are lab-scene CPU bake times, not GPU frame time or target-device performance."
+        )
+      },
+      {
+        title: text("工程与编译状态", "Project and compilation status"),
+        detail: text(
+          "V2.9 PlayMode 捕获当时 Unity Console 为 0 条 Error／Warning，LightingLab 脚本编译通过。最后一次刷新发现并行 WorldMapPlayModeTests.cs 第 165 行有 3 个 CS0136 变量重名错误，当前阻塞全项目编译；错误不在光照文件，本轮未修改该并行模块。",
+          "At the time of the V2.9 PlayMode capture, the Unity Console had zero errors or warnings and the LightingLab scripts compiled. The final refresh found three CS0136 local-name collisions on line 165 of the parallel WorldMapPlayModeTests.cs, currently blocking project-wide compilation. The errors are outside the lighting files and that parallel module was not changed here."
+        )
+      }
+    ],
+    limitations: [
+      text(
+        "013 是独立 LightingLab 实验场景；本轮没有接入正式关卡、正式 URP Renderer 或生产角色控制器。截图包含实验场景中的占位背景与几何，不代表最终关卡美术效果。",
+        "Scene 013 is an isolated LightingLab experiment. This round does not integrate the work into production levels, the production URP Renderer or player controllers. Captures contain lab placeholders and geometry, not final level art."
+      ),
+      text(
+        "2／4／8 人测试使用角色位置代理，不是本地双人、Steam 联机或网络同步实测。真实多人场景仍需验证 Halo 叠加、遮挡、相机与性能。",
+        "The 2/4/8-player checks use position proxies, not local co-op, Steam multiplayer or network synchronization. Halo overlap, occlusion, cameras and performance still need testing with real multiplayer sessions."
+      ),
+      text(
+        "AO 参数结论来自当前实验地形与三个视角；其中一个视角对 AO 变化不敏感。半径 6／权重 0.65 是暂定实验基线，仍需在不同墙体、平台、凹角和关卡材质中复核。",
+        "AO conclusions come from the current lab terrain and three views; one view is relatively insensitive to AO changes. Radius 6/weight 0.65 is a provisional experiment baseline and must be rechecked across different walls, platforms, corners and level materials."
+      ),
+      text(
+        "本轮未完成目标设备 GPU、帧耗和长时间运行测试。烘焙 CPU 时间不能替代运行时性能结论；技术通过也不代表美术验收。",
+        "Target-device GPU, frame-time and long-duration tests were not completed. CPU bake time is not a runtime performance result, and technical checks do not constitute art approval."
+      ),
+      text(
+        "最后一次 Unity 刷新被并行 WorldMap 测试中的三个 CS0136 阻塞；需先修复该独立编译问题，再进行完整项目构建与回归。",
+        "The final Unity refresh was blocked by three CS0136 errors in the parallel WorldMap tests. That separate compilation issue must be fixed before a full project build and regression run."
+      )
+    ],
+    nextStep: text(
+      "将 6／0.65 AO 与 0.45 Halo 候选放入真实灰盒关卡，覆盖不同墙体、平台、凹角、可破坏拓扑和多人角色位置；逐场景检查暗部层次与角色周边亮度，再测目标设备 GPU／帧耗。修复并行 WorldMap 编译错误后补全项目回归，之后再决定是否接入正式 Renderer。",
+      "Move the 6/0.65 AO and 0.45 halo candidates into real greybox levels. Cover varied walls, platforms, corners, breakable topology and multiplayer player positions; review dark-value hierarchy and local player brightness per scene, then measure GPU/frame time on target hardware. After the parallel WorldMap compilation issue is fixed, run the full project regression before deciding on production-renderer integration."
+    ),
+    comparison: [
+      image("lighting-v290-directional-baseline.webp", "方向遮挡模式", "Directional occlusion mode", "玩家机位的方向模式对照截图。", "Directional-mode reference capture from the player camera.", 960, 540),
+      image("lighting-v290-local-only.webp", "局部遮蔽模式", "Local-occlusion mode", "同一实验机位关闭长距离方向投影后的结果。", "The same lab camera after disabling long-range directional projection.", 960, 540),
+      image("lighting-v290-breakable-before.webp", "地形破坏前", "Before terrain break", "BreakableWalls 单格移除前的真实捕获。", "Actual capture before removing one BreakableWalls tile.", 960, 540),
+      image("lighting-v290-breakable-after.webp", "地形破坏后", "After terrain break", "单格移除后，局部地形场完成稀疏更新。", "After one tile was removed and the local terrain field updated sparsely.", 960, 540)
+    ],
+    gallery: [
+      image("lighting-v290-jump-apex.webp", "跳跃顶点的接触阴影", "Contact shadow at jump apex", "离地高度 2.882 时，接触强度降至 0.688，阴影半径同步扩大。", "At height 2.882, contact strength falls to 0.688 and the shadow expands.", 960, 540),
+      image("lighting-v290-dash-travel.webp", "冲刺过程", "Dash travel", "真实 PlayerDash 输入触发后的运行时采样。", "Runtime capture after the real PlayerDash input was triggered.", 960, 540),
+      image("lighting-v290-wave-happy.webp", "快乐情绪波", "Happy emotion wave", "Happy 转场的 F06 采样帧，保留波纹扩散与世界折射。", "F06 sample from the Happy transition, showing wave expansion and world refraction.", 960, 540),
+      image("lighting-v290-wave-angry.webp", "愤怒情绪波", "Angry emotion wave", "Angry 转场的 F04 采样帧。", "F04 sample from the Angry transition.", 960, 540),
+      image("lighting-v290-wave-neutral.webp", "平静情绪波", "Neutral emotion wave", "Neutral 转场的 F04 采样帧。", "F04 sample from the Neutral transition.", 960, 540),
+      image("lighting-v290-eight-player-proxy.webp", "八个角色位置代理", "Eight player-position proxies", "Maximum 合成下的八个位置代理；仅用于光晕叠加诊断，不代表真实联机。", "Eight position proxies under Maximum compositing; for halo-overlap diagnostics only, not real multiplayer.", 960, 540)
+    ]
+  },
+  {
     "id": "3c-general-locomotion-v2-20261205",
     "archive": {
       "type": "retrospective",
@@ -11701,7 +11837,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
-    const tags = isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.id.startsWith("rendering-2d-lighting-") ? ["Psykeidos", "Unity", lang === "en" ? "2D lighting" : "2D 关卡光照", "Ambient Occlusion", lang === "en" ? "Contact shadows" : "接触阴影"] : isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],

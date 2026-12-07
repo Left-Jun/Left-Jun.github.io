@@ -11,13 +11,14 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 - 公开媒体源文件：`apps/site/public/content-assets/projects/psykeidos/`；正式线上分发：`https://assets.leftjun.com/projects/psykeidos/`（Cloudflare R2）。
 - 现行发布权威：[主站部署指引](no-icp-deployment.md)（2026-12-05）；旧 Hugo、仅 GitHub Pages 或所有媒体随网站打包的流程均为历史。
 
-## 研发主题与专项（2026-12-03）
+## 研发主题与专项（2026-12-07）
 
-日志首页以八大主题为主入口，保留近期更新和按时间浏览的全部记录；旧文章地址、日期及验收状态不变。中英文主题页使用同一分类表 `apps/site/src/data/psykeidos-devlog-topics.ts`，每篇记录只归入一个主主题及至多一个专项。主题 URL 为 `/projects/psykeidos/devlog/topics/<topic>/`，专项使用页内锚点。
+日志首页以九大主题为主入口，保留近期更新和按时间浏览的全部记录；旧文章地址、日期及验收状态不变。中英文主题页使用同一分类表 `apps/site/src/data/psykeidos-devlog-topics.ts`，每篇记录只归入一个主主题及至多一个专项。主题 URL 为 `/projects/psykeidos/devlog/topics/<topic>/`，专项使用页内锚点。
 
 | 主题 ID | 主题 | 专项 ID |
 | --- | --- | --- |
 | modeling | 3D 建模迭代 | overview, blue, yellow, landmarks, look |
+| rendering | 渲染与光照迭代 | 2d-lighting |
 | hd-2d | HD-2D 世界地图表现与演出迭代 | world-focus, cinematics, general |
 | emotion-vfx | 关卡情绪切换及结算演出动效迭代 | transition, victory |
 | 3c | 3C 系统手感及表现迭代 | dash, jump, general |
@@ -54,4 +55,4 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 
 ### 零研发内容对话
 
-若对话在归档指令前没有任何可核实的研发讨论、实现、素材、测试或验收，不为满足数量而生成公开日志、虚构研发日期或强行归入八大主题。应在游戏仓库建立带证据基线的空记录核查文档，并在网站仓库的归档审计记录中登记；公开时间线保持不变。后续若取得与该对话唯一对应的完整原始记录，再按正常补录流程创建稳定文章并交叉引用原核查记录。
+若对话在归档指令前没有任何可核实的研发讨论、实现、素材、测试或验收，不为满足数量而生成公开日志、虚构研发日期或强行归入九大主题。应在游戏仓库建立带证据基线的空记录核查文档，并在网站仓库的归档审计记录中登记；公开时间线保持不变。后续若取得与该对话唯一对应的完整原始记录，再按正常补录流程创建稳定文章并交叉引用原核查记录。
