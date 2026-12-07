@@ -42,6 +42,42 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v300-20261207",
+    date: "2026-12-07T14:22:27+08:00",
+    title: text("2D 关卡光照 V3.0：三情绪分层背景实验", "2D level lighting V3.0: layered backgrounds for three emotions"),
+    summary: text("白模背景无法充分呈现局部光照与空间层次，因此将 V2.9 复制为独立实验关卡 014，接入原有三情绪分层画稿，并修正旧透明派生图的画布覆盖问题。三种稳定情绪的真实 Unity 运行截图已完成；现有光晕的视觉差异依然克制。", "The greybox background offered too little visual depth to judge local lighting. V2.9 was cloned into isolated lab scene 014, where existing layered art for three emotions was integrated and a canvas-coverage defect in older transparent derivatives was corrected. Actual Unity captures now cover all three settled emotions; the halo remains visually subtle."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("素材接入｜复用 14 张原画：平静 4 层（9085×1714）、高兴 6 层（5330×1714）、愤怒 4 层（6644×1714）。原图 SHA-256 与工程已有画稿一致；不修改原始素材。", "Art integration | Reuse 14 authored images: four Calm layers (9085×1714), six Happy layers (5330×1714) and four Angry layers (6644×1714). Source SHA-256 hashes match the existing project art; the originals are unchanged."),
+      text("透明派生修复｜首轮发现旧派生图有效内容约占画布四分之三，形成底部断带与右侧空缺。复用历史边缘漫水算法，改为全像素矩形复制，重新生成 11 张实验透明图，保持原始坐标与尺寸。", "Transparent derivatives | The first trial revealed that the older derivatives filled only about three quarters of their canvases, leaving lower bands and right-side gaps. Reuse the existing edge flood-fill method with full-pixel rectangle copying to regenerate eleven lab-only transparent images at their original coordinates and dimensions."),
+      text("视差配准｜复用 InfiniteParallaxBackground，等比世界高度 26，横向平铺。平静倍率 .92/.72/.72/.48；高兴 .92/.80/.67/.52/.52/.35；愤怒 .92/.72/.55/.35。灯塔与光束、风车骨架与扇叶同速，保持配准；扇叶暂不旋转。", "Parallax registration | Reuse InfiniteParallaxBackground at a proportional world height of 26 with horizontal tiling. Calm factors: .92/.72/.72/.48; Happy: .92/.80/.67/.52/.52/.35; Angry: .92/.72/.55/.35. Paired lighthouse/beam and windmill frame/blades share motion to preserve registration; blades remain static."),
+      text("光照基线｜所有背景层接入实验环境 Shader；保留 V2.9 的 AO 半径 6、权重 0.65、角色 Halo 0.45 与 Maximum 合成，不增加全局定向投影。", "Lighting baseline | All background layers use the experimental environment shader. Keep V2.9's AO radius 6, weight 0.65, player halo 0.45 and Maximum compositing; no global directional projection is added.")
+    ],
+    checks: [
+      { title: text("三情绪稳定态", "Three settled emotions"), detail: text("两轮隔离 PlayMode 成功；使用真实 MaskControl 系统请求切换稳定态。平静、高兴、愤怒分别观察到 20、30、20 个可见 SpriteRenderer（含平铺实例），均使用 EmotionMask/Lab/Layered Environment。", "Two isolated PlayMode runs succeeded. Actual MaskControl system requests selected the settled states. Calm, Happy and Angry showed 20, 30 and 20 visible SpriteRenderers respectively, including tiled instances, all using EmotionMask/Lab/Layered Environment.") },
+      { title: text("画布修复实机对照", "Runtime canvas correction"), detail: text("最终截图中灯塔和光束恢复完整；当前取景的底边断带及高兴背景右侧缺口消失。保留六张同机位的 Halo 关／开真实截图，并制作三情绪总览。", "Final captures show the restored lighthouse and beam, with the lower bands and the Happy background's right-side gap gone in the sampled framing. Six actual same-camera halo off/on images and a three-emotion overview are retained.") },
+      { title: text("实验隔离", "Experiment isolation"), detail: text("014 独立保存，013 与正式关卡、共享背景 Prefab、生产 Renderer 和脚本保持不变；退出 PlayMode 后产品名恢复，ProjectSettings 字节一致。", "Scene 014 is saved independently; 013, production levels, shared background prefabs, the production Renderer and scripts remain unchanged. Product identity and ProjectSettings were restored after PlayMode.") }
+    ],
+    limitations: [
+      text("旧素材白底透明化属于重建，仍可能有浅色边缘或损失连接外缘的白色细节；原画接缝、图层尺度和明暗组织仍需精修。", "White-background removal is a reconstruction that can leave light edges or remove white details connected to the outer edge; seams, layer scale and value hierarchy remain open."),
+      text("Halo 开关的视觉差异在真实背景下仍偏弱；本轮未调高参数，也未确认最终美术效果。", "Halo on/off differences remain subtle even with authored art. No stronger parameters or final art approval were established."),
+      text("仅验证当前取景与稳定三情绪；长距离视差、动态情绪波、真实多人和 GPU 性能尚待验证。未接入正式关卡。", "Validation covers the sampled framing and three settled emotions only. Long-distance parallax, dynamic emotion waves, actual multiplayer and GPU performance remain unverified. No production level integration.")
+    ],
+    nextStep: text("基于 014 继续联合精修视差空间层次、素材边缘及角色周围的局部明暗，在不同取景下验证后再决定光照参数与正式接入。", "Use 014 to refine parallax depth, art edges and local player-area value hierarchy together. Validate varied framings before deciding on lighting parameters and production integration."),
+    comparison: [
+      image("lighting-v300-neutral-nohalo.webp", "平静 · Halo 关闭", "Calm · halo off", "014 实验关卡同机位实际 PlayMode 截图，关闭角色环境光晕。", "Actual PlayMode capture from the same lab camera; player ambient halo disabled.", 960, 540),
+      image("lighting-v300-neutral-halo.webp", "平静 · Halo 开启", "Calm · halo on", "014 实验关卡同机位实际 PlayMode 截图，强度 0.45。", "Actual PlayMode capture from the same lab camera; halo intensity 0.45.", 960, 540),
+      image("lighting-v300-happy-nohalo.webp", "高兴 · Halo 关闭", "Happy · halo off", "014 实验关卡同机位实际 PlayMode 截图，关闭角色环境光晕。", "Actual PlayMode capture from the same lab camera; player ambient halo disabled.", 960, 540),
+      image("lighting-v300-happy-halo.webp", "高兴 · Halo 开启", "Happy · halo on", "014 实验关卡同机位实际 PlayMode 截图，强度 0.45。", "Actual PlayMode capture from the same lab camera; halo intensity 0.45.", 960, 540),
+      image("lighting-v300-angry-nohalo.webp", "愤怒 · Halo 关闭", "Angry · halo off", "014 实验关卡同机位实际 PlayMode 截图，关闭角色环境光晕。", "Actual PlayMode capture from the same lab camera; player ambient halo disabled.", 960, 540),
+      image("lighting-v300-angry-halo.webp", "愤怒 · Halo 开启", "Angry · halo on", "014 实验关卡同机位实际 PlayMode 截图，强度 0.45。", "Actual PlayMode capture from the same lab camera; halo intensity 0.45.", 960, 540)
+    ],
+    gallery: [
+      image("lighting-v300-overview.webp", "三情绪背景与光晕对照总览", "Three emotions and halo comparison overview", "从上到下：平静、高兴、愤怒；左侧关闭 Halo，右侧开启。由六张实际截图拼合，不代表最终美术验收。", "Top to bottom: Calm, Happy and Angry; left: halo off, right: halo on. Composed from six actual captures, not final art approval.", 1200, 1014)
+    ]
+  },
+  {
     id: "rendering-2d-lighting-v290-20261207",
     date: "2026-12-07T13:27:44+08:00",
     title: text(
