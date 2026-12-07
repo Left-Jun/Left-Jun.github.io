@@ -42,6 +42,75 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v302-20261207",
+    date: "2026-12-07T15:46:00+08:00",
+    title: text("2D 光照 V3.02：原画不改色，三态局部光照分离", "2D lighting V3.02: emotion-specific light over preserved artwork"),
+    summary: text("原画按原色显示；只对角色周围的局部受光增量分配蓝冷光、金暖光、红光。保留局部 AO、接触阴影和多人 Maximum 合成，不把情绪色写进背景贴图或全屏滤镜，冻结波纹不改。", "Preserve the authored palette and apply cool blue, warm gold or red only to local player-area lighting gains. Retain local AO, contact shadows and Maximum compositing; no global recoloring or changes to frozen waves."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("独立光照参数｜只在 014 启用情绪光照。平静 RGB 增益 (.55,.90,1.35)，高兴 (1.30,1.05,.40)，愤怒 (1.45,.35,.22)；半径 4.2、强度 .45 保持。增益乘在局部 Halo 增量上，背景和地形共用。", "Independent light gains | Opt in only in scene 014. Calm RGB gains (.55,.90,1.35), Happy (1.30,1.05,.40), Angry (1.45,.35,.22); radius 4.2 and intensity .45 are retained. Gains affect the local halo increment in both background and terrain."),
+      text("原画基线｜环境 Grade=(1,0,1,0)，曝光=1、Alpha Power=1。Halo 关闭时不应用情绪增益；旧实验默认保持中性光。", "Artwork baseline | Grade=(1,0,1,0), exposure=1 and alpha power=1. Emotion gains do not apply with the halo disabled; older experiments keep neutral lighting by default."),
+      text("冻结边界｜只改 LightingLab 的局部光晕字段及采样；未改情绪波纹、暂停波纹及其冻结参数。未修改生产关卡。", "Freeze boundary | Only the lab local-halo field and its sampling changed. Emotion waves, pause waves and frozen parameters were not edited. Production levels remain unchanged.")
+    ],
+    checks: [
+      { title: text("三态运行参数", "Runtime emotion parameters"), detail: text("同机位稳定态捕获三组 Halo 开／关。运行时 RGB 增益与配置一致；关闭时强度为 0，开启为 .45。", "Three paired settled-state captures from the same camera. Runtime gains match the configured values; intensity is zero when off and .45 when on.") },
+      { title: text("原画基线像素对照", "Artwork baseline pixel comparison"), detail: text("与 V3.01 的关光截图相比，8 位 RGB 平均绝对差分别为 0.179、0.052、0.038（满值255）；存在少量运行帧差异，不宣称逐像素一致。", "Against the V3.01 halo-off captures, mean absolute 8-bit RGB differences are 0.179, 0.052 and 0.038 out of 255. Minor frame differences remain; not a pixel-identical claim.") },
+      { title: text("色光增量实测", "Measured light increments"), detail: text("开／关差值的全屏平均 RGB（0–255）分别为平静 (.359,.505,.766)、高兴 (1.630,1.149,.276)、愤怒 (.984,.195,.105)。方向符合预期，视觉仍偏弱。冻结审计 39 项检查、0 硬失败、64 项复核。", "Mean full-frame on/off RGB deltas (0–255): Calm (.359,.505,.766), Happy (1.630,1.149,.276), Angry (.984,.195,.105). Color directions match intent, but the effect is still subtle. FreezeAudit: 39 checks, zero hard failures, 64 review items.") }
+    ],
+    limitations: [
+      text("当前只验证稳定单人状态；没有复测动态波纹、真实多人或 GPU 性能，不视为完成美术验收。", "Only settled single-player states were sampled. Dynamic waves, actual multiplayer and GPU performance were not retested; art approval remains open."),
+      text("全屏平均增量很小，背景透明边缘与构图仍需美术检查。", "Full-frame mean increments are small; background matte edges and composition still need art review.")
+    ],
+    nextStep: text("以当前原画基线继续审查局部光照的强弱和空间层次，保持冻结波纹原样。", "Review local lighting strength and spatial depth against the preserved artwork baseline while keeping the frozen waves unchanged."),
+    comparison: [
+      image("lighting-v302-neutral-nohalo.webp", "平静 · Halo 关闭", "Calm · halo off", "014 实验关卡同机位实际运行截图，光晕关闭。", "Actual scene 014 runtime capture, halo disabled.", 960, 540),
+      image("lighting-v302-neutral-halo.webp", "平静 · Halo 开启", "Calm · halo on", "014 实验关卡同机位实际运行截图，强度 0.45。", "Actual scene 014 runtime capture, halo intensity 0.45.", 960, 540),
+      image("lighting-v302-happy-nohalo.webp", "高兴 · Halo 关闭", "Happy · halo off", "014 实验关卡同机位实际运行截图，光晕关闭。", "Actual scene 014 runtime capture, halo disabled.", 960, 540),
+      image("lighting-v302-happy-halo.webp", "高兴 · Halo 开启", "Happy · halo on", "014 实验关卡同机位实际运行截图，强度 0.45。", "Actual scene 014 runtime capture, halo intensity 0.45.", 960, 540),
+      image("lighting-v302-angry-nohalo.webp", "愤怒 · Halo 关闭", "Angry · halo off", "014 实验关卡同机位实际运行截图，光晕关闭。", "Actual scene 014 runtime capture, halo disabled.", 960, 540),
+      image("lighting-v302-angry-halo.webp", "愤怒 · Halo 开启", "Angry · halo on", "014 实验关卡同机位实际运行截图，强度 0.45。", "Actual scene 014 runtime capture, halo intensity 0.45.", 960, 540)
+    ],
+    gallery: [
+      image("lighting-v302-overview.webp", "三态光照总览", "Three-emotion lighting overview", "从上至下平静、高兴、愤怒；左关右开。六张真实运行截图拼合。", "Calm, Happy, Angry from top to bottom; halo off on the left, on at right. Composite of six actual captures.", 1200, 1014)
+    ]
+  },
+  {
+    id: "rendering-2d-lighting-v301-20261207",
+    date: "2026-12-07T15:06:53+08:00",
+    title: text("2D 光照 V3.01：原画色彩恢复与背景配准修正", "2D lighting V3.01: artwork palette and background registration"),
+    summary: text("V3.0 背景整体灰化且位置不正确。移除统一蓝灰雾色与降饱和处理，依据实机落地机位重设图层配准；保留第一次错误取景与第二次修正的截图。", "V3.0 backgrounds appeared washed out and incorrectly placed. Remove the uniform blue-gray grade and saturation reduction, then re-register layers against the actual grounded camera. Retain both the failed first framing and the corrected second pass."),
+    technicalStatus: "pending",
+    artStatus: "revision-needed",
+    changes: [
+      text("原画模式｜环境 Grade=(1,0,1,0)，曝光=1、Alpha Power=1，不再施加统一雾色或整体压暗。", "Authored palette | Grade=(1,0,1,0), exposure=1 and alpha power=1. No common haze or global dimming."),
+      text("第一轮失败｜编辑器出生位置高于实机落地点，按其锚定仍导致底边悬空。保留这一轮画面以追踪原因。", "First-pass failure | The editor spawn is above the actual landed position, so anchoring against it leaves the bottom edge suspended. Retain these captures as evidence."),
+      text("实机配准｜景物高度 19、底边 -4.2，天空高度 23；平静、高兴、愤怒分别调整横向偏移 11、-5、2。愤怒红雾与废墟重新排序，并在实验派生图中修正白底残留。", "Runtime registration | Scenery height 19, bottom -4.2, sky height 23; horizontal offsets 11, -5 and 2 for Calm, Happy and Angry. Reorder the Angry haze and ruins, and clean residual white matte in lab-only derivatives.")
+    ],
+    checks: [
+      { title: text("同机位原画对照", "Same-camera artwork comparison"), detail: text("相机 (235.25,3.50,-10)，正交尺寸 9.5，角色 (230.58,-1.72,0)。三种情绪的环境材质均为原画模式，完成六张 Halo 开／关实机截图。", "Camera (235.25,3.50,-10), orthographic size 9.5, player (230.58,-1.72,0). All three environment materials use authored-palette mode; six paired halo on/off captures completed.") }
+    ],
+    limitations: [
+      text("透明派生重建仍可见白边，构图并未正式确认；此轮光晕仍为中性。", "Reconstructed mattes retain visible light edges; composition has not been approved, and the halo is still neutral."),
+      text("没有修改原始画稿或冻结波纹。仅为 014 独立实验，不代表生产接入。", "Original source art and frozen waves were not edited. This is an isolated scene 014 experiment, not production integration.")
+    ],
+    nextStep: text("保持原画观感，单独在局部光照层完成情绪三态的色光配置。", "Preserve the authored artwork and configure emotion-specific colored light in the local lighting layer."),
+    comparison: [
+      image("lighting-v301-neutral-nohalo.webp", "平静 · Halo 关闭", "Calm · halo off", "014 实验关卡同机位实际运行截图，光晕关闭。", "Actual scene 014 runtime capture, halo disabled.", 960, 540),
+      image("lighting-v301-neutral-halo.webp", "平静 · Halo 开启", "Calm · halo on", "014 实验关卡同机位实际运行截图，强度 0.45。", "Actual scene 014 runtime capture, halo intensity 0.45.", 960, 540),
+      image("lighting-v301-happy-nohalo.webp", "高兴 · Halo 关闭", "Happy · halo off", "014 实验关卡同机位实际运行截图，光晕关闭。", "Actual scene 014 runtime capture, halo disabled.", 960, 540),
+      image("lighting-v301-happy-halo.webp", "高兴 · Halo 开启", "Happy · halo on", "014 实验关卡同机位实际运行截图，强度 0.45。", "Actual scene 014 runtime capture, halo intensity 0.45.", 960, 540),
+      image("lighting-v301-angry-nohalo.webp", "愤怒 · Halo 关闭", "Angry · halo off", "014 实验关卡同机位实际运行截图，光晕关闭。", "Actual scene 014 runtime capture, halo disabled.", 960, 540),
+      image("lighting-v301-angry-halo.webp", "愤怒 · Halo 开启", "Angry · halo on", "014 实验关卡同机位实际运行截图，强度 0.45。", "Actual scene 014 runtime capture, halo intensity 0.45.", 960, 540)
+    ],
+    gallery: [
+      image("lighting-v301-overview.webp", "三态光照总览", "Three-emotion lighting overview", "从上至下平静、高兴、愤怒；左关右开。六张真实运行截图拼合。", "Calm, Happy, Angry from top to bottom; halo off on the left, on at right. Composite of six actual captures.", 1200, 1014),
+      image("lighting-v301-first-neutral.webp", "第一轮 · 平静（位置错误）", "First pass · Calm (incorrect placement)", "以编辑器出生高度对齐的失败取景，保留作历史对照。", "Failed framing anchored to the editor spawn height; retained for historical comparison.", 960, 540),
+      image("lighting-v301-first-happy.webp", "第一轮 · 高兴（位置错误）", "First pass · Happy (incorrect placement)", "以编辑器出生高度对齐的失败取景，保留作历史对照。", "Failed framing anchored to the editor spawn height; retained for historical comparison.", 960, 540),
+      image("lighting-v301-first-angry.webp", "第一轮 · 愤怒（位置错误）", "First pass · Angry (incorrect placement)", "以编辑器出生高度对齐的失败取景，保留作历史对照。", "Failed framing anchored to the editor spawn height; retained for historical comparison.", 960, 540)
+    ]
+  },
+  {
     id: "rendering-2d-lighting-v300-20261207",
     date: "2026-12-07T14:22:27+08:00",
     title: text("2D 关卡光照 V3.0：三情绪分层背景实验", "2D level lighting V3.0: layered backgrounds for three emotions"),
