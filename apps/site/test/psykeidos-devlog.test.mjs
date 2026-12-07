@@ -79,6 +79,23 @@ test("search exposes each round in both languages under its own project URL", ()
   }
 });
 
+test("save-aware title menu remains a pending HD-2D design record", () => {
+  const entry = psykeidosDevlogs.find((item) => item.id === "hd-2d-general-title-menu-save-context-20261207");
+  assert.ok(entry);
+  assert.equal(entry.designOnly, true);
+  assert.equal(entry.technicalStatus, "pending");
+  assert.equal(entry.artStatus, "pending");
+  assert.equal(entry.comparison.length, 0);
+  assert.equal(entry.gallery.length, 1);
+  assert.match(entry.changes.map((item) => item["zh-cn"]).join(" "), /0\.12s.*0\.09s.*0\.12s.*0\.33s/);
+  assert.match(entry.gallery[0].caption.en, /not a title-menu screenshot/);
+  for (const lang of ["zh-cn", "en"]) {
+    const search = getPsykeidosDevlogSearchEntries(lang).find((item) => item.url === psykeidosDevlogUrl(lang, entry.id));
+    assert.ok(search?.tags.includes("HD-2D"));
+    assert.ok(search?.tags.includes(lang === "en" ? "Save system" : "存档系统"));
+  }
+});
+
 test("each published devlog appears once in the monthly update stream in both languages", () => {
   for (const lang of ["zh-cn", "en"]) {
     const records = getPsykeidosDevlogTimelineEntries(lang);

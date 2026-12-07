@@ -11978,7 +11978,7 @@ export function getPsykeidosDevlogTimelineEntries(lang: SiteLanguage = "zh-cn"):
 export function getPsykeidosDevlogSearchEntries(lang: SiteLanguage = "zh-cn") {
   return orderedPsykeidosDevlogs().map((entry) => {
     const title = `Psykeidos ${entry.id} · ${entry.archive ? (lang === "en" ? "Retrospective · " : "历史补录 · ") : ""}${entry.title[lang]}`;
-    const tags = entry.id.startsWith("rendering-2d-lighting-") ? ["Psykeidos", "Unity", lang === "en" ? "2D lighting" : "2D 关卡光照", "Ambient Occlusion", lang === "en" ? "Contact shadows" : "接触阴影"] : isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
+    const tags = entry.id.startsWith("hd-2d-general-title-menu-") ? ["Psykeidos", "Unity", "HD-2D", lang === "en" ? "Title menu" : "主菜单", lang === "en" ? "Save system" : "存档系统", lang === "en" ? "Scene transitions" : "场景转场"] : entry.id.startsWith("rendering-2d-lighting-") ? ["Psykeidos", "Unity", lang === "en" ? "2D lighting" : "2D 关卡光照", "Ambient Occlusion", lang === "en" ? "Contact shadows" : "接触阴影"] : isRegressionArchive(entry) ? ["Psykeidos", "Unity", lang === "en" ? "Regression testing" : "全量回归", lang === "en" ? "Contract audit" : "标准审计"] : entry.id.startsWith("3c-general-locomotion-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Locomotion" : "连续运动"]: entry.id.startsWith("3c-jump-") ? ["Psykeidos", "Unity", "3C", lang === "en" ? "Jump tuning" : "跳跃调校"] : entry.chapter === "map-recovery" ? ["Psykeidos", "Unity", lang === "en" ? "Map UI" : "地图 UI", lang === "en" ? "Engineering recovery" : "工程回收"] : entry.chapter === "paper-ui" ? ["Psykeidos", "Unity", "UI", lang === "en" ? "Paper UI" : "纸片 UI"] : entry.chapter === "victory-resonance" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Victory resonance" : "通关共振"] : entry.chapter === "dash-motion" ? ["Psykeidos", "Unity", "3C", "VFX", lang === "en" ? "Dash motion" : "冲刺动效"] : entry.chapter === "adventure-design" ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Exploration and challenges" : "探索与挑战"] : entry.chapter === "emotion-wave" ? ["Psykeidos", "Unity", "VFX", lang === "en" ? "Emotion transition" : "情绪切换", lang === "en" ? "Development log" : "开发日志"] : entry.id.startsWith("ui-") ? ["Psykeidos", "Unity", "UI", lang === "en" ? "UI design" : "UI 设计"] : entry.id.startsWith("gameplay-") ? ["Psykeidos", lang === "en" ? "Game design" : "游戏设计", lang === "en" ? "Project flow" : "项目流程"] : ["Psykeidos", "Blender", lang === "en" ? "Development log" : "开发日志", lang === "en" ? "World map" : "世界地图"];
     return {
       title,
       description: entry.summary[lang],
@@ -13551,3 +13551,107 @@ psykeidosDevlogs.push(...[
     ]
   }
 ] satisfies PsykeidosDevlog[]);
+
+// 2026-12-07 design direction — save-aware title menu and world transitions.
+psykeidosDevlogs.push({
+  id: "hd-2d-general-title-menu-save-context-20261207",
+  date: "2026-12-07T20:45:14+08:00",
+  designOnly: true,
+  title: text(
+    "存档驱动的动态主菜单：从上次离开的世界进入",
+    "A save-aware title menu: returning to the world you left"
+  ),
+  summary: text(
+    "设计方向已确认，尚未实装。主菜单 3D 背景随最近游玩的单人存档，在初始标题态、营地三域全景与单域景观之间切换。Continue 直达原恢复上下文；Load Game 始终在完整三域全景中选择四个存档槽，悬停不改变背景。确认后四张卡复用对话选项的错峰退场，再分流至区域地图/关卡、营地 HD-2D 无缝衔接或新游戏开场。",
+    "Design direction confirmed, not implemented. The 3D title backdrop follows the most recently played single-player save: an initial title state, the full three-region panorama for a camp save, or one isolated region for a regional save. Continue restores the saved context directly. Load Game always presents four slots over the full panorama, and hovering never changes the background. After confirmation, the cards reuse the dialogue-choice exit timing before routing to a regional map/level, a seamless HD-2D camp transition, or the new-game opening."
+  ),
+  technicalStatus: "pending",
+  artStatus: "pending",
+  changes: [
+    text(
+      "标题背景状态｜首次启动且没有单人存档时不提前展示完整三域；上次停在营地时展示蓝、黄、红三域全景，但标题背景不显示营地；上次停在某域地图或关卡时，只展示所属区域并以缓慢环绕镜头呈现。标题背景由最近实际游玩的单人存档决定。",
+      "Title backdrop states | A first launch with no single-player save does not reveal the full world early. A camp save shows the complete Blue/Yellow/Red panorama without rendering the camp itself. A regional-map or level save shows only its region, presented with a slow orbit. The backdrop is driven by the most recently played single-player save."
+    ),
+    text(
+      "入口分流｜Continue 使用最近游玩的单人槽位，跳过存档选择并恢复营地、区域地图或具体关卡；Load Game 打开现有四槽选择。若从单域背景进入加载界面，镜头由近拉远至三域全景；已经是全景时不重复拉远。多人游戏和创作模式是独立直接入口，不要求单人存档，也不改变单人恢复位置。",
+      "Entry routing | Continue uses the most recently played single-player slot, skips slot selection and restores the camp, regional map or exact level. Load Game opens the existing four-slot selector. From a single-region backdrop, the camera pulls back to reveal all three regions; an already-wide panorama does not move again. Multiplayer and Creator are independent direct entries, require no single-player save and do not change the single-player resume target."
+    ),
+    text(
+      "悬停与确认｜存档选择期间背景始终保持三域全景；悬停只改变卡片自身焦点，不切换区域、不强调地形、不驱动镜头。确认后锁定槽位，其他三张卡片先退场，选中卡片稍后退场。",
+      "Hover and confirm | The save selector keeps the three-region panorama unchanged. Hover affects only the card's own focus state: no region switch, terrain emphasis or camera movement. Confirmation locks the slot; the other three cards leave first and the selected card follows slightly later."
+    ),
+    text(
+      "复用对话选项退场｜直接沿用 DialogueBox 当前参数：其他选项 0.12s 退场，选中项单独保留 0.09s，再用 0.12s 淡出，总时长 0.33s；透明度使用现有 SmoothStep 曲线。减少动态效果沿用即时完成语义。复用的是时序、错峰和缓动，不复制对话纸卡的外观。",
+      "Reuse dialogue-choice exit | Use the current DialogueBox values: the other choices exit over 0.12s, the selected choice remains alone for 0.09s, then fades over 0.12s, for a total of 0.33s. Preserve the existing SmoothStep opacity curve and reduced-motion completion semantics. Reuse the timing, stagger and easing—not the dialogue paper-card skin."
+    ),
+    text(
+      "区域分支｜四卡退场后，标题镜头推进所选区域，接近目标时逐渐黑屏；随后进入现有三色轮换加载界面，加载对应区域地图或关卡。关卡存档恢复其有效检查点，不能把关卡存档误送回区域地图。",
+      "Regional branch | After the four cards leave, the title camera pushes toward the saved region and gradually fades to black near the destination. The existing three-colour rotating loading screen follows, then loads the regional map or exact level. A level save restores its valid checkpoint rather than being sent back to the regional map."
+    ),
+    text(
+      "营地分支｜标题背景从不展示营地。卡片退场后先在后台加载营地及必要资源，等待场景就绪，再聚焦营地 HD-2D 眺望构图并完成无缝衔接；不能让镜头先到空场景再等待加载。",
+      "Camp branch | The title backdrop never displays the camp. After the cards leave, load the camp and required assets in the background, wait until the scene is ready, then focus the camp's HD-2D vista and complete a seamless handoff. The camera must not arrive at an empty scene while loading continues."
+    ),
+    text(
+      "新游戏分支｜新建存档/空槽确认仍使用同一套四卡退场；卡片全部隐去后再全屏淡入黑场，交给尚未制作的开场演出。当前只确认交接方向，不代表开场内容已经设计或实现。",
+      "New-game branch | Creating a save or confirming an empty slot uses the same four-card exit. Only after all cards have left does the whole screen fade to black and hand off to the opening sequence, which has not yet been made. This confirms the handoff direction, not an implemented or fully designed opening."
+    ),
+    text(
+      "镜头与存档边界｜标题环绕镜头应独立于现有 WorldMapCameraRig；R19 母图与区域观察机位继续服务游戏内 HD-2D。当前 WorldSaveData 有 LastLocation 与世界坐标，按槽 GameSaveService 已保存 LevelId/CurrentCheckpointId，但尚无独立 LastContext；实施前需审计现有数据能否可靠推导营地、区域地图和关卡状态，再决定是否需要版本化迁移。",
+      "Camera and save boundaries | The title orbit must be independent of the existing WorldMapCameraRig; R19's mother vista and regional cameras remain for in-game HD-2D. WorldSaveData currently has LastLocation and world coordinates, while per-slot GameSaveService stores LevelId and CurrentCheckpointId, but there is no dedicated LastContext. Before implementation, audit whether existing data can reliably derive camp, regional-map and level states; only then decide whether a versioned migration is needed."
+    )
+  ],
+  checks: [
+    {
+      title: text("对话选项动画源码核对", "Dialogue-choice animation source review"),
+      detail: text(
+        "只读核对 DialogueBox.cs 的 ChoiceOtherExitDuration、ChoiceSelectedSoloHold、ChoiceSelectedFadeDuration、ChoiceExitDuration、BeginChoiceExit、TickChoiceMotion 与 PaperChoice.SetExit。当前参数为 0.12s / 0.09s / 0.12s，总计 0.33s；本轮未改对话动画。",
+        "Read-only review of DialogueBox.cs: ChoiceOtherExitDuration, ChoiceSelectedSoloHold, ChoiceSelectedFadeDuration, ChoiceExitDuration, BeginChoiceExit, TickChoiceMotion and PaperChoice.SetExit. Current values are 0.12s / 0.09s / 0.12s, totalling 0.33s. The dialogue animation was not changed."
+      )
+    },
+    {
+      title: text("现有存档结构核对", "Existing save-schema review"),
+      detail: text(
+        "WorldSaveService 当前为四个槽位；WorldSaveData 保存槽位、世界坐标、LastLocation、完成关卡与评级；每槽 LevelSaveData 保存 LevelId、CurrentCheckpointId 与 SavedUtc。StartMenu 当前仍由 GameStart 打开 WorldSaveSlotPanel，Continue 直达恢复上下文尚未实现。",
+        "WorldSaveService currently has four slots. WorldSaveData stores slot, world coordinates, LastLocation, completed levels and ratings; per-slot LevelSaveData stores LevelId, CurrentCheckpointId and SavedUtc. StartMenu still opens WorldSaveSlotPanel from GameStart; direct Continue restoration is not implemented."
+      )
+    },
+    {
+      title: text("背景图来源", "Backdrop reference provenance"),
+      detail: text(
+        "配图来自 2026-12-07 R19 WorldMap 实际运行总览截图，作为现有三域世界构图参照。它不是主菜单截图，也不证明标题环绕镜头或存档转场已经实现。",
+        "The image is a genuine R19 WorldMap runtime overview captured on 7 December 2026, included as a reference for the existing three-region composition. It is not a title-menu capture and does not demonstrate an implemented title orbit or save transition."
+      )
+    }
+  ],
+  limitations: [
+    text(
+      "本轮只完成产品与镜头流程设计，没有修改 Unity 源码、场景、Prefab、存档数据或 UI；没有执行编译、PlayMode、构建或设备验收。",
+      "This round only established the product and camera-flow design. No Unity source, scene, prefab, save data or UI was changed, and no compile, PlayMode, build or device acceptance was run."
+    ),
+    text(
+      "标题环绕轨迹、速度、半径、俯仰及转场时长尚未调校；首次启动背景、开场演出、空槽创建入口、最后游玩时间的权威来源和可能的存档迁移仍待实施前核对。",
+      "The title orbit path, speed, radius, pitch and transition durations have not been tuned. The first-launch backdrop, opening sequence, empty-slot entry, authoritative last-played timestamp and any save migration remain to be reviewed before implementation."
+    ),
+    text(
+      "配图是现有游戏内三域总览，不是未来标题菜单的效果图。网站不以生成概念或其他版本画面冒充本轮已实现效果。",
+      "The image is an existing in-game three-region overview, not a mock-up of the future title menu. No generated concept or unrelated version is presented as an implemented result."
+    )
+  ],
+  nextStep: text(
+    "后续开始实现前，先审计 WorldSaveService、GameSaveService、LastLocation 的写入时机及返回主菜单路径，明确最近游玩槽位和 Camp / RegionMap / Level 的可靠恢复判定；再单独设计 TitleCameraRig 与三条确认后转场。保留 R19 游戏内机位和 DialogueBox 现有退场参数，不在本设计记录中提前改动。",
+    "Before implementation, audit WorldSaveService, GameSaveService, when LastLocation is written and how players return to the title menu. Establish reliable last-played-slot and Camp / RegionMap / Level restoration rules, then design a separate TitleCameraRig and the three post-confirmation transitions. Preserve R19's in-game cameras and DialogueBox exit values; do not pre-emptively change them in this design record."
+  ),
+  comparison: [],
+  gallery: [
+    image(
+      "title-menu-world-context-20261207.webp",
+      "R19 · 现有三域母图总览",
+      "R19 · existing three-region overview",
+      "现有 WorldMap 实际运行画面，用作动态标题背景的世界构图参照；不是标题菜单截图。",
+      "Existing WorldMap runtime capture, used as a world-composition reference for the proposed dynamic title backdrop; not a title-menu screenshot.",
+      1599,
+      900
+    )
+  ]
+});
