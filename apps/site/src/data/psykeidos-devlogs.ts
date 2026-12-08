@@ -13749,3 +13749,38 @@ psykeidosDevlogs.push({
     image("title-logic-red-20261208.png", "红域 · 标题机位预览", "Red region · title camera preview", "调用现有红域标题机位的运行预览，不代表红域关卡存档恢复已经验证。", "Runtime preview of the existing Red title pose; this does not verify red-region level-save restoration.", 1078, 606)
   ]
 });
+
+// 2026-12-08 — the title/save logic milestone, before interaction and composition refinement.
+psykeidosDevlogs.push({
+  id: "hd-2d-general-title-stage-baseline-20261208",
+  date: "2026-12-08T18:02:00+08:00",
+  title: text("主菜单与存档转场：逻辑阶段基线", "Title, save selection and transitions: logic milestone"),
+  summary: text(
+    "主菜单、两级存档选择、区域预览、关卡恢复和营地双向无缝运镜已连成完整流程。本轮先保存逻辑基线，下一阶段单独优化交互与三域构图。",
+    "The title menu, two-stage save selection, regional preview, level restoration and bidirectional camp handoff now form a continuous flow. This milestone records the logic before interaction and three-region composition refinement."
+  ),
+  technicalStatus: "pending",
+  artStatus: "pending",
+  changes: [
+    text("四槽总览｜右侧主菜单收回与左侧卡片抽入并行，UI 动画约 0.56 秒；背景同步拉至三域全景。", "Four-slot overview | The right menu withdraws as the cards enter from the left in a roughly 0.56-second UI sequence, while the camera returns to the three-region overview."),
+    text("单存档展开｜点击已有槽位仅展开详情、同步聚焦所属区域，再选择继续或删除；悬停不改变背景。删除复用原有确认弹窗，按槽事务处理；空槽仅提供新游戏。", "Save detail | Selecting a slot expands its card and focuses its region; Continue and Delete are separate actions. Hover does not move the camera. Deletion uses the existing confirmation and a slot-scoped transaction; empty slots offer New Game only."),
+    text("关卡恢复｜区域镜头到位后保留约 0.5 秒锚定停留，详情预览已停留的时间计入；复用现有对角方块转场和三色加载。正式关卡退出保存并返回对应标题背景。", "Level restoration | A roughly 0.5-second destination hold precedes the existing grid transition and three-colour loader, counting time already spent in preview. Official-level exit saves and returns to its regional title."),
+    text("中央营地双向衔接｜共享同一 WorldMap 场景，进入时按营地可见边界等待资源就绪；返回时恢复色彩后平滑拉高拉远，主菜单在约 1.8 秒运镜末段进入，无黑屏覆盖。", "Bidirectional central camp | The same WorldMap scene is retained. Entry gates camera progress by camp visibility and readiness; return restores colour, pulls back and raises the camera, and reveals title controls near the end of the roughly 1.8-second flight without a black cover.")
+  ],
+  checks: [
+    { title: text("存档与区域恢复", "Save and regional restoration"), detail: text("隔离临时存档验证 001/002 恢复、详情预览不激活槽位或改变最近游玩、取消删除保留存档、确认只删除目标槽，并能返回总览继续另一槽。", "Isolated temporary saves verified restoration of 001/002, non-mutating detail preview, cancellation preserving the save, confirmation deleting only the selected slot, and continuing another slot after returning to the overview.") },
+    { title: text("营地往返", "Camp round trip"), detail: text("实机从营地暂停菜单确认返回标题，转场覆盖未开启；再次继续仍为同一 WorldMap 实例，角色位置、HUD 与输入恢复。控制台无报错。", "Runtime confirmation from camp returned to the title without a transition cover. Continue reused the same WorldMap instance and restored the avatar position, HUD and input. No console errors were reported.") },
+    { title: text("阶段提交", "Milestone commit"), detail: text("游戏工程提交 21b9370 已推送；并行光照、地形和游戏内摄像机工作未纳入本次提交。完整回归尚未补齐。", "Game commit 21b9370 was pushed. Concurrent lighting, terrain and in-game camera work was excluded. Full regression coverage is still outstanding.") }
+  ],
+  limitations: [
+    text("卡片图片为占位色块；白房子正式教程尚未建立，红域尚未验证实际存档。单存档靠左长卡片的布局仍需设计迭代。", "Cards retain placeholder art. The white-house tutorial has not been built, and real red-region save restoration is not verified. The tall left-aligned detail card still needs design refinement."),
+    text("极慢加载、不同画幅、完整手柄回归及逆向运镜逐帧视觉验收尚未完成；部分历史自动化测试仍描述单击直接进入的旧交互。", "Very slow loading, alternate aspect ratios, full controller regression and frame-by-frame reverse-flight review remain open; some historical automated tests still describe the former direct-entry interaction."),
+    text("单域取景可能包含邻域，本阶段没有调整地形或游戏内正式机位。", "Adjacent regions may remain visible in a regional view; terrain and authored gameplay camera poses were not changed for this milestone.")
+  ],
+  nextStep: text("下一阶段先比较单存档抽屉式与长卡片展开，优化交互节奏；再研究三域取景和单域聚焦的美术效果，包括邻域推开方案（尚未实施）。", "Next, compare drawer-style and tall-card detail layouts and refine interaction timing, then explore three-region framing and single-region focus effects, including moving adjacent regions aside (not implemented)."),
+  comparison: [],
+  gallery: [
+    image("slot-detail-yellow-20261208.png", "黄域存档详情 · 实机阶段留档", "Yellow save detail · runtime milestone", "隔离临时存档运行画面，选中卡片放大，继续与删除展开，背景聚焦黄域；占位图及版式尚未美术验收。", "Actual runtime capture with a temporary isolated save: enlarged selected card, Continue and Delete actions, and the yellow-region backdrop. Placeholder art and layout remain pending.", 1636, 920),
+    image("title-layout-v1-20261208.png", "本阶段前序 · 主菜单布局", "Earlier in this stage · title layout", "此前实机主菜单截图，保留为流程演进对照，并非最新营地反向运镜截图。", "Earlier runtime title capture retained for iteration context, not a capture of the latest reverse camp flight.", 1078, 606)
+  ]
+});
