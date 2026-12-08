@@ -42,6 +42,30 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-layer-design-20261208",
+    date: "2026-12-08T16:40:00+08:00",
+    designOnly: true,
+    title: text("2D 光照层：从局部光晕到分层显现与照明", "2D lighting layers: from local halos to separate reveal and illumination"),
+    summary: text("经过此前局部光照、地形遮挡与背景表现的实验，确定新的 2D 光照架构。以《蔚蓝》的局部显现和《空洞骑士》的宽广地形可见度为视觉参考，让探索氛围与平台跳跃路径可读性并存。本轮为设计阶段，不是正式关卡接入。", "Following earlier local-light, terrain-occlusion and background studies, a layered 2D lighting architecture is established. Celeste's localized reveal and Hollow Knight's broad terrain visibility serve as visual references for exploration atmosphere and readable platforming routes. This is a design milestone, not a production-level integration."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("四层场景｜前景和后景各自独立；地形与中景采用固定世界空间基础面，不随视差移动。地形保留清晰轮廓，中景可以独立压暗。", "Four scene layers | Foreground and background are independent. Terrain and midground share a fixed world-space plane without parallax. Terrain keeps readable silhouettes, while the midground may be darkened independently."),
+      text("两种角色光｜中景以固定世界半径局部恢复原色，服从几何遮挡；地形以较大的屏幕尺度保持原色，随实际镜头景别连续调整，外围自然压暗，不受几何遮挡。", "Two player visibility fields | The midground recovers authored color locally within a fixed world radius and respects geometric occlusion. Terrain retains its authored color across a much wider screen-relative region, continuously adapting to the actual camera framing and softly darkening toward the edges without occlusion."),
+      text("环境物体光｜将显现权重与真实照明分离。重叠的显现不超过原色；独立环境光可贡献额外亮度与色彩，并在地形、中景、角色和适用物体上叠加。", "Environmental object lights | Separate reveal weights from actual illumination. Overlapping reveal cannot exceed the authored color; independent environmental lights can contribute additional brightness and color to terrain, midground, the character and eligible objects."),
+      text("统一调参｜规划 Gameplay Lighting Tuning，与已有镜头和跳跃调参工具采用相同的共享配置、当前场景预览与明确应用流程，分别调整半径、衰减、基础明暗和阴影边缘柔化。", "Unified tuning | Plan a Gameplay Lighting Tuning tool following the shared configuration, current-scene preview and explicit apply workflow of the camera and jump tuning tools, with separate controls for radii, falloff, ambient darkness and shadow-edge softness.")
+    ],
+    checks: [
+      { title: text("设计与架构确认", "Design and architecture"), detail: text("已确定独立的 7.5 光照层模块、受光层职责和合成原则，并整理开发文档。前序实验作为历史记录保留。", "The 7.5 lighting-layer module, receiver responsibilities and compositing principles are documented. Earlier experiments are retained as development history.") }
+    ],
+    limitations: [
+      text("完整 Shader、Lighting Tuning、软阴影参数、多光源合成及正式关卡接入尚待实施与美术验收。现有独立实验不能作为新方案已经实现的证据。", "The complete shaders, Lighting Tuning tool, soft-shadow parameters, multi-light compositing and production integration remain to be implemented and reviewed. Existing isolated studies do not establish that the new design is implemented.")
+    ],
+    nextStep: text("从保留的独立光照试验场景开始，接入可调参数并逐项确认两种个人光与环境物体光的实际表现。", "Start from the retained isolated lighting study, connect adjustable parameters and evaluate the two player visibility fields and environmental object lighting in actual gameplay."),
+    comparison: [],
+    gallery: [image("lighting-v310-dash-shadow-on.webp", "历史实验 · V3.10 几何遮挡", "Historical study · V3.10 geometric occlusion", "此前独立实验场景的真实运行截图，仅作为设计演进背景；不代表本轮两种个人光及环境照明已实现。", "Actual runtime capture of an earlier isolated experiment, included only as historical context. It does not show implementation of the new visibility fields or environmental lighting.", 960, 540)]
+  },
+  {
     id: "rendering-2d-lighting-v310-unified-20261207",
     date: "2026-12-07T22:36:00+08:00",
     title: text("2D 光照 V3.10：角色局部光与几何遮挡统一实验", "2D lighting V3.10: unified player light and geometric occlusion study"),
