@@ -13715,6 +13715,9 @@ psykeidosDevlogs.push({
   comparison: [],
   gallery: [
     image("title-layout-v1-20261208.png", "主菜单布局 V1 · 实机截图", "Title layout V1 · runtime screenshot", "四个核心按钮右对齐，设置、成就、退出为右下角图标；左上标题已加入。背景镜头与美术仍待精修。", "Four right-aligned commands, three utility icons and the upper-left title. Background framing and art remain pending.", 1078, 606),
+    image("title-layout-blue-save-20261208.png", "蓝域主页 · 最近存档为 001", "Blue title · last save in 001", "启动时由隔离存档的实际 Scene 上下文自动选择蓝域机位；非手动切换。", "The isolated save's actual Scene context selects the blue title pose at startup, rather than a manual camera switch.", 1078, 606),
+    image("title-layout-yellow-save-20261208.png", "黄域主页 · 最近存档为 002", "Yellow title · last save in 002", "启动时由隔离存档自动选择黄域机位，邻域仍可见，构图待精修。", "The isolated save selects the yellow title pose at startup. Adjacent regions remain visible; framing awaits refinement.", 1078, 606),
+    image("title-layout-red-preview-20261208.png", "红域主页 · 机位预览", "Red title · pose preview", "现有红域机位的运行预览；未建立对应正式关卡存档，不作为红域恢复验证。", "Runtime preview of the existing red pose, not verification of a red-region save restore.", 1078, 606),
     image("title-logic-home-20261208.png", "主菜单", "Title menu", "改版前逻辑版本的实际运行画面。", "Actual runtime capture of the pre-layout logic version.", 1078, 606),
     image("title-logic-slots-20261208.png", "四槽存档选择", "Four-slot save selection", "从加载游戏进入的实际界面。", "Actual interface opened from Load Game.", 1078, 606),
     image("title-logic-blue-20261208.png", "蓝域 · 标题机位预览", "Blue region · title camera preview", "调用现有蓝域标题机位的运行截图，未更改机位参数或存档。", "Runtime preview using the existing Blue title pose, without modifying camera parameters or saves.", 1078, 606),
