@@ -13686,3 +13686,34 @@ psykeidosDevlogs.push({
     )
   ]
 });
+
+// 2026-12-08 runtime record — title menu logic.
+psykeidosDevlogs.push({
+  id: "hd-2d-general-title-menu-logic-20261208",
+  date: "2026-12-08T10:58:00+08:00",
+  title: text("主菜单与存档恢复：逻辑实现阶段", "Title menu and save restoration: logic implementation"),
+  summary: text(
+    "主菜单继续与加载入口、四槽存档选择及实际 Scene 恢复流程已初步实现。本轮展示真实运行截图，摄像机取景、运动与界面视觉留待后续优化。",
+    "The Continue and Load Game entries, four-slot selector and scene-based restoration flow have an initial implementation. These are actual runtime captures; camera framing, motion and interface visuals remain for later refinement."
+  ),
+  technicalStatus: "passed",
+  artStatus: "pending",
+  changes: [
+    text("继续游戏恢复最近单人存档，加载游戏进入四槽选择；多人和创作保持独立入口。", "Continue resumes the latest single-player save; Load Game opens the four-slot selector. Multiplayer and creation remain independent entries."),
+    text("按实际 Scene 恢复，不保存眺望或区域聚焦等菜单状态。", "Restoration uses the actual Scene, not menu states such as overlooks or regional focus."),
+    text("保留现有存档卡片及退场逻辑；本轮截图未调整摄像机或场景物体。", "Existing save cards and exit behavior are retained. Camera parameters and scene objects were not altered for these captures.")
+  ],
+  checks: [
+    {title: text("定向功能回归", "Targeted functional regression"), detail: text("此前本轮存档逻辑测试 17/17、场景流转 PlayMode 测试 4/4 通过。", "The preceding implementation passed 17/17 save-logic tests and 4/4 scene-flow PlayMode tests.")},
+    {title: text("真实运行截图", "Actual runtime captures"), detail: text("主菜单与四槽选择界面均在 Unity 运行状态下截取。", "Both the title menu and four-slot selector were captured during Unity runtime.")}
+  ],
+  limitations: [
+    text("当前截图仅记录逻辑版本，未完成摄像机及界面美术验收；白房子教程场景尚未建立。", "The screenshots document the logic version only; camera and interface art acceptance is pending, and the white-house tutorial scene has not been created.")
+  ],
+  nextStep: text("后续单独优化摄像机。", "Refine the camera in a separate iteration."),
+  comparison: [],
+  gallery: [
+    image("title-logic-home-20261208.png", "主菜单", "Title menu", "当前逻辑版本的实际运行画面。", "Actual runtime capture of the current logic version.", 1078, 606),
+    image("title-logic-slots-20261208.png", "四槽存档选择", "Four-slot save selection", "从加载游戏进入的实际界面。", "Actual interface opened from Load Game.", 1078, 606)
+  ]
+});
