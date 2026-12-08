@@ -42,6 +42,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-v1-integration-20261208",
+    date: "2026-12-08T20:35:00+08:00",
+    title: text("2D 光照 V1.0：正式关卡接入与阶段收尾", "2D lighting V1.0: production-level integration and development checkpoint"),
+    summary: text("从此前四层场景与显现/照明分离的设计出发，完成独立实践图、动态遮挡、发光物体统一规则和本地双人适配，并接入正式 001、002 关卡。当前作为开发阶段基线保存。", "The earlier four-layer architecture and separation of reveal from illumination now have an implementation, including a dedicated practice level, dynamic occlusion, shared emissive-object rules and local two-player support. Official levels 001 and 002 use the new system. This is a development checkpoint."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("分层光照｜中景以固定世界半径恢复原色，接受几何遮挡；地形按角色位置与实际视口宽度恢复原色，核心单侧 80%，外围柔化 10%，不受个人光阴影遮挡。环境物体独立贡献显现与有色照明。", "Layered lighting | Midground visibility uses a fixed world radius with geometric occlusion. Terrain visibility follows the player and actual viewport width, with an 80% one-sided core and a 10% transition, independent of personal-light occlusion. Environmental objects supply separate reveal and colored illumination."),
+      text("统一调参｜Gameplay Lighting Tuning 提供可编辑草稿、实时预览与明确保存；中景、地形、环境灯的半径、恢复强度、衰减和适用阴影柔化可独立调整。", "Unified tuning | Gameplay Lighting Tuning provides editable drafts, live preview and explicit saving, with separate radii, reveal strengths, falloff and applicable shadow softness for the three light roles."),
+      text("动态几何与物体｜可破坏墙、移动平台与情绪平台复用实际碰撞轮廓；碎片、检查点及比赛掉落碎片统一使用环境光，并拥有独立自身光晕。逐光源缓存与视口筛选减少重复遮挡计算。", "Dynamic geometry and objects | Breakable walls, moving and emotion-dependent platforms reuse actual collision geometry. Shards, checkpoints and race-dropped shards share environmental lighting with independent self-glow. Per-light caching and viewport selection reduce repeated occlusion work."),
+      text("正式关卡与多人｜001、002 正常加载时自动接入；本地双人按视口计算地形范围与平台遮挡，角色显现范围合并。保留原始场景文件、公共 Renderer 和情绪波纹。", "Production levels and multiplayer | Official levels 001 and 002 automatically install lighting during normal loading. Local split-screen uses each viewport for terrain range and platform occlusion and combines player reveal. Authored scene files, shared Renderer and emotion waves are preserved."),
+      text("稳定性修复｜消除冲刺与情绪切换回调将个人白色显现光抢写为旧有色加法光的冲突，保留独立红色破墙反馈。", "Stability fix | Dash and emotion-change callbacks can no longer overwrite the white reveal light with legacy colored additive lighting. The independent red wall-break feedback remains.")
+    ],
+    checks: [
+      { title: text("002 单人运行接线", "002 single-player runtime"), detail: text("正常加载后自动绑定 12 个发光物体、30 条遮挡轮廓；个人光与三类受光材质接入。", "Normal loading binds 12 emissive objects and 30 occluder contours, with player reveal and three receiver material categories connected.") },
+      { title: text("001 本地双人运行", "001 local two-player runtime"), detail: text("真实分屏比赛进入共享情绪阶段，两位玩家个人光启用，46 条轮廓与 9 个发光物体接入；同一情绪平台在左侧视口遮挡、右侧视口不遮挡的回调验证通过。", "An actual split-screen match reaches the shared-emotion phase with both player lights active, 46 contours and nine emissive objects bound. A rendering-callback check confirms that the same emotion platform can occlude in the left viewport but not the right.") },
+      { title: text("破墙与色光冲突回归", "Wall-break and color-light conflict regression"), detail: text("移除一格后遮挡数量 30→29；冲刺开始、结束与三种情绪回调中个人光保持白色、通道 2、强度 1、半径 6.8，红色破墙事件光仍按原时序熄灭。冻结检查无硬失败。阶段工程提交 7626fa8。", "Removing one tile reduces occluders from 30 to 29. Dash startup/end and all three emotion callbacks preserve white player reveal on channel 2 at intensity 1 and radius 6.8. The red wall-break event light expires normally. Freeze checks report no hard failures. Development commit: 7626fa8.") }
+    ],
+    limitations: [
+      text("本轮仅验证运行接线与定向参数行为；尚未完成整片 Tilemap 偶发蓝闪的逐帧视觉复现、最终美术验收、完整独立情绪对局、在线多人、工坊接入及设备性能基准。", "Checks cover runtime integration and targeted parameter behavior. Frame-by-frame reproduction of the reported intermittent tilemap-wide blue flash, final art review, full independent-emotion matches, online multiplayer, workshop integration and device performance benchmarks remain open."),
+      text("环境光每视口仍最多 8 盏、每灯 512 方向遮挡采样；中景个人光使用原生光照合成，重叠处为有界饱和，不等同严格最大权重。关卡寻径未在本轮另建或接入新算法。", "Environmental lights are still limited to eight per viewport, with 512 directional occlusion samples per light. Native midground player-light blending saturates overlap rather than implementing a strict maximum. No new level pathfinding algorithm was integrated in this milestone."),
+      text("未公开本轮新截图或录像；历史设计和实验日志继续保留，不以旧图片冒充当前成果。", "No new screenshots or recordings are published for this milestone. Historical design and experiment logs remain available; older images are not presented as current results.")
+    ],
+    nextStep: text("保存 V1.0 开发基线，暂时停止扩展光照功能。复工后优先以实际游玩和正式关卡视觉表现进行验收，再按真实需求优化。", "Preserve the V1.0 development checkpoint and pause further lighting feature expansion. On resumption, prioritize actual gameplay and visual review in production levels, then optimize against demonstrated needs."),
+    comparison: [],
+    gallery: [image("lighting-v310-dash-shadow-on.webp", "前序 V3.10 历史实验（非 V1.0 画面）", "Earlier V3.10 study (not a V1.0 capture)", "复用已公开的前序技术实验截图，说明几何遮挡的研发起点；本轮正式接入未进行新截图验收。", "Previously published capture of the earlier technical study, showing the starting point for geometric occlusion; no new V1.0 visual capture was reviewed.", 960, 540)]
+  },
+  {
     id: "rendering-2d-lighting-layer-design-20261208",
     date: "2026-12-08T16:40:00+08:00",
     designOnly: true,
