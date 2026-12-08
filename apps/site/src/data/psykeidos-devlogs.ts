@@ -13701,7 +13701,8 @@ psykeidosDevlogs.push({
   changes: [
     text("继续游戏恢复最近单人存档，加载游戏进入四槽选择；多人和创作保持独立入口。", "Continue resumes the latest single-player save; Load Game opens the four-slot selector. Multiplayer and creation remain independent entries."),
     text("按实际 Scene 恢复，不保存眺望或区域聚焦等菜单状态。", "Restoration uses the actual Scene, not menu states such as overlooks or regional focus."),
-    text("保留现有存档卡片及退场逻辑；本轮截图未调整摄像机或场景物体。", "Existing save cards and exit behavior are retained. Camera parameters and scene objects were not altered for these captures.")
+    text("保留现有存档卡片及退场逻辑；本轮截图未调整摄像机或场景物体。", "Existing save cards and exit behavior are retained. Camera parameters and scene objects were not altered for these captures."),
+    text("主菜单版式 V1：四个核心按钮右对齐、分两档尺寸，三个辅助入口缩为右下角图标，恢复 PSYKEIDOS 标题。", "Title layout V1: four right-aligned commands in two sizes, three lower-right utility icons, and the restored PSYKEIDOS title.")
   ],
   checks: [
     {title: text("定向功能回归", "Targeted functional regression"), detail: text("此前本轮存档逻辑测试 17/17、场景流转 PlayMode 测试 4/4 通过。", "The preceding implementation passed 17/17 save-logic tests and 4/4 scene-flow PlayMode tests.")},
@@ -13713,7 +13714,8 @@ psykeidosDevlogs.push({
   nextStep: text("后续单独优化摄像机。", "Refine the camera in a separate iteration."),
   comparison: [],
   gallery: [
-    image("title-logic-home-20261208.png", "主菜单", "Title menu", "当前逻辑版本的实际运行画面。", "Actual runtime capture of the current logic version.", 1078, 606),
+    image("title-layout-v1-20261208.png", "主菜单布局 V1 · 实机截图", "Title layout V1 · runtime screenshot", "四个核心按钮右对齐，设置、成就、退出为右下角图标；左上标题已加入。背景镜头与美术仍待精修。", "Four right-aligned commands, three utility icons and the upper-left title. Background framing and art remain pending.", 1078, 606),
+    image("title-logic-home-20261208.png", "主菜单", "Title menu", "改版前逻辑版本的实际运行画面。", "Actual runtime capture of the pre-layout logic version.", 1078, 606),
     image("title-logic-slots-20261208.png", "四槽存档选择", "Four-slot save selection", "从加载游戏进入的实际界面。", "Actual interface opened from Load Game.", 1078, 606),
     image("title-logic-blue-20261208.png", "蓝域 · 标题机位预览", "Blue region · title camera preview", "调用现有蓝域标题机位的运行截图，未更改机位参数或存档。", "Runtime preview using the existing Blue title pose, without modifying camera parameters or saves.", 1078, 606),
     image("title-logic-yellow-20261208.png", "黄域 · 标题机位预览", "Yellow region · title camera preview", "调用现有黄域标题机位，邻域仍可见，构图待调校。", "Existing Yellow title pose; adjacent regions remain visible and framing is not yet accepted.", 1078, 606),
