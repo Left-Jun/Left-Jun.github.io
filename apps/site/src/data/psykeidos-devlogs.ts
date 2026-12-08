@@ -13714,6 +13714,9 @@ psykeidosDevlogs.push({
   comparison: [],
   gallery: [
     image("title-logic-home-20261208.png", "主菜单", "Title menu", "当前逻辑版本的实际运行画面。", "Actual runtime capture of the current logic version.", 1078, 606),
-    image("title-logic-slots-20261208.png", "四槽存档选择", "Four-slot save selection", "从加载游戏进入的实际界面。", "Actual interface opened from Load Game.", 1078, 606)
+    image("title-logic-slots-20261208.png", "四槽存档选择", "Four-slot save selection", "从加载游戏进入的实际界面。", "Actual interface opened from Load Game.", 1078, 606),
+    image("title-logic-blue-20261208.png", "蓝域 · 标题机位预览", "Blue region · title camera preview", "调用现有蓝域标题机位的运行截图，未更改机位参数或存档。", "Runtime preview using the existing Blue title pose, without modifying camera parameters or saves.", 1078, 606),
+    image("title-logic-yellow-20261208.png", "黄域 · 标题机位预览", "Yellow region · title camera preview", "调用现有黄域标题机位，邻域仍可见，构图待调校。", "Existing Yellow title pose; adjacent regions remain visible and framing is not yet accepted.", 1078, 606),
+    image("title-logic-red-20261208.png", "红域 · 标题机位预览", "Red region · title camera preview", "调用现有红域标题机位的运行预览，不代表红域关卡存档恢复已经验证。", "Runtime preview of the existing Red title pose; this does not verify red-region level-save restoration.", 1078, 606)
   ]
 });
