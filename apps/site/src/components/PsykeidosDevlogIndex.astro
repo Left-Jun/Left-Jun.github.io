@@ -23,6 +23,7 @@ const groups = topic?.specialties.length ? [
   ...((entries.some(e => !topic.specialties.some(s => s.id === classifyDevlog(e).specialty))) ? [{ id: "other", title: { "zh-cn": "其他记录", en: "Other records" }, entries: entries.filter(e => !topic.specialties.some(s => s.id === classifyDevlog(e).specialty)) }] : [])
 ] : [{ id: "records", title: { "zh-cn": "开发记录", en: "Development records" }, entries: topicId ? entries : entries.slice(0, 6) }];
 const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}` : `${n} 篇记录`;
+const topicCover = (records: typeof all) => records.map(record => record.gallery[0] ?? record.comparison[0]).find(Boolean);
 ---
 <BaseLayout lang={lang} title={title} description={description} image={devlogAsset(entries[0]?.gallery[0]?.file || "cover.jpg")} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={topicId ? devlogTopicUrl(alternateLang, topicId) : psykeidosDevlogUrl(alternateLang)} alternateLang={alternateLang} breadcrumbs={[
   { name: isEn ? "Home" : "首页", url: isEn ? "/en/" : "/" },
@@ -44,10 +45,10 @@ const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}`
       <div class="topic-grid">
         {devlogTopics.map((t, i) => {
           const records = all.filter(e => classifyDevlog(e).topic === t.id);
-          const first = records[0];
+          const cover = topicCover(records);
           return <article class="topic-card">
             <a class="topic-main" href={urlFor(t.id)}>
-              {first?.gallery[0] && <img src={devlogAsset(first.gallery[0].file)} width={first.gallery[0].width} height={first.gallery[0].height} alt={first.gallery[0].title[lang]} loading="lazy" decoding="async" />}
+              {cover && <img src={devlogAsset(cover.file)} width={cover.width} height={cover.height} alt={cover.title[lang]} loading="lazy" decoding="async" />}
               <div class="topic-body"><div class="meta"><span>{String(i + 1).padStart(2, "0")}</span><span>{countText(records.length)}</span></div><h3>{t.title[lang]}</h3><p>{t.description[lang]}</p></div>
             </a>
             {t.specialties.length > 0 && <nav class="specialty-links" aria-label={t.title[lang]}>{t.specialties.map(s => <a href={`${urlFor(t.id)}#${s.id}`}>{s.title[lang]} <span>{records.filter(e => classifyDevlog(e).specialty === s.id).length}</span></a>)}</nav>}

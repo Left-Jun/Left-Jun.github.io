@@ -24,7 +24,7 @@ projectFacts:
   role: "Solo developer / designer / programmer / pixel artist / AI-assisted music integration"
   tools: "Unity / C#"
   platform: "Windows / TapTap / submitted to Steam"
-  result: "9.4 TapTap rating and nearly 100 in-person plays; both the Steam main game and standalone demo have been submitted for review."
+  result: "Rated 9.4 on TapTap; showcased at Shuguang Youji and ComiDay30, featured in Uni's student-game recommendations and included in the ComiDay30 Steam event; both the main game and standalone demo have been submitted for review."
 projectLinks:
   - label: "Steam store"
     url: "https://store.steampowered.com/app/4880940/_/"
@@ -59,6 +59,7 @@ relatedPages:
   - "retrospectives/emotion-mask-retrospective"
   - "plans/emotion-mask-roadmap"
   - "posts/shuguang-youji-roadshow"
+  - "posts/comiday30-showcase"
   - "projects/psykeidos"
 ---
 
@@ -77,6 +78,7 @@ The project was published on TapTap with a 9.4 rating and received nearly one hu
 - Global Game Jam 2026: completed the core mechanic, level, and playable prototype in 48 hours.
 - TapTap: prepared the page and build and published the game; the current store rating is 9.4.
 - Shuguang Youji, Chengdu: ran nearly one hundred in-person plays and observed tutorial, control, and comprehension issues.
+- August 8–9, 2026: exhibited at [ComiDay30 Game Showcase](/en/posts/comiday30-showcase/), appeared in Uni's student-game recommendations, and was included in the [ComiDay30 Steam event](https://store.steampowered.com/sale/comiday30).
 - Continued development: improved character 3C, content, controller prompts, gamepad support, and level tools.
 - Steam review: submitted both the Early Access main game and standalone demo and handled store assets, launch configuration, and review feedback.
 - Platform systems: cloud saves, controller support, and Workshop work have local implementation or test evidence, while production Steam end-to-end verification remains a separate milestone.

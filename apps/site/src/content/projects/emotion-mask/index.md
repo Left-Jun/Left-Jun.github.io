@@ -24,7 +24,7 @@ projectFacts:
   role: "独立开发 / 策划 / 程序 / 像素美术 / AI 辅助音乐整合"
   tools: "Unity / C#"
   platform: "Windows / TapTap / Steam 送审"
-  result: "TapTap 评分 9.4，完成近百人次线下路演；Steam 本体与独立 Demo 均已提交审核。"
+  result: "TapTap 曾获 9.4 分；参加蜀光游集及 ComiDay30 线下展出，获 Uni 游戏行业联合专题推荐并收录于 Steam ComiDay30 活动专题；Steam 本体与独立 Demo 均已提交审核。"
 projectLinks:
   - label: "Steam 商店"
     url: "https://store.steampowered.com/app/4880940/_/"
@@ -59,6 +59,7 @@ relatedPages:
   - "retrospectives/emotion-mask-retrospective"
   - "plans/emotion-mask-roadmap"
   - "posts/shuguang-youji-roadshow"
+  - "posts/comiday30-showcase"
   - "projects/psykeidos"
 ---
 
@@ -77,6 +78,7 @@ relatedPages:
 - Global Game Jam 2026：在 48 小时内完成核心玩法、关卡和可执行原型。
 - TapTap：完成页面、构建与发布，当前商店评分为 9.4。
 - 成都“蜀光游集”：进行近百人次线下路演，观察陌生玩家的教学、操作和理解问题。
+- 2026.08.08—09：[ComiDay30 可米日游戏交流会](/posts/comiday30-showcase/)线下展出，入选 Uni 游戏行业联合「学生力量」推荐板块，并收录于 [Steam ComiDay30 活动专题](https://store.steampowered.com/sale/comiday30)。
 - 持续开发：调整角色 3C、内容、控制器提示、手柄适配和关卡工具。
 - Steam 送审：抢先体验本体与独立 Demo 均已提交审核，并处理商店资产、启动配置和审核反馈。
 - 发行能力：云存档、手柄支持和创意工坊已有本地实现或测试材料，但 Steam 生产环境端到端验证仍单独记录。

@@ -56,6 +56,7 @@ const alternateUrl = alternateEntry?.url;
 const alternateLabel = text.isEn ? "中文" : "English";
 const projectsUrl = text.isEn ? "/en/projects/" : "/projects/";
 const projectsLabel = text.isEn ? "Project Portfolio" : "项目&作品集";
+const psykeidosContinuationUrl = entry.slug === "emotion-mask" ? `${projectsUrl}psykeidos/` : "";
 const hasHeroMedia = Boolean(imageUrl || videoUrl);
 
 const statusText = entry.data.status ? ({
@@ -167,6 +168,19 @@ const hasRightSidebar = tocItems.length > 0 || projectLinks.length > 0 || sideba
         {entry.data.description && <p class="project-case__description">{entry.data.description}</p>}
 
         <div class="project-case__actions" aria-label={text.isEn ? "Project evidence and language" : "项目证据与语言入口"}>
+          {psykeidosContinuationUrl && (
+            <>
+              <a class="project-case__primary-action" href={`${psykeidosContinuationUrl}devlog/`}>
+                <Icon name="file-text" />
+                <span>{text.isEn ? "Development log overview" : "开发日志总览"}</span>
+                <Icon name="chevron-right" />
+              </a>
+              <a class="project-case__utility-action" href={psykeidosContinuationUrl}>
+                <Icon name="link" />
+                <span>{text.isEn ? "Psykeidos project page" : "Psykeidos 项目主页"}</span>
+              </a>
+            </>
+          )}
           {primaryAttachment?.previewUrl && (
             <a class="project-case__primary-action" href={primaryAttachment.previewUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="display" />
@@ -181,7 +195,7 @@ const hasRightSidebar = tocItems.length > 0 || projectLinks.length > 0 || sideba
             </a>
           )}
           {!primaryAttachment && primaryLink && (
-            <a class="project-case__primary-action" href={primaryLink.url} target="_blank" rel="noopener noreferrer">
+            <a class={psykeidosContinuationUrl ? "project-case__utility-action" : "project-case__primary-action"} href={primaryLink.url} target="_blank" rel="noopener noreferrer">
               <Icon name={primaryLink.icon || "link"} />
               <span>{primaryLink.label}</span>
               <Icon name="chevron-right" />
