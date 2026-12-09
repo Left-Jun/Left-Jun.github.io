@@ -24,12 +24,12 @@ test("all visible PDF entry points use the resume URL and labels", () => {
   assert.match(components, /left-jun-ai-game-project-management\.pdf/);
   assert.match(components, /简历 PDF/);
   assert.match(components, /Resume PDF/);
-  assert.match(components, /左涵俊_AI协作游戏项目管理_四川大学_2029届\.pdf/);
+  assert.match(components, /左涵俊_29届简历_2026\.12\.pdf/);
   assert.doesNotMatch(components, /作品集 PDF|Portfolio PDF|left-jun-portfolio\.pdf/);
 });
 
 test("legacy PDF URL remains a byte-identical alias of the published resume", () => {
-  assert.equal(sha256(primaryPdf), "352A2B941BAC694F93A3682DD420553A453E1F82F46C49E74508E31935A745B3");
+  assert.equal(sha256(primaryPdf), "5706793ABC882CE65EE647AD86BBD7D7F9F98CF2757F06777DC2D2253D4A1971");
   assert.equal(sha256(legacyPdf), sha256(primaryPdf));
 });
 
