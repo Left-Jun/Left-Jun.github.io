@@ -65,6 +65,138 @@
     ],
     "poster": "/content-assets/plans/emotion-mask-roadmap/cover-960.webp"
   },
+  "/content-assets/posts/comiday30-showcase/booth.jpg": {
+    "width": 1707,
+    "height": 1280,
+    "avif": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/booth-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/booth-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/booth-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/booth-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/booth-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/booth-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/posts/comiday30-showcase/booth-960.webp"
+  },
+  "/content-assets/posts/comiday30-showcase/playtest.jpg": {
+    "width": 1707,
+    "height": 1280,
+    "avif": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/playtest-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/playtest-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/playtest-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/playtest-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/playtest-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/playtest-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/posts/comiday30-showcase/playtest-960.webp"
+  },
+  "/content-assets/posts/comiday30-showcase/steam-showcase.jpg": {
+    "width": 1206,
+    "height": 2622,
+    "avif": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/steam-showcase-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/steam-showcase-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/steam-showcase-1206.avif",
+        "width": 1206
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/steam-showcase-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/steam-showcase-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/steam-showcase-1206.webp",
+        "width": 1206
+      }
+    ],
+    "poster": "/content-assets/posts/comiday30-showcase/steam-showcase-960.webp"
+  },
+  "/content-assets/posts/comiday30-showcase/uni-recommendation.jpg": {
+    "width": 1206,
+    "height": 2622,
+    "avif": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/uni-recommendation-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/uni-recommendation-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/uni-recommendation-1206.avif",
+        "width": 1206
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/posts/comiday30-showcase/uni-recommendation-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/uni-recommendation-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/posts/comiday30-showcase/uni-recommendation-1206.webp",
+        "width": 1206
+      }
+    ],
+    "poster": "/content-assets/posts/comiday30-showcase/uni-recommendation-960.webp"
+  },
   "/content-assets/posts/shuguang-youji-roadshow/booth-overview.png": {
     "width": 1280,
     "height": 960,

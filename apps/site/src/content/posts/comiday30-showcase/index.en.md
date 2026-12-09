@@ -3,6 +3,7 @@ title: "Emotion Mask at ComiDay30 Game Showcase"
 date: 2026-08-09T18:00:00+08:00
 draft: false
 slug: "comiday30-showcase"
+image: "booth.jpg"
 description: "A record of Emotion Mask's August 8–9, 2026 showcase, its Uni game-industry student spotlight and its inclusion in the ComiDay30 Steam event page."
 categories:
   - "Event Record"
@@ -21,7 +22,11 @@ On August 8–9, 2026, Emotion Mask took part in the ComiDay30 Game Showcase, fo
 
 ## Exhibition and playtesting
 
+![Emotion Mask exhibition booth and playable setup at ComiDay30](/content-assets/posts/comiday30-showcase/booth.jpg)
+
 The booth provided a playable build, keyboard and controller input, and printed materials explaining the three emotions and their controls. Visitors could experience emotion switching, platforming and puzzles directly. The event offered another opportunity to observe how new players approach controls, onboarding and levels.
+
+![ComiDay30 exhibitor pass and a visitor playing with a controller](/content-assets/posts/comiday30-showcase/playtest.jpg)
 
 ## Uni game-industry student spotlight
 
@@ -29,7 +34,11 @@ Emotion Mask appeared in the student-game recommendation section (「学生力�
 
 For a solo student project that began as a 48-hour Game Jam prototype, this represents a public industry-media showcase.
 
+![Original screenshot of Uni's student-game recommendation](/content-assets/posts/comiday30-showcase/uni-recommendation.jpg)
+
 ## ComiDay30 on Steam
+
+![Screenshot of Emotion Mask featured in the ComiDay30 Steam event](/content-assets/posts/comiday30-showcase/steam-showcase.jpg)
 
 The game was also included as an upcoming title in the ComiDay30 Steam sale event page, displaying its store artwork and the release window listed at the time. This was inclusion in the event's showcase, not an official Steam editorial recommendation or a completed launch.
 
