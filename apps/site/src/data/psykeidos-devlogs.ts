@@ -42,6 +42,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "emotion-vfx-transition-level-entry-v01-20261210",
+    date: "2026-12-10T16:13:00+08:00",
+    title: text("关卡入场 V0.1：从黑白聚焦到情绪展开", "Level entrance V0.1: from monochrome focus to emotional reveal"),
+    summary: text("参考《蔚蓝》的局部揭示方式，将正式单人关卡的入场设计为两段：从全黑打开角色周围的圆形黑白画面，再由场域核心情绪的已有波纹推动遮罩展开并恢复色彩。与此前的通关收束形成呼应，当前保存为待实机验证的开发初版。", "Inspired by Celeste's localized reveal, the new single-player level entrance has two stages: a circular monochrome view opens around the character from black, then the region's existing emotion wave expands the aperture and restores color. It complements the earlier victory choreography and is recorded as an initial implementation awaiting runtime review."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("第一段｜以角色位置为中心，圆形开口从零扩张至局部聚焦；内部为黑白场景，外部始终纯黑。初版沿用原入场揭开时间，并为未来角色动作预留短暂停顿。", "Stage one | A circular opening grows from zero around the character. The visible scene is monochrome, while the exterior remains black. The first pass retains the previous reveal duration and leaves a brief interval for a future character action."),
+      text("第二段｜沿用已建立的情绪波几何、传播、旋转、主次波及玻璃折射。遮罩随实际波形外扩，由圆形平滑过渡至对应轮廓；已揭开的区域不会被向内切割。波纹经过后恢复正常色彩。", "Stage two | Reuse the established emotion-wave geometry, propagation, rotation, primary and secondary waves, and glass refraction. The aperture grows outward from a circle toward the actual wave contour, retaining previously revealed areas. Color returns as the wave passes."),
+      text("场域语义｜蓝域为平静方形，黄域为高兴五角星，红域为愤怒圆形。入场表现读取章节所属场域，不改变角色佩戴的面具。", "Regional meaning | The blue region uses calm's square, the yellow region joy's star, and the red region anger's circle. The presentation follows chapter membership without changing the character's equipped mask."),
+      text("复用与隔离｜保留统一场景加载、覆盖段和输入上下文；仅在符合条件的单人场域关卡揭开阶段接入独立遮罩合成，其他入口沿用原表现。黑白色调沿用结算式处理，既有暂停、通关和日常波纹 Shader 保留。", "Reuse and isolation | Preserve the shared loading flow, cover stage and input context. A separate aperture composite is connected only to eligible single-player regional levels; other entries retain their previous presentation. The monochrome tone follows the victory treatment, with existing pause, victory and everyday wave shaders preserved.")
+    ],
+    checks: [
+      { title: text("代码与编译", "Implementation and compilation"), detail: text("初版代码完成，Unity 2022.3 批处理编译退出码为 0，冻结审计无硬失败。开发检查点 485f8a7 已推送。", "The initial code is implemented. Unity 2022.3 batch compilation exited with code 0, and the freeze audit reported no hard failures. Development checkpoint 485f8a7 has been pushed.") }
+    ],
+    limitations: [
+      text("尚未完成 PlayMode、逐帧视觉或真实设备回归。遮罩与波前贴合、黑白显色、HUD 恢复、计时与原转场兼容仍须验证；初始聚焦尺度与停顿时长不是最终参数。", "PlayMode, frame-by-frame visual review and device regression remain open. Aperture alignment, color recovery, HUD restoration, timing and compatibility with earlier transitions still need verification; the initial focus size and hold are not final."),
+      text("角色按下物件或戴面具的具体动作待角色造型确定后制作；死亡和重生演出不在本轮实现范围。红域尚无本轮正式关卡实机验收。", "The character's specific activation action, such as pressing an object or putting on a mask, awaits the finalized character design. Death and respawn are outside this iteration. No production-level runtime review of the red region has been completed."),
+      text("本轮没有新实机截图或录像；下方仅引用 12 月 2 日已公开的日常情绪波作为复用基础的历史说明，并非本次入场画面。", "No new runtime screenshots or recordings are available. The previously published December 2 everyday-wave capture below documents the reused foundation, not the new entrance.")
+    ],
+    nextStep: text("优先验证正式关卡的两段衔接、场域波形与遮罩持续外扩，再进行时序精修及后续角色动作接入。", "Validate the two-stage handoff, regional wave shape and continuous outward aperture growth in production levels before refining timing and adding the character action."),
+    comparison: [],
+    gallery: [image("emotion-wave-joy-50.webp", "历史基础 · 日常高兴情绪波（12-02）", "Historical foundation · Everyday joy wave (Dec 2)", "此前已公开的实际关卡情绪切换截图；仅说明本次所复用的波纹，不是两段式入场的运行截图。", "Previously published actual level capture of emotion switching, showing only the reused wave foundation, not the two-stage entrance.", 1440, 810)]
+  },
+  {
     id: "camera-walls-endpoint-distance-20261210",
     date: "2026-12-10T16:05:00+08:00",
     title: text("摄像机墙：端点预移动的动态距离门限", "Camera barriers: viewport-relative endpoint preview"),
