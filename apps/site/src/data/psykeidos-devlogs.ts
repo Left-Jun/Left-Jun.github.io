@@ -42,6 +42,29 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "camera-walls-endpoint-distance-20261210",
+    date: "2026-12-10T16:05:00+08:00",
+    title: text("摄像机墙：端点预移动的动态距离门限", "Camera barriers: viewport-relative endpoint preview"),
+    summary: text("实际跳跃中发现远离墙体时仍可能受到端点镜头牵引。本轮增加随视野尺寸变化的法线距离权重，让端点预移动可以在玩家离开有效范围时连续退出。", "Playtesting revealed unwanted camera pull near a barrier endpoint even when moving away from the wall. This iteration adds a viewport-relative normal-distance weight so endpoint preview can disengage as the player leaves its effective range."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("距离基准｜竖墙使用基础视野半宽 L，横墙使用半高 L。以 35% 的半视野距离作为预留量，角色中心到最近墙面的法线距离小于 65% L 才允许额外端点影响。", "Distance reference | Vertical walls use the base viewport half-width L; horizontal walls use half-height. Reserving 35% of L leaves an effective preview range of 65% of L, measured from the player center to the nearest wall face."),
+      text("连续权重｜法线权重在 30% L 内为 1，至 65% L 平滑衰减为 0，与原有切向距离、视野重合和覆盖比例共同决定端点影响。视野尺寸变化时实时重算。", "Continuous weighting | The normal-axis weight is one within 30% of L and smoothly reaches zero at 65%. It combines with the existing tangential distance, viewport overlap and coverage weights and updates with viewport size."),
+      text("可中断目标｜保留原有轴向缓动和构图交接路径，离开范围时取消额外目标，设计要求继承当前机位与速度而非等待预移动结束。正常墙体有效区间的完整约束和厚度跨侧进度保持原有实现。", "Interruptible target | Reuse the existing axis damping and framing handoff. Leaving the range cancels the additional target; the intended behavior is to retain current position and velocity rather than wait for preview completion. Full in-span constraints and through-thickness crossing progress retain their existing implementation.")
+    ],
+    checks: [
+      { title: text("源码与范围检查", "Source and scope check"), detail: text("游戏工程提交 d21e06e，仅包含墙体权重求解、六个新增参数化测试用例和开发文档。冻结检查无硬失败，静态差异检查无空白错误。", "Game commit d21e06e contains the barrier weight solver change, six added parameterized test cases and developer documentation. Freeze checks reported no hard failures and the static diff check found no whitespace errors.") }
+    ],
+    limitations: [
+      text("新增测试尚未运行；Unity 编译、真实输出轨迹、双墙端点缩放及实际游玩手感待验收。35% 为距离门限计算基准，不是独立位移硬上限。", "The new tests have not been run. Unity compilation, rendered trajectories, paired-barrier endpoint zoom and gameplay feel still require validation. The 35% value is a distance-gate reference, not an independent hard displacement cap."),
+      text("本轮无新截图或录像，不使用历史画面冒充当前验证结果。", "No new screenshots or recordings were captured for this iteration; historical imagery is not presented as current validation.")
+    ],
+    nextStep: text("复测左右跳跃远离墙体、端点折返、动态缩放、横竖墙以及 Zone 交接，确认预移动退出时没有突然跳变。", "Retest jumps away from both wall sides, endpoint reversals, dynamic zoom, both orientations and Zone handoffs, checking for discontinuities when preview disengages."),
+    comparison: [],
+    gallery: []
+  },
+  {
     id: "rendering-2d-lighting-v1-integration-20261208",
     date: "2026-12-08T20:35:00+08:00",
     title: text("2D 光照 V1.0：正式关卡接入与阶段收尾", "2D lighting V1.0: production-level integration and development checkpoint"),
