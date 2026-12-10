@@ -42,6 +42,34 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "3c-general-death-respawn-lifecycle-20261210",
+    date: "2026-12-10T17:25:00+08:00",
+    title: text("3C：死亡与复活的连续控制锁定", "3C: continuous control lock across death and respawn"),
+    summary: text("修补死亡与复活演出中物理、输入提前恢复的问题。死亡位置冻结，动画结束后传送至复活点，复活完成才恢复操作；原有三套动画仍使用，同时形成下一轮三情绪动画美术草案。", "Fix premature physics and input recovery during death and respawn. The character remains frozen at the death location, moves to the checkpoint after the death animation, and regains control after the respawn animation. Existing animations are retained, with a separate art draft for the next iteration."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("生命周期｜复用玩家输入上下文和 3C 状态清理接口，死亡时清除速度、跳跃、冲刺、跑动与朝向控制，冻结刚体。锁贯穿复活定位及复活动画，不暂停 Animator 或整个世界。", "Lifecycle | Reuse the player input context and 3C reset paths. Clear velocity, jump, dash, running and facing control at death, and freeze the body. The lock spans checkpoint relocation and respawn animation without pausing the Animator or world."),
+      text("单人时序｜替代原固定 0.15s 复活调用，以现有死亡/复活 Animator 状态进程驱动交接。现有 Clip 名义时长约 0.467s 与 0.233s；实际播放时间受 Animator 与游戏时钟影响。保留缺失状态或异常退场回退。", "Single-player timing | Replace the previous fixed 0.15s respawn call with progression through existing death and respawn Animator states. Nominal clip lengths are about 0.467s and 0.233s; actual playback depends on the Animator and game clock. Fallbacks remain for missing states and abnormal exits."),
+      text("多人｜保留 5s 比赛权威复活规则。复活定位后继续锁定当前玩家，待动画结束才恢复 Gameplay 与攻击可用性；另一玩家的独立输入不受此锁影响。", "Multiplayer | Retain the authoritative 5s respawn rule. Keep the affected player locked after relocation until the animation ends, then restore Gameplay presentation and attack availability. The other player's input is not locked."),
+      text("美术草案｜红色同心圆从小到大；蓝色小正方形的四个顶点衍生新的小正方形；黄色五角星放大并辅以延伸线。复活以对应死亡母版逆向为基础，优先后续美术绘制，不强制使用运行时程序特效。", "Art draft | Red concentric circles progress from small to large; four new small squares emerge from the corners of a blue square; a yellow five-point star grows with line accents. Respawn reverses the corresponding death design. Future hand-authored animation is preferred; procedural runtime effects are not required.")
+    ],
+    checks: [
+      { title: text("定向 PlayMode 2/2", "Targeted PlayMode 2/2"), detail: text("Unity 2022.3.62f3c1 无图形批处理测试退出码 0。三套现有 Animator 状态的死亡位置、复活位置、冻结、输入、动画进度及独立玩家输入得到验证；存档失败仍能复活的旧测试通过。提交 e2cee31。", "Unity 2022.3.62f3c1 headless PlayMode tests exited with code 0. The three authored Animator controllers, death and respawn positions, body lock, input, animation progress and independent player input were exercised. The existing save-failure respawn test also passed. Checkpoint e2cee31.") },
+      { title: text("范围保护", "Scope protection"), detail: text("冻结审计无硬失败。未修改现有 Animator Controller、动画素材、暂停及日常情绪波专属实现；保留其他并行改动。", "Freeze audit reported no hard failures. Existing Animator controllers, animation assets, pause and everyday-wave implementations were not modified; parallel work was retained.") }
+    ],
+    limitations: [
+      text("完整多人对局、正式关卡实机视觉与真实设备回归未完成。多人验证仅覆盖定向接口交接和独立输入，不等同整场比赛验收。", "Full multiplayer matches, production-level visual review and physical-device regression are not complete. Multiplayer verification covers targeted handoff and independent input, not a complete match."),
+      text("新三情绪动画仍为美术草案。下图为源码参数及设计关系示意，不是运行截图、实测时序或最终美术。", "New three-emotion animations remain an art draft. The figures illustrate source parameters and design relationships, not gameplay captures, measured timing or final artwork.")
+    ],
+    nextStep: text("先用独立 SVG 原型推敲死亡母版与逆向复活的形态、节奏，确认后交给美术绘制，再按现有生命周期接入。", "Explore shape and timing in an independent SVG prototype for death and reversed respawn, then hand the approved design to artists and integrate it through the established lifecycle."),
+    comparison: [],
+    gallery: [
+      image("death-respawn-lifecycle-20261210.png", "死亡与复活生命周期", "Death and respawn lifecycle", "按现有 Clip 名义参数及用户确认的锁定规则绘制，阶段宽度非时间比例；不是实测轨迹。", "Schematic from nominal clip metadata and confirmed lock rules. Stage widths are not time-scaled; this is not a measured trace.", 1440, 810),
+      image("death-respawn-art-keyframes-20261210.png", "三情绪死亡母版关键阶段", "Three-emotion death key poses", "美术几何概念草案；从左至右为死亡，反向为复活。非最终画稿。", "Geometric art concept: death reads left to right; respawn reverses the sequence. Not final artwork.", 960, 490)
+    ]
+  },
+  {
     id: "gameplay-editor-validation-20261210",
     date: "2026-12-10",
     title: text("关卡编辑器：正式验证与创意工坊发布", "Level editor: formal validation and Workshop publishing"),
