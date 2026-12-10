@@ -7295,5 +7295,71 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/october-unity-vista-volume-960.webp"
+  },
+  "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210.png": {
+    "width": 1440,
+    "height": 810,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/camera-endpoint-weight-20261210-960.webp"
+  },
+  "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210.png": {
+    "width": 1440,
+    "height": 810,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/camera-endpoint-interrupt-20261210-960.webp"
   }
 }

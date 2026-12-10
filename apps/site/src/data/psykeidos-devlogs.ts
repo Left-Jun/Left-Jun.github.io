@@ -87,7 +87,10 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ],
     nextStep: text("复测左右跳跃远离墙体、端点折返、动态缩放、横竖墙以及 Zone 交接，确认预移动退出时没有突然跳变。", "Retest jumps away from both wall sides, endpoint reversals, dynamic zoom, both orientations and Zone handoffs, checking for discontinuities when preview disengages."),
     comparison: [],
-    gallery: []
+    gallery: [
+      image("camera-endpoint-weight-20261210.png", "法线距离权重曲线", "Normal-distance weight curve", "依据当前源码公式绘制：0.30L 至 0.65L 平滑衰减。该图表示新增法线权重，不是最终镜头位置的实测曲线。", "Calculated from the current source formula: smooth fade from 0.30L to 0.65L. This is the added normal-distance weight, not measured camera position.", 1440, 810),
+      image("camera-endpoint-interrupt-20261210.png", "触发范围与中途退出示意", "Spatial gate and interrupted preview", "几何示意标出角色与墙面距离、触发边界及退出后连续制动的设计目标。时间曲线为原理示意，非实机轨迹或实测时序。", "Geometric diagram of player-to-wall distance, the activation boundary and intended continuous braking on exit. Motion curves are illustrative, not gameplay traces or measured timings.", 1440, 810)
+    ]
   },
   {
     id: "rendering-2d-lighting-v1-integration-20261208",
