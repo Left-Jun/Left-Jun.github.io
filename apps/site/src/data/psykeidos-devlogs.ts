@@ -42,6 +42,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "gameplay-editor-validation-20261210",
+    date: "2026-12-10",
+    title: text("关卡编辑器：正式验证与创意工坊发布", "Level editor: formal validation and Workshop publishing"),
+    summary: text("将日常测试和正式通关验证分离。作者必须从正常出生点完成关卡目标，才能发布自己的作品；地图发生实际修改后，即使撤销，也要重新验证。同步收紧重复发布和作品身份保护，形成游戏内创作流程的阶段性工程基线。", "Separate everyday playtesting from formal completion validation. Authors must finish the level from its normal spawn before publishing; any actual map edit invalidates validation, even when undone. Publication deduplication and Workshop identity protection form a development checkpoint for the in-game creation workflow."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("正式验证｜沿用正常关卡胜利目标与游戏内返回流程；普通试玩、临时起点和预览不再解锁发布。验证回执与已保存地图版本及单次验证会话绑定。", "Formal validation | Reuse normal victory objectives and the in-game return route. Ordinary playtests, temporary spawn points and previews no longer unlock publishing. Completion receipts are tied to the saved map and a single validation attempt."),
+      text("严格失效｜编辑、撤销和恢复通过现有编辑会话与草稿服务记录。即使恢复相同内容哈希，之前的验证资格也不自动恢复；单纯浏览画布不应影响资格。", "Strict invalidation | Editing, undo and redo flow through the existing editor session and draft service. Restoring an identical content hash does not revive prior validation; simply navigating the canvas should not affect eligibility."),
+      text("发布状态｜验证通过后才能上传；同一内容的重复上传被拦截，发布中的请求互斥。已发布作品后续更新沿用同一 Workshop ID。", "Publishing state | Upload requires validation. Duplicate publication of identical content is blocked, concurrent uploads are guarded, and updates retain the same Workshop ID."),
+      text("回执与兼容｜记录发布快照指纹及平台回执，保护已取得的作品身份；旧试玩验证记录需要重新验证。沿用既有工具栏与玻璃界面，不重做工作台。", "Receipts and compatibility | Persist publication fingerprints and platform receipts to preserve acquired item identity. Legacy playtest certificates require revalidation. The existing toolbar and glass workbench are retained.")
+    ],
+    checks: [
+      { title: text("独立编译检查", "Isolated compilation"), detail: text("Unity 2022.3.62f3c1 的 Roslyn 工具链独立编译社区数据、运行时及两个测试程序集，4/4 通过。源码阶段提交 fbf677a。", "The Unity 2022.3.62f3c1 Roslyn toolchain independently compiled the community data, runtime and two test assemblies: 4/4 passed. Source checkpoint: fbf677a.") },
+      { title: text("回归与保护检查", "Regression coverage and protection checks"), detail: text("新增撤销失效、单次凭证、普通试玩不授权、版本不匹配及发布失败重试等测试；测试已编译但尚未执行。冻结审计无硬失败，保留已有并行修改。", "Added coverage for undo invalidation, single-use receipts, ordinary playtests, version mismatch and publish retries. Tests compile but have not been executed. Freeze auditing found no hard failures; parallel work remains untouched.") }
+    ],
+    limitations: [
+      text("当前为源码初版，Unity 实际游玩、手柄交互及真实 Steam 首发/更新尚待验收。Steam 创建作品后、返回 ID 前发生断网或进程终止的异常窗口仍需专项验证。", "This is a source-level implementation checkpoint. Actual Unity gameplay, controller interaction and live Steam publishing/updating remain unverified. The failure window between remote creation and receipt of its item ID still requires targeted recovery tests."),
+      text("本轮没有新实机截图或录像，不以历史图像作为当前验收证据。", "No new runtime screenshots or recordings are available for this milestone. Historical imagery is not presented as current validation evidence.")
+    ],
+    nextStep: text("使用独立草稿复测正式验证、取消、撤销、重进编辑器和发布重试，再进行真实 Steam 私密项目首发与更新验收。", "Use an isolated draft to exercise formal validation, cancellation, undo, editor re-entry and publish retries before verifying an actual private Steam Workshop item and its updates."),
+    comparison: [],
+    gallery: [image("retrospective-camera-authoring.webp", "历史工作台 · 11 月 30 日", "Historical workbench · Nov 30", "此前真实编辑器截图，展示本轮沿用的工作台；不代表本轮验证或发布流程已经运行验收。", "Previously captured in-game editor workbench retained for context; it is not runtime evidence of the new validation or publishing flow.", 1107, 623)]
+  },
+  {
     id: "emotion-vfx-transition-level-entry-v01-20261210",
     date: "2026-12-10T16:13:00+08:00",
     title: text("关卡入场 V0.1：从黑白聚焦到情绪展开", "Level entrance V0.1: from monochrome focus to emotional reveal"),
