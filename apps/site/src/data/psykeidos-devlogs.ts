@@ -42,6 +42,29 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-workshop-unification-20261211",
+    date: "2026-12-11T16:40:00+08:00",
+    title: text("2D 光照：官方关卡和工坊终于用同一套光", "2D lighting: one system for official and Workshop levels"),
+    summary: text("之前我在 001 和 002 里调好的那套光，到了工坊还要走另一条路。这一轮把 001、002、003 和工坊的实际游玩接到同一套分层光照里。之后调一次，就能在官方关卡和玩家地图上一起核对。", "The lighting I had tuned in 001 and 002 still took a different path in the Workshop. This pass brings official levels 001, 002 and 003 and Workshop play onto the same layered system. I can now tune it once and check the result in both official and player-made maps."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("角色光沿墙体遮挡显现中景。地形的个人光响应只把颜色恢复到原画，碎片和检查点再由独立环境光照亮周围。", "The player's light reveals the midground and respects walls. Terrain responds to player reveal by recovering its authored colors, while shards and checkpoints light their surroundings through the environmental system."),
+      text("旧的冲刺点灯和碎片、检查点的常驻点灯退役。破墙的红光、拾取反馈和情绪演出继续走原来的通道。", "The old dash light and persistent shard and checkpoint point lights are retired. The red wall-break flash, pickup feedback and emotion effects keep their existing paths."),
+      text("工坊地图成功加载后才绑定真实地形和发光物体。已发布的作品在使用这版游戏时会自动接入，地图作者无需重发。", "Workshop lighting binds to terrain and emissive objects once a map has loaded successfully. Existing published maps gain the new lighting when played in this version, without requiring creators to republish.")
+    ],
+    checks: [
+      { title: text("配置和材质", "Settings and materials"), detail: text("21 项 EditMode 检查通过。", "All 21 targeted EditMode checks passed.") },
+      { title: text("关卡运行接线", "Runtime integration"), detail: text("10 项定向 PlayMode 检查通过，覆盖三张官方关卡、工坊试玩和已安装作品加载、本地双人启动，以及碎片拾取后的光晕清理和既有事件光。", "All 10 targeted PlayMode checks passed, covering the three official levels, Workshop playtest and installed-map loading, local two-player startup, shard glow cleanup after pickup, and existing event lights.") }
+    ],
+    limitations: [
+      text("003 仍只作为开发关卡核对，未重新启用发行入口。本轮是运行接线检查，最终画面、在线多人及设备性能待验证。配图来自此前的遮挡实验。", "003 is still a development test level and remains disabled in the release build. This pass verifies runtime integration; final visuals, online multiplayer and hardware performance remain open. The image is from an earlier occlusion study.")
+    ],
+    nextStep: text("先用同一套调参在官方关卡与工坊看画面，再用固定路线测帧耗，决定先优化哪一块。", "Review official and Workshop maps with the shared controls, then profile a fixed route to decide what to optimize first."),
+    comparison: [],
+    gallery: [image("lighting-v310-dash-shadow-on.webp", "历史参考 · 几何遮挡实验", "Historical reference · Geometric occlusion study", "12 月 7 日已公开的 V3.10 技术实验画面，仅用于说明遮挡基础。本图并非本轮工坊运行截图。", "A December 7 capture from the published V3.10 study, shown to illustrate the occlusion foundation. It is not a capture of the new Workshop integration.", 960, 540)]
+  },
+  {
     id: "emotion-vfx-transition-level-entry-v03-20261211",
     date: "2026-12-11T00:48:00+08:00",
     title: text("关卡入场 V0.3：先确定情绪，再让波纹打开画面", "Level entrance V0.3: initialize the emotion, then reveal the scene"),
