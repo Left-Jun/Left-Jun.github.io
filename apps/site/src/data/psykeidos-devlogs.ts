@@ -42,6 +42,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "gameplay-dual-scale-world-20261211",
+    date: "2026-12-11T16:47:00+08:00",
+    chapter: "adventure-design",
+    designOnly: true,
+    title: text("双尺度世界：营地选择与节点挑战", "A world at two scales: camps and node-based challenges"),
+    summary: text("重新回看《蔚蓝》的整山与章节模型，我决定把 Emotion Mask 的宏观地形主要用于选择营地，局部模型用于呈现营地本身。原来的节点选关也会保留，作为可以从不同地点进入的挑战界面。", "Revisiting Celeste's mountain and chapter models led me to reserve the large-scale landscape primarily for selecting camps, with local models presenting the camps themselves. The existing node-based selection interface will remain as a challenge interface accessible from different locations."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("大尺度模型负责三域的整体轮廓、距离、高度关系与营地选择。小尺度模型呈现营地及附近环境，承载玩家活动、探索出发和返回。主线不必在宏观地形上逐个选择关卡。", "The large-scale model communicates regional silhouettes, distance, elevation and camp destinations. Local models depict camps and their surroundings, supporting player activity, departure and return. The main adventure need not require selecting every level on the macro landscape."),
+      text("现有节点选关的视觉与交互成果继续保留。未来玩家房间、营地等位置可以便捷打开它，而不必先进入大地图。节点负责组织内容，不再被限定为地理坐标上的关卡入口。", "Keep the visual and interaction work already invested in node-based selection. Player rooms, camps and other suitable locations may open it directly without navigating the overworld first. Nodes organize content rather than being restricted to geographic entrances."),
+      text("明确规划一种类似 Boss Rush 的速度连战用途：连续挑战若干平台关卡，节点呈现挑战顺序与进度。具体计时、重试、结算、排行与解锁方式仍待设计。", "A speed-focused sequence of platforming levels, analogous to a Boss Rush, is a planned use: nodes communicate the order and progress of consecutive challenges. Timing, retries, results, rankings and unlock rules remain to be designed."),
+      text("保留三域眺望与聚焦成果、现有单关与公共岛流程；主线仍以区域连续探索为重心，读档直达营地或检查点的方向不变。", "Retain the regional vista and focus work, existing standalone levels and public-island flows. Connected regional exploration remains the priority, with direct save recovery at camps or checkpoints unchanged.")
+    ],
+    checks: [
+      { title: text("现有实现核查", "Review of existing implementation"), detail: text("现有节点面板具备关卡预览、详情、星级和排行榜，但节点位置仍来自三维锚点，且进入与退出依赖世界镜头与章节状态。已确认未来需要按实际入口逐步解耦，而非重新制作界面。", "The existing panel supports previews, details, stars and leaderboards, but positions still come from 3D anchors and entry and exit depend on world camera and chapter state. Future work should decouple these responsibilities for actual entry points rather than rebuild the interface.") },
+      { title: text("设计规划归档", "Design recorded"), detail: text("12 月 11 日更新玩法总纲、世界构建及现行研发导航；提交 689adc0 仅包含文档，没有运行时修改。", "On December 11 the gameplay direction, world-construction plan and current development index were updated. Commit 689adc0 contains documentation only, with no runtime changes.") }
+    ],
+    limitations: [
+      text("本轮仅确认设计方向。双尺度局部模型、跨场景节点面板及速度连战尚未实现；没有新的实机或美术验收。附图均为既有真实开发画面，不是新方案实机。", "This is a design decision only. Local models at the second scale, a cross-scene node panel and speed sequences are not implemented or newly accepted. The images are genuine earlier development captures, not gameplay of the new design."),
+      text("营地数量、模型比例、镜头及加载衔接、具体入口和挑战规则保持开放；不改变现行冻结交互及开发优先级。", "Camp count, model proportions, camera and loading transitions, entry points and challenge rules remain open. Frozen interactions and development priorities are unchanged.")
+    ],
+    nextStep: text("先继续可玩的区域灰盒和实际关卡内容；进入营地与挑战专项时再验证双尺度衔接及节点界面复用。", "Continue the playable regional greybox and level content first; validate the two-scale transition and node-interface reuse when camp and challenge development resumes."),
+    comparison: [],
+    gallery: [
+      image("spatialstudy110-comparison-unity-look06.png", "既有三域眺望 · 12 月 1 日", "Existing regional vista · December 1", "历史 Unity 运行留档，说明宏观地形基础；不是双尺度模型的新实机。", "Historical Unity runtime capture illustrating the macro landscape foundation, not a new two-scale implementation.", 1280, 720),
+      image("october-conversation-yellow-nodes.webp", "既有节点与预览卡 · 10 月 28 日", "Existing nodes and preview card · October 28", "历史 Unity Game View，说明计划保留的节点界面；不是玩家房间或速度连战实机。", "Historical Unity Game View illustrating the node interface to be retained, not a player-room or speed-sequence implementation.", 1440, 810)
+    ]
+  },
+  {
     id: "rendering-2d-lighting-workshop-unification-20261211",
     date: "2026-12-11T16:40:00+08:00",
     title: text("2D 光照：官方关卡和工坊终于用同一套光", "2D lighting: one system for official and Workshop levels"),
