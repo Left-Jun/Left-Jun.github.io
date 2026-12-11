@@ -42,6 +42,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "ui-branding-limenauts-motion10-20261211",
+    date: "2026-12-11T20:45:00+08:00",
+    title: text("Limenauts 品牌 Logo：双弧与启动演出", "Limenauts identity: two orbits and a startup animation"),
+    summary: text("重新绘制 Limenauts 的矢量品牌标记，并将它用于 Emotion Mask 的启动演出。最终保留大弧和小弧两套并列设计，分别适合舒展的表现与接近原 Logo 的紧凑造型。", "I redrew the Limenauts mark as editable vectors and brought it into the Emotion Mask startup presentation. Two parallel designs remain: a more expansive Large Arc and a compact Small Arc closer to the original logo."),
+    technicalStatus: "passed",
+    artStatus: "accepted",
+    changes: [
+      text("从原 PNG 重新梳理 LiJ 的几何关系：J 的回勾收窄，L 与 J 的端点垂直对齐，主体留白统一；保留蓝色渐变、星形和字标，取消分隔线。", "The original PNG guided the revised LiJ geometry: a narrower J hook, aligned L and J endpoints and more consistent spacing. The blue gradient, stars and wordmark remain; the divider is removed."),
+      text("小弧版经过多轮厚度、弧度和尖端调整。左轨粗短，右轨细长，内缘沿 J 的底部收束；最后缓和右轨上方转折。大弧并未被淘汰，两套均获确认。", "The Small Arc went through several thickness, curvature and tip revisions. Its left orbit is shorter and thicker, its right orbit longer and thinner, and the inner edges converge along the J. The final pass softens the upper right turn. Both variants were accepted, neither supersedes the other."),
+      text("两套黑白配色共用 4.8 秒时间轴：LJ、蓝色 i 与双轨、左星、整体左移、字标揭示、标语淡入，最后淡出至纯黑。游戏当前使用黑底大弧，保留现有输入上下文与标题场景流程。", "Black and white versions share the same 4.8-second timeline: LJ, blue i and the two orbits, left star, slide, wordmark reveal, tagline, then a fade to black. The game uses the black Large Arc and retains its existing input context and title flow.")
+    ],
+    checks: [
+      { title: text("矢量母版与动画", "Vector masters and timing"), detail: text("两套 SVG 和 HTML 独立保存；小弧的路径变化不改变时间轴、色彩或主体，原大弧文件哈希保持不变。", "Both sets of SVG and HTML files are archived separately. Small Arc path changes leave timing, colors and the mark unchanged; the original Large Arc file hashes remain unchanged.") },
+      { title: text("Unity 编辑器验证", "Unity Editor validation"), detail: text("大弧版编译、播放与完成态截图已验证；退场恢复输入上下文并销毁覆盖层。Unity 使用 SVG 派生图层及轨道路径遮罩采样，不依赖新 SVG 运行库。", "The Large Arc compiled and played in the Editor; a completed frame was captured, input context restored, and the overlay removed. Unity uses SVG-derived layers and sampled orbit masks without a new SVG runtime.") }
+    ],
+    limitations: [
+      text("小弧只作为品牌资产归档，不接入当前游戏；尚未逐帧验收小弧浏览器动画。发行构建及逐帧跨端对比未完成。编辑器已有 EventSystem 警告未处理。", "Small Arc is archived as a brand asset, not integrated into the current game; its browser animation has not been reviewed frame by frame. Release-build and cross-platform frame comparisons remain open. An existing EventSystem warning is unchanged.")
+    ],
+    nextStep: text("两套品牌母版独立维护，当前游戏启动版保持大弧；后续有明确使用场景再决定采用哪套。", "Maintain both brand masters independently, keep the current game startup on Large Arc, and select a variant for future uses as needed."),
+    comparison: [
+      image("limenauts-motion10-20261211-large.png", "大弧 · 矢量完成态", "Large Arc · vector final state", "由正式 SVG 母版导出的静态完成态，不是 Unity 截图。", "Static final-state render from the approved SVG master, not a Unity capture.", 1440, 810),
+      image("limenauts-motion10-20261211-small.png", "小弧 · 矢量完成态", "Small Arc · vector final state", "仅轨道造型变化，主体与字标保持一致；接近原 Logo 的独立版本。", "Only the orbit geometry changes; the mark and wordmark remain identical. An independent variant closer to the original logo.", 1440, 810)
+    ],
+    gallery: [
+      image("limenauts-motion10-20261211-timeline.png", "Motion 10 · 设计时间轴（秒）", "Motion 10 · authored timeline (seconds)", "依据两套动画的源码关键帧绘制，不代表实测帧时间。", "Diagram drawn from the shared authored keyframes, not measured frame timings.", 1200, 760),
+      image("limenauts-motion10-20261211-unity.png", "黑底大弧 · Unity 实际完成态", "Black Large Arc · actual Unity completed frame", "编辑器实际运行截图，保留原始截图尺寸；不是小弧接入效果。", "Actual Editor runtime capture at its original size; this is not the Small Arc integration.", 382, 215)
+    ]
+  },
+
+  {
     id: "rendering-2d-lighting-editor-blue-flash-20261211",
     date: "2026-12-11",
     title: text("切换情绪时，关卡为什么闪成蓝色？", "Why the level flashed cyan when switching emotions"),
