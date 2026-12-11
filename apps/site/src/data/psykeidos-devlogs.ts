@@ -42,6 +42,28 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "gameplay-ggj-classic-20261211",
+    date: "2026-12-11",
+    designOnly: true,
+    title: text("把最初的 48 小时留在游戏里", "Keeping the first 48 hours inside the game"),
+    summary: text("从年初 Global Game Jam 长沙站的 48 小时原型走到今天，我想把那个最初的 Emotion Mask 留在正式游戏里，作为玩家可以亲自游玩的彩蛋。灵感来自《蔚蓝》内置的 PICO-8 原版。", "Looking back at the 48-hour prototype from the Changsha Global Game Jam, I want to preserve the original Emotion Mask as a playable Easter egg in the finished game. The idea takes inspiration from the original PICO-8 game included in Celeste."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("长期规划：保留原型本来的关卡、画面与操作体验，而不是用现在的系统重做一套仿旧关卡。", "Long-term plan: preserve the prototype's original levels, visuals and feel, rather than rebuilding a retro-styled level with today's systems."),
+      text("可以考虑在营地或玩家房间设置一台旧游戏机。它只是一个入口构想，位置、解锁规则与表现尚未确定。", "An old arcade machine in a camp or player room is one possible entrance. Its location, unlock conditions and presentation are not decided.")
+    ],
+    checks: [
+      { title: text("历史构建盘点", "Historical build inventory"), detail: text("发现一份文件时间戳为 2026 年 1 月 30 日的 Unity Windows 构建候选，保留程序及配套数据；尚未启动核验，也未确认是否为最终参赛版本。", "A candidate Unity Windows build with files dated January 30, 2026 survives with its executable and accompanying data. It has not been launched or authenticated as the final jam submission.") }
+    ],
+    limitations: [
+      text("完整 48 小时原型源码是否保留仍待确认；本轮只记录设计方向，没有实现彩蛋，也没有新的运行截图。", "The survival of the complete 48-hour source project remains unconfirmed. This entry records a design direction only: no Easter egg implementation or new gameplay capture.")
+    ],
+    nextStep: text("先找回并核实原始版本，再评估保留原体验的集成方式及发行兼容性；不改变当前主线开发优先级。", "Recover and verify the original version first, then assess integration and release compatibility without changing current main-game priorities."),
+    comparison: [],
+    gallery: [image("archive-focus-camp.webp", "入口构想的空间参考 · 历史营地", "Spatial reference for a possible entrance · historical camp", "此前公开的营地隔离评审视角，仅说明潜在入口所处的空间；并非48小时原型截图或已实现的彩蛋。", "A previously published isolated camp review view, shown only as spatial context for a possible entrance. It is not a capture of the 48-hour prototype or an implemented Easter egg.", 1440, 810)]
+  },
+  {
     id: "gameplay-dual-scale-world-20261211",
     date: "2026-12-11T16:47:00+08:00",
     chapter: "adventure-design",
