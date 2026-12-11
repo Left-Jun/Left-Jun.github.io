@@ -882,6 +882,40 @@
     ],
     "poster": "/content-assets/projects/mood-diary/cover-960.webp"
   },
+  "/content-assets/projects/psykeidos/lighting-editor-flash-002-after-20261211.png": {
+    "width": 480,
+    "height": 270,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/lighting-editor-flash-002-after-20261211-480.avif",
+        "width": 480
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/lighting-editor-flash-002-after-20261211-480.webp",
+        "width": 480
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/lighting-editor-flash-002-after-20261211-480.webp"
+  },
+  "/content-assets/projects/psykeidos/lighting-editor-flash-002-before-20261211.png": {
+    "width": 480,
+    "height": 270,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/lighting-editor-flash-002-before-20261211-480.avif",
+        "width": 480
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/lighting-editor-flash-002-before-20261211-480.webp",
+        "width": 480
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/lighting-editor-flash-002-before-20261211-480.webp"
+  },
   "/content-assets/projects/psykeidos/cover.jpg": {
     "width": 1920,
     "height": 1080,

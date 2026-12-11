@@ -42,6 +42,30 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "rendering-2d-lighting-editor-blue-flash-20261211",
+    date: "2026-12-11",
+    title: text("切换情绪时，关卡为什么闪成蓝色？", "Why the level flashed cyan when switching emotions"),
+    summary: text("第一次切换情绪时，背景、中景或地形有时会闪成一片青色。逐帧追查发现，Unity 编辑器在等待新的 Shader 变体编译完成时，会先画出纯青色的占位图。", "On the first emotion switch, the background, midground or terrain could flash cyan. Frame-by-frame captures showed that the Unity Editor sometimes drew its flat cyan placeholder while compiling a shader variant for the first time."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("入场演出已经会播放情绪波，但日常切换还会启用背景余晖材质。余晖与破墙事件光重叠时，地形和中景也可能遇到入场没有用到的灯光组合。", "The entrance already plays an emotion wave, but a regular switch also activates the background afterglow material. When afterglow overlaps the wall-break impact light, terrain and midground can use a lighting combination the entrance never drew."),
+      text("改为在加载时集中预热。离屏相机用正式的 URP 2D Renderer 分别绘制 Sprite 和 Tilemap，覆盖四个灯光通道的组合。工坊提交地图后、结束加载前走同一套预热，纸片 NPC 和终点也包含在内。", "Prewarming now runs once during level loading. An off-screen camera uses the existing URP 2D renderer to draw sprites and tilemaps across the four blend-style combinations. Workshop levels use the same step after their map loads, including the paper NPC and goal materials.")
+    ],
+    checks: [
+      { title: text("四个入口的冷缓存复测", "Cold-cache replay across four entry paths"), detail: text("001、002 正式入场，003 从编辑器直接启动，以及已安装工坊样例，共采集 1,209 帧。每次覆盖六次情绪切换和破墙光重叠，未再检出青色占位帧。工坊终点和纸片 NPC 保持正常纹理。", "We sampled 1,209 frames across the formal entrances in 001 and 002, a direct Editor launch of 003, and an installed Workshop fixture. Each run covered six emotion switches and overlapping wall-break light. No cyan placeholder pixels were detected in the sampled regions, and the Workshop goal and paper NPC retained their textures.") }
+    ],
+    limitations: [
+      text("本轮验证针对 Windows Unity 编辑器中的占位帧。集中预热增加的加载时间尚未量化。", "This review covered placeholder frames in the Windows Unity Editor. The additional loading time for prewarming has not been measured.")
+    ],
+    nextStep: text("后续分别记录关卡冷启动预热的耗时和热缓存下的帧时间。", "Measure cold-cache prewarming during level loads separately from warm-cache frame times."),
+    comparison: [
+      image("lighting-editor-flash-002-before-20261211.png", "修复前 · 中景闪青", "Before · Midground cyan flash", "002 隔离编辑器实测。首次叠加破墙光和情绪余晖时，中景出现纯青色占位图，地形纹理仍可见。", "A real capture of level 002 in an isolated Editor project. On the first overlap of the wall-break light and emotion afterglow, the cyan placeholder covers the midground while the terrain texture remains visible.", 480, 270),
+      image("lighting-editor-flash-002-after-20261211.png", "修复后 · 加载时预热", "After · Prewarmed during loading", "同一关卡的另一轮实测。加载阶段完成预热后，在破墙光与情绪余晖重叠时，楼群、地形与波纹正常显示。", "A separate capture of the same level. After prewarming during loading, the buildings, terrain and wave remain visible when wall-break light overlaps the afterglow.", 480, 270)
+    ],
+    gallery: []
+  },
+  {
     id: "gameplay-ggj-classic-20261211",
     date: "2026-12-11",
     designOnly: true,
