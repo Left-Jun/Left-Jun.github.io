@@ -42,6 +42,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "emotion-vfx-transition-level-entry-v03-20261211",
+    date: "2026-12-11T00:48:00+08:00",
+    title: text("关卡入场 V0.3：先确定情绪，再让波纹打开画面", "Level entrance V0.3: initialize the emotion, then reveal the scene"),
+    summary: text("002 新开或重开时从高兴起步。圆形黑白聚焦展开以后，遮罩沿大波前沿继续打开，画面随之恢复颜色。两段入场的时长都延长了 20%。", "A new run or restart in 002 begins in Joy. After the circular monochrome focus expands, the aperture follows the leading edge of the primary wave and restores color. Both stages of the entrance are 20% longer."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("新局以章节场域决定初始情绪。继续存档则恢复保存时的情绪，角色、背景和入场波从同一个状态出发。", "A new run takes its initial emotion from its chapter. Continuing restores the saved emotion, which then drives the character, background, and entrance wave."),
+      text("入场遮罩贴向主波前肩。圆形开口向外长成情绪轮廓，已经露出的区域保持可见，主次波与玻璃折射继续传播。", "The entrance aperture follows the front shoulder of the primary wave. The circle grows outward into the emotion's contour while previously revealed areas stay visible and both crests and their refraction keep moving."),
+      text("正常聚焦由 240 延长到 288 毫秒，减弱动态由 160 延长到 192 毫秒。预备由 60 延长到 72 毫秒，波的基础时钟由 340 延长到 408 毫秒。这个倍率只用于关卡入场。", "Normal focus extends from 240 to 288 ms and reduced-motion focus from 160 to 192 ms. Anticipation extends from 60 to 72 ms, and the base wave clock from 340 to 408 ms. This multiplier applies to level entrances.")
+    ],
+    checks: [
+      { title: text("002 阶段运行记录", "002 development capture"), detail: text("已有运行记录覆盖新开高兴、继续平静或愤怒，以及正常和减弱动态。配图取自开发期间的 002 运行画面。", "Existing runtime records cover a fresh Joy run and saves restored in Calm or Anger, in both normal and reduced motion. The gallery includes a frame captured during 002 development.") }
+    ],
+    limitations: [
+      text("此版先作为阶段记录保留。角色动作要等配套动画完成；时序图按源码计算，实际画面还受帧步进影响。", "This is a development checkpoint. The character action awaits its companion animation. The timeline uses source durations, and actual presentation is subject to frame timing.")
+    ],
+    nextStep: text("角色动画就绪后，把动作接在黑白聚焦和发波之间。", "When the character animation is ready, place it between monochrome focus and wave emission."),
+    comparison: [],
+    gallery: [
+      image("level-entry-v03-timing-20261211.webp", "002 入场时间轴", "002 entrance timeline", "源码推导，单位毫秒。依次为圆形聚焦、预备、高兴波至覆盖交接。", "Source-derived timing in milliseconds: circular focus, anticipation, and the Joy wave through reveal handoff.", 1200, 620),
+      image("level-entry-v03-002-wave-20261211.webp", "002 高兴波展开", "Joy wave expanding in 002", "开发阶段 GPU 实际画面。黄色五角星的主波推动开口显色。", "A GPU capture from development. The primary crest of the yellow star expands the opening as color returns.", 1366, 768)
+    ]
+  },
+  {
     id: "3c-general-death-respawn-lifecycle-20261210",
     date: "2026-12-10T17:25:00+08:00",
     title: text("3C：死亡与复活的连续控制锁定", "3C: continuous control lock across death and respawn"),
