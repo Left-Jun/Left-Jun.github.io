@@ -42,6 +42,36 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "hd-2d-cinematics-title-arrival-gate-20261212",
+    date: "2026-12-12",
+    title: text("标题世界就绪后再揭示：场景到达门控", "Wait for the title world: scene-arrival presentation gate"),
+    summary: text("将场景激活与画面揭示分离：普通转场继续保持覆盖，直到标题世界完成 Additive 预览、独立相机与光照初始化，并提交首帧；首次启动的品牌片尾若遇到慢加载，则停留在完整 Logo，而不是提前露出未就绪背景。", "Scene activation and visual reveal are now separate. Ordinary transitions keep their cover until the additive title-world preview, dedicated camera and lighting are ready and a frame has rendered. If the world loads slowly on first launch, the brand outro holds on the complete logo instead of exposing an unfinished background."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("复用现有 SceneTransitionService：目标场景激活后，在原覆盖层仍关闭时执行可选到达门控。TitleWorldBackdrop 只为 StartMenu 普通到达注册门控；等待 IsReady，并额外经过 WaitForEndOfFrame 后才返回，让原有揭示继续。没有新增固定等待秒数。", "Reuse the existing SceneTransitionService. After destination activation, an optional arrival gate runs while the original cover remains closed. TitleWorldBackdrop registers it only for ordinary StartMenu arrivals; it waits for IsReady and one WaitForEndOfFrame before the existing reveal resumes. No fixed delay is introduced."),
+      text("营地返回继续走原有 Additive 反向交接：ReturningFromCamp 不接入新门控，不重新加载 WorldMap，也不替换连续镜头。", "Camp return keeps its existing additive reverse handoff: ReturningFromCamp bypasses the new gate, does not reload WorldMap and retains the continuous camera move."),
+      text("首次启动品牌时间轴仍为 4.8 秒。若标题世界在 4.128 秒时尚未就绪，时间轴停在完整 Logo；就绪后继续 4.128–4.512 秒 Logo 淡出与 4.512–4.800 秒白色覆盖淡出，最后释放既有主菜单音乐控制。", "The startup brand timeline remains 4.8 seconds. If the title world is not ready at 4.128 seconds, the timeline holds on the complete logo. Once ready, the 4.128–4.512-second logo fade and 4.512–4.800-second white-cover fade continue, then the existing menu-music hold is released."),
+      text("启动层继续使用白色全屏覆盖与深蓝墨色 Logo；原生 Splash 后先提交一帧再启动时间轴，并将单帧时间贡献限制为 1/30 秒，避免首次资源/GPU 上传卡顿跳过淡入关键帧。", "The startup layer keeps its white full-screen cover and deep-navy logo ink. It submits one covered frame after the native splash before starting the timeline, and caps each frame's time contribution at 1/30 second so first-use asset/GPU upload hitches do not skip the opening fade keyframes."),
+      text("门控直接复用 TitleWorldBackdrop 的标题预览就绪状态和首帧等待，不另建启动管理器、场景加载器或相机系统。", "The gate directly reuses TitleWorldBackdrop's existing preview-readiness state and first-frame wait; no new startup manager, scene loader or camera system is added.")
+    ],
+    checks: [
+      { title: text("品牌片尾延迟就绪测试", "Delayed-readiness brand-outro test"), detail: text("BrandIntro_HoldsMenuMusicUntilTheLogoCompletes_ThenFadesItIn 通过。测试暂时阻止 IsReady，确认时间轴停在 4.128 秒、白色覆盖保持不透明且菜单音乐静音；恢复就绪后片尾完成并释放音乐。", "BrandIntro_HoldsMenuMusicUntilTheLogoCompletes_ThenFadesItIn passed. The test temporarily blocks IsReady and confirms the timeline holds at 4.128 seconds, the white cover stays opaque and menu music remains silent; restoring readiness allows the outro to finish and release music.") },
+      { title: text("真实转场入口门控测试", "Arrival gate through the real transition entry"), detail: text("TitleTransition_RemainsFullyCoveredUntilArrivalPresentationGateCompletes 通过。经 ExitToTitle() 触发转场并人为延长门控，确认覆盖层保持可见、GridProgress 为 1；门控完成后才揭示，标题相机已启用且旧 PNG 背景层关闭。", "TitleTransition_RemainsFullyCoveredUntilArrivalPresentationGateCompletes passed. The test enters through ExitToTitle(), holds the gate and confirms the cover remains visible with GridProgress at 1; reveal begins only after the gate finishes, with the title camera enabled and the legacy PNG layer inactive.") },
+      { title: text("标题与存档回归", "Title and save-position regression"), detail: text("TitleSelectionWorldMovementAndExitKeepSlotPosition 通过：退出后存档位置保持，标题预览完成，继续游戏恢复原位置。三项定向 PlayMode 测试全部通过。", "TitleSelectionWorldMovementAndExitKeepSlotPosition passed: the saved position survives exit, the title preview becomes ready and Continue restores the same position. All three targeted PlayMode tests passed.") }
+    ],
+    limitations: [
+      text("本轮只执行三项定向 PlayMode 测试，未运行完整测试套件、Windows Standalone 构建或其他平台验证。尚无真实退出主菜单的逐帧录屏，实际画面仍需人工确认旧 PNG 不再闪现。", "Only three targeted PlayMode tests were run; the full suite, a Windows Standalone build and other-platform checks were not run. There is no frame-by-frame capture of a real exit to the title yet, so manual review must still confirm that the legacy PNG never flashes."),
+      text("Unity 编辑器测试期间仍输出重复 EventSystem 提示；退出 PlayMode 时还记录到 Unity Test Framework 内部 PlaymodeLauncher.cs:113 的 NullReferenceException。测试运行器将三项测试均标记为 Passed；该编辑器提示未在本轮处理。", "The Unity Editor still emits duplicate EventSystem warnings during the tests and records a Unity Test Framework NullReferenceException at PlaymodeLauncher.cs:113 when leaving PlayMode. The runner marked all three tests Passed; this editor-side warning was not addressed in this round."),
+      text("附图依据当前源码状态与关键帧绘制。4.128、4.512、4.800 秒为品牌动画源码关键帧；标题世界等待是事件驱动的可变区间，图中未按比例绘制，也不是实测帧时间或运行截图。", "The diagram is derived from the current source states and keyframes. 4.128, 4.512 and 4.800 seconds are authored brand-animation keyframes; title-world readiness is an event-driven variable wait, not drawn to scale and not a measured frame time or runtime capture.")
+    ],
+    nextStep: text("在实际游戏中从关卡与营地分别退出至主菜单，确认旧 PNG 不再闪现、营地连续反向运镜不变；随后在 Windows Player 和慢资源加载环境复验。", "Exit to the title from both a level and the camp in the actual game, confirming the legacy PNG never flashes and the camp's continuous reverse camera move is unchanged; then repeat in a Windows Player and under slow asset loading."),
+    comparison: [],
+    gallery: [
+      image("title-arrival-gate-20261212-1440.webp", "标题场景到达与品牌片尾门控时序", "Title arrival and brand-outro gate timeline", "依据 SceneTransitionService、TitleWorldBackdrop 与 LimenautsBrandIntro 当前源码绘制的状态/时序示意。等待区间由世界就绪状态决定，不按比例表达；不是实测帧时间或运行截图。", "Source-derived state/timing diagram based on SceneTransitionService, TitleWorldBackdrop and LimenautsBrandIntro. The wait is determined by world readiness and is not drawn to scale; this is not measured frame timing or a runtime capture.", 1440, 960)
+    ]
+  },
+  {
     id: "ui-branding-limenauts-motion10-20261211",
     date: "2026-12-11T22:00:00+08:00",
     title: text("Limenauts 品牌 Logo：双弧与启动演出", "Limenauts identity: two orbits and a startup animation"),

@@ -45,6 +45,7 @@ test("key historical studies and future studies stay in their intended specialti
     ["camera-world-focus-v1", "hd-2d", "world-focus"],
     ["hd-2d-world-focus-v1", "hd-2d", "world-focus"],
     ["hd-2d-cinematics-v1", "hd-2d", "cinematics"],
+    ["hd-2d-cinematics-title-arrival-gate-20261212", "hd-2d", "cinematics"],
     ["worldmap-v066-scene-transition-v1", "hd-2d", "cinematics"],
     ["camera-walls-v1", "camera", "walls"],
     ["camera-zones-v1", "camera", "zones"],

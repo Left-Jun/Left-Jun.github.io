@@ -96,6 +96,18 @@ test("save-aware title menu remains a pending HD-2D design record", () => {
   }
 });
 
+test("title arrival gate record preserves source-derived timing and the open visual-review boundary", () => {
+  const entry = psykeidosDevlogs.find((item) => item.id === "hd-2d-cinematics-title-arrival-gate-20261212");
+  assert.ok(entry);
+  assert.equal(entry.technicalStatus, "passed");
+  assert.equal(entry.artStatus, "pending");
+  assert.equal(entry.comparison.length, 0);
+  assert.equal(entry.gallery.length, 1);
+  assert.match(entry.changes.map((item) => item["zh-cn"]).join(" "), /4\.128.*4\.512.*4\.800/);
+  assert.match(entry.limitations.map((item) => item["zh-cn"]).join(" "), /未运行完整测试套件.*真实退出主菜单/);
+  assert.match(entry.gallery[0].caption.en, /not measured frame timing or a runtime capture/);
+});
+
 test("each published devlog appears once in the monthly update stream in both languages", () => {
   for (const lang of ["zh-cn", "en"]) {
     const records = getPsykeidosDevlogTimelineEntries(lang);
