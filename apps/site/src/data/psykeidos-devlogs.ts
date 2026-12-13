@@ -42,6 +42,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "camera-transitions-respawn-handoff-20261211",
+    date: "2026-12-11",
+    archive: {
+      type: "retrospective",
+      developmentStart: "2026-12-11",
+      developmentEnd: "2026-12-11",
+      archivedAt: "2026-12-13",
+      relatedIds: ["3c-general-death-respawn-lifecycle-20261210"]
+    },
+    title: text("复活镜头 V1.9：镜头先到，角色再出现", "Respawn camera V1.9: let the shot arrive before the player"),
+    summary: text("角色复活前，镜头已经移动到了检查点附近，显形的一刻画面却又跳了一下。这次让镜头提前走一遍复活点的正式取景，等实际画面到位，再接回玩家。", "The camera could already be near the checkpoint when the character reappeared, yet the view still jumped on that frame. The existing camera now frames the checkpoint in advance and hands back to the player once the output has arrived."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("旧预移动用死亡处的镜头加上玩家位移。真正复活时，相机又按检查点的脚底、地平线和边界重新取景，两次构图可能对不上。", "The earlier move added the player's displacement to the camera at the death site. On respawn, the camera framed the checkpoint again using the player's feet, horizon and level bounds. Those two shots could differ."),
+      text("现在复活点先给原有相机提供脚底、碰撞框和承托地面。Camera Zone、地平线、镜头墙和边界一起决定目的构图；过渡沿用原有的 Zone 曲线，位置和景别一起移动。", "The checkpoint now supplies the existing camera with the destination feet, collider bounds and ground support. Camera Zones, the horizon, camera barriers and level bounds shape the destination view. The existing Zone blend moves the camera and its orthographic size together."),
+      text("运镜期间，角色隐藏并留在死亡点。Cinemachine 确认实际画面到位后，角色才传送、开始复活动画，真实脚点接管已经到位的构图。", "The character stays hidden at the death site while the camera moves. Once Cinemachine has applied the destination view to the output camera, the player warps and starts the respawn animation. The real player position takes over the settled shot.")
+    ],
+    checks: [
+      { title: text("复活交接 · 定向 PlayMode 9/9", "Respawn handoff · 9/9 targeted PlayMode checks"), detail: text("覆盖普通跟随、Fixed 区脚点判定、三情绪复活流程，以及地平线、顶墙、关卡边界同时生效。组合用例比较真实输出的位置、正交半高与画面下沿至传送后第 8 帧。", "The checks cover ordinary follow, foot-based Fixed Zone selection, all three emotion respawn flows, and a combined horizon, ceiling barrier and level-boundary case. The combined test compares the output position, orthographic half-height and lower frame edge through eight frames after the warp.") },
+      { title: text("扩展相机回归", "Broader camera regression"), detail: text("执行 56 项，28 条墙体和 Zone 轨迹通过。一项手柄反向观察速度超限，单独复跑通过；整组仍保留这次失败记录。", "The broader run executed 56 tests, including 28 passing barrier and Zone trajectories. One controller look-reversal test exceeded its speed limit and passed when rerun alone. The original suite result retains that failure.") }
+    ],
+    limitations: [
+      text("还没有在正式关卡 002 对照游玩验收。附图为源码时序和公式示意，阶段宽度不代表实际用时。", "Level 002 still needs a hands-on comparison. The figure shows source-derived timing and a formula; the phase widths do not represent measured durations.")
+    ],
+    nextStep: text("在 002 回测短距离复活和跨地平线的长距离复活，重点看角色显形首帧与前一帧的画面下沿。", "Replay both a short respawn and a longer one across a horizon in level 002. Compare the lower edge of the view on the first visible player frame with the preceding frame."),
+    comparison: [],
+    gallery: [
+      image("respawn-camera-handoff-v19-20261211.png", "V1.9 复活交接时序与共用过渡曲线", "V1.9 respawn handoff and shared transition curve", "阶段来自实现顺序。曲线按入场速度为零绘制，横纵轴是归一化时间和构图进度；非运行实测。", "The phases follow the implementation. The curve assumes zero incoming velocity; its axes show normalized time and framing progress. This is not a measured runtime trace.", 1440, 1040)
+    ]
+  },
+  {
     id: "hd-2d-cinematics-title-arrival-gate-20261212",
     date: "2026-12-12",
     title: text("标题世界就绪后再揭示：场景到达门控", "Wait for the title world: scene-arrival presentation gate"),
