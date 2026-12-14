@@ -108,9 +108,39 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ]
   },
   {
+    id: "camera-walls-isolated-axis-recovery-20261214",
+    date: "2026-12-14",
+    title: text("摄像机墙：单墙退出的低优先级追赶规范", "Camera walls: isolated-axis, lowest-priority catch-up contract"),
+    summary: text("确立不可扩大的最高专项规范：仅在退出前对应轴只有一面实际约束构图的墙、退出后保持构图不受其他视觉约束的情况下，允许朝旧墙实际移动时的距离追赶。恢复原有稳定摄像机系统并保留重生相机 V1.9；本轮为受限实现与验证阶段，不是正式手感验收。", "A mandatory, non-expandable feature contract: allow toward-wall distance catch-up only if the corresponding axis was constrained by a single effective wall before exit and the held framing is free of other visual constraints afterward. Restore the established camera system, including respawn camera V1.9. This is a scoped implementation and validation checkpoint, not gameplay acceptance."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("唯一新增｜离开单墙后，远离墙时的固定构图和普通构图追上原本就存在；只补充朝旧墙方向实际移动时的视觉追赶，以实际法线位移消除残余偏移。停顿及切向运动不推进。", "Only new behavior | Existing away-wall holding and ordinary framing catch-up are preserved. Add visual catch-up only during actual movement toward the departed wall, consuming the residual offset by normal-axis displacement. Stops and tangent travel do not advance it."),
+      text("强制范围｜竖墙 X、横墙 Y，双轴各一墙可分别满足条件；同轴双墙、墙与有效 Boundary 共同约束、夹窄及其他复合构图不适用。无法确定单墙或无冲突时走旧路径。", "Mandatory scope | Vertical wall X, horizontal wall Y; each axis may qualify independently. Opposing walls, a wall jointly constrained by an effective Boundary, narrow lens fitting and other compound framing are excluded. Uncertain cases use the original path."),
+      text("最低优先级｜墙、Horizon、Camera Zone、Level Boundary、镜头尺寸、角色可见性、传送/重生及其他既有视觉约束始终优先；任一权威接管时退出追赶，沿用原有连续平滑恢复。", "Lowest priority | Walls, Horizon, Camera Zones, Level Boundary, lens size, actor visibility, warp/respawn and other existing framing authorities always win. Cancel catch-up when an authority takes over and use the original continuous recovery."),
+      text("恢复与局部接入｜摄像机源码恢复基线 b65a708，保留重生相机 V1.9、原有普通跟随和各类切换。仅在原 AxisMotion 内增加受门控的单轴恢复；只替换满足条件的退出墙旧 35% 预览，不修改未满足条件的历史路径及全局过渡。", "Restoration and local integration | Restore camera sources from b65a708, preserving respawn V1.9, ordinary follow and existing transitions. Add gated axis-local recovery inside the original AxisMotion, replacing the old 35% exit preview only for qualifying walls; leave ineligible paths and global transitions intact."),
+      text("候选曲线｜α=1.5，剩余偏移 e=e₀(1−3u²+2u³)，u=clamp01(s/(1.5|e₀|))；s 为真实朝墙位移。理想参考速度两端 1×、中点 2×，不表示真实镜头实测速度。", "Candidate curve | α=1.5, residual offset e=e₀(1−3u²+2u³), u=clamp01(s/(1.5|e₀|)), where s is actual toward-wall travel. Ideal reference speed is 1× at the endpoints and 2× at the midpoint, not a measured camera velocity.")
+    ],
+    checks: [
+      { title: text("历史恢复与保护", "Baseline restoration and protection"), detail: text("单独恢复三份摄像机源码及两份测试文件至 b65a708，再进行局部修改。原 Director.Transition 及重生 V1.9 链路按历史源码保留。未回退整个工程。", "Restore three camera source files and two test files to b65a708 before local edits. Preserve the original Director.Transition and respawn V1.9 pipeline. No whole-project rollback.") },
+      { title: text("单墙定向 EditMode", "Targeted single-wall EditMode"), detail: text("新增八项覆盖四向镜像、同轴对侧 Boundary、双墙、其他权威接管、双轴独立的测试，首轮全部通过。修订位移积分后的墙体组 51 项仅有两项旧端点预览及夹窄断言失败，原断言未放宽。", "Eight new cases cover four mirrored directions, opposing Boundary, paired walls, competing authority and independent axes; all passed initially. After revising displacement integration, the 51-case wall group reported only two old preview/narrow-fit assertion failures; original assertions were not relaxed.") },
+      { title: text("真实 Cinemachine 定向回归 · 9/9", "Rendered Cinemachine targeted regression · 9/9"), detail: text("新增真实输出测试确认单竖墙退出后保持、远离不提前回正、朝墙位移追赶与停止保持；三项重生运镜、Zone 切换、多墙跨侧及 Horizon/Boundary 各一项均通过。补充原横墙预览/平滑恢复及连续轨迹两项通过，含两种画幅各14条、共28条组合轨迹。", "A new rendered-output test verifies isolated vertical-wall holding, moving away, toward-wall catch-up and stopping. Three respawn-camera cases and one each for Zone transitions, multiple-wall crossing and Horizon/Boundary also passed. Two additional tests preserved the old horizontal-wall preview/recovery and passed 28 continuous compound trajectories across two aspect ratios.") }
+    ],
+    limitations: [
+      text("此前泛化方向性释放候选虽通过自动化测试，但人工游玩反馈存在不稳定，已撤回作为现行行为依据；历史记录仅供追溯。", "Earlier generalized directional-release candidates passed automated tests but received unstable hands-on feedback. They are superseded as current behavior references and retained only for history."),
+      text("本条记录的是强制设计规范、基线恢复与候选实现；真实关卡人工验收、全工程回归及发行验证尚未完成。", "This records the mandatory contract, baseline restoration and candidate implementation; hands-on level acceptance, full-project regression and release verification remain incomplete."),
+      text("图为准入条件及数学原理示意，不是实机截图或实测运动轨迹。", "The figure illustrates eligibility and mathematical principles, not a gameplay screenshot or measured motion trajectory.")
+    ],
+    nextStep: text("只在最高规范的适用范围内完善实现，检查真实输出与原有重生、Zone、Horizon、Boundary、多墙回归，再以人工关卡手感确认，不为通过测试扩张范围。", "Refine only within the mandatory scope; check rendered output and regressions for respawn, Zones, Horizon, Boundary and multiple walls, then validate hands-on level feel without expanding scope to pass tests."),
+    comparison: [],
+    gallery: [
+      image("camera-wall-isolated-recovery-scope-20261214.webp", "单墙追赶 · 强制准入与原理示意", "Isolated-wall catch-up · mandatory eligibility and mathematical schematic", "图示单墙、对侧约束与双轴独立的适用边界，以及归一化残余偏移和理想速度曲线。非实测。", "Illustrates isolated-wall eligibility, opposing constraints, independent axes, normalized residual offset and ideal speed. Not measured gameplay.", 1600, 1000)
+    ]
+  },
+  {
     id: "camera-walls-four-directional-bounds-20261214",
     date: "2026-12-14",
-    title: text("摄像机墙：四向最近边界与连续构图", "Camera walls: four-direction nearest bounds and continuous framing"),
+    title: text("摄像机墙：四向最近边界与连续构图（历史候选，已撤回泛化范围）", "Camera walls: four-direction nearest bounds and continuous framing (historical candidate; generalized scope withdrawn)"),
     summary: text("以角色脚点为基准，动态选择上下左右各自最近的有效墙面。几何边界与镜头控制权分离：远墙接替不必导致镜头回正，只有实际构图冲突才平滑接管。", "The player's foot selects the nearest valid wall face independently on each of four sides. Geometric bounds and camera ownership are separate: a distant replacement does not force recentering; an actual framing conflict triggers the existing smooth handoff."),
     technicalStatus: "passed",
     artStatus: "pending",
@@ -127,6 +157,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       { title: text("提交前审查", "Pre-commit review"), detail: text("复核四向最内侧墙面选择、释放控制权、位移采样及目标镜头相容性；保留原求解器、墙厚跨侧、LensReduction、Zone、Horizon、Level Boundary 和 Cinemachine。冻结硬保护未发现失败；不混入并行开发内容。", "Reviewed innermost-face selection, release ownership, displacement sampling and target-lens compatibility. The existing solver, wall crossing, LensReduction, Zone, Horizon, Level Boundary and Cinemachine remain in place. No hard freeze-protection failure was found; unrelated parallel work is excluded.") }
     ],
     limitations: [
+      text("2026-12-14 后续人工反馈不稳定，泛化范围已撤回；现行最高规范为《摄像机墙：单墙退出的低优先级追赶规范》。以下仅保留历史自动化结果，不作为当前实现或验收依据。", "Later hands-on feedback on December 14 found instability. The generalized scope is withdrawn; the isolated-axis, lowest-priority catch-up contract now governs. These automated results are historical only."),
       text("本轮用户暂无法进行人工游玩验收；自动化通过不等于正式关卡或 Workshop 手感已认可。全工程测试、发行构建与设备验证未执行。", "Hands-on gameplay review is currently unavailable. Passing automated tests does not constitute acceptance of official-level or Workshop feel. Full-project tests, release builds and device checks were not run."),
       text("附图为源码规则的几何示意，并非运行截图或实测轨迹；测试覆盖有限组合，不保证任意墙体布局均已验证。", "The figure is a geometric schematic of the source rules, not a runtime screenshot or measured trajectory. Regression coverage is finite and does not validate every possible wall layout.")
     ],
@@ -139,7 +170,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
     id: "camera-walls-directional-distance-release-20261214",
     date: "2026-12-14",
-    title: text("摄像机墙：端点退出改为方向性距离释放", "Camera walls: directional, distance-driven release at finite spans"),
+    title: text("摄像机墙：端点退出改为方向性距离释放（历史候选，已撤回泛化范围）", "Camera walls: directional, distance-driven release at finite spans (historical candidate; generalized scope withdrawn)"),
     summary: text(
       "废除端点距离、视野重合和覆盖比例形成的渐进预览。角色脚点进入有限墙段时，完整墙体约束接管；离开时捕获实际输出镜头。远离旧墙时镜头保持世界坐标，直到普通构图追上；朝旧墙移动时，才按实际法线位移通过三次曲线恢复构图。",
       "Endpoint-distance, viewport-overlap and coverage-based previews are removed. The full wall constraint activates while the player's foot is inside the authored finite span. On exit, the actual output shot is captured. Moving away holds the camera in world space until ordinary framing catches up; moving toward the old wall restores the composition through a cubic curve driven only by actual normal-axis travel."
@@ -584,9 +615,9 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
     id: "camera-walls-endpoint-distance-20261210",
     date: "2026-12-10T16:05:00+08:00",
-    archive: { type: "retrospective", developmentStart: "2026-12-10", developmentEnd: "2026-12-10", archivedAt: "2026-12-14", relatedIds: ["camera-walls-directional-distance-release-20261214"], supersededBy: "camera-walls-directional-distance-release-20261214" },
+    archive: { type: "retrospective", developmentStart: "2026-12-10", developmentEnd: "2026-12-10", archivedAt: "2026-12-14", relatedIds: ["camera-walls-directional-distance-release-20261214", "camera-walls-isolated-axis-recovery-20261214"], supersededBy: "camera-walls-isolated-axis-recovery-20261214" },
     title: text("摄像机墙：端点预移动的动态距离门限（历史候选，已废弃）", "Camera barriers: viewport-relative endpoint preview (superseded historical candidate)"),
-    summary: text("本篇记录 12 月 10 日提出的端点预移动候选：以视野尺寸和法线距离调节端点权重。该方案已于 2026-12-14 被完整替代，不再作为当前实现依据；当前规则改为有限墙段完整生效、退出捕获实际镜头、远离固定并在朝墙时按实际距离恢复。", "This entry preserves the December 10 endpoint-preview candidate, which weighted endpoint influence by viewport size and normal distance. It was fully superseded on December 14 and is no longer an implementation reference. The current rule uses full finite-span activation, captures the actual shot on exit, holds while moving away and restores by actual distance only when moving toward the wall."),
+    summary: text("本篇记录 12 月 10 日提出的端点预移动候选：以视野尺寸和法线距离调节端点权重。12 月 14 日最新强制规范仅替换满足单轴单墙及无其他视觉约束条件的退出预览；其他历史稳定路径保留，不再采用全面替换候选。", "This entry preserves the December 10 endpoint-preview candidate, which weighted endpoint influence by viewport size and normal distance. The final December 14 contract replaces exit preview only in qualifying isolated-axis, single-wall cases with no competing visual constraints; other established paths are preserved, rather than using a blanket replacement."),
     technicalStatus: "pending",
     artStatus: "pending",
     changes: [

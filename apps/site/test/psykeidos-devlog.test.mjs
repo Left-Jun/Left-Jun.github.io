@@ -108,19 +108,33 @@ test("title arrival gate record preserves source-derived timing and the open vis
   assert.match(entry.gallery[0].caption.en, /not measured frame timing or a runtime capture/);
 });
 
-test("current Camera Wall record supersedes endpoint-preview weighting and documents the directional distance rule", () => {
-  const current = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-directional-distance-release-20261214");
+test("current Camera Wall contract restricts catch-up to isolated axes and preserves earlier evidence", () => {
+  const current = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-isolated-axis-recovery-20261214");
+  const historical = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-directional-distance-release-20261214");
+  const fourDirections = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-four-directional-bounds-20261214");
   const previous = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-endpoint-distance-20261210");
-  assert.ok(current && previous);
-  assert.equal(current.technicalStatus, "passed");
+  assert.ok(current && historical && fourDirections && previous);
+  assert.equal(current.technicalStatus, "pending");
   assert.equal(current.artStatus, "pending");
   assert.equal(current.gallery.length, 1);
-  assert.match(current.changes.map((item) => item["zh-cn"]).join(" "), /Influence=1.*区间外为 0.*实际位移.*三次剩余偏移/s);
-  assert.match(current.changes.map((item) => item.en).join(" "), /camera X fixed while the ordinary framing center catches up.*actual normal-axis travel/s);
-  assert.match(current.limitations.map((item) => item.en).join(" "), /not a gameplay screenshot or measured trajectory/);
+  const zh = current.changes.map((item) => item["zh-cn"]).join(" ");
+  const en = current.changes.map((item) => item.en).join(" ");
+  assert.match(zh, /远离墙时的固定构图和普通构图追上原本就存在.*朝旧墙方向实际移动/s);
+  assert.match(zh, /双轴各一墙.*同轴双墙.*Boundary.*不适用/s);
+  assert.match(zh, /最低优先级.*Horizon.*Camera Zone.*Level Boundary.*重生.*始终优先/s);
+  assert.match(zh, /b65a708.*重生相机 V1\.9.*35%.*不修改未满足条件/s);
+  assert.match(en, /actual movement toward the departed wall.*each axis may qualify independently.*existing framing authorities always win/s);
+  assert.match(current.limitations.map((item) => item.en).join(" "), /not a gameplay screenshot or measured motion trajectory/);
+  assert.match(current.summary.en, /single effective wall before exit.*free of other visual constraints afterward/);
+  assert.equal(historical.technicalStatus, "passed");
+  assert.equal(historical.artStatus, "pending");
+  assert.match(historical.title.en, /historical candidate; generalized scope withdrawn/);
+  assert.match(fourDirections.title.en, /historical candidate; generalized scope withdrawn/);
+  assert.match(historical.changes.map((item) => item["zh-cn"]).join(" "), /Influence=1.*区间外为 0.*实际位移.*三次剩余偏移/s);
   assert.equal(previous.archive?.supersededBy, current.id);
   assert.ok(previous.archive?.relatedIds?.includes(current.id));
-  assert.match(previous.summary.en, /fully superseded on December 14/);
+  assert.ok(previous.archive?.relatedIds?.includes(historical.id));
+  assert.match(previous.summary.en, /only in qualifying isolated-axis, single-wall cases.*other established paths are preserved/);
 });
 
 test("each published devlog appears once in the monthly update stream in both languages", () => {
