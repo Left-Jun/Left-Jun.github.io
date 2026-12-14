@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">四向最近有效边界与释放控制权</title>
+  <desc id="desc">设计几何示意：左图中玩家的四向边界由最近有效墙面确定；右图中玩家向上离开近墙 A，远墙 B 成为左边界，但摄像机横向保持位置，不因远墙的存在而释放。</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#24343e;font-size:15px}
+      .heading{font-size:22px;font-weight:700}
+      .selected{fill:#497e98}
+      .other{fill:#abb7bc}
+      .camera{fill:#e9f2f5;fill-opacity:.7;stroke:#497e98;stroke-width:2.5}
+      .actor{fill:#d9784d;stroke:#a84f31;stroke-width:1.5}
+      .guide{stroke:#7f939c;stroke-width:1.5;stroke-dasharray:5 5;fill:none}
+      .axis{stroke:#497e98;stroke-width:2;fill:none}
+      .note{font-size:14px;fill:#536572}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d9784d"/></marker>
+  </defs>
+  <rect width="960" height="420" fill="#f4f6f5"/>
+  <text x="30" y="36" class="heading">四向边界 / Geometry and release ownership</text>
+  <rect x="30" y="56" width="436" height="310" rx="10" fill="white" stroke="#d7e0e3"/>
+  <rect x="494" y="56" width="436" height="310" rx="10" fill="white" stroke="#d7e0e3"/>
+  <text x="50" y="84">① 四向选择最近有效墙</text>
+  <rect x="54" y="114" width="8" height="216" class="other"/>
+  <rect x="108" y="134" width="9" height="180" class="selected"/>
+  <rect x="385" y="112" width="9" height="220" class="selected"/>
+  <rect x="438" y="132" width="8" height="180" class="other"/>
+  <rect x="174" y="102" width="148" height="9" class="selected"/>
+  <rect x="167" y="332" width="161" height="9" class="selected"/>
+  <rect x="117" y="111" width="268" height="221" class="guide"/>
+  <rect x="152" y="164" width="193" height="108" rx="3" class="camera"/>
+  <circle cx="247" cy="221" r="8" class="actor"/>
+  <path d="M117 221H239 M255 221H385 M247 111V213 M247 229V332" class="guide"/>
+  <text x="125" y="212">L</text><text x="365" y="212">R</text>
+  <text x="257" y="130">T</text><text x="257" y="324">B</text>
+  <text x="512" y="84">② 近墙退出，远墙不产生构图冲突</text>
+  <rect x="518" y="101" width="9" height="230" class="selected"/>
+  <rect x="628" y="228" width="9" height="103" class="other"/>
+  <rect x="887" y="101" width="9" height="230" class="selected"/>
+  <rect x="528" y="102" width="359" height="229" class="guide"/>
+  <path d="M637 101V228" class="guide"/>
+  <rect x="650" y="125" width="193" height="108" rx="3" class="camera"/>
+  <circle cx="704" cy="281" r="8" class="actor" opacity=".38"/>
+  <circle cx="704" cy="179" r="8" class="actor"/>
+  <path d="M704 267V193" stroke="#d9784d" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M747 126V315" class="guide"/>
+  <text x="534" y="120">远墙 B</text><text x="640" y="321">近墙 A</text>
+  <text x="754" y="253" class="note">X 保持</text>
+  <text x="754" y="274" class="note">Y 随角色变化</text>
+  <text x="30" y="393" class="note">蓝色：当前几何边界　灰色：未选中/已退出墙体　橙色：角色　虚线：空间关系（设计示意，非实测轨迹）</text>
+</svg>
