@@ -53,6 +53,28 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "emotion-vfx-victory-ending-music-20261214",
+    chapter: "victory-resonance",
+    date: "2026-12-14T12:45:00+08:00",
+    title: text("结算音乐恢复：12月5日剪辑版与 1.14s 起播", "Victory music restored: December 5 edit with a 1.14 s cue-in"),
+    summary: text("标准结算曲恢复为 12 月 5 日提供的短版剪辑，而非最早的长编曲或 The Crystal Path。保留音频文件 1.14 秒起播；普通背景音乐与玩家的主题曲选择不变。", "Restore the December 5 short edit as the standard victory track, rather than the earliest long arrangement or The Crystal Path. Keep the 1.14-second file offset; ordinary background music and the player's theme selection remain unchanged."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("标准结算资源｜ThemeMusicCatalog.StandardEnding 改为返回 originalEnding。对应资源为约 45.84 秒、48 kHz 的《暖色像素大冒险(编曲).mp3》剪辑版；文件 SHA-256 为 54D5803567B48C8D2298F08A57C90FA8AB9AD33AB7830042F6DCB9BC727B6A1D，原 GUID 不变。", "Standard ending asset | ThemeMusicCatalog.StandardEnding now returns originalEnding. The referenced asset is the approximately 45.84-second, 48 kHz edited version of 暖色像素大冒险(编曲).mp3. Its SHA-256 is 54D5803567B48C8D2298F08A57C90FA8AB9AD33AB7830042F6DCB9BC727B6A1D; the original GUID is retained."),
+      text("起播与覆盖｜StandardEndingStartTime 仍为 1.14s，现有 PlayEnding 通过 timeSamples 定位并关闭循环。标准结算使用该偏移；显式 musicOverride 的特殊结局仍从文件开头播放。", "Cue-in and overrides | StandardEndingStartTime remains 1.14 s. The existing PlayEnding routine seeks with timeSamples and disables looping. Standard endings use this offset; explicit musicOverride tracks for special endings still start at the beginning."),
+      text("普通音乐隔离｜默认背景音乐仍为 The Crystal Path；设置页可选主题曲、原有情绪曲目 ID、跨场景持久化、音量总线与淡入淡出均未修改。", "Background-music isolation | The Crystal Path remains the default background theme. Selectable themes, existing emotion-track IDs, cross-scene persistence, mixer routing and fades are unchanged.")
+    ],
+    checks: [
+      { title: text("Unity 资源与引用核对", "Unity asset and reference check"), detail: text("Unity Editor 导入后读取为 45.84s、48 kHz、2,200,320 sample frames；ThemeMusicCatalog.originalEnding 与该 AudioClip 相同，StandardEnding 返回同一资源，起播常量为 1.14s。", "After Unity Editor import, the clip reports 45.84 s, 48 kHz and 2,200,320 sample frames. ThemeMusicCatalog.originalEnding references this AudioClip; StandardEnding resolves to the same asset and the cue-in constant is 1.14 s.") },
+      { title: text("范围与回归边界", "Scope and regression boundary"), detail: text("仅恢复标准结算曲的目录选择；未改普通背景音乐逻辑。本轮未实际触发正式关卡通关，未进行游戏内试听；12 月 5 日独立音频探针属于历史证据，不作为本轮新测试。", "Only the standard ending-track selection was restored; ordinary background-music logic was not changed. No production level completion or in-game listening test was performed in this round. The December 5 audio probe is historical evidence, not a newly run test.") }
+    ],
+    limitations: [text("本轮确认的是 Unity 资源导入、GUID 与目录引用，不等同于实际通关播放验收。尚未核对真实关卡中的听感、1.14s 起播主观衔接或特殊结局覆盖的完整实机流程。", "This round verifies Unity asset import, GUID and catalog references, not actual victory playback. Listening in a real level, the perceived 1.14 s transition and the complete special-ending override flow remain unverified.")],
+    nextStep: text("在正式关卡触发一次通关，确认短版剪辑从 1.14s 起播，并单独检查特殊结局覆盖仍从头播放。", "Trigger a victory in a production level to confirm the edited track starts at 1.14 s, then separately verify that special-ending overrides still start at zero."),
+    comparison: [],
+    gallery: [image("victory-gather-124-continuous-poster.webp", "现行通关演出视觉参考（非音乐试听）", "Current victory-sequence visual reference (not an audio test)", "复用此前已发布的通关演出画面作为时间轴背景参考；此图不证明本轮音频播放或听感。", "Reused visual context from the previously published victory sequence; this image is not evidence of audio playback or listening acceptance.", 798, 448)]
+  },
+  {
     id: "gameplay-community-result-20261211",
     date: "2026-12-11",
     archive: {
