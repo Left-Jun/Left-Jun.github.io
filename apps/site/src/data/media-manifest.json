@@ -7486,5 +7486,188 @@
       }
     ],
     "poster": "/content-assets/projects/psykeidos/death-respawn-lifecycle-20261210-960.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-ink.png": {
+    "width": 566,
+    "height": 318,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-ink-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-ink-566.avif",
+        "width": 566
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-ink-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-ink-566.webp",
+        "width": 566
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-ink-566.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-grid.png": {
+    "width": 566,
+    "height": 318,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-grid-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-grid-566.avif",
+        "width": 566
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-grid-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-grid-566.webp",
+        "width": 566
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-grid-566.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog.png": {
+    "width": 566,
+    "height": 318,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog-566.avif",
+        "width": 566
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog-566.webp",
+        "width": 566
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog-566.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-before.png": {
+    "width": 566,
+    "height": 318,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-before-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-before-566.avif",
+        "width": 566
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-before-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-before-566.webp",
+        "width": 566
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-before-566.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-after.png": {
+    "width": 566,
+    "height": 318,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-after-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-after-566.avif",
+        "width": 566
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-after-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-after-566.webp",
+        "width": 566
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-preview-after-566.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-materials.png": {
+    "width": 566,
+    "height": 318,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-materials-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-materials-566.avif",
+        "width": 566
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-materials-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-materials-566.webp",
+        "width": 566
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-materials-566.webp"
+  },
+  "/content-assets/projects/psykeidos/editor-workbench-20261214-layout.png": {
+    "width": 1440,
+    "height": 960,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-960.avif",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-1440.avif",
+        "width": 1440
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-1440.webp",
+        "width": 1440
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-layout-960.webp"
   }
 }

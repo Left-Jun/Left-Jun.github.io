@@ -42,6 +42,38 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "ui-glass-pixel-workbench-20261214",
+    date: "2026-12-14",
+    title: text("像素工作台：空白会透，笔迹有实底", "Pixel workbench: translucent blanks, solid backing for ink"),
+    summary: text("这轮把 16×16 绘制窗放回关卡编辑器的画布中心。单图块可以直接取色，九宫格可以跨格复制和粘贴。旧功能小窗按内容重新排布，透明素材露出所在的玻璃面。", "The 16×16 painting window now sits at the centre of the level editor's canvas. Single tiles can be coloured directly, and pixels can be copied across the nine auto-join positions. Older utility windows fit their content, and transparent materials reveal the glass beneath them."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("绘制窗按素材栏、属性栏、放置快捷栏和带缩放读数的小工具栏定位。单图块内嵌原有 sRGB 色轮、亮度与不透明度控制。九宫格在左侧标出当前格位，右侧用两横两竖的淡线拼合预览，色板露出两行半。", "The painting window is framed by the asset sidebar, inspector, placement dock and narrow toolbar with the zoom readout. Single-tile editing embeds the existing sRGB wheel, brightness and opacity controls. The nine-tile mode names the selected position beside the canvas and uses four faint rules across a continuous preview. The palette exposes two and a half rows."),
+      text("画布下方可以开关 16×16 辅助线，并复制或粘贴整块像素。各格位各自记录撤销和恢复。空格显示半透明蓝灰底，笔迹在实底上预览，图块文件继续保存画笔实际的颜色和透明度。", "Below the canvas, authors can toggle a 16×16 grid and copy or paste the entire tile. Each position holds its own undo and redo history. Empty pixels reveal a translucent blue-grey backing. Painted pixels preview against a solid backing, while the tile file keeps the brush's original colour and opacity."),
+      text("试玩起点选择、框选覆盖确认、协议提示、加载失败和旧完成提示按内容收紧。短时窗口沿用开窗采样，常驻预览栏沿用游戏镜头实时采样，拖动镜头后仍能透出当前位置。素材抽屉和底栏按 PNG 的透明通道显示。", "The playtest start choice, overwrite confirmation, agreement prompt, load error and legacy completion prompt are sized to their contents. Brief dialogs capture once on opening. The persistent preview bar uses the existing live camera capture, so its glass follows the view when it pans. The material drawer and dock display each PNG's original alpha.")
+    ],
+    checks: [
+      { title: text("绘制与鼠标操作", "Painting and mouse input"), detail: text("Unity PlayMode 覆盖空画布开启及关闭辅助线、跨格粘贴、撤销与恢复，以及实色和含透明度笔迹的预览。鼠标从屏幕坐标进入实际 UI 命中流程，验证了按钮在第一笔之前可用。", "Unity PlayMode covers switching the grid on and off on a blank canvas, pasting between positions, undo and redo, and previews of opaque and translucent ink. Screen-coordinate mouse events exercise the actual UI hit path, including use of the grid before the first stroke.") },
+      { title: text("小窗与素材运行对照", "Utility windows and material captures"), detail: text("对照拖动真实预览相机前后的采样，检查各小窗尺寸、起点禁用条件，以及带透明、半透明和不透明黑色像素的素材。", "The checks compare the captured preview camera before and after panning, and cover compact dialog dimensions, disabled start choices, and a tile with transparent, semi-transparent and solid black pixels.") }
+    ],
+    limitations: [
+      text("截图来自 Windows Unity Editor 的隔离测试。Steam 工坊协议窗通过本地用例触发，实际 Steam 上传和其他平台仍待核对。", "The screenshots come from isolated Windows Unity Editor tests. A local fixture opened the Workshop agreement. Live Steam uploads and other platforms still need verification.")
+    ],
+    nextStep: text("使用一套真实素材从绘制走到试玩，核对长名称和高对比度背景下的可读性。", "Take a real tile set from painting through playtest and check readability with long names and a high-contrast background."),
+    comparison: [
+      image("editor-workbench-20261214-preview-before.png", "真实预览栏 · 拖动前", "Runtime preview bar · before panning", "Unity 运行截图，面板右上方显示编辑器控制和实时玻璃。", "Unity runtime capture showing the preview controls and live glass in the top right.", 566, 318),
+      image("editor-workbench-20261214-preview-after.png", "真实预览栏 · 拖动后", "Runtime preview bar · after panning", "拖动预览镜头后，背后的建筑上移，玻璃内对应区域跟着更新。", "Panning moves buildings up into the glass area and the image sampled inside the bar updates with the view.", 566, 318)
+    ],
+    gallery: [
+      image("editor-workbench-20261214-layout.png", "构图与透明度示意", "Layout and opacity diagram", "按当前实现绘制。窗口使用关卡画布中心，色板开口为 114 参考像素。下方曲线是绘制区的预览透明度规则。", "Derived from the implementation. The window uses the level canvas centre, and the palette viewport is 114 reference pixels high. The graph below shows the painting preview's opacity rule.", 1440, 960),
+      image("editor-workbench-20261214-ink.png", "内嵌色轮与空白底", "Inline colour wheel and empty backing", "Unity 运行截图。左边笔迹以实底显示 127/255 的橙色，右边笔迹为原色，两侧空白透出半透明画布底。", "Unity runtime capture. The left swatch uses 127/255 orange ink over a solid backing, the right swatch is fully opaque, and the empty cells reveal the translucent canvas backing.", 566, 318),
+      image("editor-workbench-20261214-grid.png", "九宫格格位与辅助线", "Nine-tile positions and guides", "Unity 运行截图。左侧显示可开关的像素网格和复制、粘贴，右侧保留拼合预览。", "Unity runtime capture with toggleable pixel guides and copy and paste on the left, and the joined preview on the right.", 566, 318),
+      image("editor-workbench-20261214-dialog.png", "试玩起点选择", "Playtest start choice", "从头开始和从当前位置开始并排。测试中尚未放置起点，第二项呈禁用状态。", "Start from the beginning and start from the current position share a row. The second choice is disabled in this fixture because a start point has yet to be placed.", 566, 318),
+      image("editor-workbench-20261214-materials.png", "素材抽屉的透明缩略图", "Transparent thumbnails in the material drawer", "测试素材保留实黑和半透明像素，图块之外露出底层玻璃。", "The test asset preserves solid black and translucent pixels while the area outside the tile artwork reveals the glass beneath it.", 566, 318)
+    ]
+  },
+  {
     id: "camera-transitions-respawn-handoff-20261211",
     date: "2026-12-11",
     archive: {
