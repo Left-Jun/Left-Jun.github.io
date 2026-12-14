@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Single-wall recovery: eligibility and proposed distance curve, 2026-12-14</title>
+  <desc id="desc">Only isolated axis recovery is permitted, with all existing constraints taking precedence. Geometry and mathematical curves, not measured gameplay.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#247d6c"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#f4f6f7"/>
+  <g font-family="Arial, sans-serif" fill="#21303b">
+    <text x="64" y="65" font-size="35" font-weight="bold">Single-wall recovery · strict eligibility</text>
+    <text x="64" y="103" font-size="22" fill="#526572">14 Dec 2026 · one axis at a time · existing camera authority always wins</text>
+    <g transform="translate(64 142)">
+      <rect width="710" height="348" rx="16" fill="#fff" stroke="#ccd7dc" stroke-width="2"/>
+      <text x="28" y="42" font-size="25" font-weight="bold" fill="#247d6c">01 / Eligible: isolated single wall</text>
+      <text x="28" y="72" font-size="19">Exit the span; no other constraint on the held axis.</text>
+      <path d="M92 174V315" stroke="#394c5a" stroke-width="15"/>
+      <path d="M50 174H655" stroke="#aebdc5" stroke-dasharray="7 7" stroke-width="2"/>
+      <rect x="100" y="110" width="315" height="132" fill="#d5ece4" fill-opacity=".38" stroke="#247d6c" stroke-width="3"/>
+      <rect x="37" y="110" width="315" height="132" fill="none" stroke="#657eac" stroke-width="2" stroke-dasharray="8 6"/>
+      <circle cx="175" cy="146" r="10" fill="#d28648"/>
+      <path d="M171 146H118" stroke="#247d6c" stroke-width="5" marker-end="url(#arrow)"/>
+      <text x="443" y="131" font-size="19" fill="#247d6c">Held shot</text>
+      <text x="443" y="160" font-size="19" fill="#657eac">Ordinary target</text>
+      <text x="443" y="197" font-size="19">Toward old wall:</text>
+      <text x="443" y="224" font-size="19">distance catch-up.</text>
+      <text x="28" y="337" font-size="18" fill="#526572">Away / stop: preserve the existing hold; no timed recovery.</text>
+    </g>
+    <g transform="translate(826 142)">
+      <rect width="710" height="348" rx="16" fill="#fff" stroke="#ccd7dc" stroke-width="2"/>
+      <text x="28" y="42" font-size="25" font-weight="bold" fill="#a9514a">02 / Excluded: a joint constraint</text>
+      <text x="28" y="72" font-size="19">One wall + opposing boundary, two walls, or a new authority.</text>
+      <path d="M86 174V315" stroke="#394c5a" stroke-width="15"/>
+      <path d="M48 174H655" stroke="#aebdc5" stroke-dasharray="7 7" stroke-width="2"/>
+      <path d="M407 101V316" stroke="#a9514a" stroke-dasharray="12 7" stroke-width="8"/>
+      <rect x="94" y="110" width="313" height="132" fill="#e9d8d4" fill-opacity=".35" stroke="#a9514a" stroke-width="3"/>
+      <circle cx="175" cy="146" r="10" fill="#d28648"/>
+      <text x="438" y="126" font-size="19" fill="#a9514a">Boundary / wall</text>
+      <text x="438" y="165" font-size="19">Existing constraints</text>
+      <text x="438" y="192" font-size="19">retain control.</text>
+      <text x="438" y="231" font-size="19">No catch-up override.</text>
+      <text x="28" y="337" font-size="18" fill="#526572">Use the existing smooth transition without waiting for travel.</text>
+    </g>
+    <g transform="translate(64 526)">
+      <rect width="710" height="352" rx="16" fill="#fff" stroke="#ccd7dc" stroke-width="2"/>
+      <text x="28" y="42" font-size="25" font-weight="bold">03 / Remaining offset</text>
+      <text x="28" y="71" font-size="19" fill="#526572">e/e₀ = 1 − 3u² + 2u³</text>
+      <path d="M90 105V278H650" fill="none" stroke="#7e909c" stroke-width="2"/>
+      <path d="M90 105H650M90 191.5H650" stroke="#d9e2e7" stroke-width="2"/>
+      <path d="M90 105C276.667 105 463.333 278 650 278" fill="none" stroke="#247d6c" stroke-width="5"/>
+      <text x="74" y="112" text-anchor="end" font-size="18">1</text><text x="74" y="198" text-anchor="end" font-size="18">0.5</text><text x="74" y="284" text-anchor="end" font-size="18">0</text>
+      <text x="90" y="305" text-anchor="middle" font-size="18">0</text><text x="370" y="305" text-anchor="middle" font-size="18">0.5</text><text x="650" y="305" text-anchor="middle" font-size="18">1</text>
+      <text x="370" y="335" text-anchor="middle" font-size="17" fill="#526572">u = toward-wall travel / (1.5 × |initial offset|)</text>
+    </g>
+    <g transform="translate(826 526)">
+      <rect width="710" height="352" rx="16" fill="#fff" stroke="#ccd7dc" stroke-width="2"/>
+      <text x="28" y="42" font-size="25" font-weight="bold">04 / Ideal speed multiplier</text>
+      <text x="28" y="71" font-size="19" fill="#526572">K(u) = 1 + 4u(1 − u), for unit-displacement reference</text>
+      <path d="M90 105V278H650" fill="none" stroke="#7e909c" stroke-width="2"/>
+      <path d="M90 105H650M90 191.5H650" stroke="#d9e2e7" stroke-width="2"/>
+      <path d="M90 278Q370 -68 650 278" fill="none" stroke="#657eac" stroke-width="5"/>
+      <text x="74" y="112" text-anchor="end" font-size="18">2×</text><text x="74" y="198" text-anchor="end" font-size="18">1.5×</text><text x="74" y="284" text-anchor="end" font-size="18">1×</text>
+      <text x="90" y="305" text-anchor="middle" font-size="18">0</text><text x="370" y="305" text-anchor="middle" font-size="18">0.5</text><text x="650" y="305" text-anchor="middle" font-size="18">1</text>
+      <text x="370" y="335" text-anchor="middle" font-size="17" fill="#526572">Normalized toward-wall travel u (dimensionless)</text>
+    </g>
+    <text x="64" y="921" font-size="22" font-weight="bold">Priority: all existing constraints and handoffs &gt; isolated-axis catch-up</text>
+    <text x="64" y="958" font-size="19" fill="#526572">Scope and formula schematic only. Native damping, safety limits and real gameplay trajectories require separate validation.</text>
+  </g>
+</svg>
