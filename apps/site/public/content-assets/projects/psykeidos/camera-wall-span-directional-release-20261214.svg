@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Camera Wall finite-span and directional distance release</title>
+  <desc id="desc">A source-derived diagram showing full wall influence only inside the authored tangent span, camera capture at span exit, fixed world-space camera while moving away until ordinary framing catches up, and cubic distance-driven camera recovery while moving toward the old wall.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#202A34}
+      .eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#587080}
+      .title{font-size:34px;font-weight:700;letter-spacing:.2px}
+      .subtitle{font-size:18px;fill:#536572}
+      .card{fill:#FFFFFF;stroke:#D7E0E3;stroke-width:2}
+      .cardtitle{font-size:19px;font-weight:700}
+      .body{font-size:16px;fill:#455965}
+      .small{font-size:14px;fill:#60717A}
+      .formula{font-size:22px;font-weight:600}
+      .axis{stroke:#8A9AA2;stroke-width:2;fill:none}
+      .wall{fill:#52616A}
+      .wallghost{stroke:#82939A;stroke-width:10;stroke-dasharray:8 8;fill:none;opacity:.45}
+      .camera{fill:#E8F1F4;stroke:#3E6578;stroke-width:3}
+      .cameraLine{stroke:#3E6578;stroke-width:3;fill:none}
+      .player{fill:#D9784D;stroke:#A84F31;stroke-width:2}
+      .ordinary{stroke:#B88A32;stroke-width:3;stroke-dasharray:7 6;fill:none}
+      .move{stroke:#C16A43;stroke-width:4;fill:none;stroke-linecap:round}
+      .hold{stroke:#3E6578;stroke-width:4;fill:none;stroke-linecap:round}
+      .curveA{stroke:#397A91;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .curveB{stroke:#C16A43;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .grid{stroke:#E3E9EB;stroke-width:1.5}
+      .tag{fill:#EDF3F4}
+      .tagtext{font-size:13px;font-weight:700;letter-spacing:.7px;fill:#486371}
+      .footer{font-size:15px;fill:#4D606B}
+    </style>
+    <marker id="arrowMove" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#C16A43"/></marker>
+    <marker id="arrowHold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3E6578"/></marker>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#F4F6F5"/>
+  <text x="64" y="54" class="eyebrow">PSYKEIDOS · GAMEPLAY CAMERA · 2026-12-14</text>
+  <text x="64" y="105" class="title">Camera Wall / 摄像机墙</text>
+  <text x="64" y="139" class="subtitle">Finite authored span · asymmetric, distance-driven release / 有限墙段 · 非对称距离驱动释放</text>
+
+  <!-- Four state cards -->
+  <g transform="translate(64 178)">
+    <rect width="350" height="450" rx="18" class="card"/>
+    <rect x="22" y="22" width="108" height="27" rx="13" class="tag"/>
+    <text x="76" y="41" text-anchor="middle" class="tagtext">01 · ACTIVE</text>
+    <text x="22" y="83" class="cardtitle">墙段内 / Inside span</text>
+    <text x="22" y="111" class="body">脚点位于作者定义的切向区间</text>
+    <text x="22" y="134" class="small">Foot is inside the authored tangent span</text>
+    <line x1="44" y1="300" x2="306" y2="300" class="axis"/>
+    <rect x="62" y="170" width="20" height="130" rx="3" class="wall"/>
+    <rect x="113" y="206" width="154" height="92" rx="7" class="camera"/>
+    <path d="M124 218 h28 v-8 h-28 z M124 218 v68 M124 286 h28 v8 h-28 z" class="cameraLine"/>
+    <circle cx="213" cy="259" r="13" class="player"/>
+    <path d="M213 272 v17" stroke="#A84F31" stroke-width="3"/>
+    <line x1="82" y1="170" x2="82" y2="300" stroke="#52616A" stroke-width="2"/>
+    <path d="M82 170 h-10 M82 300 h-10" stroke="#52616A" stroke-width="2"/>
+    <text x="93" y="184" class="small">finite wall</text>
+    <text x="190" y="322" text-anchor="middle" class="small">full wall composition</text>
+    <text x="22" y="374" class="body">Influence = 1 inside the span.</text>
+    <text x="22" y="400" class="small">No endpoint preview is needed.</text>
+  </g>
+
+  <g transform="translate(434 178)">
+    <rect width="350" height="450" rx="18" class="card"/>
+    <rect x="22" y="22" width="108" height="27" rx="13" class="tag"/>
+    <text x="76" y="41" text-anchor="middle" class="tagtext">02 · EXIT</text>
+    <text x="22" y="83" class="cardtitle">離開端點 / Span exit</text>
+    <text x="22" y="111" class="body">只在脚点越出切向区间时释放</text>
+    <text x="22" y="134" class="small">Release only when the foot leaves the span</text>
+    <line x1="44" y1="300" x2="306" y2="300" class="axis"/>
+    <rect x="62" y="205" width="20" height="95" rx="3" class="wall"/>
+    <path d="M72 205 V158" class="wallghost"/>
+    <rect x="113" y="204" width="154" height="94" rx="7" class="camera"/>
+    <circle cx="213" cy="248" r="13" class="player"/>
+    <path d="M213 261 v17" stroke="#A84F31" stroke-width="3"/>
+    <line x1="285" y1="181" x2="285" y2="298" class="ordinary"/>
+    <path d="M274 181 h22 M274 298 h22" class="ordinary"/>
+    <text x="292" y="192" class="small">b₀</text>
+    <text x="190" y="323" text-anchor="middle" class="small">capture actual output camera c₀</text>
+    <text x="22" y="374" class="body">e₀ = c₀ − b₀</text>
+    <text x="22" y="400" class="small">No distance / overlap / coverage fade.</text>
+  </g>
+
+  <g transform="translate(804 178)">
+    <rect width="350" height="450" rx="18" class="card"/>
+    <rect x="22" y="22" width="122" height="27" rx="13" class="tag"/>
+    <text x="83" y="41" text-anchor="middle" class="tagtext">03 · AWAY</text>
+    <text x="22" y="83" class="cardtitle">遠離舊牆 / Move away</text>
+    <text x="22" y="111" class="body">假設牆在左側，角色向右移動</text>
+    <text x="22" y="134" class="small">Left wall · player travels to the right</text>
+    <line x1="44" y1="270" x2="306" y2="270" class="axis"/>
+    <rect x="57" y="180" width="20" height="90" rx="3" class="wall"/>
+    <rect x="118" y="174" width="116" height="96" rx="7" class="camera"/>
+    <path d="M129 186 h24 v-7 h-24 z M129 186 v72 M129 258 h24 v7 h-24 z" class="cameraLine"/>
+    <circle cx="160" cy="222" r="12" class="player"/>
+    <circle cx="266" cy="222" r="12" class="player" opacity=".35"/>
+    <path d="M178 222 H248" class="move" marker-end="url(#arrowMove)"/>
+    <path d="M176 293 H228" class="hold" marker-end="url(#arrowHold)"/>
+    <text x="176" y="316" class="small">camera X fixed</text>
+    <text x="22" y="374" class="body">相機世界座標保持不動</text>
+    <text x="22" y="400" class="small">Hold until ordinary framing catches up.</text>
+  </g>
+
+  <g transform="translate(1174 178)">
+    <rect width="362" height="450" rx="18" class="card"/>
+    <rect x="22" y="22" width="138" height="27" rx="13" class="tag"/>
+    <text x="91" y="41" text-anchor="middle" class="tagtext">04 · TOWARD</text>
+    <text x="22" y="83" class="cardtitle">朝向舊牆 / Move toward</text>
+    <text x="22" y="111" class="body">角色向左，鏡頭同向超前移動</text>
+    <text x="22" y="134" class="small">Camera follows left and briefly moves ahead</text>
+    <line x1="44" y1="270" x2="318" y2="270" class="axis"/>
+    <rect x="57" y="180" width="20" height="90" rx="3" class="wall"/>
+    <rect x="154" y="174" width="116" height="96" rx="7" class="camera"/>
+    <circle cx="270" cy="222" r="12" class="player"/>
+    <path d="M252 222 H112" class="move" marker-end="url(#arrowMove)"/>
+    <path d="M202 293 H126" class="hold" marker-end="url(#arrowHold)"/>
+    <text x="188" y="316" class="small">K(u): 1× → 2× → 1×</text>
+    <text x="22" y="374" class="body">只累積朝牆的法線位移 s</text>
+    <text x="22" y="400" class="small">Stop / reverse / tangent travel pauses s.</text>
+  </g>
+
+  <!-- Mathematical model -->
+  <g transform="translate(64 664)">
+    <rect width="720" height="340" rx="18" class="card"/>
+    <text x="26" y="48" class="eyebrow">DISTANCE MODEL / 距離模型</text>
+    <text x="26" y="94" class="formula">u = clamp01( s / (α · |e₀|) )</text>
+    <text x="26" y="137" class="formula">e(s) = e₀ · (1 − 3u² + 2u³)</text>
+    <text x="26" y="180" class="formula">c(s) = b(s) + e(s)</text>
+    <text x="26" y="223" class="formula">K(u) = 1 + 6u(1 − u) / α</text>
+    <rect x="26" y="253" width="668" height="58" rx="10" fill="#EDF3F4"/>
+    <text x="44" y="278" class="body">α = 1.5 · K peaks at 2× when u = 0.5.</text>
+    <text x="44" y="299" class="small">時間不推進曲線；只有朝舊牆的實際位移累積 s。</text>
+  </g>
+
+  <g transform="translate(804 664)">
+    <rect width="732" height="340" rx="18" class="card"/>
+    <text x="26" y="48" class="eyebrow">NORMALIZED CURVES / 歸一化曲線</text>
+    <text x="38" y="83" class="cardtitle">Remaining offset · e/e₀</text>
+    <text x="393" y="83" class="cardtitle">Camera speed · K(u)</text>
+    <!-- left plot -->
+    <g transform="translate(40 105)">
+      <line x1="0" y1="164" x2="292" y2="164" class="axis"/>
+      <line x1="0" y1="0" x2="0" y2="164" class="axis"/>
+      <line x1="0" y1="82" x2="292" y2="82" class="grid"/>
+      <line x1="146" y1="0" x2="146" y2="164" class="grid"/>
+      <path d="M0 12 C45 12 82 30 112 64 C132 82 160 100 180 116 C218 145 256 156 292 156" class="curveA"/>
+      <text x="-8" y="7" text-anchor="end" class="small">1</text>
+      <text x="-8" y="169" text-anchor="end" class="small">0</text>
+      <text x="0" y="190" class="small">0</text><text x="146" y="190" text-anchor="middle" class="small">0.5</text><text x="292" y="190" text-anchor="end" class="small">1</text>
+      <text x="146" y="213" text-anchor="middle" class="small">u</text>
+    </g>
+    <!-- right plot -->
+    <g transform="translate(398 105)">
+      <line x1="0" y1="164" x2="292" y2="164" class="axis"/>
+      <line x1="0" y1="0" x2="0" y2="164" class="axis"/>
+      <line x1="0" y1="82" x2="292" y2="82" class="grid"/>
+      <line x1="146" y1="0" x2="146" y2="164" class="grid"/>
+      <path d="M0 164 C48 92 98 0 146 0 C194 0 244 92 292 164" class="curveB"/>
+      <text x="-8" y="169" text-anchor="end" class="small">1</text>
+      <text x="-8" y="7" text-anchor="end" class="small">2</text>
+      <text x="0" y="190" class="small">0</text><text x="146" y="190" text-anchor="middle" class="small">0.5</text><text x="292" y="190" text-anchor="end" class="small">1</text>
+      <text x="146" y="213" text-anchor="middle" class="small">u</text>
+    </g>
+  </g>
+
+  <text x="64" y="1045" class="footer">Vertical wall: normal X / tangent Y · Horizontal wall: normal Y / tangent X. Re-entering the authored span reacquires the full wall constraint through the existing camera handoff; wall-thickness crossing and outer priorities remain unchanged.</text>
+</svg>
