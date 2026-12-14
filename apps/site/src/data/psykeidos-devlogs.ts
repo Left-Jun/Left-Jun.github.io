@@ -42,6 +42,39 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "gameplay-community-result-20261211",
+    date: "2026-12-11",
+    archive: {
+      type: "retrospective", developmentStart: "2026-12-11", developmentEnd: "2026-12-11",
+      archivedAt: "2026-12-14",
+      relatedIds: ["gameplay-editor-validation-20261210", "paper-ui-20261203", "ui-glass-pixel-workbench-20261214"]
+    },
+    title: text("单人社区关卡：复用双纸片结算", "Solo community levels: shared two-sheet results"),
+    summary: text("将我的关卡、创意工坊、普通试玩与正式验证纳入同一单人结算界面，保留原有胜利演出交接、双纸片展开和各入口的业务返回路径。12 月 11 日研发的源码检查点于 12 月 14 日审计归档。", "My Levels, Workshop play, ordinary playtesting and formal validation share the single-player results interface while retaining the existing victory handoff, two-sheet entrance and route-specific return actions. The December 11 implementation was archived after a December 14 source review."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("共享呈现｜使用正式关卡的结算生成器建立 CommunityLevelResult 资源，暖白双纸片、深绿强调色 #176B50，原有主纸居中后移、右纸展开的入场参数不变。", "Shared presentation | Generate the community result prefab with the existing official-level results builder. Reuse warm-white sheets and the original centered-to-left entrance, with a deep green community accent (#176B50)."),
+      text("本局照片｜复用原抓拍函数和真实玩家主动切换情绪的取景机制，沿用约 0.13 秒等待及帧末采样；未主动切换时在结算交接前取景。", "Run photography | Reuse the existing player-triggered emotion-switch capture, including its approximately 0.13-second wait and end-of-frame sampling. Without a deliberate switch, capture before the results handoff."),
+      text("内容与状态｜左页展示关卡名、入口状态、用时和照片；右页展示通关成果与个人/全球页签。已有 Workshop 最佳记录才显示个人最佳，全球排行不可用时明确提示，不生成虚构排行。", "Content and status | The left sheet presents the level name, launch mode, time and photograph; the right sheet shows completion and personal/global tabs. Display a personal best only when recorded and explain global leaderboard unavailability instead of fabricating rankings."),
+      text("正式验证｜只有单次验证凭证成功写入当前草稿才显示验证通过，返回原编辑器；普通试玩不授予发布资格。社区游玩沿用原重试与返回来源，预览和多人不纳入单人纸片结果。", "Formal validation | Display a validation pass only when the current draft receives its single-use validation receipt, then return to the editor. Ordinary playtests do not grant publication eligibility. Community play retains its original restart and return routes; previews and multiplayer are outside the solo result flow.")
+    ],
+    checks: [
+      { title: text("归档与独立编译", "Archive and isolated compilation"), detail: text("12 月 14 日核对历史任务快照、源码差异、资源身份和回归范围；社区运行时、游戏主程序集、编辑器及 PlayMode 测试程序集均独立编译通过。工程提交 9b41426。", "On December 14, task snapshots, source changes, resource identity and regression scope were reviewed. Community runtime, main game, editor and PlayMode test assemblies compiled independently. Game commit: 9b41426.") },
+      { title: text("历史运行记录", "Historical runtime record"), detail: text("12 月 11 日内部开发记录报告四种社区入口及正式关卡四项回归通过。原始测试 XML 与本轮截图未恢复，不将该记录表述为本次重新运行验收。", "The December 11 development record reports passing tests for four community entry modes and four official-level regressions. The original test XML and milestone screenshots were not recovered, so these are not claimed as newly executed acceptance tests.") }
+    ],
+    limitations: [
+      text("当前归档未重新执行 Unity 游玩、手柄、真实抓拍或 Steam 客户端验收。预览、多人及失败恢复也需要在最新主干复测；技术和美术状态均保持待验收。", "This closeout did not rerun Unity gameplay, controller input, actual photo capture or live Steam acceptance. Preview, multiplayer and failure recovery also require retesting on the latest main branch. Technical and art acceptance remain pending."),
+      text("下方为此前正式关卡 V07 的真实运行参考图，仅说明复用的纸片构图来源，并非 12 月 11 日社区结果的新截图。像素工作台已有独立日志，不在此重复发布。", "The images below are earlier real V07 official-level runtime captures, included solely to document the reused paper composition. They are not new December 11 community-result screenshots. The pixel workbench has its own entry and is not republished here.")
+    ],
+    nextStep: text("在最新主干定向复测四种单人入口、验证成功与失败、照片及返回路径，并复查正式关卡、旧完成窗和多人隔离。", "On the latest main branch, rerun the four solo entry modes, validation success and failure, photos and return routes; then check official levels, the legacy completion window and multiplayer isolation."),
+    comparison: [],
+    gallery: [
+      image("paper-ui-20261203-victory-centered.webp", "历史正式关卡 · 主纸居中", "Historical official level · centred sheet", "12 月 3 日归档的 V07 真实运行参考；非本轮社区结果。", "Real V07 runtime reference archived December 3; not this community result.", 798, 449),
+      image("paper-ui-20261203-victory-settled.webp", "历史正式关卡 · 双纸片落位", "Historical official level · both sheets settled", "此前正式关卡结算参考，仅展示本轮复用的布局与展开来源。", "Earlier official-level result reference documenting the reused composition and entrance, not new acceptance evidence.", 798, 449)
+    ]
+  },
+  {
     id: "camera-walls-four-directional-bounds-20261214",
     date: "2026-12-14",
     title: text("摄像机墙：四向最近边界与连续构图", "Camera walls: four-direction nearest bounds and continuous framing"),
