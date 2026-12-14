@@ -317,6 +317,35 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   },
 
   {
+    id: "rendering-2d-lighting-aao08-performance-20261211",
+    date: "2026-12-11",
+    archive: { type: "retrospective", developmentStart: "2026-12-11", developmentEnd: "2026-12-11", archivedAt: "2026-12-14", relatedIds: ["rendering-2d-lighting-workshop-unification-20261211"] },
+    title: text("2D 光照性能 AAO-08：环境遮挡计算与缓存复用", "2D lighting AAO-08: environmental occlusion and cache reuse"),
+    summary: text("在既有分层光照上完成四轮 CPU 局部优化：距离行求交、座位独立缓存、单人历史行复用和世界遮挡轮廓缓存。正式关卡历史 A/B 结果显示遮挡行重算均值下降约 60%，整帧性能尚未验收。", "Four CPU-side passes improve the existing layered lighting: distance-row solving, per-seat caches, solo row history, and world-space occluder contours. Historical A/B samples from official levels show roughly 60% lower mean shadow-row recompute time. Whole-frame performance is not yet validated."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("第一轮｜预计算 512 个射线方向，复用线段向量和求交分子，保留原距离编码及遍历顺序。002 单人 345.2→139.1 µs/行；001 本地双人 340.0→136.2 µs/行。", "Pass 1 | Precompute 512 ray directions and reuse segment vectors and intersection numerators without changing the distance encoding or traversal order. 002 solo: 345.2 to 139.1 µs per row; 001 local co-op: 340.0 to 136.2 µs per row."),
+      text("第二轮｜单人与本地双人各座位按需独立缓存，沿用平台显隐和遮挡规则。固定机位 80 次视口处理：原共享槽位重算、提交各 80 次，独立槽位复用推演各 2 次；稳定状态的跨座位绘制不再重复上传。", "Pass 2 | Allocate independent caches for solo and local seats on demand while preserving platform visibility and occlusion rules. Across 80 fixed-view operations, the old shared slot rebuilt and submitted 80 times; the independent-slot replay projects two initial rebuilds and submissions. Stable alternating seats do not trigger redundant uploads."),
+      text("第三轮｜单人最多保留 8 份近期遮挡行，按光源位置、外半径与几何哈希复用，换行时复制已有结果。002 的 42 次相机输入回放：CPU 重算 18→6 次，纹理提交 8→8 次，增加最多 16 KiB CPU 行像素缓冲及少量索引，无新增 GPU 纹理。", "Pass 3 | Keep up to eight recent solo shadow rows, keyed by light position, outer radius, and geometry hash. Reuse rows when their slot changes. In 42 camera inputs in 002, CPU row rebuilds fall from 18 to 6; texture submissions remain 8. The row-pixel buffer adds at most 16 KiB of CPU memory plus small indices, with no additional GPU texture."),
+      text("第四轮｜生成遮挡体复用世界线段；路径引用或世界矩阵变化时重建，光源先按轮廓包围盒粗筛。002（183 线段、12 锚点）56.96→29.25 µs；001（249 线段、9 锚点）64.60→35.21 µs。", "Pass 4 | Reuse generated world-space segments, rebuilding when the path reference or world matrix changes, and reject contours by their bounding boxes before segment filtering. 002 (183 segments, 12 anchors): 56.96 to 29.25 µs; 001 (249 segments, 9 anchors): 64.60 to 35.21 µs."),
+      text("12 月 14 日收尾｜只归档 12 月 11 日四轮既有成果，独立提交游戏 main（64d3141a8441b610c4ec8c00decdc9e8afec3d30）。不改摄像机、结算、Shader、灯光参数或冻结对象。", "December 14 closeout | Archive only the four existing December 11 passes in an isolated game-main commit (64d3141a8441b610c4ec8c00decdc9e8afec3d30). No changes to camera, results, shaders, lighting parameters, or frozen objects.")
+    ],
+    checks: [
+      { title: text("距离行实测 A/B", "Measured shadow-row A/B"), detail: text("原隔离 Unity Editor PlayMode：002 12 个锚点 × 3 组、001 9 个锚点 × 3 组，每组每实现重复 512 行。10,752 个方向 RGBA32 输出逐字节一致。Lighting-Row-AB 2/2，Lighting-Row-Final 10/10。", "Original isolated Unity Editor PlayMode: 12 anchors × 3 groups in 002 and nine anchors × 3 groups in 001, with 512 row solves per implementation per group. RGBA32 output for all 10,752 directions was byte-identical. Lighting-Row-AB 2/2 and Lighting-Row-Final 10/10.") },
+      { title: text("缓存次数与座位隔离", "Cache counts and seat isolation"), detail: text("Lighting-Cache-Probe 2/2；Lighting-Seat-Isolation 12/12；Lighting-Solo-Row-Reuse-AB 12/12。确认真实平台遮挡在左平静/右非平静、交换座位及双方平静时保持正确，单人回放的活跃距离行一致。", "Lighting-Cache-Probe 2/2; Lighting-Seat-Isolation 12/12; Lighting-Solo-Row-Reuse-AB 12/12. Real platform occlusion remained correct with left calm/right non-calm, swapped seats and both calm; active solo replay rows were identical.") },
+      { title: text("轮廓收集实测 A/B", "Measured contour-collection A/B"), detail: text("每组交替重复 2,048 次轮廓收集与整组灯源筛选，取五组中位数。固定姿态、实际破墙、移动平台及座位显隐下，有序候选线段及几何哈希与旧路径一致；Lighting-Contours-AB 12/12。", "Alternate 2,048 repetitions of contour collection and filtering for the complete light set per group; report the median of five groups. Ordered candidate segments and geometry hashes match the old path at fixed poses, after actual wall destruction, with moving platforms, and under per-seat visibility. Lighting-Contours-AB 12/12.") },
+      { title: text("原始证据核对", "Original evidence review"), detail: text("12 月 14 日重新核对隔离工程原有六批 XML 和 A/B 日志，各批均零失败。测试结果来自 12 月 11 日，不累计为独立用例数，不宣称本次重新执行 Unity。", "On December 14 the original six XML batches and A/B logs from the isolated project were reviewed; each batch recorded zero failures. These tests were run on December 11, not rerun for this closeout; counts are not summed as unique test cases.") }
+    ],
+    limitations: [
+      text("距离行与轮廓耗时是不同 CPU 子过程的测量，不可相加或折算 FPS。80→2 是固定机位独立槽位推演；18→6 是 42 次相机输入的重算计数，纹理提交没有下降。", "Row and contour timings measure different CPU subroutines; they cannot be added or converted to FPS. The 80-to-2 figure is a fixed-view independent-slot projection; 18-to-6 counts row recomputes across 42 camera inputs, with unchanged texture submissions."),
+      text("Windows Development Player 的整帧 CPU/GPU、尾延迟、完整移动轨迹、真实分屏画面与最终美术验收仍待完成；本轮不追加优化。附图为原实测数据与明确标注的推演次数绘制，不是游戏运行截图。", "Whole-frame CPU/GPU timings, tail latency, full movement trajectories, real split-screen imagery and final art acceptance remain unverified in the Windows Development Player. No further optimization is included in this closeout. The chart is plotted from the original measured data and explicitly labelled projected counts, not a gameplay capture.")
+    ],
+    nextStep: text("本专项先独立归档；后续仅在另行授权后采集固定路线 Windows Player 整帧基线及分屏 GPU 数据。", "Close this pass independently; collect fixed-route whole-frame Windows Player and split-screen GPU baselines only in a separately authorized pass."),
+    comparison: [],
+    gallery: [image("aao08-lighting-performance-20261211.png", "AAO-08 四轮局部 CPU A/B 与缓存次数", "AAO-08 four-pass CPU A/B and cache counts", "依据原始 Editor PlayMode A/B 日志绘制：遮挡行均值及轮廓中位数（µs），座位缓存推演与单人回放次数。不同子过程独立，不表示整帧或 GPU 性能。", "Chart from original Editor PlayMode A/B logs: row means and contour medians (µs), independent-seat cache projection, and solo replay counts. Separate subroutines, not whole-frame or GPU performance.", 1440, 1040)]
+  },
+  {
     id: "rendering-2d-lighting-editor-blue-flash-20261211",
     date: "2026-12-11",
     title: text("切换情绪时，关卡为什么闪成蓝色？", "Why the level flashed cyan when switching emotions"),
