@@ -1,18 +1,18 @@
 # 主站部署与旧部署记录
 
-现行部署指引，2026-12-05 核实。主站使用 Astro 静态构建，发布目标为 https://leftjun.com。历史记录保留在文末；现行配置以本节和仓库工作流为准。
+现行部署指引，2026-12-05 核实架构，2026-12-14 更新发布验收标准。主站使用 Astro 静态构建，继续采用 Cloudflare + EdgeOne 组合；GitHub Pages 是最低发布交付基线，EdgeOne 主站是后续同步目标。历史记录保留在文末；现行配置以本节和仓库工作流为准。
 
 ## 当前部署架构
 
 | 职责 | 服务 / 地址 |
 | --- | --- |
 | 主站 HTML、非迁移静态资源 | EdgeOne Pages：`https://leftjun.com` |
-| 备用镜像 | GitHub Pages：`https://left-jun.github.io` |
+| 完整镜像 / 最低发布交付基线 | GitHub Pages：`https://left-jun.github.io` |
 | Psykeidos 公开图片、视频、响应式变体 | Cloudflare R2：`https://assets.leftjun.com/projects/psykeidos/` |
 | DNS | Cloudflare Free；主站及旧子站保持原托管目标、DNS only；R2 自定义域名使用托管代理记录 |
 | 源码与源媒体 | GitHub `Left-Jun/Left-Jun.github.io` 的 `main`；本地 `apps/site/public/content-assets/projects/psykeidos/` |
 
-仅迁移 Psykeidos 媒体子树，其他项目、字体、图标和站点仍使用原有部署方式。域名注册仍在腾讯云；保留 DNSPod 旧记录备份，日常发布无需修改 DNS、切换 NS 或登录控制台。
+新增公开媒体原则上优先使用 Cloudflare R2 独立分发，不随 HTML 重复部署。当前已迁移的是 Psykeidos 媒体子树；其他项目、字体、图标和站点仍使用原有部署方式，扩展 R2 范围时单独核对授权、路径及构建映射，不视为已经迁移。域名注册仍在腾讯云；保留 DNSPod 旧记录备份，日常发布无需修改 DNS、切换 NS 或登录控制台。
 
 ## 当前构建配置
 
@@ -34,7 +34,14 @@
 
 `edgeone.json` 定义主站构建命令 `npm run build:site && node scripts/prune-r2-media.mjs && npm run check:links && node scripts/dedupe-edgeone-static.mjs`、输出目录 `apps/site/dist` 和 www 重定向。加速区域仍以控制台实际设置为准。
 
-发布后应实际检查 `leftjun.com` 上的目标页面与资源。GitHub Actions 成功或备用域名可访问，不能单独证明主域名已经同步。正常推送前先检查工作树与远端；若原工作区存在无关脏文件或分支分歧，从最新 origin/main 建立隔离 worktree，明确选择提交文件，不强推、不整树覆盖、不丢弃已有改动。
+正常推送前先检查工作树与远端；若原工作区存在无关脏文件或分支分歧，从最新 origin/main 建立隔离 worktree，明确选择提交文件，不强推、不整树覆盖、不丢弃已有改动。
+
+### 分级交付与额度限制（2026-12-14）
+
+1. 最低发布交付：本轮内容正常提交至 GitHub main，GitHub Pages 构建及部署成功；实际检查 `https://left-jun.github.io` 的本轮页面、双语内容、导航与引用资源正确且对应本轮版本。新增或修改的 R2 媒体须确认真实内容可用，不能仅凭 CI 成功或首页 HTTP 200 判定完成。
+2. 主站同步：最低交付通过后，再检查 EdgeOne 自动部署结果与 `https://leftjun.com` 对应页面。主站与镜像独立验收，不以镜像成功冒充主站更新。
+3. EdgeOne 因月度构建/部署额度耗尽时，保留上一个正常生产版本，将本轮记为“最低发布交付完成（GitHub Pages / R2），EdgeOne 主站待同步（额度限制）”。不阻塞开发日志交付和后续研发，不反复触发构建，不擅自充值、升级套餐或修改 DNS。根据用户提供的信息，当前额度通常每月 23 日刷新；实际周期和剩余额度以控制台为准，额度恢复后集中同步最新版本。
+4. 若主站失败原因并非已确认的额度限制，记录真实原因或“尚未确认”，区分代码、构建、平台、缓存问题。镜像或必要媒体未通过则最低交付未完成。反馈中提供已核验的镜像详情 URL，并分别记录提交 SHA、R2 结果、镜像结果和主站结果。
 
 ## 从旧分支保留的 EdgeOne 记录
 
@@ -73,9 +80,9 @@ Emotion Mask / Psykeidos 的开发日志图片、视频和响应式图片变体�
 ### 发布验收与回退
 
 1. 检查提交 SHA、GitHub Actions 的 build/deploy 与 R2 上传结果；若为 EdgeOne，核对生产部署指向同一 SHA。
-2. 请求实际主域名的中英文日志、图片与视频；核对页面内容、R2 URL、HTTP 200、媒体类型及视频 Range 206。必要时使用不重复的查询参数区分旧缓存；同名媒体还需核对内容。
+2. 先请求 GitHub Pages 镜像的中英文目标页面、图片与视频，核对本轮内容、R2 URL、HTTP 200、媒体类型及视频 Range 206；再独立检查实际主域名。必要时使用不重复的查询参数区分旧缓存；同名媒体还需核对内容。
 3. 构建前执行 `npm test`、`npm run validate:content`、`npm run validate:media`、`npm run check:site`；构建后执行产物裁剪及 `npm run check:links`。裁剪发现旧路径时先修引用，不绕过检查。
-4. 若媒体上传失败，先恢复上传或重新同步，再验收；若主站发布失败，保留上一个生产版本，通过正常提交修复或使用平台已知成功的版本回退。不得清空 R2、删除源素材、强推 main 或为掩盖部署失败修改 DNS。回退到迁移前版本时必须同时恢复其原媒体打包方式。
+4. 若媒体上传失败，先恢复上传或重新同步，再验收；若主站发布失败，保留上一个生产版本，已确认额度限制则按分级交付规则延期，实际代码故障则通过正常提交修复或使用平台已知成功的版本回退。不得清空 R2、删除源素材、强推 main 或为掩盖部署失败修改 DNS。回退到迁移前版本时必须同时恢复其原媒体打包方式。
 
 GitHub 仓库的 Actions Repository Secrets `R2_ACCESS_KEY_ID` 和 `R2_SECRET_ACCESS_KEY` 已配置。当前使用的 User API Token 为 `leftjun-assets-uploader-20261204`，仅授予 `leftjun-assets` bucket 的 `Object Read & Write` 权限，有效期至 2027-12-04；旧 Token `leftjun-assets-uploader` 已在两个 Secret 更新后撤销。凭据只保存在 GitHub Secrets，不得提交到仓库或写入公开日志。以后轮换 Token 时需同步更新这两个 Secret。
 

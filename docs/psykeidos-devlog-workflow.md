@@ -9,7 +9,7 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 - 日志列表：`/projects/psykeidos/devlog/`，英文入口在 `/en/` 下。
 - 单轮记录：`/projects/psykeidos/devlog/<version>/`。
 - 公开媒体源文件：`apps/site/public/content-assets/projects/psykeidos/`；正式线上分发：`https://assets.leftjun.com/projects/psykeidos/`（Cloudflare R2）。
-- 现行发布权威：[主站部署指引](no-icp-deployment.md)（2026-12-05）；旧 Hugo、仅 GitHub Pages 或所有媒体随网站打包的流程均为历史。
+- 现行发布权威：[主站部署指引](no-icp-deployment.md)（2026-12-14 分级验收）；采用 Cloudflare + EdgeOne，GitHub Pages 是最低发布交付基线，R2 独立分发公共媒体，EdgeOne 主站尽量同步。旧 Hugo 和所有媒体随网站打包的流程均为历史。
 
 ## 研发主题与专项（2026-12-07）
 
@@ -36,8 +36,8 @@ Psykeidos 是独立项目，承继 Emotion Mask 的情绪切换与 2.5D 角色�
 3. 用真实渲染制作网页图片，保留画幅与比例。不要公开私人邮件、邮箱地址、绝对磁盘路径、内部交接、凭据或未经要求发布的模型源文件。
 4. 执行媒体优化、`npm test`、`npm run validate:content`、`npm run validate:media`、`npm run check:site`、`npm run build:site`、`node scripts/prune-r2-media.mjs` 和 `npm run check:links`。检查中文和英文页面，以及桌面和手机布局。裁剪仅作用于生成的 dist，保留本地源媒体。
 5. 每轮完成后正常发布到 GitHub `main`。先核对 `git status --short --branch` 与最新 origin/main；工作区脏或落后时使用独立 worktree，不覆盖并行修改。若有新媒体，优先先提交纯媒体源文件和其变体，确认 `Upload Psykeidos media to R2` 成功、正式资源地址返回正确内容，再推送引用媒体的日志数据及 manifest；若同批推送，GitHub Pages 先上传再构建，EdgeOne 不等待该工作流，须额外核对时序。无需新增长期分支。纯媒体推送跳过 GitHub Pages 构建，但 EdgeOne 仍可能触发；不新增内容时无需重新部署页面。需要补齐时从 main 手动运行媒体同步工作流。
-6. 发布目标为 **https://leftjun.com**（EdgeOne Pages）。实际核对主域名项目页、该轮双语日志和 `assets.leftjun.com` 的真实图片/视频；视频另验证 Range 请求 206。记录提交 SHA、两套部署与媒体上传结果。GitHub Actions 成功或 `github.io` 可访问均不能替代主站验收；主站未同步时记录为发布未完成，先检查自动部署及缓存，不直接要求登录控制台或修改 DNS。
-7. 主站确认更新后，在既有验收邮件线程发送一次简短完成通知和该轮 `leftjun.com` 固定网址，不附成果包。先记录版本与部署标识防止重复发送；发送结果不明时检查已发送记录，不直接重发。
+6. 最低发布交付为 **https://left-jun.github.io**（GitHub Pages）：实际核对镜像项目页、该轮双语日志、导航及 `assets.leftjun.com` 的真实图片/视频；视频另验证 Range 请求 206。镜像正确更新且媒体可用后，最低交付即完成。随后独立检查 **https://leftjun.com**（EdgeOne Pages）主站同步结果，分别记录提交 SHA、两套部署与媒体上传结果。若主站因已确认的额度限制不能部署，标记“最低发布交付完成，主站待同步（额度限制）”，不阻塞本轮交付，不反复构建或擅自购买套餐；通常每月 23 日额度刷新（以控制台为准），恢复后集中同步最新版本。其他故障据实记录，不能将镜像成功冒充主站成功。
+7. 在已有授权的验收邮件流程中，最低交付通过即可发送一次简短完成通知，附已核验的本轮 GitHub Pages 固定网址；主站亦已更新则附主站网址，未更新则明确待同步及原因，不附成果包。先记录版本与部署标识防止重复发送；发送结果不明时检查已发送记录，不直接重发。主站后续同步不自动重复发送整轮通知。
 8. 有效反馈须对应当前成果版本。先登记新增反馈，再保存现状并按既有授权修改；冲突或越界要求由项目负责人确认。无新反馈时不重复通知。
 
 ## 曲线与节奏配图门禁（2026-12-10）
