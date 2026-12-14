@@ -108,6 +108,21 @@ test("title arrival gate record preserves source-derived timing and the open vis
   assert.match(entry.gallery[0].caption.en, /not measured frame timing or a runtime capture/);
 });
 
+test("current Camera Wall record supersedes endpoint-preview weighting and documents the directional distance rule", () => {
+  const current = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-directional-distance-release-20261214");
+  const previous = psykeidosDevlogs.find((entry) => entry.id === "camera-walls-endpoint-distance-20261210");
+  assert.ok(current && previous);
+  assert.equal(current.technicalStatus, "passed");
+  assert.equal(current.artStatus, "pending");
+  assert.equal(current.gallery.length, 1);
+  assert.match(current.changes.map((item) => item["zh-cn"]).join(" "), /Influence=1.*区间外为 0.*实际位移.*三次剩余偏移/s);
+  assert.match(current.changes.map((item) => item.en).join(" "), /camera X fixed while the ordinary framing center catches up.*actual normal-axis travel/s);
+  assert.match(current.limitations.map((item) => item.en).join(" "), /not a gameplay screenshot or measured trajectory/);
+  assert.equal(previous.archive?.supersededBy, current.id);
+  assert.ok(previous.archive?.relatedIds?.includes(current.id));
+  assert.match(previous.summary.en, /fully superseded on December 14/);
+});
+
 test("each published devlog appears once in the monthly update stream in both languages", () => {
   for (const lang of ["zh-cn", "en"]) {
     const records = getPsykeidosDevlogTimelineEntries(lang);

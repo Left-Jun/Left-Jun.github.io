@@ -42,6 +42,92 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "camera-walls-directional-distance-release-20261214",
+    date: "2026-12-14",
+    title: text("摄像机墙：端点退出改为方向性距离释放", "Camera walls: directional, distance-driven release at finite spans"),
+    summary: text(
+      "废除端点距离、视野重合和覆盖比例形成的渐进预览。角色脚点进入有限墙段时，完整墙体约束接管；离开时捕获实际输出镜头。远离旧墙时镜头保持世界坐标，直到普通构图追上；朝旧墙移动时，才按实际法线位移通过三次曲线恢复构图。",
+      "Endpoint-distance, viewport-overlap and coverage-based previews are removed. The full wall constraint activates while the player's foot is inside the authored finite span. On exit, the actual output shot is captured. Moving away holds the camera in world space until ordinary framing catches up; moving toward the old wall restores the composition through a cubic curve driven only by actual normal-axis travel."
+    ),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text(
+        "有效段｜竖墙只检查脚点 Y 是否处于墙段范围，横墙只检查脚点 X。区间内 Influence=1，区间外为 0；删除端点缓冲、法线距离门限、视野重合、覆盖比例及部分权重。",
+        "Finite-span gate | A vertical wall checks the foot's Y coordinate; a horizontal wall checks X. Influence is 1 inside the authored interval and 0 outside. Endpoint buffers, normal-distance gates, viewport overlap, coverage ratios and partial weights are removed."
+      ),
+      text(
+        "退出捕获｜玩家脚点离开有效段时，从上一帧实际输出相机捕获法线轴世界坐标，并记录墙体自由普通构图中心。保留当时镜头，不把目标交给时间型回归。",
+        "Exit capture | When the foot leaves the active span, capture the normal-axis world position from the preceding rendered output camera and record the wall-free ordinary-follow center. Preserve the current shot instead of handing it to a time-based return."
+      ),
+      text(
+        "远离旧墙｜以左墙为例，角色向右移动时，镜头 X 坐标保持不动；普通构图中心从后方追上。角色停下或只沿切向移动，不会因时间流逝而推进释放。",
+        "Moving away | With a wall on the left, rightward player movement leaves camera X fixed while the ordinary framing center catches up from behind. Stopping or moving only along the tangent does not advance release with elapsed time."
+      ),
+      text(
+        "朝向旧墙｜只有角色沿法线朝旧墙的实际位移累计 s。以 α=1.5 使用三次剩余偏移 e(s)=e₀(1−3u²+2u³)，u=clamp01(s/(α|e₀|))；导出的速度倍率 K(u)=1+6u(1−u)/α，首尾 1×、中点 2×。",
+        "Moving toward | Only actual normal-axis travel toward the old wall accumulates s. With α=1.5, the remaining offset follows e(s)=e₀(1−3u²+2u³), where u=clamp01(s/(α|e₀|)). The derived speed multiplier K(u)=1+6u(1−u)/α is 1× at both ends and peaks at 2× midway."
+      ),
+      text(
+        "重入与系统边界｜重新进入墙段时完整约束重新生效，由原有轴向过渡接管。保留墙厚跨侧、有效多墙共同约束、LensReduction、Camera Zone、Horizon、Level Boundary 与 Cinemachine 原有链路；没有新增摄像机系统。",
+        "Re-entry and system boundaries | Re-entering the authored span restores the full constraint through the existing axis handoff. Wall-thickness crossing, all active walls, LensReduction, Camera Zones, Horizon, Level Boundary and the existing Cinemachine pipeline remain in place; no separate camera system is added."
+      )
+    ],
+    checks: [
+      {
+        title: text("EditMode · 116/116", "EditMode · 116/116"),
+        detail: text(
+          "GameplayCameraBarrierEditModeTests 66/66、GameplayCameraDirectorEditModeTests 42/42、GameplayCameraGroundReferenceEditModeTests 8/8，三组共 116 项全部通过。覆盖墙段内外门控、水平/竖直墙、两侧方向、远离等待普通构图追上、朝墙距离曲线、停顿、重入、多墙、镜头缩放、Director handoff 与 Horizon / Level Boundary。",
+          "GameplayCameraBarrierEditModeTests 66/66, GameplayCameraDirectorEditModeTests 42/42 and GameplayCameraGroundReferenceEditModeTests 8/8: all 116 tests passed. Coverage includes finite-span activation, horizontal/vertical walls, both sides, away-and-catch-up behavior, toward-wall distance curves, stopping, re-entry, multiple walls, lens fitting, Director handoff and Horizon / Level Boundary."
+        )
+      },
+      {
+        title: text("PlayMode · 真实 Director / Cinemachine 链路", "PlayMode · real Director / Cinemachine pipeline"),
+        detail: text(
+          "定向用例覆盖水平墙、非对称方向释放、Zone 同时切换、垂直重入、墙厚跨侧及 Horizon / Level Boundary。另以 16:9 与 4:3 跑完 28 条组合轨迹，逐帧检查位置步长与稳定速度变化。",
+          "Targeted cases cover horizontal walls, asymmetric directional release, concurrent Zone transitions, vertical re-entry, wall-thickness crossing and Horizon / Level Boundary. A further 28 combined trajectories run at 16:9 and 4:3, checking per-frame position steps and stable velocity changes."
+        )
+      },
+      {
+        title: text("源码与工程检查", "Source and project checks"),
+        detail: text(
+          "旧 EndpointPreparation、EndpointReleased、EndpointPreview 与端点覆盖率状态已从运行时移除；修改范围仅涉及现有墙体求解、Director handoff 与相应回归。",
+          "The old EndpointPreparation, EndpointReleased, EndpointPreview and endpoint-coverage states have been removed from runtime code. Changes stay within the existing wall solver, Director handoff and their regression tests."
+        )
+      }
+    ],
+    limitations: [
+      text(
+        "本轮完成定向自动化回归，但尚未在正式关卡中进行人工实机手感验收；也未运行全工程测试套件、发行构建或设备回归。",
+        "Targeted automated regressions are complete, but hands-on feel has not yet been reviewed in an official level. The full project test suite, release build and device regression have not been run."
+      ),
+      text(
+        "附图是根据当前源码和数学关系绘制的 SVG 示意，不是游戏截图或实测轨迹。",
+        "The figure is an SVG schematic derived from the current source and mathematical model, not a gameplay screenshot or measured trajectory."
+      ),
+      text(
+        "首次组合 PlayMode 批次曾出现一次长轨迹帧采样阈值失败；随后独立重跑 28 条轨迹审计通过，最终完整 7 项 PlayMode 批次也 7/7 通过。Unity Test Framework 在退出 PlayMode 时另记录一条 BackgroundWatcher NullReferenceException（PackageCache PlaymodeLauncher.cs:113），测试任务本身成功且没有项目脚本堆栈。",
+        "The first combined PlayMode batch had one frame-sampling threshold failure in the long trajectory audit. The 28-route audit then passed in isolation, and the final complete seven-case PlayMode batch passed 7/7. Unity Test Framework also logged a BackgroundWatcher NullReferenceException on PlayMode exit (PackageCache PlaymodeLauncher.cs:113); the test job itself succeeded and showed no project-script stack trace."
+      )
+    ],
+    nextStep: text(
+      "在正式关卡和工坊分别验证：左墙离段后向右移动时画面 X 固定至普通构图追上，反向向左时按距离曲线超前恢复；再检查横墙轴向对称、重入、多墙与 Zone / Horizon / Level Boundary 组合。",
+      "Review the behavior in both an official level and Workshop: after leaving a left wall, move right and confirm camera X stays fixed until ordinary framing catches up; reverse left and confirm distance-driven recovery moves ahead. Then check horizontal symmetry, re-entry, multiple walls and Zone / Horizon / Level Boundary combinations."
+    ),
+    comparison: [],
+    gallery: [
+      image(
+        "camera-wall-span-directional-release-20261214.webp",
+        "有限墙段与方向性距离释放 · 源码推导示意",
+        "Finite wall span and directional distance release · source-derived schematic",
+        "展示墙段有效门控、退出捕获、远离时镜头固定，以及朝墙时按实际位移推进的三次曲线。竖墙与横墙互换法线轴/切向轴；非实机截图。",
+        "Shows the finite-span gate, exit capture, fixed camera while moving away and cubic recovery driven by actual travel toward the wall. Horizontal and vertical walls swap normal/tangent axes. Not a runtime capture.",
+        2400,
+        1620
+      )
+    ]
+  },
+  {
     id: "ui-glass-pixel-workbench-20261214",
     date: "2026-12-14",
     title: text("像素工作台：空白会透，笔迹有实底", "Pixel workbench: translucent blanks, solid backing for ink"),
@@ -371,8 +457,9 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
     id: "camera-walls-endpoint-distance-20261210",
     date: "2026-12-10T16:05:00+08:00",
-    title: text("摄像机墙：端点预移动的动态距离门限", "Camera barriers: viewport-relative endpoint preview"),
-    summary: text("实际跳跃中发现远离墙体时仍可能受到端点镜头牵引。本轮增加随视野尺寸变化的法线距离权重，让端点预移动可以在玩家离开有效范围时连续退出。", "Playtesting revealed unwanted camera pull near a barrier endpoint even when moving away from the wall. This iteration adds a viewport-relative normal-distance weight so endpoint preview can disengage as the player leaves its effective range."),
+    archive: { type: "retrospective", developmentStart: "2026-12-10", developmentEnd: "2026-12-10", archivedAt: "2026-12-14", relatedIds: ["camera-walls-directional-distance-release-20261214"], supersededBy: "camera-walls-directional-distance-release-20261214" },
+    title: text("摄像机墙：端点预移动的动态距离门限（历史候选，已废弃）", "Camera barriers: viewport-relative endpoint preview (superseded historical candidate)"),
+    summary: text("本篇记录 12 月 10 日提出的端点预移动候选：以视野尺寸和法线距离调节端点权重。该方案已于 2026-12-14 被完整替代，不再作为当前实现依据；当前规则改为有限墙段完整生效、退出捕获实际镜头、远离固定并在朝墙时按实际距离恢复。", "This entry preserves the December 10 endpoint-preview candidate, which weighted endpoint influence by viewport size and normal distance. It was fully superseded on December 14 and is no longer an implementation reference. The current rule uses full finite-span activation, captures the actual shot on exit, holds while moving away and restores by actual distance only when moving toward the wall."),
     technicalStatus: "pending",
     artStatus: "pending",
     changes: [
