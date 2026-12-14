@@ -42,6 +42,35 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "camera-walls-four-directional-bounds-20261214",
+    date: "2026-12-14",
+    title: text("摄像机墙：四向最近边界与连续构图", "Camera walls: four-direction nearest bounds and continuous framing"),
+    summary: text("以角色脚点为基准，动态选择上下左右各自最近的有效墙面。几何边界与镜头控制权分离：远墙接替不必导致镜头回正，只有实际构图冲突才平滑接管。", "The player's foot selects the nearest valid wall face independently on each of four sides. Geometric bounds and camera ownership are separate: a distant replacement does not force recentering; an actual framing conflict triggers the existing smooth handoff."),
+    technicalStatus: "passed",
+    artStatus: "pending",
+    changes: [
+      text("四向选择｜有限墙段内 Influence=1，段外为0。左/下取最大有效墙面坐标，右/上取最小有效墙面坐标；保留墙厚跨侧语义及双侧夹窄。距离只用于选择边界，不引入端点衰减或视野重叠权重。", "Four-side selection | Influence is 1 inside each authored finite span and 0 outside. Select the maximum lower face and minimum upper face on each axis. Preserve wall-thickness crossing and opposing-wall lens fitting, without reintroducing endpoint fading or viewport-overlap weights."),
+      text("控制权｜离开实际约束画面的近墙时保留上一帧真实镜头；远墙相容则继续原方向性距离释放，冲突或原墙重新成为最近边界时才接管。未实际影响构图的远墙退出不捕获无关偏移。", "Ownership | Preserve the previous rendered camera when leaving a wall that actually influenced framing. A compatible distant wall retains the existing directional distance release; a conflict or reacquisition of the original nearest wall hands control back. A non-binding departing wall must not capture unrelated offsets."),
+      text("距离与交接｜保留 α=1.5 三次位移曲线。远离保持、朝墙恢复、停止及切向不推进；同一采样只消费一次位移，完成采样仍保留直接输出权。后续 Camera Zone 的另一轴时间线不被释放取消。", "Distance and handoff | Keep the cubic displacement curve with α=1.5. Moving away holds the camera, moving toward recovers, and stopping or tangent travel does not advance recovery. Consume displacement once per sample and preserve output ownership on the terminal sample. A later Camera Zone retains its timeline on the other axis."),
+      text("组合问题修正｜横墙退出与另一轴穿墙扩展视野同时发生时，释放必须与当前镜头、请求的目标镜头及已启动跨侧的目标房间尺寸相容。否则保留原有空间过渡，避免释放权反复切换造成突变。", "Compound transition fix | When a horizontal wall exit coincides with crossing and lens expansion on the other axis, release must fit the current lens, requested target lens and destination room of the active crossing. Otherwise retain the existing spatial handoff to avoid discontinuities from transient ownership changes.")
+    ],
+    checks: [
+      { title: text("EditMode · 125/125", "EditMode · 125/125"), detail: text("墙体75项、Director42项、地平线8项通过；新增9项覆盖四向镜像、远墙相容与冲突、非约束墙退出、重复求解及终点输出权。", "All 75 wall, 42 Director and 8 ground-reference tests passed. Nine new cases cover four-side symmetry, compatible and conflicting replacements, non-binding exits, duplicate solves and terminal output ownership.") },
+      { title: text("PlayMode · 9/9", "PlayMode · 9/9"), detail: text("实际 Director/Cinemachine 链路定向回归全部通过；包含远墙与后续 Zone、三墙组合专项及16:9、4:3各14条共28条连续性路线，未放宽原位置与速度门限。", "All nine targeted tests passed through the real Director/Cinemachine pipeline, including distant-wall and later-Zone cases, the compound-wall case, and 28 continuity routes (14 at each of 16:9 and 4:3). Existing position and velocity thresholds were not relaxed.") },
+      { title: text("失败与复测", "Failures and retesting"), detail: text("中间批次曾复现16:9三墙路线约1.043世界单位的单帧纵向跳变；修正当前/请求视野相容性后，4:3仍有速度变化8.80（门限8）。补查已开始跨侧的目标房间视野，最终完整批次9/9通过。", "An intermediate run reproduced a roughly 1.043-world-unit vertical step in a 16:9 compound-wall route. Checking current and requested lens compatibility removed the large step, but a 4:3 velocity change of 8.80 still exceeded the threshold of 8. Checking the active crossing's destination-room lens resolved the remaining recorded failure in the final 9/9 batch.") },
+      { title: text("提交前审查", "Pre-commit review"), detail: text("复核四向最内侧墙面选择、释放控制权、位移采样及目标镜头相容性；保留原求解器、墙厚跨侧、LensReduction、Zone、Horizon、Level Boundary 和 Cinemachine。冻结硬保护未发现失败；不混入并行开发内容。", "Reviewed innermost-face selection, release ownership, displacement sampling and target-lens compatibility. The existing solver, wall crossing, LensReduction, Zone, Horizon, Level Boundary and Cinemachine remain in place. No hard freeze-protection failure was found; unrelated parallel work is excluded.") }
+    ],
+    limitations: [
+      text("本轮用户暂无法进行人工游玩验收；自动化通过不等于正式关卡或 Workshop 手感已认可。全工程测试、发行构建与设备验证未执行。", "Hands-on gameplay review is currently unavailable. Passing automated tests does not constitute acceptance of official-level or Workshop feel. Full-project tests, release builds and device checks were not run."),
+      text("附图为源码规则的几何示意，并非运行截图或实测轨迹；测试覆盖有限组合，不保证任意墙体布局均已验证。", "The figure is a geometric schematic of the source rules, not a runtime screenshot or measured trajectory. Regression coverage is finite and does not validate every possible wall layout.")
+    ],
+    nextStep: text("有条件时，在正式关卡及工坊验证多墙连续跳跃、折返、横墙与竖墙交叉、镜头倍率变化和 Zone 切换的实际手感。", "When hands-on testing is available, review continuous jumps and reversals through multiple walls, horizontal/vertical wall intersections, lens changes and Zone transitions in official levels and Workshop."),
+    comparison: [],
+    gallery: [
+      image("camera-wall-four-directional-bounds-20261214.webp", "四向最近有效边界与控制权 · 几何示意", "Four-direction nearest valid bounds and ownership · geometric schematic", "蓝色为当前几何边界，灰色为未选中或已退出墙体，橙色为角色。近墙A退出后远墙B接替左边界，但与保持镜头不冲突时X不回正。设计示意，非实测。", "Blue marks selected geometric bounds, grey marks unselected or exited walls, and orange marks the actor. Far wall B replaces near wall A on the left; camera X remains held when the replacement is compatible. Design schematic, not measured output.", 1920, 840)
+    ]
+  },
+  {
     id: "camera-walls-directional-distance-release-20261214",
     date: "2026-12-14",
     title: text("摄像机墙：端点退出改为方向性距离释放", "Camera walls: directional, distance-driven release at finite spans"),
