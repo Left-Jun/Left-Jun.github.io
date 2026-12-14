@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectPortfolioCard from "./ProjectPortfolioCard.astro";
 import ProgramProjectCard from "./ProgramProjectCard.astro";
+import { devlogColumns, devlogColumnUrl } from "../data/psykeidos-devlogs";
 import {
   PROJECT_PORTFOLIO_FILTERS,
   buildProjectTypeCounts,
@@ -146,6 +147,10 @@ const labels = {
     </section>
 
     <p class="projects-portfolio__empty" data-project-filter-empty hidden>{labels.empty}</p>
+    <section class="projects-portfolio__section" aria-labelledby="related-columns-title">
+      <div class="projects-portfolio__section-heading"><div><h2 id="related-columns-title">{isEn ? "Related columns" : "其他相关专栏"}</h2></div></div>
+      <p><a href={devlogColumnUrl(lang, "limenauts")}>{devlogColumns.limenauts.title[lang]}</a></p>
+    </section>
   </div>
 </BaseLayout>
 

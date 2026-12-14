@@ -4,28 +4,37 @@ import Icon from "./Icon.astro";
 import type { SiteLanguage } from "../lib/seo";
 import { devlogAsset, devlogArtStatus, devlogDate, orderedPsykeidosDevlogs, psykeidosDevlogUrl, psykeidosProjectUrl } from "../data/psykeidos-devlogs";
 import { classifyDevlog, devlogTopics, devlogTopicUrl } from "../data/psykeidos-devlog-topics";
-interface Props { lang?: SiteLanguage; topicId?: string }
-const { lang = "zh-cn", topicId } = Astro.props;
+import { devlogColumns, devlogColumnUrl, type DevlogColumnId } from "../data/psykeidos-devlogs";
+interface Props { lang?: SiteLanguage; topicId?: string; columnId?: DevlogColumnId }
+const { lang = "zh-cn", topicId, columnId } = Astro.props as Props;
 const isEn = lang === "en";
 const all = orderedPsykeidosDevlogs();
+const column = columnId ? devlogColumns[columnId] : undefined;
 const topic = devlogTopics.find(t => t.id === topicId);
-const entries = !topicId || topicId === "all" ? all : all.filter(e => classifyDevlog(e).topic === topicId);
+const entries = columnId ? all.filter(e => e.columns?.includes(columnId)) : !topicId || topicId === "all" ? all : all.filter(e => classifyDevlog(e).topic === topicId);
 const unknown = all.filter(e => classifyDevlog(e).topic === "unclassified");
 const allTitle = isEn ? "All development records" : "全部开发记录";
 const topicTitle = topic?.title[lang] ?? (topicId === "unclassified" ? (isEn ? "Awaiting classification" : "待归类记录") : allTitle);
-const title = `Psykeidos · ${topicId ? topicTitle : isEn ? "Development log" : "开发日志"}`;
-const description = topic?.description[lang] ?? (isEn ? "Follow development tracks, their specialized studies and the real evidence behind each revision." : "按研发主题与专项，追踪 Psykeidos 的设计演变、实机证据及阶段验收。");
+const title = column?.title[lang] ?? `Psykeidos · ${topicId ? topicTitle : isEn ? "Development log" : "开发日志"}`;
+const description = column?.description[lang] ?? topic?.description[lang] ?? (isEn ? "Follow development tracks, their specialized studies and the real evidence behind each revision." : "按研发主题与专项，追踪 Psykeidos 的设计演变、实机证据及阶段验收。");
 const alternateLang: SiteLanguage = isEn ? "zh-cn" : "en";
 const indexUrl = psykeidosDevlogUrl(lang);
 const urlFor = (id: string) => devlogTopicUrl(lang, id);
 const groups = topic?.specialties.length ? [
   ...topic.specialties.map(s => ({ ...s, entries: entries.filter(e => classifyDevlog(e).specialty === s.id) })),
   ...((entries.some(e => !topic.specialties.some(s => s.id === classifyDevlog(e).specialty))) ? [{ id: "other", title: { "zh-cn": "其他记录", en: "Other records" }, entries: entries.filter(e => !topic.specialties.some(s => s.id === classifyDevlog(e).specialty)) }] : [])
-] : [{ id: "records", title: { "zh-cn": "开发记录", en: "Development records" }, entries: topicId ? entries : entries.slice(0, 6) }];
+] : [{ id: "records", title: { "zh-cn": "开发记录", en: "Development records" }, entries: topicId || columnId ? entries : entries.slice(0, 6) }];
 const countText = (n: number) => isEn ? `${n} ${n === 1 ? "record" : "records"}` : `${n} 篇记录`;
 const topicCover = (records: typeof all) => records.map(record => record.gallery[0] ?? record.comparison[0]).find(Boolean);
+const projectsUrl = isEn ? "/en/projects/" : "/projects/";
+const cardCover = (entry: typeof all[number]) => column ? entry.comparison[0] ?? entry.gallery[0] : entry.gallery[0];
+const relatedColumnIds = [...new Set(entries.flatMap(e => e.columns ?? []))];
 ---
-<BaseLayout lang={lang} title={title} description={description} image={devlogAsset(entries[0]?.gallery[0]?.file || "cover.jpg")} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={topicId ? devlogTopicUrl(alternateLang, topicId) : psykeidosDevlogUrl(alternateLang)} alternateLang={alternateLang} breadcrumbs={[
+<BaseLayout lang={lang} title={title} description={description} image={devlogAsset((entries[0] && cardCover(entries[0])?.file) || "cover.jpg")} active="projects" bodyClass="psykeidos-devlog-page" alternateUrl={columnId ? devlogColumnUrl(alternateLang, columnId) : topicId ? devlogTopicUrl(alternateLang, topicId) : psykeidosDevlogUrl(alternateLang)} alternateLang={alternateLang} breadcrumbs={columnId ? [
+  { name: isEn ? "Home" : "首页", url: isEn ? "/en/" : "/" },
+  { name: isEn ? "Projects" : "作品", url: projectsUrl },
+  { name: title, url: devlogColumnUrl(lang, columnId) }
+] : [
   { name: isEn ? "Home" : "首页", url: isEn ? "/en/" : "/" },
   { name: "Psykeidos", url: psykeidosProjectUrl(lang) },
   { name: isEn ? "Development log" : "开发日志", url: indexUrl },
@@ -33,14 +42,14 @@ const topicCover = (records: typeof all) => records.map(record => record.gallery
 ]}>
   <div class="devlog-index">
     <header class="log-intro">
-      <a class="back-link" href={topicId ? indexUrl : psykeidosProjectUrl(lang)}><Icon name="chevron-right" /><span>{topicId ? (isEn ? "Development topics" : "开发主题目录") : "Psykeidos"}</span></a>
-      <p class="eyebrow">Psykeidos / {isEn ? "Development log" : "开发日志"}</p>
-      <h1>{topicId ? topicTitle : (isEn ? "Development by topic." : "按主题阅读开发日志")}</h1>
+      <a class="back-link" href={column ? projectsUrl : topicId ? indexUrl : psykeidosProjectUrl(lang)}><Icon name="chevron-right" /><span>{column ? (isEn ? "Projects" : "作品") : topicId ? (isEn ? "Development topics" : "开发主题目录") : "Psykeidos"}</span></a>
+      <p class="eyebrow">{column ? "EXPLORE · CREATE · BEYOND" : "Psykeidos / " + (isEn ? "Development log" : "开发日志")}</p>
+      <h1>{column ? title : topicId ? topicTitle : (isEn ? "Development by topic." : "按主题阅读开发日志")}</h1>
       <p class="intro-copy">{description}</p>
-      <div class="intro-footer"><span>{countText(entries.length)} · Blender / Unity</span><a href={topicId ? urlFor("all") : `${isEn ? "/en" : ""}/projects/emotion-mask/`}>{topicId ? allTitle : (isEn ? "Continued from Emotion Mask" : "承继自 Emotion Mask")}<Icon name="chevron-right" /></a></div>
+      <div class="intro-footer"><span>{countText(entries.length)}{!column && " · Blender / Unity"}</span><a href={column ? indexUrl : topicId ? urlFor("all") : `${isEn ? "/en" : ""}/projects/emotion-mask/`}>{column ? (isEn ? "Game development logs" : "游戏开发日志") : topicId ? allTitle : (isEn ? "Continued from Emotion Mask" : "承继自 Emotion Mask")}<Icon name="chevron-right" /></a></div>
     </header>
 
-    {!topicId ? <section aria-labelledby="topics-title">
+    {!column && (!topicId ? <section aria-labelledby="topics-title">
       <div class="section-heading"><h2 id="topics-title">{isEn ? "Development topics" : "研发主题"}</h2><a class="read-link" href={urlFor("all")}>{allTitle}<Icon name="chevron-right" /></a></div>
       <div class="topic-grid">
         {devlogTopics.map((t, i) => {
@@ -60,26 +69,30 @@ const topicCover = (records: typeof all) => records.map(record => record.gallery
       <a href={indexUrl}>{isEn ? "Topic directory" : "主题目录"}</a>
       {devlogTopics.map(t => <a href={urlFor(t.id)} aria-current={topicId === t.id ? "page" : undefined}>{t.title[lang]}</a>)}
       <a href={urlFor("all")} aria-current={topicId === "all" ? "page" : undefined}>{allTitle}</a>
-    </nav>}
+    </nav>)}
 
     {topic?.specialties.length ? <nav class="specialty-nav" aria-label={isEn ? "Specialized studies" : "专项目录"}>
       {groups.map(g => <a href={`#${g.id}`}>{g.title[lang]} <span>{g.entries.length}</span></a>)}
     </nav> : null}
     {groups.map(group => <section id={group.id} aria-labelledby={`${group.id}-title`}>
-      <div class="section-heading"><h2 id={`${group.id}-title`}>{!topicId ? (isEn ? "Latest updates" : "近期更新") : group.title[lang]}</h2><span>{countText(group.entries.length)}</span></div>
+      <div class="section-heading"><h2 id={`${group.id}-title`}>{!topicId && !column ? (isEn ? "Latest updates" : "近期更新") : group.title[lang]}</h2><span>{countText(group.entries.length)}</span></div>
       {group.entries.length === 0 ? <p class="empty-note">{isEn ? "No published records yet." : "暂未发布记录。"}</p> : <ol class="log-list">
-        {group.entries.map(entry => <li>
-          <a class:list={["log-card", !entry.gallery.length && "text-only"]} href={psykeidosDevlogUrl(lang, entry.id)}>
-            {entry.gallery[0] && <div class="log-card__image"><img src={devlogAsset(entry.gallery[0].file)} width={entry.gallery[0].width} height={entry.gallery[0].height} alt={entry.gallery[0].title[lang]} loading="lazy" decoding="async" /><span class="version">{entry.id}</span></div>}
-            <div class="log-card__body"><div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span>{devlogArtStatus(entry, lang)}</span>{entry.archive && <span>{isEn ? "Retrospective archive" : "历史补录"} · {devlogDate(entry.archive.developmentStart, lang)} – {devlogDate(entry.archive.developmentEnd, lang)} · {isEn ? "Archived" : "补录于"} {devlogDate(entry.archive.archivedAt, lang)}</span>}{!topicId && <span>{devlogTopics.find(t => t.id === classifyDevlog(entry).topic)?.title[lang]}</span>}</div>
+        {group.entries.map(entry => { const cover = cardCover(entry); return <li>
+          <a class:list={["log-card", !cover && "text-only"]} href={psykeidosDevlogUrl(lang, entry.id)}>
+            {cover && <div class="log-card__image"><img src={devlogAsset(cover.file)} width={cover.width} height={cover.height} alt={cover.title[lang]} loading="lazy" decoding="async" /><span class="version">{entry.id}</span></div>}
+            <div class="log-card__body"><div class="meta"><time datetime={entry.date}>{devlogDate(entry.date, lang)}</time><span>{devlogArtStatus(entry, lang)}</span>{entry.archive && <span>{isEn ? "Retrospective archive" : "历史补录"} · {devlogDate(entry.archive.developmentStart, lang)} – {devlogDate(entry.archive.developmentEnd, lang)} · {isEn ? "Archived" : "补录于"} {devlogDate(entry.archive.archivedAt, lang)}</span>}{!topicId && <span>{column && "Psykeidos / "}{devlogTopics.find(t => t.id === classifyDevlog(entry).topic)?.title[lang]}</span>}{entry.columns?.filter(id => id !== columnId).map(id => <span>{isEn ? "Also indexed in" : "同时收录于"} {devlogColumns[id].title[lang]}</span>)}</div>
               <h3>{entry.title[lang]}</h3><p>{entry.summary[lang]}</p>
               <span class="read-link">{isEn ? "Read development record" : "查看开发记录"}<Icon name="chevron-right" /></span>
             </div>
           </a>
-        </li>)}
+        </li>})}
       </ol>}
     </section>)}
-    {!topicId && <p><a class="read-link" href={urlFor("all")}>{allTitle}<Icon name="chevron-right" /></a></p>}
+    {!topicId && !column && <p><a class="read-link" href={urlFor("all")}>{allTitle}<Icon name="chevron-right" /></a></p>}
+    {!column && relatedColumnIds.length > 0 && <section aria-labelledby="related-columns-title">
+      <div class="section-heading"><h2 id="related-columns-title">{isEn ? "Related columns" : "其他相关专栏"}</h2></div>
+      <nav class="topic-nav" aria-label={isEn ? "Related columns" : "其他相关专栏"}>{relatedColumnIds.map(id => <a href={devlogColumnUrl(lang, id)}>{devlogColumns[id].title[lang]}</a>)}</nav>
+    </section>}
     <p class="archive-note">{isEn ? "Each record preserves its original date, version and review state. A technical check is not an art approval." : "每篇记录保留原始日期、版本和验收状态。技术检查通过，不等于美术验收通过。"}</p>
   </div>
 </BaseLayout>

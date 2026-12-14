@@ -2,6 +2,16 @@ import type { SiteLanguage } from "../lib/seo";
 import type { SiteEntry } from "../lib/content.js";
 
 export type DevlogText = Record<SiteLanguage, string>;
+export const devlogColumns = {
+  limenauts: {
+    title: { "zh-cn": "Limenauts · 品牌建设", en: "Limenauts · Brand development" },
+    description: { "zh-cn": "创作者品牌的视觉识别、动态标识与作品应用记录。品牌建设独立于单一游戏，跨项目记录共用原文。", en: "Visual identity, motion identity and applications of the creator brand across projects. Shared records retain their original articles." },
+    path: "/limenauts/"
+  }
+} as const;
+export type DevlogColumnId = keyof typeof devlogColumns;
+export const devlogColumnUrl = (lang: SiteLanguage, id: DevlogColumnId) =>
+  (lang === "en" ? "/en" : "") + devlogColumns[id].path;
 export interface DevlogImage {
   file: string;
   title: DevlogText;
@@ -19,6 +29,7 @@ export interface DevlogArchive {
 }
 export interface PsykeidosDevlog {
   archive?: DevlogArchive;
+  columns?: DevlogColumnId[];
   id: string;
   chapter?: "emotion-wave" | "adventure-design" | "dash-motion" | "victory-resonance" | "paper-ui" | "map-recovery";
   date: string;
@@ -285,6 +296,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   },
   {
     id: "ui-branding-limenauts-motion10-20261211",
+    columns: ["limenauts"],
     date: "2026-12-11T22:00:00+08:00",
     title: text("Limenauts 品牌 Logo：双弧与启动演出", "Limenauts identity: two orbits and a startup animation"),
     summary: text("重新绘制 Limenauts 的矢量品牌标记，并将它用于 Emotion Mask 的启动演出。最终保留大弧和小弧两套并列设计，分别适合舒展的表现与接近原 Logo 的紧凑造型。", "I redrew the Limenauts mark as editable vectors and brought it into the Emotion Mask startup presentation. Two parallel designs remain: a more expansive Large Arc and a compact Small Arc closer to the original logo."),

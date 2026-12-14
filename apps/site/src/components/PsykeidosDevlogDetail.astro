@@ -10,6 +10,7 @@ import type { SiteLanguage } from "../lib/seo";
 import type { PsykeidosDevlog } from "../data/psykeidos-devlogs";
 import { devlogAsset, devlogArtStatus, devlogDate, isRegressionArchive, orderedPsykeidosDevlogs, psykeidosDevlogUrl, psykeidosProjectUrl } from "../data/psykeidos-devlogs";
 import { classifyDevlog, devlogTopics, devlogTopicUrl } from "../data/psykeidos-devlog-topics";
+import { devlogColumns, devlogColumnUrl } from "../data/psykeidos-devlogs";
 
 interface Props { entry: PsykeidosDevlog; lang?: SiteLanguage }
 const { entry, lang = "zh-cn" } = Astro.props;
@@ -79,6 +80,7 @@ const sections = [
       {entry.archive && <div class="provenance"><strong>{isEn ? "Retrospective Development Archive" : "历史开发记录补录"}</strong><p>{isEn ? "Development: " : "实际研发："}{devlogDate(entry.archive.developmentStart, lang)} – {devlogDate(entry.archive.developmentEnd, lang)} · {isEn ? "Archived: " : "补录："}{devlogDate(entry.archive.archivedAt, lang)}</p></div>}
       <h1>{entry.title[lang]}</h1>
       <p class="lead">{entry.summary[lang]}</p>
+      {entry.columns?.length ? <p class="provenance">{isEn ? "Also indexed in: " : "同时收录于："}{entry.columns.map(id => <a href={devlogColumnUrl(lang, id)}>{devlogColumns[id].title[lang]}</a>)}</p> : null}
       {relatedDevlogIds.length > 0 && <p class="provenance">{locomotionRecord ? (isEn ? "Unity locomotion implementation and targeted tests · provisional, not final character animation" : "Unity 连续运动实现与定向测试 · 试验版，非最终角色动画") : inputAudit ? (isEn ? "Unity input routing · historical source audit" : "Unity 输入路由 · 历史源码审查") : isEn ? "Related records" : "关联记录"}: {relatedDevlogIds.map(id => <><a href={psykeidosDevlogUrl(lang,id)}>{id}</a>{" · "}</>)}</p>}
       <p class="provenance">{cameraWallRecord ? (isEn ? "Unity 2D gameplay camera | finite Camera Wall spans | directional distance release | targeted EditMode and PlayMode verification" : "Unity 2D 关卡相机 | 有限 Camera Wall 墙段 | 方向性距离释放 | 定向 EditMode / PlayMode 验证") : respawnCameraRecord ? (isEn ? "2D gameplay camera · checkpoint respawn · PlayMode verification" : "2D 关卡相机 · 检查点复活 · PlayMode 验证") : brandRecord ? (isEn ? "Limenauts brand identity · editable SVG masters · Unity startup integration · Windows Player validation" : "Limenauts 品牌视觉 · 可编辑 SVG 母版 · Unity 启动接入 · Windows Player 实机验证") : lightingRecord ? (isEn ? "Unity 2D LightingLab · actual PlayMode captures · isolated experiment, not production integration" : "Unity 2D LightingLab · 实际 PlayMode 捕获 · 独立实验，尚未接入正式渲染") : locomotionRecord ? (isEn ? "Unity locomotion implementation and targeted tests · provisional, not final character animation" : "Unity 连续运动实现与定向测试 · 试验版，非最终角色动画") : inputAudit ? (isEn ? "Unity input routing · historical source audit" : "Unity 输入路由 · 历史源码审查") : backdropArchive ? (isEn ? "Unity backdrop prototype · historical art and test evidence" : "Unity 背景试作 · 历史素材与测试证据") : regressionRecord ? (isEn ? "Unity regression · historical test evidence · no feature changes" : "Unity 全量回归 · 历史测试证据 · 未改游戏实现") : jumpArchive ? (isEn ? "Unity solver data and editor-tool development archive · not gameplay acceptance" : "Unity 求解数据与编辑器工具研发档案 · 非实机验收") : mapRecoveryRecord ? (isEn ? "Unity development record · historical captures and source review · provisional" : "Unity 开发记录 · 历史实机与源码核查 · 待最终验收") : designRecord ? (isEn ? "Continued from Emotion Mask · design direction · not implemented" : "承继自 Emotion Mask · 设计方向 · 尚待实现验证") : gameplayRecord ? (isEn ? "Continued from Emotion Mask · Unity runtime evidence" : "承继自 Emotion Mask · Unity 运行时证据") : (isEn ? "Continued from Emotion Mask · real Blender model · fixed 16:9 overview" : "承继自 Emotion Mask · 真实 Blender 模型 · 固定 16:9 主视")}</p>
     </header>
@@ -118,6 +120,12 @@ const sections = [
     </section>
 
     <section class="text-section next-section" id="next" aria-labelledby="next-title"><p class="section-kicker">05 / {isEn ? "Next" : "下一轮"}</p><h2 id="next-title">{isEn ? "What to focus on next." : "下一轮关注什么。"}</h2><p>{entry.nextStep[lang]}</p>{(!entry.designOnly && (designRecord || mapRecoveryRecord)) && <p><a class="project-link" href={psykeidosDevlogUrl(lang, designRecord ? "v072-map-and-recovery" : "v072-adventure-design")}>{designRecord ? (isEn ? "Companion record: recovery and map refinement" : "配套记录：工程回收与地图精修") : (isEn ? "Companion record: the adventure direction" : "配套记录：冒险玩法方向")}<Icon name="chevron-right" /></a></p>}<a class="project-link" href={psykeidosProjectUrl(lang)}>{isEn ? "About Psykeidos" : "了解 Psykeidos 项目"}<Icon name="chevron-right" /></a></section>
+    {entry.columns?.length ? <section class="text-section" aria-labelledby="related-columns-title">
+      <h2 id="related-columns-title">{isEn ? "Related columns" : "其他相关专栏"}</h2>
+      <p>{isEn ? "One development record, accessible from multiple directories." : "同一篇开发日志在不同专栏中收录，正文、版本与验收记录共用。"}</p>
+      {entry.columns.map(id => <p><a class="project-link" href={devlogColumnUrl(lang, id)}>{devlogColumns[id].title[lang]}<Icon name="chevron-right" /></a></p>)}
+      {topic && <p><a class="project-link" href={devlogTopicUrl(lang, topic.id) + (specialty ? "#" + specialty.id : "")}>{topic.title[lang]}{specialty ? " / " + specialty.title[lang] : ""}<Icon name="chevron-right" /></a></p>}
+    </section> : null}
   </article>
   <Fragment slot="right-sidebar">
     <aside class="sidebar right-sidebar sticky log-sidebar">

@@ -9,7 +9,26 @@ async function load(file) {
   return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
 }
 const { classifyDevlog, devlogTopics, devlogTopicUrl } = await load("../src/data/psykeidos-devlog-topics.ts");
-const { psykeidosDevlogs } = await load("../src/data/psykeidos-devlogs.ts");
+const { psykeidosDevlogs, devlogColumns, devlogColumnUrl, psykeidosDevlogUrl } = await load("../src/data/psykeidos-devlogs.ts");
+
+test("cross-column index preserves one article and its original primary classification", () => {
+  const id = "ui-branding-limenauts-motion10-20261211";
+  const entries = psykeidosDevlogs.filter(e => e.id === id);
+  assert.equal(entries.length, 1);
+  assert.deepEqual(entries[0].columns, ["limenauts"]);
+  assert.deepEqual(classifyDevlog(entries[0]), { topic: "ui", specialty: "branding" });
+  assert.ok(psykeidosDevlogs.filter(e => e.columns?.includes("limenauts")).some(e => e === entries[0]));
+  for (const e of psykeidosDevlogs) {
+    assert.equal(new Set(e.columns ?? []).size, (e.columns ?? []).length, e.id);
+    for (const column of e.columns ?? []) assert.ok(Object.hasOwn(devlogColumns, column), e.id);
+  }
+  for (const lang of ["zh-cn", "en"]) {
+    const prefix = lang === "en" ? "/en" : "";
+    assert.equal(devlogColumnUrl(lang, "limenauts"), prefix + "/limenauts/");
+    assert.equal(psykeidosDevlogUrl(lang, id), prefix + "/projects/psykeidos/devlog/" + id + "/");
+    assert.ok(devlogColumns.limenauts.title[lang]);
+  }
+});
 
 test("nine topic pages share one localized taxonomy and historic entries have a valid primary classification", () => {
   assert.deepEqual(devlogTopics.map(t => t.id), ["modeling", "rendering", "hd-2d", "emotion-vfx", "3c", "camera", "ui", "gameplay", "dialogue"]);
