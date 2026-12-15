@@ -108,6 +108,57 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ]
   },
   {
+    id: "camera-walls-intent-20261215",
+    date: "2026-12-15",
+    title: text("越过墙顶后，什么时候该移动镜头？", "When should the camera move after a jump over a wall?"),
+    summary: text("在墙右侧起跳，轻点一下左键修正落点，和一直按左准备越过去，需要镜头给出不同的回应。我想让同一次按键持续的时间来区分这两个动作。", "A tap to the left can correct a landing. Holding left can mean I want to cross the wall. I want the camera to distinguish those two intentions by timing one uninterrupted press."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("我考虑过用房间切换时的停顿重新安排构图。《Emotion Mask》的探索围绕连续地图、营地和明确的存档点展开。越过一段墙时，我希望玩家还能接着控制这次跳跃，存档位置也保持不变。", "I considered pausing at room boundaries to reframe the scene. In Emotion Mask, exploration connects camps and explicit checkpoints across a continuous map. Going over a wall should leave the jump under player control and the checkpoint unchanged."),
+      text("只有上一刻真的由一面墙限制画面，离开墙端后才有一份构图可保留。直接出现在墙外，镜头照常识别墙端。保留期间原墙、新墙和地图边界仍参与求解。", "A view can be held only after a single wall actually constrained it. Starting outside the wall leaves endpoint detection untouched. The original wall, new walls and map bounds all stay in the composition calculation."),
+      text("上轮原型按镜头到目标的距离调速。新方案只判断何时放开保留构图，接下来的位置和视野大小沿用同一个镜头控制器的平滑过渡。", "The previous prototype set the chase speed by distance. The new rule decides when to let go of the held view. The existing camera director then eases both position and view size toward the live target.")
+    ],
+    checks: [
+      { title: text("越顶之前按下也算", "A press can start before the jump clears the wall"), detail: text("最初讨论过 0.30 秒，图中先用 0.25 秒试算。越顶时已按住 0.15 秒，再继续按 0.10 秒就放开构图。已经按够则立即放开。过渡本身可以更长或更短。", "I first considered 0.30 seconds. With the trial value of 0.25 seconds, a press held for 0.15 seconds before exit needs another 0.10 seconds. A longer press can qualify immediately. The camera move has its own duration.") },
+      { title: text("短按和落地", "Taps and landings"), detail: text("松开或反向就重新计时，几次短按不能拼起来。若还没按够便落到墙和边界之间，真实空间约束立刻接管，镜头从当前画面平滑接续。", "Releasing or reversing resets the timer. Separate taps never add up. If the player lands between a wall and a boundary first, those constraints immediately set the target and the camera continues from its current view.") }
+    ],
+    limitations: [
+      text("这是待实现的设计示意。当前脚本仍按距离调速，0.25 秒还需用键盘和手柄试玩。", "This is a design sketch. The current build still uses distance-based recovery. The trial threshold needs keyboard and controller playtests.")
+    ],
+    nextStep: text("对照原地越顶、短按修正、持续横移和落入窄区，记录按下、离开墙端及放开构图三个时刻。", "Compare vertical jumps, taps, sustained movement and narrow landings. Record input onset, wall exit and the moment the hold ends."),
+    comparison: [],
+    gallery: [
+      image("camera-walls-intent-20261215.webp", "单次输入与构图释放", "One press and the framing hold", "横轴为相对离开墙端的游戏秒数。蓝线表示朝左墙持续输入，橙线表示放开构图。四行均为设计推演。", "Time in game seconds relative to wall exit. Blue marks input toward the left wall. Orange marks release of the view. All four rows are design examples.", 1600, 1000)
+    ]
+  },
+  {
+    id: "camera-walls-timing-20261215",
+    date: "2026-12-15",
+    title: text("镜头为什么会在越过墙顶后停一下？", "Why did the camera hesitate after clearing a wall?"),
+    summary: text("一面墙、一条地图左边界，就能看出镜头在三个时刻的表现。先垂直越顶，再向左走，最后在镜头还没跟上时落入窄区。", "One wall and a left map boundary were enough to expose three moments in a jump. I went straight up, moved left, then dropped into the narrow gap before the camera had caught up."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("角色在墙顶上方经过墙的横坐标时，脚还在墙段外。检查墙厚时也得检查脚点是否落在墙段内，否则镜头会把这次经过当成穿墙。", "Above the wall, the player can share its X coordinate while both feet are clear. Testing wall thickness also needs a check along the finite wall segment, or this movement can register as a crossing."),
+      text("另一次停步来自物理和渲染的时间差。相邻两幅画面有时读到同一个脚点，刚体却仍在运动。这时保留可确认的方向，用两次物理采样的实际时间差估算速度。", "Two rendered images can read the same foot position while the body is still moving. I kept the direction while body motion confirmed it and measured speed over the elapsed time between physics samples."),
+      text("我撤回了会影响普通跟随和缩放的扩大改动。单墙追赶沿用共同的构图推进过程，落入窄区时让新的空间目标接续位置和视野大小。", "I withdrew a broader change that affected ordinary tracking and zoom. Single-wall recovery now shares the composition update so a narrow landing can take over both position and view size.")
+    ],
+    checks: [
+      { title: text("重复脚点时，镜头还在走吗？", "Does the camera keep moving between physics updates?"), detail: text("首轮对照中，目标 60 和 144 FPS 下，重复脚点时镜头停住的次数分别由 4/4、34/34 降至 0/4、0/34。最后一次重跑为 0/3、0/34。帧率只用于设置测试环境。", "At targets of 60 and 144 FPS, stalls on repeated foot samples fell from 4/4 and 34/34 to 0/4 and 0/34 in the paired test. The last rerun recorded 0/3 and 0/34. Frame rate only sets the test conditions.") },
+      { title: text("同一段跳跃，两条轨迹", "Two traces of the same jump"), detail: text("两次原地越顶的横向漂移均为零。最后中心 X 都是 −6.75，正交半高为 4.07813。按首次左移对齐，随后四个 0.1 秒间隔采样点的 X 最大相差 0.16 个世界单位。", "Neither vertical jump drifted sideways. Both runs ended at X = −6.75 with an orthographic half-height of 4.07813. At four 0.1-second intervals after the first leftward movement, the largest sampled X difference was 0.16 world units.") }
+    ],
+    limitations: [
+      text("定向 PlayMode 通过 17/17，EditMode 通过 109/110。窄入口恢复半高得到 2.976，预期 2.750 ± 0.005，原因仍待复核。", "Targeted PlayMode tests passed 17/17 and EditMode passed 109/110. A narrow entrance restored a half-height of 2.976 against 2.750 ± 0.005. The cause is still open."),
+      text("图中使用模拟刚体运动。重复采样停步减少不能证明整帧性能提升，正式关卡和创作关卡的手感仍需实测。", "The traces use simulated body motion. Fewer stalls on repeated samples cannot establish a frame-time improvement. Campaign and workshop levels still need hands-on testing.")
+    ],
+    nextStep: text("复核窄入口的预期值，并用同一条路线观察玩家短按和持续输入时希望看向哪里。", "Recheck the narrow entrance expectation and use the same route to compare where players want to look after a tap or a sustained press."),
+    comparison: [],
+    gallery: [
+      image("camera-walls-timing-20261215.webp", "从墙顶到窄区的实测轨迹", "Measured traces from wall top to narrow gap", "16∶9，横轴为起跳后的秒数。上图为中心 X，下图为正交半高，单位均为世界单位。虚线标出左移、下落和停止的预设时刻。", "16:9 simulation. Seconds from takeoff run along the bottom. Center X and orthographic half-height are in world units. Vertical guides mark scheduled left movement, descent and stop.", 1600, 1000)
+    ]
+  },
+  {
     id: "camera-walls-isolated-axis-recovery-20261214",
     date: "2026-12-14",
     title: text("摄像机墙：单墙退出的几何稳定目标与距离调速", "Camera walls: geometry-stable target and distance-controlled recovery"),
