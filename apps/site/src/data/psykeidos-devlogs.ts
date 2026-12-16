@@ -108,6 +108,37 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ]
   },
   {
+    id: "camera-walls-segment-20261216",
+    date: "2026-12-16",
+    title: text("走在墙顶，为什么镜头还会让路？", "Why did the camera move aside above the wall?"),
+    summary: text("我把一面摄像机墙埋在平台里，墙顶比脚下的地面还低。沿着平台走过中线，镜头却换了一次边。这个小场景帮我分清了三个问题，墙在哪里生效、离开后何时放开构图，以及镜头怎么走过去。", "I buried a camera wall inside a platform, just below the surface. Walking across the top still made the camera switch sides. That small test separated three questions. Where does a wall apply? When should the camera release a held view? How should it get to the next one?"),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("12 月 15 日，我把上篇讨论的输入方案接进了游戏。角色在墙右侧起跳，轻点左键修正落点，画面可以留在原处。同一次向左输入持续到 0.25 秒，才放开这份构图。起跳前已经按住的时间也算，松开或反向就重新计时。这个数值只管放手的时刻，镜头走多久仍由原来的跟随逻辑决定。", "On December 15 I put the input proposal from the last entry into the game. Jumping on the right of a wall, I could tap left to adjust my landing and keep the shot. A continuous 0.25 seconds toward the wall releases it. Time held before takeoff counts. Letting go or reversing starts the count over. The threshold controls release, while the existing camera controller handles travel."),
+      text("接着发现，空中切换形态或向任意方向冲刺，都会让画面回正。原来镜头把这些短暂的视觉反馈也当成了接管构图。我保留了冲刺和切换的表现，又修正了从窄侧穿到开阔侧立刻起跳时沿用旧侧判断的问题。只有刚刚实际限制过画面的单墙，才可能留下构图。", "Changing form or dashing in any direction could recenter the shot in midair. The camera treated short visual effects as requests to take over framing. I kept those effects and corrected another case where a jump immediately after crossing from a narrow side to an open one inherited the old side’s constraints. Only a single wall that actually constrained the previous view can leave a hold behind."),
+      text("把地图边界移到右边，左边留一面墙，再向左跳出去。角色一直往左，画面却先往下、短暂往右，又猛追上来。我让视野放宽时的横移和变焦一起限速，减少对已经平滑过的目标再次追赶。回摆消失了，分段感却还在。", "With the level boundary on the right and a wall on the left, I jumped out to the left. The camera dipped, briefly moved right and rushed to catch up. I paced the pan and zoom together as the view opened and removed a second chase of an already smoothed goal during the transfer. The reversal disappeared in the trace. The jump still felt like two moves."),
+      text("我开始看脚点在屏幕里的高度。左右空间变窄时，镜头中心的世界坐标会随视野大小改变。如果再单独追一次目标高度，角色就会在画面里漂。现在普通横向夹窄和恢复过渡用当下的视野半高、角色脚点和原构图锚点推导 Y，仍然尊重地平线、地图边界和特殊机位。", "I started watching the feet on screen. As the view narrows, its center must move in world space to preserve the same composition. Chasing a separate target height made the character drift. Ordinary horizontal fits and releases now derive Y from the current half-height, the rendered feet and the framing anchor. Horizon rules, map bounds and special shots still apply."),
+      text("12 月 16 日，平台暴露了另一层问题。我先把端点预览限制为朝墙段接近时才启动。角色往下落，哪怕最后会站在墙顶上方的平台上，这个条件仍然成立。落地时预览又撤掉了。一次跳跃因此可以触发好几次构图变化。", "On December 16 the platform exposed a different problem. I first restricted endpoint previews to movement toward the wall span. A falling character still qualified, even when a platform would catch them above the wall. Landing then withdrew the preview. A single jump could ask for several different shots."),
+      text("最后我把粉色框拆成两个用途。中线是一条有限线段。对竖墙，脚点 Y 先得落在两端之间，再看角色到中线的水平距离是否小于正常构图里朝墙一侧的余量。横墙交换两轴。矩形厚度只负责段内穿墙过渡，进入矩形即可计算进度。现在从平台上方经过，墙连第一次构图请求都不会发出。", "The pink rectangle now serves two purposes. Its centerline is a finite segment. For a vertical wall, the feet must lie between its endpoints in Y. The horizontal distance to the line must then be shorter than the normal framing margin on that side. A horizontal wall swaps the axes. Thickness controls the crossing blend inside the span, starting on entry into the rectangle. Walking above the platform no longer gives the wall a vote."),
+      text("试玩反馈明显改善后，我保存了这版手感，再清理已经失去用途的端点预览、重复的约束集合和缩放计算。穿墙时仍然分别求两侧的目标构图。最后处理了重生相机的引用比较警告，并保留旧调参资源里的字段。", "After the improvement was noticeable in play, I saved a checkpoint and removed the obsolete preview paths, duplicate limits and repeated lens calculations. Crossings still solve a view on each side. I also made camera identity checks explicit during respawn and preserved the legacy tuning fields.")
+    ],
+    checks: [
+      { title: text("怎样发现短暂回摆", "Finding the brief reversal"), detail: text("在起跳后 0.55 至 0.85 秒，取向左为正。目标 60 和 144 FPS 下，镜头最低左向速度分别从 −1.17、−0.93 变为 16.18、10.55 世界单位每秒。两档都出现过回摆，调速后这段采样都保持左移。帧率只用来设置测试环境。", "From 0.55 to 0.85 seconds after takeoff, left is positive. Minimum leftward speeds at target rates of 60 and 144 FPS changed from −1.17 and −0.93 to 16.18 and 10.55 world units per second. Both runs briefly reversed before the pacing change and kept moving left afterward. Frame rates are test settings only.") },
+      { title: text("墙顶平台的判断", "The platform test"), detail: text("脚点比墙顶高，沿平台走动或起跳时，这面墙的影响为零。从平台两侧落下，脚点进入墙段高度后才比较距离。真实的单墙退出仍可留下构图。停在段外本身不能创建保留。", "Above the endpoint, this wall contributes zero influence while walking or jumping. Dropping off either side brings the distance check into play only within the span. A genuine single-wall exit can leave a held shot. Standing outside the span cannot create one.") }
+    ],
+    limitations: [
+      text("速度数据来自有限线段改造前的过渡实验。当时调速也让镜头开始下降晚了约 0.12 至 0.14 秒。旧版联测中手动上看曾受用例顺序影响。清理后编译通过，尚未完成整组玩法回归。", "The speed data predates the segment change. That pacing pass also delayed the start of camera descent by roughly 0.12 to 0.14 seconds. An earlier manual-look test was sensitive to run order. The cleanup compiled, and a full gameplay regression run is still open.")
+    ],
+    nextStep: text("在同一平台上连续往返，分别从两侧落下，再对照真实穿墙、短按修正和落入窄区时的脚点高度与镜头速度。", "Walk back and forth across the same platform and drop off both sides. Compare foot height and camera speed against a crossing, a tap to adjust a landing and a narrow landing."),
+    comparison: [],
+    gallery: [
+      image("camera-walls-segment-20261216.webp", "线段在平台下方结束", "The segment ends below the platform", "几何示意，非实机截图。A 在段外。B 在段内，距离 d 与左侧余量 m 均用世界单位，只有 d 小于 m 时生效。粉色带只控制穿墙进度。", "Geometry sketch. A lies outside the span. At B, distance d and left margin m are in world units. The wall applies only if d is less than m. Pink shows the crossing band.", 1600, 1200),
+      image("camera-walls-pace-20261216.webp", "一次越墙中的最低左向速度", "Minimum leftward speed during one jump", "16∶9 PlayMode 阶段实测。橙色为调速前，绿色为调速后。横轴是世界单位每秒，负值表示向右回摆。", "Intermediate 16:9 PlayMode measurements. Orange precedes the pacing change and green follows it. The horizontal axis is in world units per second. Negative means rightward motion.", 1600, 1200)
+    ]
+  },
+
+  {
     id: "camera-walls-intent-20261215",
     date: "2026-12-15",
     title: text("越过墙顶后，什么时候该移动镜头？", "When should the camera move after a jump over a wall?"),
