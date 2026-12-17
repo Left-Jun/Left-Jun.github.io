@@ -108,6 +108,34 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     ]
   },
   {
+    id: "camera-horizon-ratio-20261216",
+    date: "2026-12-16",
+    title: text("走进窄道，跳多高才该抬镜头？", "How high should I jump before the camera rises?"),
+    summary: text("脚下的地平线没动，我只是把两面墙挪近了一点。原来能在画面里先跳三格，现在刚起跳镜头就跟着往上走。把同一个位置画成三种视野后，我发现这两种表现都有可能是对的。", "I left the horizon where it was and moved the walls closer together. I used to have room to jump three units before the camera rose. Now it followed me at takeoff. Drawing the same spot at three different scales showed me why both responses can make sense."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("上回为了让越过墙顶的横移和变焦同步，我盯着角色的脚，看它有没有在画面里滑动。后来我把测试倒过来，从开阔处走进两面墙之间，再原地跳一次。镜头记住了上次站稳时脚在屏幕里的位置，连当时地平线造成的偏移也带进了窄道。", "Last time I watched the player's feet for drift as the camera panned and zoomed out over a wall. Then I reversed the test, walked into a corridor and jumped in place. The camera remembered where the feet had been on screen, including the offset imposed by the earlier horizon."),
+      text("我把标准留白定回基础构图。默认视野高 19 格，脚下留 7 格。双墙收窄时，先按当前视野高度的 7/19 算出脚下需要多少空间，再看画面底边有没有越过地平线。只有越过了，才把底边抬回线上。", "I went back to the base composition. The default view is 19 units high with seven units below the feet. As the walls narrow the view, I first reserve 7/19 of its current height. The horizon raises the bottom edge only if that edge would fall below the line."),
+      text("假设脚离地平线有四格。普通视野里，角色能先跳三格。视野缩到十二格高，这段距离只剩约 0.42 格。再缩到八格高，标准留白只有 2.95 格，地平线已经在画面外了。此时一起跳就跟随，恰好能保持原来的构图比例。", "Put the feet four units above the horizon. In the full view I can rise three units before the camera moves. At a height of twelve that gap falls to about 0.42 units. At eight the preferred clearance is only 2.95 units, so the horizon is already below the frame. Following immediately now keeps the intended proportion."),
+      text("我也把地平线改成横向延伸的一格高线段，旧关卡沿用原来的下沿。上下层重叠时，短跳穿过上层线不必立刻换层。下落时借用角色的地面探测，能提前看到落脚平台，就可以在接触前接管，落地也不用再启动一次区域转场。", "The horizon is now a horizontal strip one cell tall. Older levels keep their original lower edge. A short hop through an upper line need not switch floors. On descent the existing ground probe can find a landing surface before contact, without starting another zone transition at touchdown."),
+      text("水平穿墙还有另一个问题。角色已经走出墙带，镜头却还在展示身后很大一片区域。我保留穿墙进度、平移速度、缩放和制动限制，去掉了横向收窄时叠加的一道画面移动限速。", "Walking through a wall exposed a separate issue. The player had cleared the band while a large area behind them was still visible. I kept crossing progress and the pan, zoom and braking limits, and removed an additional screen travel cap during horizontal narrowing.")
+    ],
+    checks: [
+      { title: text("同一位置，三种宽度", "One position, three widths"), detail: text("在 Unity 中先检查普通视野，再把视野全高压到 12 和 8。测试分别检查了小跳时底边保持、越过临界点后上移，以及地平线离开画面后恢复标准留白。", "The Unity test starts in the ordinary view and reduces the height to 12 and then 8. It checks the stationary lower edge during a small hop, its rise beyond the threshold, and the return to standard clearance once the horizon leaves the view.") },
+      { title: text("从穿出墙带开始计时", "Timing from the far face of the wall"), detail: text("16∶9 画面，通道宽 8 格。水平速度为每秒 4、8、30 格时，较早一轮收稳用时分别为 1.000、1.117、1.100 秒，本轮为 0.533、0.650、0.683 秒。每档各取一次记录。", "In a 16:9 view with an eight-unit corridor, speeds of 4, 8 and 30 units per second gave earlier settling times of 1.000, 1.117 and 1.100 seconds. This run took 0.533, 0.650 and 0.683 seconds. Each value is a single sample.") }
+    ],
+    limitations: [
+      text("收稳更快，穿出墙带那一刻依然能看见墙外。速度为每秒 8 格时，当时视野仍宽约 30.6 格。快速下落换层在一组连续测试中失败，单独复跑通过，原因还没确认。", "The view settles sooner, but the space outside the corridor is still visible at the instant of crossing. At eight units per second the view was still about 30.6 units wide then. A fast descent test failed in a sequence and passed in isolation. The cause is still open.")
+    ],
+    nextStep: text("下一次试玩我会同时看穿墙当下露出了多少墙外空间，以及落地前后有没有多余的镜头移动。", "In the next playtest I’ll watch how much of the old space remains at the crossing and whether the camera makes an extra move around landing."),
+    comparison: [],
+    gallery: [
+      image("camera-horizon-ratio-20261216.webp", "同一条地平线的三种构图", "Three views of one horizon", "公式推导的纵向剖面。虚线为标准脚点位置，黄色为实际脚点，橙线为地平线。", "Calculated vertical sections. The dashed line marks the preferred foot position, yellow the actual feet and orange the horizon.", 1600, 1200),
+      image("camera-horizon-settle-20261216.webp", "水平穿墙后的收稳时间", "Settling time after a horizontal crossing", "PlayMode 实测。橙色为此前记录，绿色为本轮。横轴单位为秒，起点是角色穿出墙带。", "PlayMode samples. Orange shows the earlier run and green the revised run. Time in seconds starts at the far face of the wall.", 1600, 1200)
+    ]
+  },
+  {
     id: "camera-walls-segment-20261216",
     date: "2026-12-16",
     title: text("走在墙顶，为什么镜头还会让路？", "Why did the camera move aside above the wall?"),
