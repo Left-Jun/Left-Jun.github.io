@@ -53,6 +53,31 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "emotion-vfx-transition-community-entry-20261217",
+    date: "2026-12-17T23:21:00+08:00",
+    title: text("同一张社区地图，游玩时玻璃揭幕，测试时直接进场", "One community map, two ways in"),
+    summary: text("在「我的关卡」点游玩，角色周围先亮起一圈黑白视野，玻璃波再把颜色带回地图。从编辑器点测试，依然可以直接检查刚改过的平台。", "Press Play in My Levels and a monochrome circle opens around the character. A glass wave carries color across the map. Launch a playtest in the editor and you can check the platform you just moved without waiting for that reveal."),
+    technicalStatus: "pending",
+    artStatus: "pending",
+    changes: [
+      text("本地作品、已安装的工坊关卡和编辑器共用一个场景。过去整条社区路径都跳过揭幕。现在由启动请求区分用途，只有本地和工坊的单人正式游玩接入演出。", "Local creations, installed Workshop levels and editor runs share a scene. Previously every community launch skipped the reveal. The launch request now selects it for single-player runs from My Levels and the Workshop."),
+      text("场景激活时，地图可能还没搭完。原有闭幕继续覆盖画面，等地图构建成功、角色出生、关卡目标就绪，再读取角色此刻的情绪。这样第一圈显色就与角色一致。", "The scene can activate before the map is built. The existing cover stays in place until the build succeeds, the player spawns and the objective is ready. The first wave then takes its color from the player’s current emotion."),
+      text("沿用两段式入场的节奏。正常聚焦 288 毫秒，减弱动态时 192 毫秒，随后预备 72 毫秒。波纹的基础时钟为 408 毫秒，各情绪的波前形状会影响铺满画面的时刻。", "Focus lasts 288 ms, or 192 ms with reduced motion, followed by 72 ms of anticipation. The wave keeps its 408 ms base clock. Each emotion’s crest shape affects when color reaches the corners.")
+    ],
+    checks: [
+      { title: text("五种入口逐项检查", "Five launch paths checked"), detail: text("Unity PlayMode 首轮在批处理下未捕获两个游玩入口的波纹。测试改为主动渲染，并分别检查聚焦半径和波纹激活状态。复测 5/5 通过。两种游玩入口都观察到两个阶段，编辑器试跑、预览、发布前验证均跳过揭幕。", "The first batch run missed the wave in both play cases. The test now renders explicitly in batch mode and checks for a positive focus radius and an active wave. All five PlayMode cases passed on rerun. Both play paths showed both stages. Editor playtest, preview and publication validation skipped the reveal.") }
+    ],
+    limitations: [
+      text("工坊用例使用本机安装的测试包。独立构建、Steam 在线下载和最终画面观感仍待验证。双人、多人及大世界跨区过渡未改动。", "The Workshop case used a locally installed test package. Standalone builds, live Steam downloads and final visual review remain open. Co-op, multiplayer and travel between regions are unchanged.")
+    ],
+    nextStep: text("在独立构建里用同一张地图对照本地游玩与工坊游玩，检查慢加载时出生点是否提前露出。", "Compare the same map through both play routes in a standalone build and check for a premature glimpse of the spawn during slow loads."),
+    comparison: [],
+    gallery: [
+      image("community-entry-routes-20261217.webp", "社区关卡的五种入口", "Five community launch paths", "按代码绘制。上行为正式游玩的覆盖、就绪检查、黑白聚焦和玻璃波，下行为三种编辑器入口。横向仅表示先后顺序。", "Source-based diagram. The upper row follows play through cover, readiness, focus and wave. The lower row groups three editor paths. Spacing shows order only.", 1360, 850),
+      image("level-entry-v03-timing-20261211.webp", "沿用的两段式入场节奏", "Timing inherited from V0.3", "复用 002 高兴波的源码时间轴，单位为毫秒。社区地图的异步加载等待发生在图示聚焦之前，等待时间未计入。", "The V0.3 source timeline for Joy in 002, in milliseconds. Community maps wait for asynchronous setup before focus begins. That wait is outside the chart.", 1200, 620)
+    ]
+  },
+  {
     id: "emotion-vfx-victory-ending-music-20261214",
     chapter: "victory-resonance",
     date: "2026-12-14T12:45:00+08:00",
