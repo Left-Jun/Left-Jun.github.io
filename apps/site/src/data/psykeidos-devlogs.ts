@@ -56,45 +56,45 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     id: "3c-dash-release-20261218",
     chapter: "dash-motion",
     date: "2026-12-18T17:05:00+08:00",
-    title: text("冲刺起步的那一下，去掉震动就够了", "A dash without the camera shake"),
-    summary: text("想让角色在冲出去之前顿一下，翻回脚本才发现，这 55 毫秒一直都在。于是这次只做了一个对照，保留原来的停顿和推近，拿掉松开镜头后的震动。", "I wanted a brief catch before the character launched. The code already held the pose for 55 ms. I kept that pause and the slight push-in, then tried the dash without the shake on release."),
+    title: text("冲刺释放阶段移除镜头震动", "Dash release camera shake removed"),
+    summary: text("DashCameraFeedback 移除了冲刺释放时的双轴位置振荡。起势顿帧、镜头锁定、微缩放和角色位移保持不变。", "DashCameraFeedback no longer adds horizontal or vertical camera shake on release. Startup hit stop, camera position hold, zoom and character movement remain unchanged."),
     technicalStatus: "pending",
     artStatus: "accepted",
     changes: [
-      text("按下冲刺，角色压低，镜头停在原处。普通单人模式下，游戏时间降到 1%，起点的玻璃环仍在展开。短暂停顿里，环先动，角色随后冲出。", "The character compresses and the camera holds its position. In standard solo play, game time slows to 1% while the glass ring at the starting point keeps expanding. The ring moves first, then the character takes off."),
-      text("释放后的 160 毫秒里，镜头原本一边轻微推近再退回，一边左右上下晃动。这次只移除了位置上的振荡。角色仍以原来的速度曲线冲出，剪影和玻璃环也按原节奏消散。", "For 160 ms after release, the camera used to oscillate on both axes as it pushed in and eased back. Removing the oscillation left the speed curve, afterimages and glass rings on their original timing."),
-      text("试玩后决定保留这一版。冲刺中途不再加第二次停顿，疾跑脚步和疾跑跳跃仍使用各自的镜头反馈。", "After playing it, I kept this version. There is no second pause in mid-dash. Sprint footsteps and sprint jumps keep their own camera feedback.")
+      text("001、002 的冲刺起势均为 55 毫秒。起势期间角色速度归零，镜头保持起始位置。单人且未开启减弱动态时，游戏时间倍率降至 0.01，起点玻璃环仍可展开。", "Levels 001 and 002 use a 55 ms startup. Character velocity is zero during this interval and the camera holds its initial position. In solo play with reduced motion disabled, the game clock runs at 0.01× while the glass ring continues to expand."),
+      text("原实现将镜头震动和微缩放叠加在同一段 160 毫秒的释放反馈中。修改后保留原有缩放曲线。约 190 毫秒的主冲刺位移与该反馈同时开始。", "The previous implementation combined camera shake and zoom in a 160 ms release window. The zoom curve is unchanged. Dash travel starts at release and lasts approximately 190 ms."),
+      text("冲刺中途未增加顿帧。疾跑脚步、疾跑跳跃、剪影和玻璃环的反馈逻辑未改动。", "No additional hit stop occurs during travel. Sprint footsteps, sprint jumps, afterimages and glass rings retain their existing behavior.")
     ],
-    checks: [{ title: text("一次只改一个变量", "One change in isolation"), detail: text("运行程序集编译通过。代码差异限于释放阶段的震动计算和位置偏移。001、002 的起势配置仍为 55 毫秒，主冲刺约 190 毫秒。", "The runtime assembly compiled. The diff only removes the release shake calculation and camera offset. Levels 001 and 002 still use a 55 ms startup followed by about 190 ms of travel.") }],
+    checks: [{ title: text("代码差异与编译检查", "Code review and compilation"), detail: text("提交 dc9c580 仅删除 DashCameraFeedback.cs 中与释放震动相关的 4 行。运行程序集编译通过。", "Commit dc9c580 removes four lines related to release shake in DashCameraFeedback.cs. The runtime assembly compiled successfully.") }],
     limitations: [text("图中时间根据配置和代码推算。帧步进会影响实际显示时刻，本轮没有做独立构建的逐帧测量。", "The chart uses configured timings. Frame boundaries can shift the visible cues. This change has no frame-by-frame measurements from a standalone build.")],
-    nextStep: text("后续动作回归以当前无震动版本为基准。", "Use this shake-free release as the baseline for future movement checks."),
+    nextStep: text("后续冲刺回归的基准为无释放震动、保留原有顿帧及微缩放。", "The regression baseline retains startup hit stop and zoom with no shake on release."),
     comparison: [],
     gallery: [image("3c-dash-release-20261218.webp", "冲刺起势与释放时间轴", "Dash startup and release", "横轴从按下冲刺起算，单位为毫秒。蓝色为保留的位移与微缩放，红色为移除前的震动窗口。", "Milliseconds from input. Blue shows travel and zoom. Red marks the former shake window. Timing is derived from source.", 1440, 960)]
   },
   {
     id: "camera-walls-presets-20261218",
     date: "2026-12-18T16:43:00+08:00",
-    title: text("穿墙时镜头慢了半拍，三档配速怎么选？", "Finding the right camera speed at a wall"),
-    summary: text("角色已经穿过墙，镜头还在往另一侧赶。把同一段走廊来回走了几次，最后选了中间的 B 档。墙的位置、厚度和最终构图都留在原处。", "The character was already through the wall while the camera was still catching up. After several trips through the same corridor, I settled on the middle preset, B. The wall geometry and final framing stayed put."),
+    title: text("摄像机墙过渡配速分档与 B 档默认配置", "Camera wall transition presets and the 1.30× default"),
+    summary: text("针对穿墙时镜头滞后于角色的问题，摄像机中控新增三档过渡配速。默认采用 B 档（1.30×）。墙体几何、穿越判定与目标构图不变。", "The camera tuning panel adds three transition rates to address camera lag during wall crossings. Preset B (1.30×) is the default. Wall geometry, crossing detection and target framing are unchanged."),
     technicalStatus: "pending",
     artStatus: "accepted",
     changes: [
-      text("脚点在墙厚范围内的位置决定目标构图。画面追到那里还需要时间，平移、缩放和刹车中最先碰到上限的一项会拖住另外两项。", "The player’s feet determine the target framing inside the wall band. Reaching that target takes time. Pan, zoom and braking share each step, so the first limit reached slows the other two."),
-      text("在摄像机中控里加了三个可以边跑边换的档位。A 减缓版保留调整前的 1.00 倍，B 原版为现在的默认值 1.30 倍，C 加快版为 1.60 倍。切换时保留正在移动的镜头，关闭中控就撤回临时预览。", "The camera panel now lets me switch speed while running. A keeps the earlier 1.00× pace, B is the new 1.30× default and C runs at 1.60×. Switching keeps the shot in motion. Closing the panel clears the temporary preview."),
+      text("角色脚点在墙体厚度范围内的位置决定目标构图。实际镜头向目标移动时，平移、缩放和制动共同限制每帧的推进量。", "The position of the player’s feet within the wall band determines the target framing. Pan, zoom and braking limits jointly constrain how far the camera advances each frame."),
+      text("Gameplay Camera Tuning 提供 A 减缓版（1.00×，调整前配速）、B 原版（1.30×，默认）和 C 加快版（1.60×）。运行时切换仅临时覆盖当前关卡的墙体配速，不重置镜头。关闭窗口后清除覆盖。", "Gameplay Camera Tuning provides A (1.00×, previous rate), B (1.30×, default) and C (1.60×, faster). A runtime preview overrides only the current level’s wall transition rate without resetting the camera. Closing the panel clears the override."),
       text("配速改变墙体引起的平移、夹窄和展开。响应时间除以倍率，速度上限乘以倍率，加速度按倍率平方变化。离开单墙后判定方向输入的 0.25 秒不变，Zone 和重生继续按各自的时间走。", "The preset changes how quickly the shot pans, narrows and opens at walls. Response times divide by the rate, speed limits scale with it and acceleration scales with its square. The 0.25 s directional input threshold, Zone blends and respawn timing stay intact.")
     ],
-    checks: [{title: text("同一条 24 格走廊", "One 24-unit corridor"), detail: text("16∶9 下从左侧移到墙中心，等待约 0.20 秒，镜头中心 X 依次为 −9.476、−7.818、−5.845。随后折返再完整穿过，三档都落在 X = 12、视野半高 6.75。反向穿越的终点为 X = −12。", "At 16:9, about 0.20 s after moving the player to the wall center from the left, camera X measured −9.476, −7.818 and −5.845. After reversing and crossing fully, all three settled at X = 12 with a half-height of 6.75. The mirrored route ended at X = −12.")},
-      {title: text("配速与默认值分开验证", "Checking the presets and the default"), detail: text("配速阶段通过 4 项 EditMode 和 9 项 PlayMode 测试。选定 B 后，另核对了 001、共享配置、中控草稿和恢复默认值，均为 1.30 倍。", "Four EditMode and nine PlayMode tests passed during preset development. After selecting B, I checked level 001, the shared settings, the panel draft and the reset value. All read 1.30×.")}],
+    checks: [{title: text("24 格走廊双向穿越测试", "Bidirectional crossing test in a 24-unit corridor"), detail: text("16∶9 下从左侧移到墙中心，等待约 0.20 秒，镜头中心 X 依次为 −9.476、−7.818、−5.845。随后折返再完整穿过，三档都落在 X = 12、视野半高 6.75。反向穿越的终点为 X = −12。", "At 16:9, about 0.20 s after moving the player to the wall center from the left, camera X measured −9.476, −7.818 and −5.845. After reversing and crossing fully, all three settled at X = 12 with a half-height of 6.75. The mirrored route ended at X = −12.")},
+      {title: text("分档回归与默认值核验", "Preset regression tests and default configuration"), detail: text("配速开发阶段，4 项 EditMode 和 9 项 PlayMode 测试通过。B 档设为默认后，001、共享配置、中控草稿、新建配置及恢复默认值均核验为 1.30×。默认值调整后未重跑整组测试。", "Four EditMode and nine PlayMode tests passed during preset development. After the default changed to B, level 001, the shared asset, the panel draft, newly created settings and reset settings all read 1.30×. The full suite was not rerun after the default changed.")}],
     limitations: [text("图中是一次固定位置采样，不能据此推算所有地图的完成时间。", "The plot shows one sample per preset at a fixed player position. It does not predict settling time across maps.")],
-    nextStep: text("保留 A 和 C 作为对照，后续关卡沿用 B 起步。", "Keep A and C for comparison and start future levels on B."),
+    nextStep: text("后续墙体过渡回归以 B 档为基准，A、C 两档用于对照。", "B is the regression baseline for wall transitions. A and C remain available for comparison."),
     comparison: [],
-    gallery: [image("camera-walls-presets-20261218.webp", "角色到达墙中心后，镜头在哪里？", "Where is the camera when the player reaches the wall?", "PlayMode 实测。横轴为世界坐标 X，白线为墙中心，圆点为约 0.20 秒时的镜头中心，金色为选定的 B 档。", "PlayMode measurements in world units. White marks the wall at X = 0. Dots mark camera X after about 0.20 s. Gold highlights the selected B preset.", 1440, 960)]
+    gallery: [image("camera-walls-presets-20261218.webp", "角色到达墙中心后约 0.20 秒的镜头横坐标", "Camera X approximately 0.20 s after the player reaches the wall center", "PlayMode 实测。横轴为世界坐标 X，白线为墙中心，圆点为约 0.20 秒时的镜头中心，金色为选定的 B 档。", "PlayMode measurements in world units. White marks the wall at X = 0. Dots mark camera X after about 0.20 s. Gold highlights the selected B preset.", 1440, 960)]
   },
   {
     id: "emotion-vfx-transition-community-entry-20261217",
     date: "2026-12-17T23:21:00+08:00",
-    title: text("同一张社区地图，游玩时玻璃揭幕，测试时直接进场", "One community map, two ways in"),
-    summary: text("在「我的关卡」点游玩，角色周围先亮起一圈黑白视野，玻璃波再把颜色带回地图。从编辑器点测试，依然可以直接检查刚改过的平台。", "Press Play in My Levels and a monochrome circle opens around the character. A glass wave carries color across the map. Launch a playtest in the editor and you can check the platform you just moved without waiting for that reveal."),
+    title: text("社区关卡按启动模式区分玻璃揭幕与编辑器测试", "Community level reveals by launch mode"),
+    summary: text("「我的关卡」与已安装工坊关卡的单人正式游玩沿用黑白聚焦和玻璃波显色。编辑器试跑、预览及发布前验证跳过该演出。", "Single-player runs from My Levels and installed Workshop levels use monochrome focus followed by the glass wave. Editor playtests, previews and publication validation skip the reveal."),
     technicalStatus: "pending",
     artStatus: "pending",
     changes: [
@@ -527,7 +527,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     columns: ["limenauts"],
     date: "2026-12-11T22:00:00+08:00",
     title: text("Limenauts 品牌 Logo：双弧与启动演出", "Limenauts identity: two orbits and a startup animation"),
-    summary: text("重新绘制 Limenauts 的矢量品牌标记，并将它用于 Emotion Mask 的启动演出。最终保留大弧和小弧两套并列设计，分别适合舒展的表现与接近原 Logo 的紧凑造型。", "I redrew the Limenauts mark as editable vectors and brought it into the Emotion Mask startup presentation. Two parallel designs remain: a more expansive Large Arc and a compact Small Arc closer to the original logo."),
+    summary: text("重新绘制 Limenauts 的矢量品牌标记，并将它用于 Emotion Mask 的启动演出。最终保留大弧和小弧两套并列设计，分别适合舒展的表现与接近原 Logo 的紧凑造型。", "The Emotion Mask startup sequence uses a redrawn, editable vector version of the Limenauts mark. Two parallel designs remain: a more expansive Large Arc and a compact Small Arc closer to the original logo."),
     technicalStatus: "passed",
     artStatus: "accepted",
     changes: [
@@ -597,7 +597,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       text("改为在加载时集中预热。离屏相机用正式的 URP 2D Renderer 分别绘制 Sprite 和 Tilemap，覆盖四个灯光通道的组合。工坊提交地图后、结束加载前走同一套预热，纸片 NPC 和终点也包含在内。", "Prewarming now runs once during level loading. An off-screen camera uses the existing URP 2D renderer to draw sprites and tilemaps across the four blend-style combinations. Workshop levels use the same step after their map loads, including the paper NPC and goal materials.")
     ],
     checks: [
-      { title: text("四个入口的冷缓存复测", "Cold-cache replay across four entry paths"), detail: text("001、002 正式入场，003 从编辑器直接启动，以及已安装工坊样例，共采集 1,209 帧。每次覆盖六次情绪切换和破墙光重叠，未再检出青色占位帧。工坊终点和纸片 NPC 保持正常纹理。", "We sampled 1,209 frames across the formal entrances in 001 and 002, a direct Editor launch of 003, and an installed Workshop fixture. Each run covered six emotion switches and overlapping wall-break light. No cyan placeholder pixels were detected in the sampled regions, and the Workshop goal and paper NPC retained their textures.") }
+      { title: text("四个入口的冷缓存复测", "Cold-cache replay across four entry paths"), detail: text("001、002 正式入场，003 从编辑器直接启动，以及已安装工坊样例，共采集 1,209 帧。每次覆盖六次情绪切换和破墙光重叠，未再检出青色占位帧。工坊终点和纸片 NPC 保持正常纹理。", "The cold-cache test sampled 1,209 frames across the formal entrances in 001 and 002, a direct Editor launch of 003, and an installed Workshop fixture. Each run covered six emotion switches and overlapping wall-break light. No cyan placeholder pixels were detected in the sampled regions, and the Workshop goal and paper NPC retained their textures.") }
     ],
     limitations: [
       text("本轮验证针对 Windows Unity 编辑器中的占位帧。集中预热增加的加载时间尚未量化。", "This review covered placeholder frames in the Windows Unity Editor. The additional loading time for prewarming has not been measured.")
@@ -613,8 +613,8 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     id: "gameplay-ggj-classic-20261211",
     date: "2026-12-11",
     designOnly: true,
-    title: text("把最初的 48 小时留在游戏里", "Keeping the first 48 hours inside the game"),
-    summary: text("从年初 Global Game Jam 长沙站的 48 小时原型走到今天，我想把那个最初的 Emotion Mask 留在正式游戏里，作为玩家可以亲自游玩的彩蛋。灵感来自《蔚蓝》内置的 PICO-8 原版。", "Looking back at the 48-hour prototype from the Changsha Global Game Jam, I want to preserve the original Emotion Mask as a playable Easter egg in the finished game. The idea takes inspiration from the original PICO-8 game included in Celeste."),
+    title: text("48 小时原型的可玩彩蛋方案", "Playable Easter egg proposal for the 48-hour prototype"),
+    summary: text("方案拟将 Global Game Jam 长沙站 48 小时版本的 Emotion Mask 作为可玩彩蛋保留在正式游戏中。设计参考《蔚蓝》内置的 PICO-8 原版。", "The proposal would include the 48-hour Emotion Mask prototype from Global Game Jam Changsha as a playable Easter egg. The design reference is the original PICO-8 game included in Celeste."),
     technicalStatus: "pending",
     artStatus: "pending",
     changes: [
@@ -637,7 +637,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     chapter: "adventure-design",
     designOnly: true,
     title: text("双尺度世界：营地选择与节点挑战", "A world at two scales: camps and node-based challenges"),
-    summary: text("重新回看《蔚蓝》的整山与章节模型，我决定把 Emotion Mask 的宏观地形主要用于选择营地，局部模型用于呈现营地本身。原来的节点选关也会保留，作为可以从不同地点进入的挑战界面。", "Revisiting Celeste's mountain and chapter models led me to reserve the large-scale landscape primarily for selecting camps, with local models presenting the camps themselves. The existing node-based selection interface will remain as a challenge interface accessible from different locations."),
+    summary: text("双尺度世界方案参考《蔚蓝》的整山与章节模型。宏观地形用于营地选择，局部模型呈现营地内部。原有节点选关拟保留为可从不同地点进入的挑战界面。", "The proposed two-scale world draws on the mountain and chapter models in Celeste. The large-scale landscape supports camp selection, while local models show individual camps. The proposal retains node selection as a challenge interface accessible from multiple locations."),
     technicalStatus: "pending",
     artStatus: "pending",
     changes: [
@@ -664,8 +664,8 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
     id: "rendering-2d-lighting-workshop-unification-20261211",
     date: "2026-12-11T16:40:00+08:00",
-    title: text("2D 光照：官方关卡和工坊终于用同一套光", "2D lighting: one system for official and Workshop levels"),
-    summary: text("之前我在 001 和 002 里调好的那套光，到了工坊还要走另一条路。这一轮把 001、002、003 和工坊的实际游玩接到同一套分层光照里。之后调一次，就能在官方关卡和玩家地图上一起核对。", "The lighting I had tuned in 001 and 002 still took a different path in the Workshop. This pass brings official levels 001, 002 and 003 and Workshop play onto the same layered system. I can now tune it once and check the result in both official and player-made maps."),
+    title: text("2D 分层光照统一接入官方关卡与工坊", "Shared 2D lighting for official and Workshop levels"),
+    summary: text("此前工坊与 001、002 使用不同的光照路径。调整后，001、002、003 和工坊的实际游玩共用分层光照系统，可在相同参数下核对官方关卡和玩家地图。", "Workshop levels previously used a different lighting path from levels 001 and 002. Levels 001, 002, 003 and Workshop play now share the layered lighting system, allowing comparisons under the same settings."),
     technicalStatus: "passed",
     artStatus: "pending",
     changes: [
@@ -4646,7 +4646,7 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     technicalStatus: "passed",
     artStatus: "pending",
     changes: [
-      text("旧版 Offset Follow 把构图中心与激活中心的差值加到跟随目标。两框同心没有效果，调整触发范围却会改变镜头。我希望玩家从左走到右时仍能不断修正构图。只采样入区位置会丢失这种动态变化，全量补偿到构图中心则会把视图锁住。", "The old Offset Follow added the difference between composition and activation centers to the follow target. Concentric rectangles produced no effect, and editing the trigger also changed framing. I wanted composition to respond as the player moved from side to side. Sampling only at entry lost that response. Full correction to the center locked the view."),
+      text("旧版 Offset Follow 把构图中心与激活中心的差值加到跟随目标。两框同心没有效果，调整触发范围却会改变镜头。设计目标是让构图随角色的横向移动连续调整。只采样入区位置会丢失这种动态变化，全量补偿到构图中心则会把视图锁住。", "The old Offset Follow added the difference between composition and activation centers to the follow target. Concentric rectangles produced no effect, and editing the trigger also changed framing. The design called for continuous framing adjustments as the player moved horizontally. Sampling only at entry lost that response. Full correction to the center locked the view."),
       text("最终让激活框只负责仲裁。Fixed 锁定构图中心，Offset Follow 按轴补偿中央 50% 软区外的距离，力度 50%，限幅为构图半尺寸，区内以 0.35 秒平滑。区域切换使用单独的 Blend Seconds。角色保护检查完整碰撞体和实际镜头尺寸，可对两种模式做最小构图修正。初版留白 0.25，试跑发现屏边看不到脚下地形，遂提升到 1.0。", "The activation rectangle only selects the winning zone. Fixed uses the composition center. Offset Follow corrects half the excess beyond the central 50 percent on each axis, caps the correction at the rectangle's half-size, and smooths within the zone over 0.35 seconds. A separate blend handles zone changes. Player protection checks the full collider and effective lens, applying the smallest useful correction in either mode. The margin rose from 0.25 to 1.0 world unit after testing showed too little ground beneath the player."),
       text("四面空气墙、Cinemachine Confiner 和小地图/全地图共用一个关卡矩形。墙体向外延伸一单位，内部尺寸不缩小。官方关卡可编辑四边，Workshop 沿用画布宽高和向下扩展。镜头先保证世界边界，再尽力保住玩家留白。全局矩形独立于 Zone，也独立于后来出现的局部几何摄像机墙。", "Four solid walls, the Cinemachine Confiner and both map views share one level rectangle. Wall thickness extends one unit outward, leaving interior dimensions intact. Official levels author four edges, and Workshop derives them from the canvas, including downward expansion. World bounds take precedence if they conflict with player clearance. The level rectangle is separate from both zones and later local camera walls."),
       text("相机总控把三档尺寸、跟随、观察、Zone 引导写进共享配置，场景仍可独立覆盖。早期窗口在重绘时逐个载入场景，打开就会卡死。改成缓存加显式扫描，Apply 只检查所选场景；后续修复同一会话多次 Preview，参数保留英文名，中文说明放悬停，便于对照脚本。跳跃调参和相机在同一 Git 工程整合，之后再合并多人主线。", "A tuning console gathered three lens profiles, follow, look and zone guidance in one shared asset while preserving scene overrides. The early window loaded scenes on repaint and could freeze when opened. Cached results and an explicit scan fixed the discovery path, and Apply checks only selected targets. A later fix addressed repeated Preview in one session. English parameter names match the scripts, with Chinese tooltips. Camera and jump tuning were integrated in one Git project before the multiplayer merge."),
@@ -6028,8 +6028,8 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
       "en": "Prefab and scene overrides mattered too | Generated Settings panels had accumulated instance overrides in several scenes, so changing only the shared prefab could leave orphaned old audio rows and backgrounds. The rebuild refreshed generated SettingsPanel instances from the exact source path in eight known scenes instead of rebuilding whole scenes; two protected backup scenes remained unchanged."
     },
     {
-      "zh-cn": "10月5日续接检查点｜2026-10-05 21:14 的“继续精修设置页”新会话只询问“还记得我们做到哪了吗”。助手回顾了暂停/Back、画面与键鼠统一、控制器图示方向和音频页重构，并把下一步描述为继续逐页审计。该会话没有代码、参数、截图、测试或提交，因此这里只把它作为对9月研发的上下文恢复记录，不把它计入新的开发时间线。",
-      "en": "October 5 continuation checkpoint | The new “continue refining Settings” chat at 21:14 on 5 October 2026 only asked where development had stopped. The assistant recalled pause/back behaviour, display and keyboard alignment, controller-diagram direction and the audio rebuild, then suggested another page-by-page audit. No code, tuning, captures, tests or commits occurred in that chat, so it is recorded only as a context-restoration checkpoint for the September work, not as new development."
+      "zh-cn": "10月5日续接检查点｜2026-10-05 21:14 的设置页进度核对涉及暂停与返回操作、画面和键鼠设置的一致性、控制器图示及音频页重构。逐页审计仅列为后续建议。该次核对没有新增代码、参数、截图、测试或提交，归入 9 月研发记录。",
+      "en": "October 5 checkpoint | The settings review at 21:14 on 5 October 2026 covered pause and back navigation, consistency between display and keyboard settings, controller diagrams and the audio page rebuild. A page-by-page audit remained a proposal. The review added no code, parameters, captures, tests or commits and remains part of the September record."
     },
     {
       "zh-cn": "从手机截图到明确反馈｜10:39 起通过游戏内暂停打开设置。手机端看不到最初的图片交付，后来以内嵌实机画面供对照。用户以工程自己的手柄页为基准，音频参考构图保留两个分组但只留一层灰底。",
