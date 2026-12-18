@@ -53,6 +53,44 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "3c-dash-release-20261218",
+    chapter: "dash-motion",
+    date: "2026-12-18T17:05:00+08:00",
+    title: text("冲刺起步的那一下，去掉震动就够了", "A dash without the camera shake"),
+    summary: text("想让角色在冲出去之前顿一下，翻回脚本才发现，这 55 毫秒一直都在。于是这次只做了一个对照，保留原来的停顿和推近，拿掉松开镜头后的震动。", "I wanted a brief catch before the character launched. The code already held the pose for 55 ms. I kept that pause and the slight push-in, then tried the dash without the shake on release."),
+    technicalStatus: "pending",
+    artStatus: "accepted",
+    changes: [
+      text("按下冲刺，角色压低，镜头停在原处。普通单人模式下，游戏时间降到 1%，起点的玻璃环仍在展开。短暂停顿里，环先动，角色随后冲出。", "The character compresses and the camera holds its position. In standard solo play, game time slows to 1% while the glass ring at the starting point keeps expanding. The ring moves first, then the character takes off."),
+      text("释放后的 160 毫秒里，镜头原本一边轻微推近再退回，一边左右上下晃动。这次只移除了位置上的振荡。角色仍以原来的速度曲线冲出，剪影和玻璃环也按原节奏消散。", "For 160 ms after release, the camera used to oscillate on both axes as it pushed in and eased back. Removing the oscillation left the speed curve, afterimages and glass rings on their original timing."),
+      text("试玩后决定保留这一版。冲刺中途不再加第二次停顿，疾跑脚步和疾跑跳跃仍使用各自的镜头反馈。", "After playing it, I kept this version. There is no second pause in mid-dash. Sprint footsteps and sprint jumps keep their own camera feedback.")
+    ],
+    checks: [{ title: text("一次只改一个变量", "One change in isolation"), detail: text("运行程序集编译通过。代码差异限于释放阶段的震动计算和位置偏移。001、002 的起势配置仍为 55 毫秒，主冲刺约 190 毫秒。", "The runtime assembly compiled. The diff only removes the release shake calculation and camera offset. Levels 001 and 002 still use a 55 ms startup followed by about 190 ms of travel.") }],
+    limitations: [text("图中时间根据配置和代码推算。帧步进会影响实际显示时刻，本轮没有做独立构建的逐帧测量。", "The chart uses configured timings. Frame boundaries can shift the visible cues. This change has no frame-by-frame measurements from a standalone build.")],
+    nextStep: text("后续动作回归以当前无震动版本为基准。", "Use this shake-free release as the baseline for future movement checks."),
+    comparison: [],
+    gallery: [image("3c-dash-release-20261218.webp", "冲刺起势与释放时间轴", "Dash startup and release", "横轴从按下冲刺起算，单位为毫秒。蓝色为保留的位移与微缩放，红色为移除前的震动窗口。", "Milliseconds from input. Blue shows travel and zoom. Red marks the former shake window. Timing is derived from source.", 1440, 960)]
+  },
+  {
+    id: "camera-walls-presets-20261218",
+    date: "2026-12-18T16:43:00+08:00",
+    title: text("穿墙时镜头慢了半拍，三档配速怎么选？", "Finding the right camera speed at a wall"),
+    summary: text("角色已经穿过墙，镜头还在往另一侧赶。把同一段走廊来回走了几次，最后选了中间的 B 档。墙的位置、厚度和最终构图都留在原处。", "The character was already through the wall while the camera was still catching up. After several trips through the same corridor, I settled on the middle preset, B. The wall geometry and final framing stayed put."),
+    technicalStatus: "pending",
+    artStatus: "accepted",
+    changes: [
+      text("脚点在墙厚范围内的位置决定目标构图。画面追到那里还需要时间，平移、缩放和刹车中最先碰到上限的一项会拖住另外两项。", "The player’s feet determine the target framing inside the wall band. Reaching that target takes time. Pan, zoom and braking share each step, so the first limit reached slows the other two."),
+      text("在摄像机中控里加了三个可以边跑边换的档位。A 减缓版保留调整前的 1.00 倍，B 原版为现在的默认值 1.30 倍，C 加快版为 1.60 倍。切换时保留正在移动的镜头，关闭中控就撤回临时预览。", "The camera panel now lets me switch speed while running. A keeps the earlier 1.00× pace, B is the new 1.30× default and C runs at 1.60×. Switching keeps the shot in motion. Closing the panel clears the temporary preview."),
+      text("配速改变墙体引起的平移、夹窄和展开。响应时间除以倍率，速度上限乘以倍率，加速度按倍率平方变化。离开单墙后判定方向输入的 0.25 秒不变，Zone 和重生继续按各自的时间走。", "The preset changes how quickly the shot pans, narrows and opens at walls. Response times divide by the rate, speed limits scale with it and acceleration scales with its square. The 0.25 s directional input threshold, Zone blends and respawn timing stay intact.")
+    ],
+    checks: [{title: text("同一条 24 格走廊", "One 24-unit corridor"), detail: text("16∶9 下从左侧移到墙中心，等待约 0.20 秒，镜头中心 X 依次为 −9.476、−7.818、−5.845。随后折返再完整穿过，三档都落在 X = 12、视野半高 6.75。反向穿越的终点为 X = −12。", "At 16:9, about 0.20 s after moving the player to the wall center from the left, camera X measured −9.476, −7.818 and −5.845. After reversing and crossing fully, all three settled at X = 12 with a half-height of 6.75. The mirrored route ended at X = −12.")},
+      {title: text("配速与默认值分开验证", "Checking the presets and the default"), detail: text("配速阶段通过 4 项 EditMode 和 9 项 PlayMode 测试。选定 B 后，另核对了 001、共享配置、中控草稿和恢复默认值，均为 1.30 倍。", "Four EditMode and nine PlayMode tests passed during preset development. After selecting B, I checked level 001, the shared settings, the panel draft and the reset value. All read 1.30×.")}],
+    limitations: [text("图中是一次固定位置采样，不能据此推算所有地图的完成时间。", "The plot shows one sample per preset at a fixed player position. It does not predict settling time across maps.")],
+    nextStep: text("保留 A 和 C 作为对照，后续关卡沿用 B 起步。", "Keep A and C for comparison and start future levels on B."),
+    comparison: [],
+    gallery: [image("camera-walls-presets-20261218.webp", "角色到达墙中心后，镜头在哪里？", "Where is the camera when the player reaches the wall?", "PlayMode 实测。横轴为世界坐标 X，白线为墙中心，圆点为约 0.20 秒时的镜头中心，金色为选定的 B 档。", "PlayMode measurements in world units. White marks the wall at X = 0. Dots mark camera X after about 0.20 s. Gold highlights the selected B preset.", 1440, 960)]
+  },
+  {
     id: "emotion-vfx-transition-community-entry-20261217",
     date: "2026-12-17T23:21:00+08:00",
     title: text("同一张社区地图，游玩时玻璃揭幕，测试时直接进场", "One community map, two ways in"),
