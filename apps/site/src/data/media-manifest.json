@@ -7552,6 +7552,31 @@
     ],
     "poster": "/content-assets/projects/psykeidos/editor-workbench-20261214-grid-566.webp"
   },
+  "/content-assets/projects/psykeidos/editor-property-dropdown-20261220.png": {
+    "width": 506,
+    "height": 416,
+    "avif": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-property-dropdown-20261220-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-property-dropdown-20261220-506.avif",
+        "width": 506
+      }
+    ],
+    "webp": [
+      {
+        "src": "/content-assets/projects/psykeidos/editor-property-dropdown-20261220-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/content-assets/projects/psykeidos/editor-property-dropdown-20261220-506.webp",
+        "width": 506
+      }
+    ],
+    "poster": "/content-assets/projects/psykeidos/editor-property-dropdown-20261220-506.webp"
+  },
   "/content-assets/projects/psykeidos/editor-workbench-20261214-dialog.png": {
     "width": 566,
     "height": 318,

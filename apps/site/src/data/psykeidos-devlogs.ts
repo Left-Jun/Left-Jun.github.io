@@ -53,6 +53,28 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "ui-glass-property-dropdowns-20261220",
+    date: "2026-12-20",
+    title: text("关卡编辑器的下拉框与玻璃背板", "Dropdown glass in the level editor"),
+    summary: text("关卡属性的下拉按钮沿用工作台的实时薄玻璃。展开列表有独立的深青绿背板，打开时继承已经排好的选项字号。", "Property dropdown triggers use the workbench’s live thin glass. The open list has its own blue-green plate and inherits the prepared option text size."),
+    technicalStatus: "pending",
+    artStatus: "accepted",
+    changes: [
+      text("属性栏刷新曾把下拉列表当作普通滚动区，清掉了背板。现在模板与展开列表都保留背板，选项文字直接沿用模板字号。", "The properties refresh used to clear the list plate as if it were an ordinary scroll view. Both the template and open list now keep their plate, and the options inherit the template’s text size."),
+      text("玩法标签与列表选项沿用绘制工具的选中样式。工坊发布进度复用取色器的轨道、填充与滑块。", "Gameplay tags and list options use the drawing tools’ selection style. Workshop publishing progress uses the colour picker’s track, fill and handle."),
+      text("固定选项随界面语言显示。中日韩界面中夹有英文时，英文仍使用项目的 Roboto-Bold，选项的保存值沿用原有索引。", "Built-in options follow the interface language. English within Chinese, Japanese or Korean lines uses the project’s Roboto Bold. Option indices and stored values are preserved.")
+    ],
+    checks: [
+      { title: text("运行画面与范围核查", "Runtime capture and change scope"), detail: text("项目负责人提供并确认了当前编辑器截图，图中同时可见收起按钮和已展开的胜利规则列表。游戏工程代码与文档提交 a23530a。", "The project owner supplied and accepted a capture of the current editor. It shows closed triggers and the open victory-rule list together. Game code and notes are in commit a23530a.") }
+    ],
+    limitations: [text("此图记录了当前画面。本轮未重跑完整 Unity 或键鼠和手柄回归。", "The capture documents the current visual result. The full Unity suite and mouse, keyboard and gamepad regressions were not rerun.")],
+    nextStep: text("定向回归覆盖语言切换时的选项保留，以及手柄展开、选择和关闭。", "Focused regression coverage should include retaining the option across locale changes and opening, selecting and closing the list on a gamepad."),
+    comparison: [],
+    gallery: [
+      image("editor-property-dropdown-20261220.png", "工作台薄玻璃与展开的胜利规则", "Workbench glass and the open victory-rule list", "当前版本运行截图。上方为收起的薄玻璃按钮，列表内用文字高亮与下划线标出当前选项。", "A runtime capture of the current version. The closed triggers use thin glass, and the selected option in the open list has highlighted text and an underline.", 506, 416)
+    ]
+  },
+  {
     id: "3c-dash-release-20261218",
     chapter: "dash-motion",
     date: "2026-12-18T17:05:00+08:00",
