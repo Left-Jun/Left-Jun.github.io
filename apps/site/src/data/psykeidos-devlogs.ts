@@ -53,6 +53,23 @@ const image = (file: string, zh: string, en: string, captionZh: string, captionE
 
 export const psykeidosDevlogs: PsykeidosDevlog[] = [
   {
+    id: "3c-dash-direction-20261220",
+    chapter: "dash-motion",
+    date: "2026-12-20T18:46:00+08:00",
+    title: text("冲刺在顿帧结束后沿出发方向震动", "A directional pulse after dash hit stop"),
+    summary: text("12 月 18 日的冲刺保留了镜头微缩放。新版本固定起势时的视野大小，等角色冲出时再沿冲刺方向加入位置震动。", "The 18 December version kept a small zoom. The new dash holds the field of view steady and adds a position pulse along the dash direction as movement begins."),
+    technicalStatus: "pending", artStatus: "pending",
+    changes: [
+      text("普通单人冲刺起势时记录方向并锁定机位。001 与 002 的起势配置均为 55 毫秒。顿帧结束后，镜头沿归一化方向以 32 Hz 振荡，基础振幅为 0.12 个世界单位，按设置中的屏幕震动强度缩放。", "A regular solo dash records its direction and holds camera position during startup. Levels 001 and 002 both use 55 ms. At release, a 32 Hz oscillation follows the unit direction vector. The screen shake setting scales the base amplitude of 0.12 world units."),
+      text("震动包络按未缩放时间计算，前 50 毫秒保持峰值，随后二次衰减。释放计时按游戏时间计算，达到 160 毫秒时清空方向。减少动态模式跳过这条反馈路径。", "The envelope uses unscaled time. It holds its peak for 50 ms, then decays quadratically. A separate timer clears the direction after 160 ms of game time. Reduced motion skips this feedback path.")
+    ],
+    checks: [{ title: text("释放时序与回归", "Release timing and regression checks"), detail: text("隔离工程中，运行时、编辑器和 PlayMode 测试程序集均编译通过。拆分后 5 项 PlayMode 回归通过，覆盖冲刺起势、禁用恢复、单墙构图保持、疾跑脚步和疾跑跳跃。冲刺残影用例在合跑时未能于 1.5 秒内结束冲刺，单独运行通过。未逐帧测量新震动的振幅和持续时间。", "The runtime, Editor and PlayMode test assemblies compiled. Five isolated PlayMode checks passed for dash startup, cleanup on disable, wall framing, sprint steps and sprint jumps. The afterimage check timed out waiting 1.5 seconds for the dash to end in a combined run and passed in isolation. The new pulse was not measured frame by frame.") }],
+    limitations: [text("200 毫秒是包络长度。正常时间倍率下，方向通常先被清空。图中曲线由公式推导，实际屏幕表现受帧率、暂停及中断影响。", "The configured envelope lasts 200 ms. At normal speed the direction usually clears earlier. The plot shows the formula. Frame rate, pauses and interruptions affect what appears on screen.")],
+    nextStep: text("不同帧率下的方向感及连续冲刺衔接仍待实机核对。", "Direction cues and consecutive dashes still need a visual check at different frame rates."),
+    comparison: [],
+    gallery: [image("3c-dash-direction-20261220-v2.webp", "释放后的方向偏移与振幅包络", "Directional offset and amplitude envelope", "横轴为释放后的毫秒数，纵轴为沿冲刺方向的世界单位偏移。蓝线为偏移，绿虚线为包络，橙线为正常倍率下清空方向的时刻。", "Time in milliseconds since release versus offset in world units. Blue shows displacement, green dashes mark the envelope and orange marks the direction reset at normal speed.", 1440, 880)]
+  },
+  {
     id: "ui-glass-property-dropdowns-20261220",
     date: "2026-12-20",
     title: text("关卡编辑器的下拉框与玻璃背板", "Dropdown glass in the level editor"),
@@ -72,6 +89,27 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     comparison: [],
     gallery: [
       image("editor-property-dropdown-20261220.png", "工作台薄玻璃与展开的胜利规则", "Workbench glass and the open victory-rule list", "当前版本运行截图。上方为收起的薄玻璃按钮，列表内用文字高亮与下划线标出当前选项。", "A runtime capture of the current version. The closed triggers use thin glass, and the selected option in the open list has highlighted text and an underline.", 506, 416)
+    ]
+  },
+  {
+    id: "ui-paper-focus-20261219",
+    chapter: "paper-ui",
+    date: "2026-12-19",
+    archive: { type: "retrospective", developmentStart: "2026-12-19", developmentEnd: "2026-12-19", archivedAt: "2026-12-21" },
+    title: text("关卡详情与结算按钮的下划线和焦点", "Button underlines and focus on level details and results"),
+    summary: text("主题按钮的纸面和下划线使用相同颜色时，选中标记容易融入底色。关卡详情和结算页改用浅色线标记主题按钮，普通按钮保留主题色线。", "An underline in the same color as the button could blend into its surface. Level details and results now use a light underline on the primary action and the chapter color on regular buttons."),
+    technicalStatus: "pending", artStatus: "pending",
+    changes: [
+      text("主题按钮的线色取自普通按钮选中时的纸面。鼠标移到可用按钮时，页面更新当前选择。启用页面焦点的控件按这个选择显示高亮，排行榜页签另行保留当前榜单的标记。", "The primary underline uses the paper color of a selected regular button. Mouse movement over an available button updates the page selection. Buttons that track page focus use that selection for highlighting. Ranking tabs retain a separate mark for the active list."),
+      text("关卡可用时，详情页先选中开始关卡，否则选中本地排行。结算时优先选中下一关，末关优先选中重开。", "Level details initially select Start Level when available and local rankings otherwise. Results favor Next Level, or Restart on the final level.")
+    ],
+    checks: [{title: text("隔离工程回归", "Isolated PlayMode checks"), detail: text("关卡详情的配色与侧栏、结算入场、末关按钮布局和暂停设置共六项用例均有通过记录。末关在批处理下两次超时，在正常渲染下通过。详情配色在一次混跑中触发 Unity 渲染断言，单独复跑通过。", "Six checks passed across separate runs covering the detail palette and sidebar, result entrance, final actions and pause settings. The final-level check timed out twice in batch mode and passed with rendering enabled. A Unity renderer assertion interrupted one combined run of the palette check. It passed in isolation.")}],
+    limitations: [text("使用主分支场景合跑 12 项时，8 项通过。两项详情用例未能进入瞭望台，一项暂停用例进入手柄断连状态，一项冲刺用例超时。四项分组复测均通过。尚未逐次核对鼠标、键盘与手柄交替操作时的高亮，也没有测量所有纸面上的下划线对比度。", "Eight of twelve checks passed together on the main branch scenes. Two could not enter the lookout, one encountered a disconnected controller state and one dash timed out. All four passed in smaller groups. These checks did not cover every handoff between mouse, keyboard and controller or measure underline contrast on every paper color.")],
+    nextStep: text("在各章节实机核对输入切换、排行榜展开与返回时的焦点。", "Check focus across chapters when changing input devices and when opening and closing rankings."),
+    comparison: [],
+    gallery: [
+      image("ui-paper-focus-20261219-detail.webp", "关卡 001 的开始按钮", "Start action on level 001", "12 月 21 日在本地场景的隔离副本中复测。开始关卡使用蓝色纸面和浅色下划线，个人榜页签用蓝线标记。", "PlayMode capture from an isolated copy of the local scene on 21 December. Start Level has a light underline on blue paper. A blue line marks the personal ranking tab.", 824, 464),
+      image("ui-paper-focus-20261219-result.webp", "关卡 002 的末关结算", "Final results on level 002", "12 月 21 日的 PlayMode 画面。末关隐藏下一关，重开按钮使用黄色纸面。星级、用时与名次由测试用例填入。", "PlayMode capture on 21 December. Next Level is hidden and Restart uses yellow paper. The test supplied the star count, time and rank.", 824, 464)
     ]
   },
   {
@@ -158,6 +196,23 @@ export const psykeidosDevlogs: PsykeidosDevlog[] = [
     nextStep: text("在正式关卡触发一次通关，确认短版剪辑从 1.14s 起播，并单独检查特殊结局覆盖仍从头播放。", "Trigger a victory in a production level to confirm the edited track starts at 1.14 s, then separately verify that special-ending overrides still start at zero."),
     comparison: [],
     gallery: [image("victory-gather-124-continuous-poster.webp", "现行通关演出视觉参考（非音乐试听）", "Current victory-sequence visual reference (not an audio test)", "复用此前已发布的通关演出画面作为时间轴背景参考；此图不证明本轮音频播放或听感。", "Reused visual context from the previously published victory sequence; this image is not evidence of audio playback or listening acceptance.", 798, 448)]
+  },
+  {
+    id: "gameplay-loading-overlap-20261211",
+    date: "2026-12-11",
+    archive: { type: "retrospective", developmentStart: "2026-12-11", developmentEnd: "2026-12-11", archivedAt: "2026-12-20" },
+    title: text("让关卡激活与加载轮播同时完成", "Overlapping scene activation with the loading carousel"),
+    summary: text("从标题进入 002 时，资源就绪后还要等轮播显示完毕。让场景在遮罩下提前激活，保留轮播最短显示时间，两次热缓存测试的平均转场耗时缩短了约 75 毫秒。", "On the title route to level 002, assets could be ready before the loading carousel finished. Activating the scene under cover preserved the minimum display time and shortened the mean transition by about 75 ms across two warm runs."),
+    technicalStatus: "pending", artStatus: "pending",
+    changes: [
+      text("基线测试中，资源就绪后轮播还需显示约 296 至 297 毫秒。标题进关流程现在允许场景在这段时间内激活，等场景激活和轮播都结束后再揭开遮罩。", "In the baseline runs the carousel still had about 296–297 ms left when assets became ready. The title entry route now starts activation during that interval and waits for both tasks before the reveal."),
+      text("转场继续屏蔽输入。游戏服务就绪时，暂停句柄在提前激活期间阻止物理和计时推进，结束时释放。服务未就绪时仍先等轮播结束。", "The transition continues to block input. When game services are ready, a pause handle holds physics and the timer during early activation, then releases them. Otherwise activation still waits for the carousel.")
+    ],
+    checks: [{ title: text("002 热缓存复测", "Warm runs on level 002"), detail: text("12 月 11 日在 Windows Unity 2022.3.62f3c1 编辑器中使用 D3D11，每个版本连续进入三次，取后两次。均值从 1552.43 ms 降至 1477.21 ms，降幅约 4.8%。历史定向回归通过 6 项，共 7 项。", "The 11 December test used Unity 2022.3.62f3c1 on Windows with D3D11. Each version ran three times. The last two runs averaged 1552.43 ms before and 1477.21 ms after, a 4.8% reduction. Six of seven focused checks passed.") }],
+    limitations: [text("普通方块覆盖用例仍失败，基线也能复现。计时从转场请求开始，排除存档选择。此次补录复核历史数据，未重跑性能测试，结果仅适用于该编辑器样本。", "The square-cover check also failed on the baseline. Timing starts at the transition request and excludes save selection. This retrospective uses the original Editor samples. No new performance runs were made.")],
+    nextStep: text("独立构建的冷启动耗时与方块覆盖失败仍待验证。", "Cold starts in a standalone build and the square-cover failure remain open."),
+    comparison: [],
+    gallery: [image("gameplay-loading-overlap-20261211-v2.webp", "002 进关耗时对照", "Level 002 transition times", "横轴为从请求到转场完成的毫秒数。圆点是各版本两次热缓存实测值，标注为均值。", "The horizontal axis measures milliseconds from request to transition completion. Dots show two measured warm runs per version and labels give the means.", 1440, 880)]
   },
   {
     id: "gameplay-community-result-20261211",
