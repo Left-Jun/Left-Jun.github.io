@@ -1605,3 +1605,41 @@ body {
   gap: 14px;
   padding: 12px;
 }
+
+/* Homepage featured action: highlighted link to the in-progress devlog. */
+.home-hero__actions .home-action.home-action--featured {
+  zoom: 1.75;
+  border-color: #7c3aed;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.34);
+}
+
+.home-hero__actions .home-action.home-action--featured:hover,
+.home-hero__actions .home-action.home-action--featured:focus-visible {
+  border-color: #a855f7;
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+  color: #fff;
+  box-shadow: 0 16px 34px rgba(124, 58, 237, 0.45);
+  transform: translateY(var(--leftjun-hover-lift));
+}
+
+.home-hero__actions .home-action:not(.home-action--featured) {
+  align-self: center;
+}
+
+:root[data-scheme="dark"] .home-hero__actions .home-action.home-action--featured {
+  border-color: #7c3aed;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  color: #fff;
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.34);
+}
+
+:root[data-scheme="dark"] .home-hero__actions .home-action.home-action--featured:hover,
+:root[data-scheme="dark"] .home-hero__actions .home-action.home-action--featured:focus-visible {
+  border-color: #a855f7;
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+  color: #fff;
+  box-shadow: 0 16px 34px rgba(124, 58, 237, 0.45);
+  transform: translateY(var(--leftjun-hover-lift));
+}
